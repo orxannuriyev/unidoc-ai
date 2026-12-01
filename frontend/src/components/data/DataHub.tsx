@@ -17,6 +17,16 @@ import { FormulaBlock } from "@/components/ui/CodeBlock";
 import { formatNumber, formatTs } from "@/lib/format";
 import type { Severity } from "@/lib/api/types";
 
+const ISSUE_LABEL: Record<string, [string, string]> = {
+  outlier: ["Unusual value", "Qeyri-adi dəyər"],
+  unresolved_reference: ["Unknown name / code", "Tanınmayan ad / kod"],
+  missing_values: ["Missing values", "Boş xanalar"],
+  duplicate_row: ["Duplicate row", "Təkrarlanan sətir"],
+  sentinel_value: ["Placeholder value (e.g. -999)", "Şərti dəyər (məs. -999)"],
+  invalid_range: ["Impossible value", "Mümkün olmayan dəyər"],
+  empty_source: ["Empty file", "Boş fayl"],
+  read_error: ["File could not be read", "Fayl oxuna bilmədi"],
+};
 type TabId = "sources" | "mapping" | "quality" | "entities" | "tables" | "relationships";
 type Row = Record<string, unknown>;
 
@@ -218,13 +228,18 @@ function QualityTab() {
                 />
               </Pane>
               <Pane title={tx("Problem types", "Problem növləri")}>
-                {d.score_formula && <FormulaBlock formula={d.score_formula} />}
+                {d.score_formula && (
+                  <details className="mb-3 rounded-xl bg-sunken px-3 py-2 text-meta">
+                    <summary className="cursor-pointer text-secondary">{tx("How the score is calculated", "Bal necə hesablanır")}</summary>
+                    <div className="mt-2"><FormulaBlock formula={d.score_formula} /></div>
+                  </details>
+                )}
                 <ul className="mt-2 space-y-1">
                   {d.by_type.map((t) => (
                     <li key={`${t.issue_type}-${t.severity}`}>
                       <button className="flex w-full items-center gap-2 text-left text-dense hover:bg-hover" onClick={() => setType(type === t.issue_type ? "" : String(t.issue_type))}>
                         <SeverityBadge severity={(["critical", "high", "medium", "low"].includes(String(t.severity)) ? t.severity : "low") as Severity} />
-                        <span className="flex-1">{String(t.issue_type).replace(/_/g, " ")}</span>
+                        <span className="flex-1">{ISSUE_LABEL[String(t.issue_type)] ? tx(...ISSUE_LABEL[String(t.issue_type)]!) : String(t.issue_type).replace(/_/g, " ")}</span>
                         <span className="tnum text-secondary">{formatNumber(t.n as number)}</span>
                       </button>
                     </li>
@@ -241,7 +256,7 @@ function QualityTab() {
                 pageSize={20}
                 columns={[
                   { key: "severity", header: tx("Severity", "Ciddilik"), cell: (r) => <SeverityBadge severity={(["critical", "high", "medium", "low"].includes(String(r.severity)) ? r.severity : "low") as Severity} /> },
-                  { key: "issue_type", header: tx("Type", "Növ"), cell: (r) => String(r.issue_type).replace(/_/g, " ") },
+                  { key: "issue_type", header: tx("Type", "Növ"), cell: (r) => (ISSUE_LABEL[String(r.issue_type)] ? tx(...ISSUE_LABEL[String(r.issue_type)]!) : String(r.issue_type).replace(/_/g, " ")) },
                   { key: "source_id", header: tx("Source", "Mənbə"), mono: true },
                   { key: "sheet", header: tx("Sheet", "Vərəq") },
                   { key: "row", header: tx("Row", "Sətir"), numeric: true },
