@@ -25,7 +25,7 @@ export interface ModuleDef {
 export const MODULES: ModuleDef[] = [
   {
     id: "command",
-    href: "/",
+    href: "/overview",
     label: "Overview",
     icon: "command",
     group: "monitor",

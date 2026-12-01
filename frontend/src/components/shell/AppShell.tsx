@@ -11,8 +11,7 @@ import { EvidenceProvider } from "@/components/evidence/EvidenceContext";
 import { EvidenceDrawer } from "@/components/evidence/EvidenceDrawer";
 import { PreferencesProvider } from "./Preferences";
 import { TimeWindowProvider } from "./TimeWindow";
-import { Rail } from "./Rail";
-import { ContextBar } from "./ContextBar";
+import { TopNav } from "./TopNav";
 import { CommandPalette } from "./CommandPalette";
 import { ShortcutSheet, useGlobalShortcuts } from "./Shortcuts";
 
@@ -60,9 +59,8 @@ function Frame({ children }: { children: ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:bg-raised focus:px-3 focus:py-2 focus:rounded-xs focus:shadow-e1">
         Skip to content
       </a>
-      <Rail />
       <div className="flex flex-col flex-1 min-w-0 min-h-0">
-        <ContextBar onOpenPalette={openPalette} />
+        <TopNav />
         <main id="main" tabIndex={-1} className="flex-1 min-h-0 overflow-auto outline-none">
           {children}
         </main>

@@ -85,7 +85,7 @@ function ProvenanceView({ wh, llmOn, synthetic, building, graphDown, message, cl
   );
 }
 
-function LangSwitch() {
+export function LangSwitch() {
   const { lang, set } = usePreferences();
   return (
     <div role="radiogroup" aria-label="Language / Dil" className="inline-flex overflow-hidden rounded-full border border-line bg-sunken p-0.5">
@@ -105,7 +105,7 @@ function LangSwitch() {
   );
 }
 
-function TimeWindowPicker() {
+export function TimeWindowPicker() {
   const { t, lang } = useT();
   const { expr, resolved, setExpr, anchor } = useTimeWindow();
   const [draft, setDraft] = useState(expr);

@@ -5,7 +5,8 @@ import { useMemo, useState } from "react";
 import { Tabs } from "@/components/ui/Tabs";
 import { useT, useTx } from "@/lib/i18n";
 import type { Answer, ChartSpec, Finding, FindingStatus, ImpactStep, TimelineEvent, TraceStep } from "@/lib/api/types";
-import { EvidenceScope } from "@/components/evidence/EvidenceContext";
+import { EvidenceScope, useEvidence } from "@/components/evidence/EvidenceContext";
+import type { EvidenceRef } from "@/lib/api/types";
 import { CitationList } from "@/components/evidence/CitationChip";
 import { ChartFrame } from "@/components/charts/ChartFrame";
 import { Pane, PaneGrid } from "@/components/ui/Pane";
@@ -38,7 +39,7 @@ const STROKE: Record<FindingStatus, string> = {
 
 /* ------------------------------------------------------------------ header */
 
-function CaseHeader({ answer }: { answer: Answer }) {
+function ReportButtons({ answer }: { answer: Answer }) {
   const { t } = useT();
   const report = useCreateReport();
   const [err, setErr] = useState<string | null>(null);
@@ -54,26 +55,11 @@ function CaseHeader({ answer }: { answer: Answer }) {
     );
   };
   return (
-    <header className="nx-anim flex flex-wrap items-end justify-between gap-3 px-4 pt-6 md:px-6">
-      <div className="min-w-0">
-        <p className="text-label text-muted">{t("ans.question")}</p>
-        <h2 className="text-title-page text-primary">{answer.question}</h2>
-        {answer.time_window?.start && (
-          <p className="mt-1 text-meta text-secondary tnum">
-            {t("ans.period")}: {formatTs(answer.time_window.start)} – {formatTs(answer.time_window.end ?? null)} · {t("ans.version")} {answer.warehouse_version ?? "–"}
-          </p>
-        )}
-      </div>
-      <div className="flex items-center gap-2">
-        {err && <span className="text-meta text-sev-high-fg">{err}</span>}
-        <Button variant="secondary" onClick={() => download("pdf")} disabled={!answer.answer_id || report.isPending}>
-          {t("ans.pdf")}
-        </Button>
-        <Button variant="secondary" onClick={() => download("xlsx")} disabled={!answer.answer_id || report.isPending}>
-          Excel
-        </Button>
-      </div>
-    </header>
+    <div className="flex items-center gap-2">
+      {err && <span className="text-meta text-sev-high-fg">{err}</span>}
+      <Button variant="secondary" size="sm" onClick={() => download("pdf")} disabled={!answer.answer_id || report.isPending}>{t("ans.pdf")}</Button>
+      <Button variant="secondary" size="sm" onClick={() => download("xlsx")} disabled={!answer.answer_id || report.isPending}>Excel</Button>
+    </div>
   );
 }
 
@@ -248,7 +234,7 @@ function RunLog({ trace, verification, usage }: { trace: TraceStep[]; verificati
 
 /* ------------------------------------------------------------------ board */
 
-type TabId = "answer" | "timeline" | "impact" | "proof" | "charts" | "log";
+type TabId = "timeline" | "impact" | "proof" | "charts" | "log";
 
 function splitHeadline(md: string): { headline: string | null; body: string } {
   const lines = md.split("\n");
@@ -257,28 +243,164 @@ function splitHeadline(md: string): { headline: string | null; body: string } {
   return { headline: null, body: md };
 }
 
-function SummaryCard({ answer, headline }: { answer: Answer; headline: string | null }) {
+type SourceItem = { key: string; ref: EvidenceRef; icon: string; title: string; where: string };
+
+function collectSources(answer: Answer, tx: (en: string, az: string) => string): SourceItem[] {
+  const seen = new Set<string>();
+  const items: SourceItem[] = [];
+  for (const ref of answer.evidence ?? []) {
+    const loc = ref.locators?.[0];
+    const file = loc?.source_file ?? undefined;
+    if (!file) continue;
+    const isDoc = ref.kind === "document" || loc?.page != null;
+    const where = isDoc
+      ? `${tx("page", "səhifə")} ${loc?.page ?? "–"}${loc?.section ? ` · ${loc.section.split(">").pop()?.trim()}` : ""}`
+      : `${loc?.sheet && loc.sheet !== "-" ? `${loc.sheet} · ` : ""}${tx("row", "sətir")} ${loc?.row ?? "–"}${ref.locators.length > 1 ? ` +${ref.locators.length - 1}` : ""}`;
+    const key = `${file}|${where}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    items.push({ key, ref, icon: isDoc ? "📄" : file.endsWith(".xlsx") ? "📊" : file.endsWith(".json") ? "🗂️" : "📑", title: file, where });
+    if (items.length >= 6) break;
+  }
+  return items;
+}
+
+/** The single AI analysis card: understood question → result with citations → references → details. */
+function AnalysisCard({ answer, headline, body, detailsOpen, onToggleDetails }: {
+  answer: Answer; headline: string | null; body: string; detailsOpen: boolean; onToggleDetails: () => void;
+}) {
   const { t } = useT();
+  const tx = useTx();
+  const ev = useEvidence();
+  const [more, setMore] = useState(false);
   const v = (answer.verification ?? {}) as Record<string, number>;
   const usage = (answer.usage ?? {}) as Record<string, unknown>;
+  const recs = (answer.recommendations ?? []) as { text?: string; evidence_ids?: string[] }[];
+  const sources = collectSources(answer, tx);
+  const chips = [
+    answer.intent ? { k: "intent", label: answer.intent.replace(/_/g, " ") } : null,
+    answer.time_window?.start ? { k: "time", label: `${formatTs(answer.time_window.start).slice(0, 11)} – ${formatTs(answer.time_window.end ?? null).slice(0, 11)}` } : null,
+    ...(answer.entities ?? []).slice(0, 4).map((e) => ({ k: e, label: e.replace(/^[A-Za-z]+:/, "") })),
+  ].filter(Boolean) as { k: string; label: string }[];
   return (
-    <section className="nx-card nx-pane nx-anim nx-tone-bar nx-tone-good p-6 pl-7" aria-label="Short answer">
-      <span className="nx-tone-chip nx-tone-good">✓ {t("ans.short")}</span>
-      {answer.abstained ? (
-        <p className="mt-1 text-title-section text-primary">{t("ans.abstain")}</p>
-      ) : headline ? (
-        <Markdown text={headline} className="mt-1 text-title-section leading-8 text-primary" />
-      ) : (
-        <p className="mt-1 text-body-long text-primary">{t("ans.tab.answer")} ↓</p>
-      )}
-      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-meta text-secondary">
-        <span>✓ {t("ans.checked", { a: v.supported ?? "–", b: v.claims_total ?? "–" })}</span>
-        <span>✓ {t("ans.numbers", { a: v.numbers_matched ?? "–", b: v.numbers_checked ?? "–" })}</span>
-        <span>{answer.mode === "llm" ? t("ans.byAi") : t("ans.byRules")}</span>
-        {typeof usage.elapsed_ms === "number" && <span>{formatDuration(usage.elapsed_ms)}</span>}
-        {typeof usage.cost_usd === "number" && <span>AI cost ≈ ${usage.cost_usd.toFixed(3)}</span>}
-      </p>
+    <section className="nx-ai-card nx-anim mx-4 mt-5 md:mx-6" aria-label={tx("AI analysis", "Süni intellekt əsaslı təhlil")}>
+      <div className="rounded-[18px] bg-surface p-6 md:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="flex items-center gap-2 text-label font-semibold text-primary">
+            <span aria-hidden className="nx-brand-mark inline-flex size-7 items-center justify-center text-[11px] font-bold">AI</span>
+            {tx("AI analysis", "Süni intellekt əsaslı təhlil")}
+            <span className={cn("nx-tone-chip", answer.mode === "llm" ? "nx-tone-good" : "nx-tone-neutral")}>
+              {answer.mode === "llm" ? "AI" : tx("rule-based", "qayda əsaslı")}
+            </span>
+          </p>
+          <ReportButtons answer={answer} />
+        </div>
+
+        <h3 className="mt-5 text-title-section text-primary">{tx("Question", "Sual")}:</h3>
+        <p className="mt-1 text-body-long text-primary">{answer.question}</p>
+        {chips.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {chips.map((c, i) => (
+              <span key={c.k} className={cn("rounded-md px-2 py-0.5 text-meta font-semibold text-white", i % 3 === 0 ? "bg-[var(--nx-teal)]" : i % 3 === 1 ? "bg-[#6366F1]" : "bg-[#F97316]")}>{c.label}</span>
+            ))}
+          </div>
+        )}
+
+        <div className="nx-result-box mt-5 rounded-2xl p-5">
+          <h3 className="text-title-section text-primary">{tx("Result", "Nəticə")}:</h3>
+          {answer.abstained ? (
+            <p className="mt-2 text-body-long text-primary">{t("ans.abstain")}</p>
+          ) : (
+            <div className={cn("relative mt-2 overflow-hidden", !more && "max-h-[17rem]")}>
+              {headline && <Markdown text={headline} className="text-body-long text-primary" />}
+              <Markdown text={body} className="mt-2 text-body-long text-primary" />
+              {!more && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--nx-bg-surface)] to-transparent" />}
+            </div>
+          )}
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-meta text-secondary">
+            <span>✓ {t("ans.checked", { a: v.supported ?? "–", b: v.claims_total ?? "–" })}</span>
+            <span>✓ {t("ans.numbers", { a: v.numbers_matched ?? "–", b: v.numbers_checked ?? "–" })}</span>
+            {typeof usage.elapsed_ms === "number" && <span>{formatDuration(usage.elapsed_ms)}</span>}
+            {typeof usage.cost_usd === "number" && <span>AI ≈ ${usage.cost_usd.toFixed(3)}</span>}
+          </p>
+        </div>
+        {!answer.abstained && (
+          <button type="button" onClick={() => setMore((m) => !m)} className="mx-auto mt-3 flex items-center gap-1 text-label text-secondary hover:text-primary">
+            {more ? tx("Show less", "Az göstər") : tx("Show more", "Çox göstər")} <span aria-hidden>{more ? "⌃" : "⌄"}</span>
+          </button>
+        )}
+
+        {more && recs.length > 0 && (
+          <section className="mt-4 rounded-xl bg-accent-subtle p-4">
+            <h4 className="text-label font-semibold text-primary">{t("ans.actions")} <span className="font-normal text-secondary">{t("ans.actions.note")}</span></h4>
+            <ul className="mt-2 space-y-1.5">
+              {recs.map((r, i) => (
+                <li key={i} className="text-body text-primary">→ {r.text} {r.evidence_ids && <CitationList ids={r.evidence_ids} className="inline-flex" />}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {more && answer.uncertainty?.length > 0 && (
+          <section className="mt-4">
+            <h4 className="text-label font-semibold text-secondary">{t("ans.unknown")}</h4>
+            <ul className="mt-1 list-disc pl-5 text-body text-secondary">{answer.uncertainty.map((u, i) => <li key={i}>{u}</li>)}</ul>
+          </section>
+        )}
+
+        {sources.length > 0 && (
+          <>
+            <h3 className="mt-6 text-title-section text-primary">{tx("References", "İstinadlar")}:</h3>
+            <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {sources.map((it) => (
+                <li key={it.key} className="flex flex-col rounded-xl bg-sunken p-4">
+                  <p className="flex items-start gap-2 text-body font-semibold text-primary">
+                    <span aria-hidden>{it.icon}</span>
+                    <span className="min-w-0 break-words">{it.title}</span>
+                  </p>
+                  <p className="mt-1 text-meta text-secondary">{it.where}</p>
+                  <div className="mt-auto flex gap-2 pt-3">
+                    <button type="button" onClick={() => ev.openRef(it.ref, answer.evidence, answer.answer_id ?? null)} className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent-fill text-label font-semibold text-accent-on hover:bg-accent-hover">
+                      {tx("Open", "Keçid et")} <span aria-hidden>→</span>
+                    </button>
+                    <button
+                      type="button"
+                      title={tx("Copy reference", "İstinadı kopyala")}
+                      onClick={() => void navigator.clipboard?.writeText(`${it.title} — ${it.where} (${it.ref.id})`)}
+                      className="inline-flex size-9 items-center justify-center rounded-lg bg-surface text-secondary hover:text-primary"
+                    >
+                      🔗
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        <button type="button" onClick={onToggleDetails} className="mt-6 w-full rounded-xl border border-line py-3 text-label font-semibold text-accent-fg hover:bg-accent-subtle">
+          {detailsOpen ? tx("Hide details", "Təfərrüatları gizlət") : tx("More detailed explanation", "Daha ətraflı izah")} {detailsOpen ? "↑" : "→"}
+        </button>
+      </div>
     </section>
+  );
+}
+
+function Notice() {
+  const tx = useTx();
+  const [open, setOpen] = useState(true);
+  if (!open) return null;
+  return (
+    <div role="note" className="nx-anim mx-4 mt-4 flex items-start gap-3 rounded-xl bg-[#FEF3C7] px-4 py-3 text-[#78350F] md:mx-6">
+      <span aria-hidden>ⓘ</span>
+      <p className="flex-1 text-meta">
+        <strong className="block uppercase tracking-wide">{tx("Important", "Vacib qeyd")}</strong>
+        {tx(
+          "Answers are calculated from the loaded data (here: synthetic demo data). Recommendations are advisory; the system never changes equipment or business systems.",
+          "Cavablar yüklənmiş datadan hesablanır (burada: sintetik demo data). Tövsiyələr məsləhət xarakterlidir; sistem avadanlığı və ya biznes sistemlərini dəyişmir.",
+        )}
+      </p>
+      <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="text-meta">✕</button>
+    </div>
   );
 }
 
@@ -286,11 +408,11 @@ export function CaseBoard({ answer }: { answer: Answer }) {
   const { t } = useT();
   const tx = useTx();
   const tlSpec = useMemo(() => timelineSpec(answer.timeline ?? []), [answer.timeline]);
-  const recs = (answer.recommendations ?? []) as { text?: string; evidence_ids?: string[]; basis?: string }[];
   const { headline, body } = useMemo(() => splitHeadline(answer.answer_markdown ?? ""), [answer.answer_markdown]);
-  const [tab, setTab] = useState<TabId>("answer");
+  const [details, setDetails] = useState(false);
+  const firstTab: TabId = answer.timeline?.length ? "timeline" : answer.impact_chain?.length ? "impact" : "proof";
+  const [tab, setTab] = useState<TabId>(firstTab);
   const items: { id: TabId; label: string; count?: number; disabled?: boolean }[] = [
-    { id: "answer", label: t("ans.tab.answer") },
     { id: "timeline", label: t("ans.tab.timeline"), count: answer.timeline?.length || undefined, disabled: !answer.timeline?.length },
     { id: "impact", label: t("ans.tab.impact"), disabled: !answer.impact_chain?.length },
     { id: "proof", label: t("ans.tab.proof"), count: answer.findings.length || undefined },
@@ -300,69 +422,46 @@ export function CaseBoard({ answer }: { answer: Answer }) {
   return (
     <EvidenceScope refs={answer.evidence} answerId={answer.answer_id ?? null}>
       <article aria-label="Investigation" className="flex min-h-0 flex-col pb-4">
-        <CaseHeader answer={answer} />
-        <SummaryCard answer={answer} headline={headline} />
-        <div className="mx-4 mt-4 md:mx-6">
-          <Tabs<TabId> label="Answer sections" value={tab} onChange={setTab} items={items} />
-        </div>
-        {tab === "answer" && (
-          <Pane>
-            <Markdown text={body} className="max-w-[80ch] text-body-long text-primary" />
-            {recs.length > 0 && (
-              <section className="mt-5 rounded-lg bg-accent-subtle p-4">
-                <h3 className="text-label font-semibold text-primary">{t("ans.actions")} <span className="font-normal text-secondary">{t("ans.actions.note")}</span></h3>
-                <ul className="mt-2 space-y-2">
-                  {recs.map((r, i) => (
-                    <li key={i} className="text-body text-primary">
-                      → {r.text}
-                      {r.evidence_ids && <CitationList ids={r.evidence_ids} className="mt-0.5" />}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-            {answer.uncertainty?.length > 0 && (
-              <section className="mt-5">
-                <h3 className="text-label font-semibold text-secondary">{t("ans.unknown")}</h3>
-                <ul className="mt-1 list-disc pl-5 text-body text-secondary">
-                  {answer.uncertainty.map((u, i) => <li key={i}>{u}</li>)}
-                </ul>
-              </section>
-            )}
-            <p className="mt-5 text-meta text-muted">{t("ans.chips")}</p>
-          </Pane>
-        )}
-        {tab === "timeline" && tlSpec && (
-          <Pane title={t("ans.tab.timeline")} meta={tx("Events in time order. Solid = confirmed by records, dashed = inferred (e.g. a sensor trend before a failure).", "Hadisələr zaman ardıcıllığı ilə. Bütöv = qeydlərlə təsdiqlənib, qırıq = ehtimal (məs. nasazlıqdan əvvəl sensor meyli).")}>
-            <ChartFrame spec={tlSpec} height={Math.min(360, 80 + 30 * new Set(tlSpec.data.map((d) => d.lane)).size)} group="case" bare />
-            <div className="mt-3 border-t border-line-subtle pt-2">
-              <TimelineList events={answer.timeline} />
+        <Notice />
+        <AnalysisCard answer={answer} headline={headline} body={body} detailsOpen={details} onToggleDetails={() => setDetails((d) => !d)} />
+        {details && (
+          <>
+            <div className="mx-4 mt-6 md:mx-6">
+              <Tabs<TabId> label="Answer sections" value={tab} onChange={setTab} items={items} />
             </div>
-          </Pane>
-        )}
-        {tab === "impact" && (
-          <Pane title={t("ans.tab.impact")} meta={tx("From the machine to production, stock, orders and customers. Real losses and possible exposure are kept separate so nothing is counted twice.", "Avadanlıqdan istehsala, anbara, sifarişlərə və müştərilərə qədər. Faktiki itki və mümkün risk ayrı saxlanılır ki, heç nə iki dəfə sayılmasın.")}>
-            <ImpactChain steps={answer.impact_chain ?? []} />
-          </Pane>
-        )}
-        {tab === "proof" && (
-          <Pane title={tx("Proof for each statement", "Hər iddianın sübutu")} meta={tx("Verified = directly supported by records. Inferred = a pattern, timing or hypothesis — not a proven cause.", "Təsdiqlənib = birbaşa qeydlərlə dəstəklənir. Ehtimal = meyl, zaman ardıcıllığı və ya fərziyyə — sübut olunmuş səbəb deyil.")}>
-            <FindingsByStatus findings={answer.findings} />
-          </Pane>
-        )}
-        {tab === "charts" && (
-          <PaneGrid className="grid-cols-1 lg:grid-cols-2">
-            {answer.charts.map((c, i) => (
-              <Pane key={i} flush>
-                <ChartFrame spec={c} group="case" />
+            {tab === "timeline" && tlSpec && (
+              <Pane title={t("ans.tab.timeline")} meta={tx("Events in time order. Solid = confirmed by records, dashed = inferred (e.g. a sensor trend before a failure).", "Hadisələr zaman ardıcıllığı ilə. Bütöv = qeydlərlə təsdiqlənib, qırıq = ehtimal (məs. nasazlıqdan əvvəl sensor meyli).")}>
+                <ChartFrame spec={tlSpec} height={Math.min(360, 80 + 30 * new Set(tlSpec.data.map((d) => d.lane)).size)} group="case" bare />
+                <div className="mt-3 border-t border-line-subtle pt-2">
+                  <TimelineList events={answer.timeline} />
+                </div>
               </Pane>
-            ))}
-          </PaneGrid>
-        )}
-        {tab === "log" && (
-          <div className="nx-card nx-pane overflow-hidden">
-            <RunLog trace={answer.trace ?? []} verification={answer.verification ?? {}} usage={answer.usage ?? {}} />
-          </div>
+            )}
+            {tab === "impact" && (
+              <Pane title={t("ans.tab.impact")} meta={tx("From the machine to production, stock, orders and customers. Real losses and possible exposure are kept separate so nothing is counted twice.", "Avadanlıqdan istehsala, anbara, sifarişlərə və müştərilərə qədər. Faktiki itki və mümkün risk ayrı saxlanılır ki, heç nə iki dəfə sayılmasın.")}>
+                <ImpactChain steps={answer.impact_chain ?? []} />
+              </Pane>
+            )}
+            {tab === "proof" && (
+              <Pane title={tx("Proof for each statement", "Hər iddianın sübutu")} meta={tx("Verified = directly supported by records. Inferred = a pattern, timing or hypothesis — not a proven cause.", "Təsdiqlənib = birbaşa qeydlərlə dəstəklənir. Ehtimal = meyl, zaman ardıcıllığı və ya fərziyyə — sübut olunmuş səbəb deyil.")}>
+                <FindingsByStatus findings={answer.findings} />
+              </Pane>
+            )}
+            {tab === "charts" && (
+              <PaneGrid className="grid-cols-1 lg:grid-cols-2">
+                {answer.charts.map((c, i) => (
+                  <Pane key={i} flush>
+                    <ChartFrame spec={c} group="case" />
+                  </Pane>
+                ))}
+              </PaneGrid>
+            )}
+            {tab === "log" && (
+              <div className="nx-card nx-pane overflow-hidden">
+                <RunLog trace={answer.trace ?? []} verification={answer.verification ?? {}} usage={answer.usage ?? {}} />
+              </div>
+            )}
+          </>
         )}
       </article>
     </EvidenceScope>

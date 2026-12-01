@@ -332,3 +332,16 @@ main#main { padding-bottom: 24px; }
   .nx-anim, .nx-grow, .nx-live-dot, .nx-thinking { animation: none !important; }
   .nx-lift, .nx-lift:hover { transition: none; transform: none; }
 }
+
+/* ---------------------------------------------------------------- search-first layout (2026-12-02) */
+.nx-search-ring { background: linear-gradient(90deg, #14B8A6, #22D3EE, #6366F1, #14B8A6); background-size: 300% 100%; box-shadow: 0 8px 30px rgb(20 184 166 / 0.16); }
+.nx-search-busy { animation: nx-shimmer 2.4s linear infinite; }
+.nx-chip { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 10px; background: var(--nx-bg-surface);
+  border: 1px solid var(--nx-border-subtle); box-shadow: 0 2px 8px rgb(15 29 49 / 0.06); color: var(--nx-text-primary); font-size: 14px;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease; }
+.nx-chip:hover { transform: translateY(-2px); border-color: var(--nx-accent-fill); box-shadow: 0 8px 20px rgb(15 29 49 / 0.10); }
+.nx-home-glow { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(600px 300px at 50% 35%, rgb(20 184 166 / 0.10), transparent 70%); }
+@media (prefers-reduced-motion: reduce) { .nx-search-busy { animation: none; } .nx-chip, .nx-chip:hover { transition: none; transform: none; } }
+.nx-ai-card { padding: 2px; border-radius: 20px; background: linear-gradient(120deg, #14B8A6, #22D3EE 35%, #6366F1 70%, #EC4899); box-shadow: 0 12px 40px rgb(15 29 49 / 0.10); }
+.nx-result-box { border: 2px solid color-mix(in srgb, #6366F1 30%, transparent); background: color-mix(in srgb, var(--nx-bg-surface) 96%, #6366F1); }

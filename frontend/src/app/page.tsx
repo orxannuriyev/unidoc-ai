@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { CommandCenter } from "@/components/command/CommandCenter";
+import { SearchHome } from "@/components/search/SearchHome";
 
-export const metadata: Metadata = { title: "Command Center" };
+export const metadata: Metadata = { title: "NexusFactory AI" };
 
-export default function CommandCenterPage() {
-  return <CommandCenter />;
+export default function HomePage() {
+  return <SearchHome />;
 }
