@@ -31,13 +31,14 @@ export function TopNav() {
     { href: "/evidence", en: "Source records", az: "Mənbə qeydləri" },
     { href: "/reports", en: "Reports", az: "Hesabatlar" },
   ];
+  const dark = path === "/";
   const active = (href: string) => (href === "/" ? path === "/" || path.startsWith("/copilot") : path.startsWith(href));
   return (
-    <header data-print="hide" className="relative z-20 shrink-0 border-b border-line bg-surface/85 backdrop-blur">
+    <header data-print="hide" className={cn("relative z-20 shrink-0 border-b backdrop-blur", dark ? "nx-nav-dark" : "border-line bg-surface/85")}>
       <div className="mx-auto flex h-[76px] max-w-[1480px] items-center gap-4 px-4 md:px-8">
         <Link href="/" className="flex items-center gap-2.5" aria-label="NexusFactory AI">
           <LogoMark size={42} className="drop-shadow-[0_4px_10px_rgba(37,99,235,0.30)]" />
-          <Wordmark className="hidden text-[21px] font-semibold tracking-tight text-primary sm:inline" />
+          <Wordmark className={cn("hidden text-[21px] font-semibold tracking-tight sm:inline", dark ? "text-white" : "text-primary")} />
         </Link>
         <nav aria-label="Main" className="ml-8 hidden items-center gap-2 md:flex">
           {main.map((l) => (
@@ -45,13 +46,18 @@ export function TopNav() {
               key={l.href}
               href={l.href}
               aria-current={active(l.href) ? "page" : undefined}
-              className={cn("whitespace-nowrap rounded-xl px-4 py-2 text-[16px] transition-colors", active(l.href) ? "bg-accent-subtle font-semibold text-accent-fg" : "text-secondary hover:bg-hover hover:text-primary")}
+              className={cn(
+                "whitespace-nowrap rounded-full px-4 py-2 text-[15.5px] font-medium transition-colors",
+                dark
+                  ? active(l.href) ? "bg-white/12 text-white" : "text-white/75 hover:bg-white/10 hover:text-white"
+                  : active(l.href) ? "bg-[#111214] text-white" : "text-secondary hover:bg-hover hover:text-primary",
+              )}
             >
               {tx(l.en, l.az)}
             </Link>
           ))}
           <div className="relative">
-            <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-4 py-2 text-[16px] text-secondary hover:bg-hover hover:text-primary">
+            <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-4 py-2 text-[15.5px] font-medium", dark ? "text-white/75 hover:bg-white/10 hover:text-white" : "text-secondary hover:bg-hover hover:text-primary")}>
               {tx("More", "Daha çox")} <Icon name="chevronDown" size={14} />
             </button>
             {more && (
@@ -66,13 +72,13 @@ export function TopNav() {
           </div>
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <ProvenanceStrip className="hidden lg:flex" />
+          <ProvenanceStrip className={cn("hidden lg:flex", dark && "text-white/80 [&_*]:text-white/80!")} />
           <LangSwitch />
           <button
             type="button"
             aria-label={`Theme: ${theme}`}
             onClick={() => set({ theme: THEME_NEXT[theme] })}
-            className="inline-flex size-10 items-center justify-center rounded-full text-secondary hover:bg-hover"
+            className={cn("inline-flex size-10 items-center justify-center rounded-full", dark ? "text-white/80 hover:bg-white/10" : "text-secondary hover:bg-hover")}
           >
             <Icon name={theme === "dark" ? "moon" : theme === "light" ? "sun" : "monitor"} size={20} />
           </button>
