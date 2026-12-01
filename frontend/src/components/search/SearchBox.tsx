@@ -15,7 +15,6 @@ export function SearchBox({
   mode,
   onModeChange,
   autoFocus = false,
-  variant = "default",
 }: {
   initial?: string;
   onSearch: (q: string) => void;
@@ -24,8 +23,6 @@ export function SearchBox({
   mode: CopilotMode;
   onModeChange: (m: CopilotMode) => void;
   autoFocus?: boolean;
-  /** "hero" = frosted glass card on the night-sky home page, with the answer mode inside the card */
-  variant?: "default" | "hero";
 }) {
   const tx = useTx();
   const [q, setQ] = useState(initial);
@@ -35,48 +32,6 @@ export function SearchBox({
     if (q.trim()) onSearch(q.trim());
     else inputRef.current?.focus();
   };
-  if (variant === "hero") {
-    return (
-      <form onSubmit={submit} className="nx-glass-light w-full rounded-[24px] p-3 text-left">
-        <input
-          ref={inputRef}
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          autoFocus={autoFocus}
-          aria-label={tx("Ask a question about your factory", "Zavodunuz haqqında sual verin")}
-          placeholder={tx("Ask: “Why did production stop yesterday?”", "Soruşun: “Dünən istehsal niyə dayandı?”")}
-          className="nx-search-input h-14 w-full bg-transparent px-3 text-[18px] text-[#1F1F1F] placeholder:text-[#7C8594] focus:outline-none"
-        />
-        <div className="flex items-center gap-2 px-1 pt-1">
-          {(["offline", "llm"] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              role="radio"
-              aria-checked={mode === m}
-              onClick={() => onModeChange(m)}
-              title={m === "offline" ? tx("Rule-based engine with the same checks", "Eyni yoxlamalarla qayda əsaslı mühərrik") : tx("AI writes the answer from verified results", "AI cavabı yoxlanılmış nəticələrdən yazır")}
-              className={cn(
-                "nx-mode-btn inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[14px] font-medium",
-                mode === m ? "border-[#BFD3FB] bg-white text-[#1D4ED8] shadow-[0_2px_8px_rgba(37,99,235,0.15)]" : "border-[#E3E7EE] bg-white/60 text-[#5B616B] hover:bg-white",
-              )}
-            >
-              {m === "offline" ? <><Icon name="checkCircle" size={15} /> {tx("Standard", "Standart")}</> : <><Icon name="sparkle" size={15} /> AI</>}
-            </button>
-          ))}
-          <span className="ml-1 hidden text-[13px] text-[#7C8594] sm:inline">{tx("answers cite the original records", "cavablar orijinal qeydlərə istinad edir")}</span>
-          <button
-            type="submit"
-            disabled={busy}
-            aria-label={tx("Search", "Axtar")}
-            className="ml-auto inline-flex size-11 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-[0_8px_20px_rgba(37,99,235,0.45)] transition hover:bg-[#1D4ED8] disabled:cursor-wait"
-          >
-            <Icon name="arrowRight" size={20} strokeWidth={2} />
-          </button>
-        </div>
-      </form>
-    );
-  }
   return (
     <form onSubmit={submit} className="w-full">
       <div className={cn("nx-search-ring rounded-2xl p-[2px]", busy && "nx-search-busy")}>
