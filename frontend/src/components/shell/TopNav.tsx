@@ -1,13 +1,13 @@
 "use client";
 /**
- * Slim top navigation (search-first layout inspired by single-box search products):
- * brand left, a few plain links, data status + language + theme right. Replaces the sidebar.
+ * Top navigation: brand left, links in one soft pill group with a sliding active indicator,
+ * compact data status + language + theme right. Gains a soft shadow once the page scrolls.
  */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import { useTx } from "@/lib/i18n";
+import { useT, useTx } from "@/lib/i18n";
 import { Icon } from "@/components/ui/Icon";
 import { LogoMark, Wordmark } from "@/components/brand/Logo";
 import { LangSwitch, ProvenanceStrip } from "./ContextBar";
@@ -17,9 +17,13 @@ const THEME_NEXT: Record<ThemePref, ThemePref> = { system: "light", light: "dark
 
 export function TopNav() {
   const tx = useTx();
+  const { lang } = useT();
   const path = usePathname();
   const { theme, set } = usePreferences();
   const [more, setMore] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const group = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
   const main = [
     { href: "/", en: "Search", az: "Axtarış" },
     { href: "/overview", en: "Overview", az: "Ümumi baxış" },
@@ -32,56 +36,123 @@ export function TopNav() {
     { href: "/reports", en: "Reports", az: "Hesabatlar" },
   ];
   const active = (href: string) => (href === "/" ? path === "/" || path.startsWith("/copilot") : path.startsWith(href));
+  const extraActive = extra.some((l) => active(l.href));
+
+  // sliding indicator under the active link
+  useLayoutEffect(() => {
+    const g = group.current;
+    const el = g?.querySelector<HTMLElement>("[data-active='true']");
+    if (!g || !el) {
+      setPill(null);
+      return;
+    }
+    const gr = g.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    const next = { left: r.left - gr.left, width: r.width };
+    setPill((p) => (p && p.left === next.left && p.width === next.width ? p : next));
+  }, [path, lang]);
+
+  // soft shadow once the main area scrolls
+  useEffect(() => {
+    const m = document.getElementById("main");
+    if (!m) return;
+    const on = () => setScrolled(m.scrollTop > 4);
+    on();
+    m.addEventListener("scroll", on, { passive: true });
+    return () => m.removeEventListener("scroll", on);
+  }, [path]);
+
   return (
-    <header data-print="hide" className="relative z-20 shrink-0 border-b border-line bg-surface/85 backdrop-blur">
-      <div className="mx-auto flex h-[76px] max-w-[1480px] items-center gap-4 px-4 md:px-8">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="UniDocAI">
-          <LogoMark size={42} className="drop-shadow-[0_4px_10px_rgba(37,99,235,0.30)]" />
-          <Wordmark className="hidden text-[21px] font-semibold tracking-tight text-primary sm:inline" />
+    <header
+      data-print="hide"
+      className={cn(
+        "relative z-20 shrink-0 border-b bg-surface/80 backdrop-blur-xl transition-shadow duration-300",
+        scrolled ? "border-line-subtle shadow-[0_6px_24px_rgba(15,29,49,0.07)]" : "border-transparent",
+      )}
+    >
+      <div className="mx-auto flex h-[68px] max-w-[1480px] items-center gap-6 px-4 md:px-8">
+        <Link href="/" className="group flex items-center gap-2" aria-label="UniDocAI">
+          <LogoMark size={36} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105" />
+          <Wordmark className="hidden text-[20px] font-semibold tracking-[-0.02em] text-primary sm:inline" />
         </Link>
-        <nav aria-label="Main" className="ml-8 hidden items-center gap-2 md:flex">
-          {main.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={active(l.href) ? "page" : undefined}
-              className={cn("whitespace-nowrap rounded-xl px-4 py-2 text-[16px] transition-colors", active(l.href) ? "bg-accent-subtle font-semibold text-accent-fg" : "text-secondary hover:bg-hover hover:text-primary")}
-            >
-              {tx(l.en, l.az)}
-            </Link>
-          ))}
-          <div className="relative">
-            <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-4 py-2 text-[16px] text-secondary hover:bg-hover hover:text-primary">
-              {tx("More", "Daha çox")} <Icon name="chevronDown" size={14} />
-            </button>
-            {more && (
-              <ul className="nx-card absolute left-0 top-full mt-2 w-56 overflow-hidden py-1" onMouseLeave={() => setMore(false)}>
-                {extra.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} onClick={() => setMore(false)} className="block px-4 py-2.5 text-[16px] text-primary hover:bg-hover">{tx(l.en, l.az)}</Link>
-                  </li>
-                ))}
-              </ul>
+
+        <nav aria-label="Main" className="hidden md:block">
+          <div ref={group} className="relative flex items-center gap-0.5 rounded-full border border-line-subtle bg-sunken/70 p-1">
+            {pill && (
+              <span
+                aria-hidden
+                className="absolute top-1 bottom-1 rounded-full bg-surface shadow-[0_1px_2px_rgba(15,29,49,0.06),0_4px_12px_rgba(15,29,49,0.08)] transition-[left,width] duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)]"
+                style={{ left: pill.left, width: pill.width }}
+              />
             )}
+            {main.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                data-active={active(l.href)}
+                aria-current={active(l.href) ? "page" : undefined}
+                className={cn(
+                  "relative z-[1] whitespace-nowrap rounded-full px-4 py-1.5 text-[15px] transition-colors duration-200",
+                  active(l.href) ? "font-semibold text-accent-fg" : "font-medium text-secondary hover:text-primary",
+                )}
+              >
+                {tx(l.en, l.az)}
+              </Link>
+            ))}
+            <div className="relative" onMouseLeave={() => setMore(false)}>
+              <button
+                type="button"
+                data-active={extraActive}
+                onClick={() => setMore((v) => !v)}
+                onMouseEnter={() => setMore(true)}
+                aria-expanded={more}
+                className={cn(
+                  "relative z-[1] inline-flex items-center gap-1 whitespace-nowrap rounded-full px-4 py-1.5 text-[15px] transition-colors",
+                  extraActive ? "font-semibold text-accent-fg" : "font-medium text-secondary hover:text-primary",
+                )}
+              >
+                {tx("More", "Daha çox")}
+                <Icon name="chevronDown" size={14} className={cn("transition-transform duration-200", more && "rotate-180")} />
+              </button>
+              {more && (
+                <div className="absolute left-1/2 top-full z-30 -translate-x-1/2 pt-2">
+                  <ul className="nx-anim w-56 overflow-hidden rounded-2xl border border-line-subtle bg-surface p-1.5 shadow-[0_16px_40px_rgba(15,29,49,0.14)]">
+                    {extra.map((l) => (
+                      <li key={l.href}>
+                        <Link
+                          href={l.href}
+                          onClick={() => setMore(false)}
+                          className={cn("block rounded-xl px-3.5 py-2.5 text-[15px] hover:bg-hover", active(l.href) ? "font-semibold text-accent-fg" : "text-primary")}
+                        >
+                          {tx(l.en, l.az)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           </div>
         </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <ProvenanceStrip className="hidden lg:flex" />
+
+        <div className="ml-auto flex items-center gap-2.5">
+          <ProvenanceStrip className="hidden rounded-full border border-line-subtle bg-sunken/70 px-3.5 py-1.5 lg:flex" />
           <LangSwitch />
           <button
             type="button"
             aria-label={`Theme: ${theme}`}
+            title={tx("Theme", "Tema")}
             onClick={() => set({ theme: THEME_NEXT[theme] })}
-            className="inline-flex size-10 items-center justify-center rounded-full text-secondary hover:bg-hover"
+            className="inline-flex size-9 items-center justify-center rounded-full border border-line-subtle text-secondary transition-colors hover:bg-hover hover:text-primary"
           >
-            <Icon name={theme === "dark" ? "moon" : theme === "light" ? "sun" : "monitor"} size={20} />
+            <Icon name={theme === "dark" ? "moon" : theme === "light" ? "sun" : "monitor"} size={17} />
           </button>
         </div>
       </div>
       {/* mobile links */}
       <nav aria-label="Main (mobile)" className="flex gap-1 overflow-x-auto px-3 pb-2 md:hidden">
         {[...main, ...extra].map((l) => (
-          <Link key={l.href} href={l.href} className={cn("whitespace-nowrap rounded-lg px-3 py-1 text-meta", active(l.href) ? "bg-accent-subtle font-semibold text-accent-fg" : "text-secondary")}>
+          <Link key={l.href} href={l.href} className={cn("whitespace-nowrap rounded-full px-3 py-1 text-meta", active(l.href) ? "bg-accent-subtle font-semibold text-accent-fg" : "text-secondary")}>
             {tx(l.en, l.az)}
           </Link>
         ))}

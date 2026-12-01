@@ -62,7 +62,7 @@ function ProvenanceView({ wh, building, graphDown, message, className }: {
   const { t } = useT();
   return (
     <div className={cn("flex items-center gap-2 min-w-0", className)} aria-label="Data provenance">
-      <span className="inline-flex items-center gap-2 text-[14px] text-secondary whitespace-nowrap" title={`${t("bar.dataVersion")} ${wh?.version ?? "—"}${wh?.as_of_source ? ` · ${wh.as_of_source}` : ""}`}>
+      <span className="inline-flex items-center gap-2 text-[13.5px] text-secondary whitespace-nowrap" title={`${t("bar.dataVersion")} ${wh?.version ?? "—"}${wh?.as_of_source ? ` · ${wh.as_of_source}` : ""}`}>
         <span className="nx-live-dot" aria-hidden />
         {t("bar.asOf")} <span className="tnum font-semibold text-primary">{wh?.as_of ? formatTs(wh.as_of) : "—"}</span>
       </span>
@@ -86,7 +86,7 @@ function ProvenanceView({ wh, building, graphDown, message, className }: {
 export function LangSwitch() {
   const { lang, set } = usePreferences();
   return (
-    <div role="radiogroup" aria-label="Language / Dil" className="inline-flex overflow-hidden rounded-full border border-line bg-sunken p-0.5">
+    <div role="radiogroup" aria-label="Language / Dil" className="inline-flex overflow-hidden rounded-full border border-line-subtle bg-sunken/70 p-0.5">
       {(["az", "en"] as const).map((l) => (
         <button
           key={l}
@@ -94,7 +94,7 @@ export function LangSwitch() {
           role="radio"
           aria-checked={lang === l}
           onClick={() => set({ lang: l })}
-          className={cn("h-8 rounded-full px-3.5 text-[14px] font-semibold uppercase transition-colors", lang === l ? "bg-accent-fill text-accent-on" : "text-secondary hover:text-primary")}
+          className={cn("h-8 rounded-full px-3 text-[13px] font-semibold uppercase transition-all duration-200", lang === l ? "bg-surface text-accent-fg shadow-[0_1px_2px_rgba(15,29,49,0.06),0_4px_10px_rgba(15,29,49,0.08)]" : "text-muted hover:text-primary")}
         >
           {l}
         </button>
