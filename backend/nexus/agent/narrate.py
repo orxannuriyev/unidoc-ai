@@ -45,7 +45,7 @@ _T: dict[str, dict[str, str]] = {
         "exposure": "potential exposure, not a realized loss",
         "event": "{subject} — {category}stop of {duration} minutes, {start} to {end} UTC{desc}",
         "event_point": "{subject}: {label} at {start} UTC{reason}{desc}",
-        "events_count": "{n} {table} record(s) found in the window{more}",
+        "events_count": "{n} {table} records found in this period{more}",
         "more": " (largest listed first)",
         "failure": "Failure {fid} on {equipment}{component}: failure mode '{mode}', detected {ts} UTC{cause}",
         "cause_doc": "; documented cause: '{cause}'",
@@ -85,7 +85,7 @@ _T: dict[str, dict[str, str]] = {
         "exposure": "potensial risk, faktiki itki deyil",
         "event": "{subject} — {category}dayanma: {duration} dəqiqə, {start} – {end} UTC{desc}",
         "event_point": "{subject}: {label}, {start} UTC{reason}{desc}",
-        "events_count": "Pəncərədə {n} {table} qeydi tapıldı{more}",
+        "events_count": "Bu dövrdə {n} {table} qeydi tapıldı{more}",
         "more": " (ən böyükləri əvvəldə)",
         "failure": "{equipment} üzərində {fid} nasazlığı{component}: nasazlıq növü '{mode}', aşkarlanma {ts} UTC{cause}",
         "cause_doc": "; sənədləşdirilmiş səbəb: '{cause}'",
@@ -308,6 +308,19 @@ def interpret_kpi(o: Outcome, c: Collector) -> None:
                                    status=FindingStatus.verified, basis=d.get("formula"), evidence_ids=_ev(res)[:1]))
 
 
+_TABLE_NOUN = {  # canonical tables -> plain nouns for narration
+    "downtime_event": ("stop", "dayanma"), "failure": ("failure", "nasazlıq"),
+    "maintenance_work_order": ("maintenance order", "təmir sifarişi"), "quality_inspection": ("quality check", "keyfiyyət yoxlaması"),
+    "sales_order": ("customer order", "müştəri sifarişi"), "production_run": ("production run", "istehsal"),
+    "sensor_reading": ("sensor reading", "sensor ölçüsü"), "inventory_snapshot": ("stock", "anbar"), "defect": ("defect", "qüsur"),
+}
+
+
+def _table_noun(table: str | None, lang: str) -> str:
+    pair = _TABLE_NOUN.get(table or "")
+    return (pair[1] if lang == "az" else pair[0]) if pair else (table or "").replace("_", " ")
+
+
 def _subject(row: dict[str, Any], lang: str = "en") -> str:
     parts = []
     names = {"en": {"line_id": "Line", "equipment_id": "machine"}, "az": {"line_id": "Xətt", "equipment_id": "avadanlıq"}}
@@ -334,7 +347,7 @@ def interpret_events(o: Outcome, c: Collector) -> None:
         return
     n = len(rows)
     more = t(c.lang, "more") if n > 1 else ""
-    c.add_finding(t(c.lang, "events_count", n=n, table=table or "", more=more), FindingStatus.verified, sql_ev,
+    c.add_finding(t(c.lang, "events_count", n=n, table=_table_noun(table, c.lang), more=more), FindingStatus.verified, sql_ev,
                   o.step.section if o.step else "what_happened")
     top = rows[0]
     rid_ev = c.add_row_evidence(top, table, sql_ev[0] if sql_ev else None, res.tool)

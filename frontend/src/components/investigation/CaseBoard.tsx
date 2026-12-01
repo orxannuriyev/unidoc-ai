@@ -18,7 +18,7 @@ import { useCreateReport } from "@/lib/api/hooks";
 import { saveBlob } from "@/lib/api/client";
 import { formatDuration, formatNumber, formatTs } from "@/lib/format";
 import { cn } from "@/lib/cn";
-import { Markdown } from "./Markdown";
+import { ResultSummary } from "./ResultSummary";
 import { LogoMark } from "@/components/brand/Logo";
 
 const STATUS_ORDER: FindingStatus[] = ["verified", "inferred", "insufficient_evidence"];
@@ -237,12 +237,6 @@ function RunLog({ trace, verification, usage }: { trace: TraceStep[]; verificati
 
 type TabId = "timeline" | "impact" | "proof" | "charts" | "log";
 
-function splitHeadline(md: string): { headline: string | null; body: string } {
-  const lines = md.split("\n");
-  const i = lines.findIndex((l) => l.trim());
-  if (i >= 0 && /^\*\*.+\*\*/.test(lines[i]!.trim())) return { headline: lines[i]!.trim(), body: lines.slice(i + 1).join("\n") };
-  return { headline: null, body: md };
-}
 
 type SourceItem = { key: string; ref: EvidenceRef; icon: string; title: string; where: string };
 
@@ -267,13 +261,12 @@ function collectSources(answer: Answer, tx: (en: string, az: string) => string):
 }
 
 /** The single AI analysis card: understood question → result with citations → references → details. */
-function AnalysisCard({ answer, headline, body, detailsOpen, onToggleDetails }: {
-  answer: Answer; headline: string | null; body: string; detailsOpen: boolean; onToggleDetails: () => void;
+function AnalysisCard({ answer, detailsOpen, onToggleDetails }: {
+  answer: Answer; detailsOpen: boolean; onToggleDetails: () => void;
 }) {
   const { t } = useT();
   const tx = useTx();
   const ev = useEvidence();
-  const [more, setMore] = useState(false);
   const v = (answer.verification ?? {}) as Record<string, number>;
   const usage = (answer.usage ?? {}) as Record<string, unknown>;
   const recs = (answer.recommendations ?? []) as { text?: string; evidence_ids?: string[] }[];
@@ -312,68 +305,67 @@ function AnalysisCard({ answer, headline, body, detailsOpen, onToggleDetails }: 
           {answer.abstained ? (
             <p className="mt-2 text-body-long text-primary">{t("ans.abstain")}</p>
           ) : (
-            <div className={cn("relative mt-2 overflow-hidden", !more && "max-h-[17rem]")}>
-              {headline && <Markdown text={headline} className="text-body-long text-primary" />}
-              <Markdown text={body} className="mt-2 text-body-long text-primary" />
-              {!more && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--nx-bg-surface)] to-transparent" />}
+            <div className="mt-4">
+              <ResultSummary markdown={answer.answer_markdown ?? ""} />
             </div>
           )}
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-meta text-secondary">
             <span>✓ {t("ans.checked", { a: v.supported ?? "–", b: v.claims_total ?? "–" })}</span>
             <span>✓ {t("ans.numbers", { a: v.numbers_matched ?? "–", b: v.numbers_checked ?? "–" })}</span>
             {typeof usage.elapsed_ms === "number" && <span>{formatDuration(usage.elapsed_ms)}</span>}
-            {typeof usage.cost_usd === "number" && <span>AI ≈ ${usage.cost_usd.toFixed(3)}</span>}
           </p>
         </div>
-        {!answer.abstained && (
-          <button type="button" onClick={() => setMore((m) => !m)} className="mx-auto mt-3 flex items-center gap-1 text-label text-secondary hover:text-primary">
-            {more ? tx("Show less", "Az göstər") : tx("Show more", "Çox göstər")} <span aria-hidden>{more ? "⌃" : "⌄"}</span>
-          </button>
-        )}
 
-        {more && recs.length > 0 && (
-          <section className="mt-4 rounded-xl bg-accent-subtle p-4">
+        {recs.length > 0 && (
+          <section className="mt-5 rounded-2xl bg-accent-subtle p-5">
             <h4 className="text-label font-semibold text-primary">{t("ans.actions")} <span className="font-normal text-secondary">{t("ans.actions.note")}</span></h4>
             <ul className="mt-2 space-y-1.5">
               {recs.map((r, i) => (
-                <li key={i} className="text-body text-primary">→ {r.text} {r.evidence_ids && <CitationList ids={r.evidence_ids} className="inline-flex" />}</li>
+                <li key={i} className="text-[16px] leading-7 text-primary">→ {r.text}</li>
               ))}
             </ul>
           </section>
         )}
-        {more && answer.uncertainty?.length > 0 && (
-          <section className="mt-4">
-            <h4 className="text-label font-semibold text-secondary">{t("ans.unknown")}</h4>
-            <ul className="mt-1 list-disc pl-5 text-body text-secondary">{answer.uncertainty.map((u, i) => <li key={i}>{u}</li>)}</ul>
-          </section>
+        {answer.uncertainty?.length > 0 && (
+          <details className="mt-3 rounded-xl bg-sunken px-4 py-2.5">
+            <summary className="cursor-pointer text-[14px] font-semibold text-secondary">{t("ans.unknown")} ({answer.uncertainty.length})</summary>
+            <ul className="mt-2 list-disc pl-5 text-[14px] text-secondary">{answer.uncertainty.map((u, i) => <li key={i}>{u}</li>)}</ul>
+          </details>
         )}
 
         {sources.length > 0 && (
           <>
-            <h3 className="mt-6 text-title-section text-primary">{tx("References", "İstinadlar")}:</h3>
-            <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {sources.map((it) => (
-                <li key={it.key} className="flex flex-col rounded-xl bg-sunken p-4">
-                  <p className="flex items-start gap-2 text-body font-semibold text-primary">
-                    <span aria-hidden>{it.icon}</span>
-                    <span className="min-w-0 break-words">{it.title}</span>
-                  </p>
-                  <p className="mt-1 text-meta text-secondary">{it.where}</p>
-                  <div className="mt-auto flex gap-2 pt-3">
-                    <button type="button" onClick={() => ev.openRef(it.ref, answer.evidence, answer.answer_id ?? null)} className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent-fill text-label font-semibold text-accent-on hover:bg-accent-hover">
-                      {tx("Open", "Keçid et")} <span aria-hidden>→</span>
+            <h3 className="mt-7 flex items-center gap-2 text-title-section text-primary">{tx("References", "İstinadlar")} <span className="rounded-full bg-sunken px-2.5 py-0.5 text-[13px] font-semibold text-secondary">{sources.length}</span></h3>
+            <ul className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-2">
+              {sources.map((it) => {
+                const kind = /\.pdf$|\.md$|\.txt$|\.docx$/i.test(it.title) ? "doc" : /\.xlsx?$/i.test(it.title) ? "sheet" : "data";
+                const tone = kind === "doc" ? "bg-[#FEE2E2] text-[#B91C1C]" : kind === "sheet" ? "bg-[#DCFCE7] text-[#15803D]" : "bg-[#E0E7FF] text-[#4338CA]";
+                const label = kind === "doc" ? "PDF" : kind === "sheet" ? "XLS" : "JSON";
+                return (
+                  <li key={it.key} className="group relative">
+                    <button
+                      type="button"
+                      onClick={() => ev.openRef(it.ref, answer.evidence, answer.answer_id ?? null)}
+                      className="flex w-full items-center gap-3 rounded-2xl border border-line-subtle bg-surface p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--nx-accent-fill)] hover:shadow-[0_8px_22px_rgba(37,99,235,0.12)]"
+                    >
+                      <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl text-[11px] font-bold tracking-wide", tone)}>{label}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[15px] font-semibold text-primary" title={it.title}>{it.title}</span>
+                        <span className="block truncate text-[13px] text-secondary">{it.where}</span>
+                      </span>
+                      <span className="shrink-0 pr-1 text-[14px] font-semibold text-accent-fg">{tx("Open", "Aç")} →</span>
                     </button>
                     <button
                       type="button"
                       title={tx("Copy reference", "İstinadı kopyala")}
                       onClick={() => void navigator.clipboard?.writeText(`${it.title} — ${it.where} (${it.ref.id})`)}
-                      className="inline-flex size-9 items-center justify-center rounded-lg bg-surface text-secondary hover:text-primary"
+                      className="absolute -right-2 -top-2 hidden size-7 items-center justify-center rounded-full border border-line-subtle bg-surface text-[12px] shadow-sm group-hover:inline-flex"
                     >
                       🔗
                     </button>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           </>
         )}
@@ -409,7 +401,6 @@ export function CaseBoard({ answer }: { answer: Answer }) {
   const { t } = useT();
   const tx = useTx();
   const tlSpec = useMemo(() => timelineSpec(answer.timeline ?? []), [answer.timeline]);
-  const { headline, body } = useMemo(() => splitHeadline(answer.answer_markdown ?? ""), [answer.answer_markdown]);
   const [details, setDetails] = useState(false);
   const firstTab: TabId = answer.timeline?.length ? "timeline" : answer.impact_chain?.length ? "impact" : "proof";
   const [tab, setTab] = useState<TabId>(firstTab);
@@ -424,7 +415,7 @@ export function CaseBoard({ answer }: { answer: Answer }) {
     <EvidenceScope refs={answer.evidence} answerId={answer.answer_id ?? null}>
       <article aria-label="Investigation" className="flex min-h-0 flex-col pb-4">
         <Notice />
-        <AnalysisCard answer={answer} headline={headline} body={body} detailsOpen={details} onToggleDetails={() => setDetails((d) => !d)} />
+        <AnalysisCard answer={answer} detailsOpen={details} onToggleDetails={() => setDetails((d) => !d)} />
         {details && (
           <>
             <div className="mx-4 mt-6 md:mx-6">

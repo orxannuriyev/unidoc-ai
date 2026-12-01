@@ -54,19 +54,26 @@ export function SearchBox({
           </button>
         </div>
       </div>
-      <div className="mt-3 flex items-center justify-center gap-2 text-[14px] text-secondary">
-        <span>{tx("Answer with", "Cavab rejimi")}:</span>
-        {(["offline", "llm"] as const).map((m) => (
-          <button
-            key={m}
-            type="button"
-            onClick={() => onModeChange(m)}
-            aria-pressed={mode === m}
-            className={cn("rounded-full px-3.5 py-1 transition-colors", mode === m ? "bg-accent-subtle font-semibold text-accent-fg" : "hover:bg-hover")}
-          >
-            {m === "offline" ? tx("Rule-based (free)", "Qayda əsaslı (pulsuz)") : tx("AI (≈ $0.01)", "AI (≈ $0.01)")}
-          </button>
-        ))}
+      <div className="mt-3 flex items-center justify-center gap-3 text-[14px] text-secondary">
+        <span>{tx("Answer with", "Cavab rejimi")}</span>
+        <div role="radiogroup" aria-label={tx("Answer with", "Cavab rejimi")} className="inline-flex rounded-full bg-sunken p-1">
+          {(["offline", "llm"] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="radio"
+              aria-checked={mode === m}
+              onClick={() => onModeChange(m)}
+              title={m === "offline" ? tx("Rule-based engine with the same checks", "Eyni yoxlamalarla qayda əsaslı mühərrik") : tx("AI writes the answer from verified results", "AI cavabı yoxlanılmış nəticələrdən yazır")}
+              className={cn(
+                "nx-mode-btn rounded-full px-4 py-1.5 text-[14px] font-medium transition-all",
+                mode === m ? "bg-surface text-accent-fg shadow-[0_2px_8px_rgba(15,29,49,0.12)]" : "text-secondary hover:text-primary",
+              )}
+            >
+              {m === "offline" ? tx("Standard", "Standart") : "✦ AI"}
+            </button>
+          ))}
+        </div>
       </div>
     </form>
   );

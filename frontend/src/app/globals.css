@@ -426,3 +426,5 @@ details.nx-card[open] > summary::after { transform: rotate(180deg); }
   --nx-viz-cat-1: #3B82F6; --nx-viz-cat-2: #6366F1; --nx-viz-cat-3: #06B6D4; --nx-viz-cat-4: #F59E0B;
   --nx-viz-cat-5: #10B981; --nx-viz-cat-6: #EC4899; --nx-viz-cat-7: #8B5CF6; --nx-viz-cat-8: #F97316;
 }
+.nx-mode-btn:focus, .nx-mode-btn:focus-visible { outline: none !important; box-shadow: 0 0 0 3px rgb(59 130 246 / 0.25) !important; }
+.nx-mode-btn:focus:not(:focus-visible) { box-shadow: none !important; }
