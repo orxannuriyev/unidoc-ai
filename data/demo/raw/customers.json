@@ -1,0 +1,104 @@
+{
+ "source": "CRM export (SYNTHETIC)",
+ "customers": [
+  {
+   "customerId": "C-1001",
+   "name": "Xəzər Ulduzu Retail",
+   "segment": "Retail chain",
+   "address": {
+    "city": "Baku",
+    "country": "AZ"
+   }
+  },
+  {
+   "customerId": "C-1002",
+   "name": "Qala Wholesale MMC",
+   "segment": "Distributor",
+   "address": {
+    "city": "Sumgait",
+    "country": "AZ"
+   }
+  },
+  {
+   "customerId": "C-1003",
+   "name": "Mərcan Horeca Supply",
+   "segment": "HoReCa",
+   "address": {
+    "city": "Baku",
+    "country": "AZ"
+   }
+  },
+  {
+   "customerId": "C-1004",
+   "name": "Novtrade Logistics",
+   "segment": "Distributor",
+   "address": {
+    "city": "Ganja",
+    "country": "AZ"
+   }
+  },
+  {
+   "customerId": "C-1005",
+   "name": "Şəlalə Market Chain",
+   "segment": "Key account",
+   "address": {
+    "city": "Baku",
+    "country": "AZ"
+   }
+  },
+  {
+   "customerId": "C-1006",
+   "name": "Lənkəran Food Distribution",
+   "segment": "Distributor",
+   "address": {
+    "city": "Lankaran",
+    "country": "AZ"
+   }
+  },
+  {
+   "customerId": "C-2001",
+   "name": "Kür Infrastructure Projects",
+   "segment": "Construction",
+   "address": {
+    "city": "Baku",
+    "country": "AZ"
+   }
+  },
+  {
+   "customerId": "C-2002",
+   "name": "Arpa Irrigation Systems",
+   "segment": "Agriculture",
+   "address": {
+    "city": "Nakhchivan",
+    "country": "AZ"
+   }
+  },
+  {
+   "customerId": "C-2003",
+   "name": "Abşeron Utility Contractors",
+   "segment": "Utilities",
+   "address": {
+    "city": "Sumgait",
+    "country": "AZ"
+   }
+  },
+  {
+   "customerId": "C-2004",
+   "name": "Şirvan Building Materials",
+   "segment": "Distributor",
+   "address": {
+    "city": "Shirvan",
+    "country": "AZ"
+   }
+  },
+  {
+   "customerId": "C-2005",
+   "name": "Mingəçevir Su Layihə MMC",
+   "segment": "Construction",
+   "address": {
+    "city": "Mingachevir",
+    "country": "AZ"
+   }
+  }
+ ]
+}

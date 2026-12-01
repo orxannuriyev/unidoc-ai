@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus token specimen</title>
+<!-- Design specimen for visual QA of tokens.css. All figures and names are illustrative placeholders, not data. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { min-height: 100vh; }
+  .shell { display: grid; grid-template-columns: var(--nx-layout-railCollapsed) minmax(0, 1fr); min-height: 100vh; }
+  .rail { background: var(--nx-bg-surface); border-right: 1px solid var(--nx-border-default); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; }
+  .rail button { width: 40px; height: 40px; border: 0; background: none; border-radius: var(--nx-radius-xs); color: var(--nx-text-secondary); font: 600 12px/1 var(--nx-font-sans); cursor: pointer; }
+  .rail button[aria-current="page"] { background: var(--nx-bg-selected); color: var(--nx-accent-fg); box-shadow: inset 2px 0 0 var(--nx-accent-fill); }
+  .rail hr { width: 24px; border: 0; border-top: 1px solid var(--nx-border-default); margin: 6px 0; }
+  .main { display: grid; grid-template-rows: var(--nx-layout-contextBar) auto 1fr; min-width: 0; }
+  .ctx { display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--nx-bg-surface); border-bottom: 1px solid var(--nx-border-default); font-size: 13px; color: var(--nx-text-secondary); white-space: nowrap; overflow-x: auto; }
+  .ctx .scope { color: var(--nx-text-primary); font-weight: 600; }
+  .ctx .ask { flex: 1; min-width: 160px; height: 28px; border: 1px solid var(--nx-border-strong); border-radius: var(--nx-radius-xs); background: var(--nx-bg-sunken); padding: 0 8px; display: flex; align-items: center; color: var(--nx-text-muted); }
+  .badge { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 6px; border: 1px solid var(--nx-border-strong); border-radius: var(--nx-radius-xs); font: 500 12px/1 var(--nx-font-sans); color: var(--nx-text-secondary); }
+  .badge.synthetic { background: repeating-linear-gradient(135deg, transparent 0 4px, var(--nx-bg-active) 4px 6px); color: var(--nx-text-primary); }
+  .mono { font-family: var(--nx-font-mono); }
+  .themebtn { height: 28px; padding: 0 10px; border: 1px solid var(--nx-border-strong); border-radius: var(--nx-radius-xs); background: var(--nx-bg-raised); color: var(--nx-text-primary); font: 500 13px var(--nx-font-sans); cursor: pointer; }
+
+  .readouts { display: flex; background: var(--nx-bg-surface); border-bottom: 1px solid var(--nx-border-default); overflow-x: auto; }
+  .readout { padding: 12px 16px; border-right: 1px solid var(--nx-border-subtle); min-width: 150px; }
+  .readout .lab { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--nx-text-secondary); }
+  .readout .val { font-size: var(--nx-type-readout-size); line-height: var(--nx-type-readout-line); font-weight: 600; font-stretch: 75%; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.005em; }
+  .readout .unit { font-size: 16px; font-weight: 500; color: var(--nx-text-secondary); font-stretch: 100%; margin-left: 2px; }
+  .readout .delta { font-size: 12px; color: var(--nx-text-muted); }
+  .readout.na .val { font-size: 14px; line-height: 20px; font-weight: 500; font-stretch: 100%; color: var(--nx-text-muted); padding: 10px 0; }
+
+  .board { display: grid; grid-template-columns: minmax(320px, 1.1fr) minmax(320px, 1.2fr) var(--nx-layout-evidenceDrawer); grid-template-rows: auto 1fr; gap: 1px; background: var(--nx-border-default); min-height: 0; }
+  .pane { background: var(--nx-bg-surface); padding: 16px; min-width: 0; }
+  .pane h2 { font-size: 14px; line-height: 20px; font-weight: 600; margin: 0 0 8px; }
+  .pane h3 { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--nx-text-secondary); margin: 16px 0 6px; }
+  .timeline { grid-column: 1 / -1; padding: 10px 16px; }
+  .lane { display: grid; grid-template-columns: 120px 1fr; align-items: center; height: 24px; font-size: 13px; }
+  .lane svg { width: 100%; height: 24px; overflow: visible; }
+
+  .q { font-size: 18px; line-height: 24px; font-weight: 600; margin: 0 0 12px; max-width: 68ch; }
+  .claims { list-style: none; margin: 0; padding: 0; }
+  .claim { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; padding: 6px 8px; margin: 0 -8px; font-size: 16px; line-height: 26px; max-width: 68ch; border-radius: var(--nx-radius-xs); cursor: pointer; }
+  .claim:hover, .claim[aria-selected="true"] { background: var(--nx-bg-hover); }
+  .claim[aria-selected="true"] { box-shadow: inset 2px 0 0 var(--nx-text-primary); }
+  .claim .t { text-decoration-line: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  .claim.verified .t { text-decoration-style: solid; text-decoration-color: var(--nx-evidence-verified-glyph); }
+  .claim.inferred .t { text-decoration-style: dashed; text-decoration-color: var(--nx-evidence-inferred-glyph); }
+  .claim.insufficient .t { text-decoration-style: dotted; text-decoration-color: var(--nx-evidence-insufficient-glyph); color: var(--nx-text-secondary); }
+  .basis { font-size: 12px; line-height: 16px; color: var(--nx-text-muted); display: block; }
+  .chip { display: inline-flex; align-items: center; height: 18px; padding: 0 4px; margin-left: 4px; border: 1px solid var(--nx-border-strong); border-radius: var(--nx-radius-xs); font: 500 12px/1 var(--nx-font-mono); color: var(--nx-accent-fg); background: var(--nx-bg-surface); vertical-align: 2px; }
+  .glyph { width: 12px; height: 12px; margin-top: 7px; }
+
+  .chain { display: flex; align-items: center; flex-wrap: wrap; gap: 0; margin: 8px 0 4px; }
+  .stage { border: 1px solid var(--nx-border-strong); border-radius: var(--nx-radius-xs); padding: 6px 8px; background: var(--nx-bg-surface); min-width: 92px; }
+  .stage .k { font-size: 12px; line-height: 16px; color: var(--nx-text-secondary); }
+  .stage .v { font-size: 18px; line-height: 22px; font-weight: 600; font-stretch: 87.5%; font-variant-numeric: tabular-nums; }
+  .stage .v.unk { color: var(--nx-text-muted); }
+  .link { width: 28px; height: 0; border-top: 2px solid var(--nx-text-secondary); }
+  .link.inferred { border-top-style: dashed; }
+  .link.insufficient { border-top-style: dotted; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--nx-text-secondary); margin-top: 6px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { display: inline-block; width: 20px; border-top: 2px solid var(--nx-text-secondary); }
+
+  .ev { border-top: 1px solid var(--nx-border-subtle); padding: 10px 0; }
+  .ev .hd { display: flex; gap: 8px; align-items: baseline; font-size: 13px; }
+  .ev .hd b { font: 500 12px var(--nx-font-mono); color: var(--nx-accent-fg); }
+  .ev.inthread { box-shadow: inset 2px 0 0 var(--nx-text-primary); padding-left: 10px; margin-left: -12px; }
+  pre { overflow-x: auto; background: var(--nx-bg-sunken); padding: 8px; margin: 6px 0; font: 400 12px/18px var(--nx-font-mono); white-space: pre-wrap; border-radius: 0; }
+  .loc { font: 500 12px/16px var(--nx-font-mono); color: var(--nx-text-secondary); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+  td, th { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--nx-border-subtle); font-weight: 400; }
+  th { font-size: 12px; font-weight: 500; color: var(--nx-text-secondary); }
+  tr.hl td { background: var(--nx-bg-selected); }
+
+  .sw { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; margin: 6px 0 2px; }
+  .sw div { height: 18px; }
+  .sev { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; margin-top: 6px; }
+  .sev span { display: inline-flex; align-items: center; gap: 6px; }
+  .az { font-size: 14px; color: var(--nx-text-secondary); }
+
+  @media (max-width: 1279px) { .board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .board > .drawer { grid-column: 1 / -1; } }
+  @media (max-width: 767px) { .shell { grid-template-columns: minmax(0, 1fr); } .rail { display: none; } .board { grid-template-columns: minmax(0, 1fr); } .ctx .ask { display: none; } .lane { grid-template-columns: 96px minmax(0, 1fr); } .pane { padding: 12px 16px; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="rail" aria-label="Modules">
+    <button title="Command Center">CC</button><button title="Risk">RK</button><hr>
+    <button title="Copilot">AI</button><button title="Investigations" aria-current="page">IN</button><button title="Evidence">EV</button><button title="Graph">KG</button><hr>
+    <button title="What-if">WI</button><button title="Reports">RP</button><hr>
+    <button title="Data Hub">DH</button>
+  </nav>
+  <div class="main">
+    <header class="ctx">
+      <span class="scope">Plant A / Line 2</span>
+      <span class="mono">y 06:00 → t 06:00</span>
+      <span class="ask">Ask about production, maintenance, quality… ( / )</span>
+      <span class="badge">v12</span>
+      <span class="badge">as of 30 Nov 23:59</span>
+      <span class="badge synthetic">Synthetic</span>
+      <span class="badge">LLM</span>
+      <button class="themebtn" id="tt">Theme</button>
+    </header>
+
+    <section class="readouts" aria-label="Specimen readouts">
+      <div class="readout"><div class="lab">OEE</div><div class="val">71.4<span class="unit">%</span></div><div class="delta">−3.1 pts vs prior day</div></div>
+      <div class="readout"><div class="lab">Availability</div><div class="val">83.0<span class="unit">%</span></div><div class="delta">−6.0 pts</div></div>
+      <div class="readout"><div class="lab">Downtime</div><div class="val">18.5<span class="unit">h</span></div><div class="delta">+6.2 h</div></div>
+      <div class="readout"><div class="lab">MTTR</div><div class="val">2.4<span class="unit">h</span></div><div class="delta">no change</div></div>
+      <div class="readout na"><div class="lab">Performance</div><div class="val">Not computable: needs ideal cycle time</div></div>
+    </section>
+
+    <div class="board">
+      <section class="pane timeline" aria-label="Timeline">
+        <div class="lane"><span>Compressor A</span>
+          <svg viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="12" x2="1000" y2="12" stroke="var(--nx-border-default)" />
+            <rect x="380" y="6" width="260" height="12" fill="var(--nx-severity-critical-subtle)" stroke="var(--nx-severity-critical-glyph)" />
+            <rect x="300" y="7" width="10" height="10" fill="var(--nx-severity-medium-glyph)" />
+            <line x1="455" y1="0" x2="455" y2="24" stroke="var(--nx-viz-cursor)" stroke-width="2" />
+          </svg></div>
+        <div class="lane"><span>Line 2 output</span>
+          <svg viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="12" x2="1000" y2="12" stroke="var(--nx-border-default)" />
+            <path d="M470 18 L478 6 L486 18 Z" fill="var(--nx-severity-high-glyph)" />
+            <line x1="455" y1="0" x2="455" y2="24" stroke="var(--nx-viz-cursor)" stroke-width="2" />
+          </svg></div>
+        <div class="lane"><span>Orders</span>
+          <svg viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="12" x2="1000" y2="12" stroke="var(--nx-border-default)" />
+            <circle cx="760" cy="12" r="5" fill="none" stroke="var(--nx-severity-low-glyph)" stroke-width="2" />
+            <line x1="455" y1="0" x2="455" y2="24" stroke="var(--nx-viz-cursor)" stroke-width="2" />
+          </svg></div>
+      </section>
+
+      <section class="pane" aria-label="Answer">
+        <p class="q">Why did Line 2 stop yesterday?</p>
+        <h3>What happened</h3>
+        <ul class="claims">
+          <li class="claim verified" aria-selected="true"><svg class="glyph" viewBox="0 0 12 12" aria-label="verified"><circle cx="6" cy="6" r="5" fill="var(--nx-evidence-verified-glyph)"/></svg>
+            <span><span class="t">Compressor A tripped at 14:20 and stayed down 6.2 h</span><span class="chip">E4</span><span class="basis">documented in a work order</span></span></li>
+        </ul>
+        <h3>Why</h3>
+        <ul class="claims">
+          <li class="claim inferred"><svg class="glyph" viewBox="0 0 12 12" aria-label="inferred"><circle cx="6" cy="6" r="5" fill="none" stroke="var(--nx-evidence-inferred-glyph)" stroke-width="1.5"/><path d="M6 1 A5 5 0 0 0 6 11 Z" fill="var(--nx-evidence-inferred-glyph)"/></svg>
+            <span><span class="t">Bearing vibration rose for 40 min before the trip</span><span class="chip">E6</span><span class="basis">preceded in time; association, not proven cause</span></span></li>
+          <li class="claim insufficient"><svg class="glyph" viewBox="0 0 12 12" aria-label="insufficient evidence"><circle cx="6" cy="6" r="4.5" fill="none" stroke="var(--nx-evidence-insufficient-glyph)" stroke-width="1.5" stroke-dasharray="1 2"/></svg>
+            <span><span class="t">Lubrication interval was missed</span><span class="basis">insufficient evidence: no lubrication log in the sources</span></span></li>
+        </ul>
+        <p class="az" lang="az">Azərbaycan dili: Dünən 2-ci xətt niyə dayandı? Ə ə Ğ ğ İ ı Ş ş Ç ç Ö ö Ü ü</p>
+      </section>
+
+      <section class="pane" aria-label="Impact chain">
+        <h2>Impact chain</h2>
+        <div class="chain">
+          <div class="stage"><div class="k">Failure</div><div class="v">1</div></div><div class="link"></div>
+          <div class="stage"><div class="k">Downtime</div><div class="v">6.2 h</div></div><div class="link"></div>
+          <div class="stage"><div class="k">Lost units</div><div class="v">1 240</div></div><div class="link inferred"></div>
+          <div class="stage"><div class="k">Orders at risk</div><div class="v">3</div></div><div class="link insufficient"></div>
+          <div class="stage"><div class="k">Revenue at risk</div><div class="v unk">?</div></div>
+        </div>
+        <div class="legend"><span><i></i>realized, verified</span><span><i style="border-top-style:dashed"></i>potential, inferred</span><span><i style="border-top-style:dotted"></i>unknown: price missing</span></div>
+        <h3>Categorical slots 1–8 (light / dark validated)</h3>
+        <div class="sw"><div style="background:var(--nx-viz-cat-1)"></div><div style="background:var(--nx-viz-cat-2)"></div><div style="background:var(--nx-viz-cat-3)"></div><div style="background:var(--nx-viz-cat-4)"></div><div style="background:var(--nx-viz-cat-5)"></div><div style="background:var(--nx-viz-cat-6)"></div><div style="background:var(--nx-viz-cat-7)"></div><div style="background:var(--nx-viz-cat-8)"></div></div>
+        <svg viewBox="0 0 400 110" width="100%" aria-label="Specimen trend: neutral series with one abnormal point">
+          <g stroke="var(--nx-viz-grid)"><line x1="30" y1="20" x2="400" y2="20"/><line x1="30" y1="55" x2="400" y2="55"/><line x1="30" y1="90" x2="400" y2="90"/></g>
+          <rect x="30" y="40" width="370" height="30" fill="var(--nx-viz-band)"/>
+          <line x1="30" y1="40" x2="400" y2="40" stroke="var(--nx-viz-axis)" stroke-dasharray="4 3"/>
+          <polyline fill="none" stroke="var(--nx-viz-neutral)" stroke-width="2" points="30,60 70,58 110,62 150,57 190,55 230,50 260,38 280,24 300,52 340,58 400,57"/>
+          <path d="M280 14 L288 28 L272 28 Z" fill="var(--nx-severity-high-glyph)" stroke="var(--nx-bg-surface)" stroke-width="2"/>
+          <line x1="260" y1="10" x2="260" y2="95" stroke="var(--nx-viz-cursor)" stroke-width="2"/>
+          <g font-size="11" fill="var(--nx-text-muted)" font-family="var(--nx-font-sans)"><text x="0" y="24">8</text><text x="0" y="59">4</text><text x="0" y="94">0</text><text x="40" y="108">12:00</text><text x="330" y="108">18:00</text></g>
+        </svg>
+        <div class="sev">
+          <span><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0 L12 6 L6 12 L0 6 Z" fill="var(--nx-severity-critical-glyph)"/></svg>Critical</span>
+          <span><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0 L12 12 L0 12 Z" fill="var(--nx-severity-high-glyph)"/></svg>High</span>
+          <span><svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" fill="var(--nx-severity-medium-glyph)"/></svg>Medium</span>
+          <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="var(--nx-severity-low-glyph)" stroke-width="2"/></svg>Low</span>
+        </div>
+      </section>
+
+      <aside class="pane drawer" aria-label="Evidence">
+        <h2>Evidence</h2>
+        <div class="ev inthread">
+          <div class="hd"><b>E4</b><span>SQL · main.downtime_event · 3 rows</span></div>
+          <pre>SELECT equipment_id, start_ts, end_ts, reason
+FROM main.downtime_event
+WHERE line_id = ? AND start_ts &gt;= ?</pre>
+          <table><thead><tr><th>start</th><th>end</th><th>hours</th></tr></thead>
+            <tbody><tr class="hl"><td>14:20</td><td>20:32</td><td>6.2</td></tr><tr><td>03:05</td><td>03:40</td><td>0.6</td></tr></tbody></table>
+          <div class="loc">maintenance.xlsx › WorkOrders › row 214</div>
+        </div>
+        <div class="ev">
+          <div class="hd"><b>E6</b><span>Computation · robust z-score</span></div>
+          <pre>z = (x − median) / (1.4826 · MAD)</pre>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+<script>
+  document.getElementById("tt").addEventListener("click", () => {
+    const r = document.documentElement;
+    const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    r.dataset.theme = dark ? "light" : "dark";
+  });
+</script>
+</body>
+</html>

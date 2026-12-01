@@ -1,0 +1,89 @@
+{
+ "export": "PIM (SYNTHETIC)",
+ "items": [
+  {
+   "sku": "MLK-25-1L",
+   "title": "Milk 2.5% 1 L",
+   "category": "Milk",
+   "unit": "L",
+   "price": {
+    "list": 520.0,
+    "cost": 390.0,
+    "currency": "KZT"
+   },
+   "plant": "Костанай"
+  },
+  {
+   "sku": "MLK-32-1L",
+   "title": "Milk 3.2% 1 L",
+   "category": "Milk",
+   "unit": "L",
+   "price": {
+    "list": 560.0,
+    "cost": 420.0,
+    "currency": "KZT"
+   },
+   "plant": "Костанай"
+  },
+  {
+   "sku": "KEF-25-1L",
+   "title": "Kefir 2.5% 1 L",
+   "category": "Kefir",
+   "unit": "L",
+   "price": {
+    "list": 610.0,
+    "cost": 450.0,
+    "currency": "KZT"
+   },
+   "plant": "Костанай"
+  },
+  {
+   "sku": "KEF-10-05L",
+   "title": "Kefir 1% 0.5 L",
+   "category": "Kefir",
+   "unit": "L",
+   "price": {
+    "list": 680.0,
+    "cost": 500.0,
+    "currency": "KZT"
+   },
+   "plant": "Костанай"
+  },
+  {
+   "sku": "YOG-ST-150",
+   "title": "Yogurt plain 150 g cup",
+   "category": "Yogurt",
+   "unit": "pcs",
+   "price": {
+    "list": 290.0,
+    "cost": 190.0,
+    "currency": "KZT"
+   },
+   "plant": "Петропавловск"
+  },
+  {
+   "sku": "YOG-FR-150",
+   "title": "Yogurt fruit 150 g cup",
+   "category": "Yogurt",
+   "unit": "pcs",
+   "price": {
+    "list": 320.0,
+    "cost": 215.0,
+    "currency": "KZT"
+   },
+   "plant": "Петропавловск"
+  },
+  {
+   "sku": "CHS-RUS-KG",
+   "title": "Hard cheese 'Steppe' per kg",
+   "category": "Cheese",
+   "unit": "kg",
+   "price": {
+    "list": 3900.0,
+    "cost": 2900.0,
+    "currency": "KZT"
+   },
+   "plant": "Караганда"
+  }
+ ]
+}

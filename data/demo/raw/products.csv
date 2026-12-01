@@ -1,0 +1,9 @@
+Material,Description,Family,UoM,List Price,Std Cost,Currency,Plant
+BK-SW05,Still Water 0.5 L x12,Water,case,4.8,3.05,AZN,Baku
+BK-SW15,Still Water 1.5 L x6,Water,case,4.2,2.7,AZN,Baku
+BK-LM05,Sparkling Lemonade 0.5 L x12,Soft drinks,case,9.6,5.9,AZN,Baku
+BK-CL33,Cola-type Soft Drink 0.33 L x24,Soft drinks,case,13.2,8.1,AZN,Baku
+SP-PE110,PE100 Pipe 110 mm SDR11,PE pressure pipe,m,11.4,7.6,AZN,Sumgait
+SP-PE160,PE100 Pipe 160 mm SDR17,PE pressure pipe,m,17.9,12.3,AZN,Sumgait
+SP-PE063,PE100 Pipe 63 mm SDR11,PE pressure pipe,m,4.1,2.65,AZN,Sumgait
+SP-PP032,PP-R Pipe 32 mm PN20,PP-R pipe,m,2.3,1.4,AZN,Sumgait

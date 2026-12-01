@@ -1,0 +1,6130 @@
+{
+ "variant": "blind",
+ "synthetic": true,
+ "as_of": "2025-11-30",
+ "conventions_file": "conventions.json",
+ "n_facts": 241,
+ "facts": [
+  {
+   "id": "F001",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-09",
+    "metric": "oee",
+    "basis": "local"
+   },
+   "value": 0.785715,
+   "unit": "ratio",
+   "formula": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.786661
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the oee of BUR-PRS1 in 2025-09?"
+  },
+  {
+   "id": "F002",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-09",
+    "metric": "availability",
+    "basis": "local"
+   },
+   "value": 0.927778,
+   "unit": "ratio",
+   "formula": "sum(run_time_min) / sum(planned_time_min)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.928225
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the availability of BUR-PRS1 in 2025-09?"
+  },
+  {
+   "id": "F003",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-09",
+    "metric": "performance",
+    "basis": "local"
+   },
+   "value": 0.858247,
+   "unit": "ratio",
+   "formula": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.858828
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the performance of BUR-PRS1 in 2025-09?"
+  },
+  {
+   "id": "F004",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-09",
+    "metric": "quality",
+    "basis": "local"
+   },
+   "value": 0.986754,
+   "unit": "ratio",
+   "formula": "sum(good_qty) / sum(produced_qty)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.986797
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the quality of BUR-PRS1 in 2025-09?"
+  },
+  {
+   "id": "F005",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-10",
+    "metric": "oee",
+    "basis": "local"
+   },
+   "value": 0.795571,
+   "unit": "ratio",
+   "formula": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.794897
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the oee of BUR-PRS1 in 2025-10?"
+  },
+  {
+   "id": "F006",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-10",
+    "metric": "availability",
+    "basis": "local"
+   },
+   "value": 0.941917,
+   "unit": "ratio",
+   "formula": "sum(run_time_min) / sum(planned_time_min)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.941416
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the availability of BUR-PRS1 in 2025-10?"
+  },
+  {
+   "id": "F007",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-10",
+    "metric": "performance",
+    "basis": "local"
+   },
+   "value": 0.855496,
+   "unit": "ratio",
+   "formula": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.855238
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the performance of BUR-PRS1 in 2025-10?"
+  },
+  {
+   "id": "F008",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-10",
+    "metric": "quality",
+    "basis": "local"
+   },
+   "value": 0.987298,
+   "unit": "ratio",
+   "formula": "sum(good_qty) / sum(produced_qty)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.987285
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the quality of BUR-PRS1 in 2025-10?"
+  },
+  {
+   "id": "F009",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-11",
+    "metric": "oee",
+    "basis": "local"
+   },
+   "value": 0.797661,
+   "unit": "ratio",
+   "formula": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.797814
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the oee of BUR-PRS1 in 2025-11?"
+  },
+  {
+   "id": "F010",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-11",
+    "metric": "availability",
+    "basis": "local"
+   },
+   "value": 0.937441,
+   "unit": "ratio",
+   "formula": "sum(run_time_min) / sum(planned_time_min)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.93762
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the availability of BUR-PRS1 in 2025-11?"
+  },
+  {
+   "id": "F011",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-11",
+    "metric": "performance",
+    "basis": "local"
+   },
+   "value": 0.861108,
+   "unit": "ratio",
+   "formula": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.861107
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the performance of BUR-PRS1 in 2025-11?"
+  },
+  {
+   "id": "F012",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-11",
+    "metric": "quality",
+    "basis": "local"
+   },
+   "value": 0.988136,
+   "unit": "ratio",
+   "formula": "sum(good_qty) / sum(produced_qty)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.988139
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the quality of BUR-PRS1 in 2025-11?"
+  },
+  {
+   "id": "F013",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-09",
+    "metric": "oee",
+    "basis": "local"
+   },
+   "value": 0.843143,
+   "unit": "ratio",
+   "formula": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.842835
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the oee of BUR-KAY1 in 2025-09?"
+  },
+  {
+   "id": "F014",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-09",
+    "metric": "availability",
+    "basis": "local"
+   },
+   "value": 0.971704,
+   "unit": "ratio",
+   "formula": "sum(run_time_min) / sum(planned_time_min)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.971469
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the availability of BUR-KAY1 in 2025-09?"
+  },
+  {
+   "id": "F015",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-09",
+    "metric": "performance",
+    "basis": "local"
+   },
+   "value": 0.875809,
+   "unit": "ratio",
+   "formula": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.875625
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the performance of BUR-KAY1 in 2025-09?"
+  },
+  {
+   "id": "F016",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-09",
+    "metric": "quality",
+    "basis": "local"
+   },
+   "value": 0.990736,
+   "unit": "ratio",
+   "formula": "sum(good_qty) / sum(produced_qty)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.990822
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the quality of BUR-KAY1 in 2025-09?"
+  },
+  {
+   "id": "F017",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-10",
+    "metric": "oee",
+    "basis": "local"
+   },
+   "value": 0.836389,
+   "unit": "ratio",
+   "formula": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.835815
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the oee of BUR-KAY1 in 2025-10?"
+  },
+  {
+   "id": "F018",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-10",
+    "metric": "availability",
+    "basis": "local"
+   },
+   "value": 0.964701,
+   "unit": "ratio",
+   "formula": "sum(run_time_min) / sum(planned_time_min)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.964472
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the availability of BUR-KAY1 in 2025-10?"
+  },
+  {
+   "id": "F019",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-10",
+    "metric": "performance",
+    "basis": "local"
+   },
+   "value": 0.875706,
+   "unit": "ratio",
+   "formula": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.875241
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the performance of BUR-KAY1 in 2025-10?"
+  },
+  {
+   "id": "F020",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-10",
+    "metric": "quality",
+    "basis": "local"
+   },
+   "value": 0.990051,
+   "unit": "ratio",
+   "formula": "sum(good_qty) / sum(produced_qty)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.990132
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the quality of BUR-KAY1 in 2025-10?"
+  },
+  {
+   "id": "F021",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-11",
+    "metric": "oee",
+    "basis": "local"
+   },
+   "value": 0.839959,
+   "unit": "ratio",
+   "formula": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.840156
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the oee of BUR-KAY1 in 2025-11?"
+  },
+  {
+   "id": "F022",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-11",
+    "metric": "availability",
+    "basis": "local"
+   },
+   "value": 0.960711,
+   "unit": "ratio",
+   "formula": "sum(run_time_min) / sum(planned_time_min)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.960738
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the availability of BUR-KAY1 in 2025-11?"
+  },
+  {
+   "id": "F023",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-11",
+    "metric": "performance",
+    "basis": "local"
+   },
+   "value": 0.882088,
+   "unit": "ratio",
+   "formula": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.88233
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the performance of BUR-KAY1 in 2025-11?"
+  },
+  {
+   "id": "F024",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-11",
+    "metric": "quality",
+    "basis": "local"
+   },
+   "value": 0.991182,
+   "unit": "ratio",
+   "formula": "sum(good_qty) / sum(produced_qty)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.991114
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the quality of BUR-KAY1 in 2025-11?"
+  },
+  {
+   "id": "F025",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-09",
+    "metric": "oee",
+    "basis": "local"
+   },
+   "value": 0.837933,
+   "unit": "ratio",
+   "formula": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.835464
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the oee of GEB-PRS2 in 2025-09?"
+  },
+  {
+   "id": "F026",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-09",
+    "metric": "availability",
+    "basis": "local"
+   },
+   "value": 0.971398,
+   "unit": "ratio",
+   "formula": "sum(run_time_min) / sum(planned_time_min)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.968832
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the availability of GEB-PRS2 in 2025-09?"
+  },
+  {
+   "id": "F027",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-09",
+    "metric": "performance",
+    "basis": "local"
+   },
+   "value": 0.87288,
+   "unit": "ratio",
+   "formula": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.872592
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the performance of GEB-PRS2 in 2025-09?"
+  },
+  {
+   "id": "F028",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-09",
+    "metric": "quality",
+    "basis": "local"
+   },
+   "value": 0.988229,
+   "unit": "ratio",
+   "formula": "sum(good_qty) / sum(produced_qty)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.988252
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the quality of GEB-PRS2 in 2025-09?"
+  },
+  {
+   "id": "F029",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-10",
+    "metric": "oee",
+    "basis": "local"
+   },
+   "value": 0.821601,
+   "unit": "ratio",
+   "formula": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.823679
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the oee of GEB-PRS2 in 2025-10?"
+  },
+  {
+   "id": "F030",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-10",
+    "metric": "availability",
+    "basis": "local"
+   },
+   "value": 0.959586,
+   "unit": "ratio",
+   "formula": "sum(run_time_min) / sum(planned_time_min)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.961726
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the availability of GEB-PRS2 in 2025-10?"
+  },
+  {
+   "id": "F031",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-10",
+    "metric": "performance",
+    "basis": "local"
+   },
+   "value": 0.874056,
+   "unit": "ratio",
+   "formula": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.874284
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the performance of GEB-PRS2 in 2025-10?"
+  },
+  {
+   "id": "F032",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-10",
+    "metric": "quality",
+    "basis": "local"
+   },
+   "value": 0.979575,
+   "unit": "ratio",
+   "formula": "sum(good_qty) / sum(produced_qty)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.979612
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the quality of GEB-PRS2 in 2025-10?"
+  },
+  {
+   "id": "F033",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-11",
+    "metric": "oee",
+    "basis": "local"
+   },
+   "value": 0.838879,
+   "unit": "ratio",
+   "formula": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.838645
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the oee of GEB-PRS2 in 2025-11?"
+  },
+  {
+   "id": "F034",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-11",
+    "metric": "availability",
+    "basis": "local"
+   },
+   "value": 0.975118,
+   "unit": "ratio",
+   "formula": "sum(run_time_min) / sum(planned_time_min)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.97519
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the availability of GEB-PRS2 in 2025-11?"
+  },
+  {
+   "id": "F035",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-11",
+    "metric": "performance",
+    "basis": "local"
+   },
+   "value": 0.870507,
+   "unit": "ratio",
+   "formula": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.870243
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the performance of GEB-PRS2 in 2025-11?"
+  },
+  {
+   "id": "F036",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-11",
+    "metric": "quality",
+    "basis": "local"
+   },
+   "value": 0.988258,
+   "unit": "ratio",
+   "formula": "sum(good_qty) / sum(produced_qty)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.988208
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the quality of GEB-PRS2 in 2025-11?"
+  },
+  {
+   "id": "F037",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-09",
+    "metric": "oee",
+    "basis": "local"
+   },
+   "value": 0.842832,
+   "unit": "ratio",
+   "formula": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.840713
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the oee of GEB-KAY2 in 2025-09?"
+  },
+  {
+   "id": "F038",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-09",
+    "metric": "availability",
+    "basis": "local"
+   },
+   "value": 0.976295,
+   "unit": "ratio",
+   "formula": "sum(run_time_min) / sum(planned_time_min)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.973964
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the availability of GEB-KAY2 in 2025-09?"
+  },
+  {
+   "id": "F039",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-09",
+    "metric": "performance",
+    "basis": "local"
+   },
+   "value": 0.872302,
+   "unit": "ratio",
+   "formula": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.872142
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the performance of GEB-KAY2 in 2025-09?"
+  },
+  {
+   "id": "F040",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-09",
+    "metric": "quality",
+    "basis": "local"
+   },
+   "value": 0.989676,
+   "unit": "ratio",
+   "formula": "sum(good_qty) / sum(produced_qty)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.989732
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the quality of GEB-KAY2 in 2025-09?"
+  },
+  {
+   "id": "F041",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-10",
+    "metric": "oee",
+    "basis": "local"
+   },
+   "value": 0.836407,
+   "unit": "ratio",
+   "formula": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.837842
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the oee of GEB-KAY2 in 2025-10?"
+  },
+  {
+   "id": "F042",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-10",
+    "metric": "availability",
+    "basis": "local"
+   },
+   "value": 0.974112,
+   "unit": "ratio",
+   "formula": "sum(run_time_min) / sum(planned_time_min)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.975662
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the availability of GEB-KAY2 in 2025-10?"
+  },
+  {
+   "id": "F043",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-10",
+    "metric": "performance",
+    "basis": "local"
+   },
+   "value": 0.869224,
+   "unit": "ratio",
+   "formula": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.869483
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the performance of GEB-KAY2 in 2025-10?"
+  },
+  {
+   "id": "F044",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-10",
+    "metric": "quality",
+    "basis": "local"
+   },
+   "value": 0.987819,
+   "unit": "ratio",
+   "formula": "sum(good_qty) / sum(produced_qty)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.987647
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the quality of GEB-KAY2 in 2025-10?"
+  },
+  {
+   "id": "F045",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-11",
+    "metric": "oee",
+    "basis": "local"
+   },
+   "value": 0.840957,
+   "unit": "ratio",
+   "formula": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.841559
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the oee of GEB-KAY2 in 2025-11?"
+  },
+  {
+   "id": "F046",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-11",
+    "metric": "availability",
+    "basis": "local"
+   },
+   "value": 0.975343,
+   "unit": "ratio",
+   "formula": "sum(run_time_min) / sum(planned_time_min)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.975799
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the availability of GEB-KAY2 in 2025-11?"
+  },
+  {
+   "id": "F047",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-11",
+    "metric": "performance",
+    "basis": "local"
+   },
+   "value": 0.870652,
+   "unit": "ratio",
+   "formula": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.870751
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the performance of GEB-KAY2 in 2025-11?"
+  },
+  {
+   "id": "F048",
+   "category": "kpi",
+   "kind": "kpi_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-11",
+    "metric": "quality",
+    "basis": "local"
+   },
+   "value": 0.990312,
+   "unit": "ratio",
+   "formula": "sum(good_qty) / sum(produced_qty)",
+   "tolerance": 0.0005,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri",
+    "asset_registry nominal rate"
+   ],
+   "alt_values": {
+    "utc_month_basis": 0.990445
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "What was the quality of GEB-KAY2 in 2025-11?"
+  },
+  {
+   "id": "F049",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-09",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 3068,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 3056
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F050",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-09",
+    "category": "planned",
+    "basis": "local"
+   },
+   "value": 720,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 720
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F051",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-10",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 2551,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 2581
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F052",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-10",
+    "category": "planned",
+    "basis": "local"
+   },
+   "value": 720,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 720
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F053",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-11",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 2635,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 2605
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F054",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-11",
+    "category": "planned",
+    "basis": "local"
+   },
+   "value": 1080,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 1080
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F055",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-09",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 1202,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 1212
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F056",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-09",
+    "category": "planned",
+    "basis": "local"
+   },
+   "value": 720,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 720
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F057",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-10",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 1544,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 1534
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F058",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-10",
+    "category": "planned",
+    "basis": "local"
+   },
+   "value": 900,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 900
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F059",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-11",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 1669,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 1669
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F060",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-11",
+    "category": "planned",
+    "basis": "local"
+   },
+   "value": 720,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 720
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F061",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-09",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 1215,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 1324
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F062",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-09",
+    "category": "planned",
+    "basis": "local"
+   },
+   "value": 720,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 720
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F063",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-10",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 1775,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 1681
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F064",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-10",
+    "category": "planned",
+    "basis": "local"
+   },
+   "value": 720,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 720
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F065",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-11",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 1057,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 1042
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F066",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-11",
+    "category": "planned",
+    "basis": "local"
+   },
+   "value": 720,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 720
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F067",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-09",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 1007,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 1106
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F068",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-09",
+    "category": "planned",
+    "basis": "local"
+   },
+   "value": 720,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 720
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F069",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-10",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 1137,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 1057
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F070",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-10",
+    "category": "planned",
+    "basis": "local"
+   },
+   "value": 720,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 720
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F071",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-11",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 1043,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 1024
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F072",
+   "category": "downtime",
+   "kind": "downtime_month",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-11",
+    "category": "planned",
+    "basis": "local"
+   },
+   "value": 900,
+   "unit": "min",
+   "formula": "sum(duration_min) of deduplicated downtime-log rows of the line whose start (local) falls in the month",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_month_basis": 900
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F073",
+   "category": "production",
+   "kind": "line_output",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "metric": "produced_qty"
+   },
+   "value": 894548,
+   "unit": "ST",
+   "formula": "sum(produced_qty) over all MES runs",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F074",
+   "category": "production",
+   "kind": "line_output",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "metric": "good_qty"
+   },
+   "value": 883273,
+   "unit": "ST",
+   "formula": "sum(good_qty) over all MES runs",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F075",
+   "category": "production",
+   "kind": "line_output",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "metric": "produced_qty"
+   },
+   "value": 100010,
+   "unit": "ST",
+   "formula": "sum(produced_qty) over all MES runs",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F076",
+   "category": "production",
+   "kind": "line_output",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "metric": "good_qty"
+   },
+   "value": 99075,
+   "unit": "ST",
+   "formula": "sum(good_qty) over all MES runs",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F077",
+   "category": "production",
+   "kind": "line_output",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "metric": "produced_qty"
+   },
+   "value": 1089155,
+   "unit": "ST",
+   "formula": "sum(produced_qty) over all MES runs",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F078",
+   "category": "production",
+   "kind": "line_output",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "metric": "good_qty"
+   },
+   "value": 1073157,
+   "unit": "ST",
+   "formula": "sum(good_qty) over all MES runs",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F079",
+   "category": "production",
+   "kind": "line_output",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "metric": "produced_qty"
+   },
+   "value": 72857,
+   "unit": "ST",
+   "formula": "sum(produced_qty) over all MES runs",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F080",
+   "category": "production",
+   "kind": "line_output",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "metric": "good_qty"
+   },
+   "value": 72074,
+   "unit": "ST",
+   "formula": "sum(good_qty) over all MES runs",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F081",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "BUR.K1.010"
+   },
+   "value": 2,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F082",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "BUR.K1.010",
+    "period_hours": 2184
+   },
+   "value": 1092.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F083",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "BUR.K1.010"
+   },
+   "value": 0.775,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 0.775,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F084",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "BUR.K1.020"
+   },
+   "value": 11,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F085",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "BUR.K1.020",
+    "period_hours": 2184
+   },
+   "value": 198.545455,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F086",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "BUR.K1.020"
+   },
+   "value": 1.306061,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 1.306061,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F087",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "BUR.K1.050"
+   },
+   "value": 1,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F088",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "BUR.K1.050",
+    "period_hours": 2184
+   },
+   "value": 2184.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F089",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "BUR.K1.050"
+   },
+   "value": 1.083333,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 1.083333,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F090",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "BUR.P1.020"
+   },
+   "value": 4,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F091",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "BUR.P1.020",
+    "period_hours": 2184
+   },
+   "value": 546.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F092",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "BUR.P1.020"
+   },
+   "value": 3.975,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 3.975,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F093",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "BUR.P1.040"
+   },
+   "value": 4,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F094",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "BUR.P1.040",
+    "period_hours": 2184
+   },
+   "value": 546.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F095",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "BUR.P1.040"
+   },
+   "value": 1.641667,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 1.641667,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F096",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "BUR.P1.050"
+   },
+   "value": 1,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F097",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "BUR.P1.050",
+    "period_hours": 2184
+   },
+   "value": 2184.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F098",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "BUR.P1.050"
+   },
+   "value": 0.616667,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 0.616667,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F099",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "BUR.UT.910"
+   },
+   "value": 1,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F100",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "BUR.UT.910",
+    "period_hours": 2184
+   },
+   "value": 2184.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F101",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "BUR.UT.910"
+   },
+   "value": 5.216667,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 5.216667,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F102",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "BUR.UT.920"
+   },
+   "value": 1,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F103",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "BUR.UT.920",
+    "period_hours": 2184
+   },
+   "value": 2184.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F104",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "BUR.UT.920"
+   },
+   "value": 2.633333,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 2.633333,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F105",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "GEB.K2.010"
+   },
+   "value": 1,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F106",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "GEB.K2.010",
+    "period_hours": 2184
+   },
+   "value": 2184.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F107",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "GEB.K2.010"
+   },
+   "value": 0.716667,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 0.716667,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F108",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "GEB.K2.030"
+   },
+   "value": 1,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F109",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "GEB.K2.030",
+    "period_hours": 2184
+   },
+   "value": 2184.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F110",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "GEB.K2.030"
+   },
+   "value": 1.066667,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 1.066667,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F111",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "GEB.K2.040"
+   },
+   "value": 1,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F112",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "GEB.K2.040",
+    "period_hours": 2184
+   },
+   "value": 2184.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F113",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "GEB.K2.040"
+   },
+   "value": 0.566667,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 0.566667,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F114",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "GEB.K2.050"
+   },
+   "value": 2,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F115",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "GEB.K2.050",
+    "period_hours": 2184
+   },
+   "value": 1092.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F116",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "GEB.K2.050"
+   },
+   "value": 0.983333,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 0.983333,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F117",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "GEB.P2.010"
+   },
+   "value": 3,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F118",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "GEB.P2.010",
+    "period_hours": 2184
+   },
+   "value": 728.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F119",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "GEB.P2.010"
+   },
+   "value": 2.208333,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 2.083333,
+    "excluded_missing_completion": 1
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F120",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "GEB.P2.030"
+   },
+   "value": 2,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F121",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "GEB.P2.030",
+    "period_hours": 2184
+   },
+   "value": 1092.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F122",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "GEB.P2.030"
+   },
+   "value": 3.966667,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 3.966667,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F123",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "GEB.P2.040"
+   },
+   "value": 2,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F124",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "GEB.P2.040",
+    "period_hours": 2184
+   },
+   "value": 1092.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F125",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "GEB.P2.040"
+   },
+   "value": 1.1,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 1.1,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F126",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "GEB.P2.050"
+   },
+   "value": 2,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F127",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "GEB.P2.050",
+    "period_hours": 2184
+   },
+   "value": 1092.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F128",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "GEB.P2.050"
+   },
+   "value": 0.583333,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 0.583333,
+    "excluded_missing_completion": 1
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F129",
+   "category": "reliability",
+   "kind": "failure_count",
+   "params": {
+    "equipment_id": "GEB.UT.910"
+   },
+   "value": 1,
+   "unit": "count",
+   "formula": "number of corrective work orders (CMMS) on the asset in the period",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F130",
+   "category": "reliability",
+   "kind": "mtbf_hours",
+   "params": {
+    "equipment_id": "GEB.UT.910",
+    "period_hours": 2184
+   },
+   "value": 2184.0,
+   "unit": "h",
+   "formula": "calendar-based MTBF = period_hours / failure_count",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F131",
+   "category": "reliability",
+   "kind": "mttr_hours",
+   "params": {
+    "equipment_id": "GEB.UT.910"
+   },
+   "value": 1.4,
+   "unit": "h",
+   "formula": "mean(completed_ts - created_ts) over corrective WOs WITH a completion timestamp",
+   "tolerance": 0.01,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "simulation_truth": 1.4,
+    "excluded_missing_completion": 0
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F132",
+   "category": "quality",
+   "kind": "defect_rate_lims",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-09"
+   },
+   "value": 0.012778,
+   "unit": "ratio",
+   "formula": "sum(defect_qty)/sum(inspected_qty) over LIMS samples dated in the month",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F133",
+   "category": "quality",
+   "kind": "scrap_rate_mes",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-09",
+    "basis": "local"
+   },
+   "value": 0.013246,
+   "unit": "ratio",
+   "formula": "sum(scrap_qty)/sum(produced_qty) over MES runs",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F134",
+   "category": "quality",
+   "kind": "defect_rate_lims",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-10"
+   },
+   "value": 0.010753,
+   "unit": "ratio",
+   "formula": "sum(defect_qty)/sum(inspected_qty) over LIMS samples dated in the month",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F135",
+   "category": "quality",
+   "kind": "scrap_rate_mes",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-10",
+    "basis": "local"
+   },
+   "value": 0.012702,
+   "unit": "ratio",
+   "formula": "sum(scrap_qty)/sum(produced_qty) over MES runs",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F136",
+   "category": "quality",
+   "kind": "defect_rate_lims",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-11"
+   },
+   "value": 0.010926,
+   "unit": "ratio",
+   "formula": "sum(defect_qty)/sum(inspected_qty) over LIMS samples dated in the month",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F137",
+   "category": "quality",
+   "kind": "scrap_rate_mes",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "month": "2025-11",
+    "basis": "local"
+   },
+   "value": 0.011864,
+   "unit": "ratio",
+   "formula": "sum(scrap_qty)/sum(produced_qty) over MES runs",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F138",
+   "category": "quality",
+   "kind": "defect_rate_lims",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-09"
+   },
+   "value": 0.007778,
+   "unit": "ratio",
+   "formula": "sum(defect_qty)/sum(inspected_qty) over LIMS samples dated in the month",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F139",
+   "category": "quality",
+   "kind": "scrap_rate_mes",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-09",
+    "basis": "local"
+   },
+   "value": 0.009264,
+   "unit": "ratio",
+   "formula": "sum(scrap_qty)/sum(produced_qty) over MES runs",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F140",
+   "category": "quality",
+   "kind": "defect_rate_lims",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-10"
+   },
+   "value": 0.01129,
+   "unit": "ratio",
+   "formula": "sum(defect_qty)/sum(inspected_qty) over LIMS samples dated in the month",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F141",
+   "category": "quality",
+   "kind": "scrap_rate_mes",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-10",
+    "basis": "local"
+   },
+   "value": 0.009949,
+   "unit": "ratio",
+   "formula": "sum(scrap_qty)/sum(produced_qty) over MES runs",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F142",
+   "category": "quality",
+   "kind": "defect_rate_lims",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-11"
+   },
+   "value": 0.010556,
+   "unit": "ratio",
+   "formula": "sum(defect_qty)/sum(inspected_qty) over LIMS samples dated in the month",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F143",
+   "category": "quality",
+   "kind": "scrap_rate_mes",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "month": "2025-11",
+    "basis": "local"
+   },
+   "value": 0.008818,
+   "unit": "ratio",
+   "formula": "sum(scrap_qty)/sum(produced_qty) over MES runs",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F144",
+   "category": "quality",
+   "kind": "defect_rate_lims",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-09"
+   },
+   "value": 0.010741,
+   "unit": "ratio",
+   "formula": "sum(defect_qty)/sum(inspected_qty) over LIMS samples dated in the month",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F145",
+   "category": "quality",
+   "kind": "scrap_rate_mes",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-09",
+    "basis": "local"
+   },
+   "value": 0.011771,
+   "unit": "ratio",
+   "formula": "sum(scrap_qty)/sum(produced_qty) over MES runs",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F146",
+   "category": "quality",
+   "kind": "defect_rate_lims",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-10"
+   },
+   "value": 0.023118,
+   "unit": "ratio",
+   "formula": "sum(defect_qty)/sum(inspected_qty) over LIMS samples dated in the month",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F147",
+   "category": "quality",
+   "kind": "scrap_rate_mes",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-10",
+    "basis": "local"
+   },
+   "value": 0.020425,
+   "unit": "ratio",
+   "formula": "sum(scrap_qty)/sum(produced_qty) over MES runs",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F148",
+   "category": "quality",
+   "kind": "defect_rate_lims",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-11"
+   },
+   "value": 0.009815,
+   "unit": "ratio",
+   "formula": "sum(defect_qty)/sum(inspected_qty) over LIMS samples dated in the month",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F149",
+   "category": "quality",
+   "kind": "scrap_rate_mes",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "month": "2025-11",
+    "basis": "local"
+   },
+   "value": 0.011742,
+   "unit": "ratio",
+   "formula": "sum(scrap_qty)/sum(produced_qty) over MES runs",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F150",
+   "category": "quality",
+   "kind": "defect_rate_lims",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-09"
+   },
+   "value": 0.01037,
+   "unit": "ratio",
+   "formula": "sum(defect_qty)/sum(inspected_qty) over LIMS samples dated in the month",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F151",
+   "category": "quality",
+   "kind": "scrap_rate_mes",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-09",
+    "basis": "local"
+   },
+   "value": 0.010324,
+   "unit": "ratio",
+   "formula": "sum(scrap_qty)/sum(produced_qty) over MES runs",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F152",
+   "category": "quality",
+   "kind": "defect_rate_lims",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-10"
+   },
+   "value": 0.014337,
+   "unit": "ratio",
+   "formula": "sum(defect_qty)/sum(inspected_qty) over LIMS samples dated in the month",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F153",
+   "category": "quality",
+   "kind": "scrap_rate_mes",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-10",
+    "basis": "local"
+   },
+   "value": 0.012181,
+   "unit": "ratio",
+   "formula": "sum(scrap_qty)/sum(produced_qty) over MES runs",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F154",
+   "category": "quality",
+   "kind": "defect_rate_lims",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-11"
+   },
+   "value": 0.015556,
+   "unit": "ratio",
+   "formula": "sum(defect_qty)/sum(inspected_qty) over LIMS samples dated in the month",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F155",
+   "category": "quality",
+   "kind": "scrap_rate_mes",
+   "params": {
+    "line_id": "GEB-KAY2",
+    "month": "2025-11",
+    "basis": "local"
+   },
+   "value": 0.009688,
+   "unit": "ratio",
+   "formula": "sum(scrap_qty)/sum(produced_qty) over MES runs",
+   "tolerance": 0.0001,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F156",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "71-0410-L",
+    "date": "2025-09-30"
+   },
+   "value": 19769,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 30,
+     "physical_row": 33
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F157",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "71-0410-L",
+    "date": "2025-10-31"
+   },
+   "value": 8449,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 61,
+     "physical_row": 64
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F158",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "71-0410-L",
+    "date": "2025-11-30"
+   },
+   "value": 17015,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 91,
+     "physical_row": 94
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F159",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "71-0410-R",
+    "date": "2025-09-30"
+   },
+   "value": 5770,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 121,
+     "physical_row": 124
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F160",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "71-0410-R",
+    "date": "2025-10-31"
+   },
+   "value": 8886,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 152,
+     "physical_row": 155
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F161",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "71-0410-R",
+    "date": "2025-11-30"
+   },
+   "value": 1038,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 182,
+     "physical_row": 185
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F162",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "72-0520-L",
+    "date": "2025-09-30"
+   },
+   "value": 1062,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 212,
+     "physical_row": 215
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F163",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "72-0520-L",
+    "date": "2025-10-31"
+   },
+   "value": 1303,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 243,
+     "physical_row": 246
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F164",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "72-0520-L",
+    "date": "2025-11-30"
+   },
+   "value": 1554,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 273,
+     "physical_row": 276
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F165",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "72-0520-R",
+    "date": "2025-09-30"
+   },
+   "value": 2420,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 303,
+     "physical_row": 306
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F166",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "72-0520-R",
+    "date": "2025-10-31"
+   },
+   "value": 1834,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 334,
+     "physical_row": 337
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F167",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "72-0520-R",
+    "date": "2025-11-30"
+   },
+   "value": 2151,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 364,
+     "physical_row": 367
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F168",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "73-0130",
+    "date": "2025-09-30"
+   },
+   "value": 27176,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 394,
+     "physical_row": 397
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F169",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "73-0130",
+    "date": "2025-10-31"
+   },
+   "value": 14351,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 425,
+     "physical_row": 428
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F170",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "73-0130",
+    "date": "2025-11-30"
+   },
+   "value": 11532,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 455,
+     "physical_row": 458
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F171",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "73-0145",
+    "date": "2025-09-30"
+   },
+   "value": 11708,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 485,
+     "physical_row": 488
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F172",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "73-0145",
+    "date": "2025-10-31"
+   },
+   "value": 19470,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 515,
+     "physical_row": 518
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F173",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "73-0145",
+    "date": "2025-11-30"
+   },
+   "value": 22825,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 545,
+     "physical_row": 548
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F174",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "74-0610",
+    "date": "2025-09-30"
+   },
+   "value": 2749,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 575,
+     "physical_row": 578
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F175",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "74-0610",
+    "date": "2025-10-31"
+   },
+   "value": 2449,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 606,
+     "physical_row": 609
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F176",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "74-0610",
+    "date": "2025-11-30"
+   },
+   "value": 1704,
+   "unit": "ST",
+   "formula": "end-of-day on-hand quantity snapshot",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 636,
+     "physical_row": 639
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F177",
+   "category": "orders",
+   "kind": "late_orders_count",
+   "params": {
+    "site_id": null
+   },
+   "value": 39,
+   "unit": "count",
+   "formula": "order is late if due_date <= as_of and (ship_date is empty or ship_date > due_date); as_of = 2025-11-30",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "erp/sd_auftraege_export.json"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F178",
+   "category": "orders",
+   "kind": "late_orders_count",
+   "params": {
+    "site_id": "TR-BUR"
+   },
+   "value": 33,
+   "unit": "count",
+   "formula": "order is late if due_date <= as_of and (ship_date is empty or ship_date > due_date); as_of = 2025-11-30; site via product's plant",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "erp/sd_auftraege_export.json",
+    "Materialstamm.xlsx#MARA"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F179",
+   "category": "orders",
+   "kind": "late_orders_count",
+   "params": {
+    "site_id": "TR-GEB"
+   },
+   "value": 6,
+   "unit": "count",
+   "formula": "order is late if due_date <= as_of and (ship_date is empty or ship_date > due_date); as_of = 2025-11-30; site via product's plant",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "erp/sd_auftraege_export.json",
+    "Materialstamm.xlsx#MARA"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F180",
+   "category": "orders",
+   "kind": "open_backorders_count",
+   "params": {},
+   "value": 6,
+   "unit": "count",
+   "formula": "orders with due_date <= as_of and no ship_date",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "erp/sd_auftraege_export.json"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F181",
+   "category": "event",
+   "kind": "event_downtime",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "equipment_id": "BUR.UT.910",
+    "start_utc": "2025-11-26T03:10"
+   },
+   "value": 330,
+   "unit": "min",
+   "formula": "duration of the downtime-log row",
+   "tolerance": 0,
+   "scenario": "B1",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "row": 1277,
+     "physical_row": 1278
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "How long was BUR-KAY1 down because of BUR.UT.910 on 2025-11-26?"
+  },
+  {
+   "id": "F182",
+   "category": "downtime",
+   "kind": "downtime_day",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "date": "2025-11-26",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 365,
+   "unit": "min",
+   "formula": "sum(duration_min) of unplanned rows starting on the local day (deduplicated)",
+   "tolerance": 0,
+   "scenario": "B1",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_day_basis": 365,
+    "rows": 5
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F183",
+   "category": "impact",
+   "kind": "lost_units_capacity",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "duration_min": 330
+   },
+   "value": 302.5,
+   "unit": "units",
+   "formula": "downtime_h * nominal_rate_per_hour (capacity basis, upper bound)",
+   "tolerance": 0.01,
+   "scenario": "B1",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv",
+    "asset_registry.xlsx#Lines"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F184",
+   "category": "impact",
+   "kind": "downtime_cost",
+   "params": {
+    "line_id": "BUR-KAY1",
+    "duration_min": 330
+   },
+   "value": 70400.0,
+   "unit": "EUR",
+   "formula": "downtime_h * downtime_cost_per_hour(line); null => parameter unavailable",
+   "tolerance": 0.01,
+   "scenario": "B1",
+   "source_files": [
+    "Kalkulationsparameter.xlsx#Parameter"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "Kalkulationsparameter.xlsx",
+     "sheet": "Parameter",
+     "row": 2,
+     "physical_row": 3
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F185",
+   "category": "event",
+   "kind": "event_downtime",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "equipment_id": "BUR.UT.910",
+    "start_utc": "2025-11-26T03:10"
+   },
+   "value": 330,
+   "unit": "min",
+   "formula": "duration of the downtime-log row",
+   "tolerance": 0,
+   "scenario": "B1",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "row": 1278,
+     "physical_row": 1279
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "How long was BUR-PRS1 down because of BUR.UT.910 on 2025-11-26?"
+  },
+  {
+   "id": "F186",
+   "category": "downtime",
+   "kind": "downtime_day",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "date": "2025-11-26",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 391,
+   "unit": "min",
+   "formula": "sum(duration_min) of unplanned rows starting on the local day (deduplicated)",
+   "tolerance": 0,
+   "scenario": "B1",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_day_basis": 398,
+    "rows": 6
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F187",
+   "category": "impact",
+   "kind": "lost_units_capacity",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "duration_min": 330
+   },
+   "value": 2860.0,
+   "unit": "units",
+   "formula": "downtime_h * nominal_rate_per_hour (capacity basis, upper bound)",
+   "tolerance": 0.01,
+   "scenario": "B1",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv",
+    "asset_registry.xlsx#Lines"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F188",
+   "category": "impact",
+   "kind": "downtime_cost",
+   "params": {
+    "line_id": "BUR-PRS1",
+    "duration_min": 330
+   },
+   "value": 51700.0,
+   "unit": "EUR",
+   "formula": "downtime_h * downtime_cost_per_hour(line); null => parameter unavailable",
+   "tolerance": 0.01,
+   "scenario": "B1",
+   "source_files": [
+    "Kalkulationsparameter.xlsx#Parameter"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "Kalkulationsparameter.xlsx",
+     "sheet": "Parameter",
+     "row": 1,
+     "physical_row": 2
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F189",
+   "category": "impact",
+   "kind": "lost_good_units",
+   "params": {
+    "line_ids": [
+     "BUR-KAY1",
+     "BUR-PRS1"
+    ],
+    "start_utc": "2025-11-26T03:10",
+    "end_utc": "2025-11-26T08:40"
+   },
+   "value": 2768.621504,
+   "unit": "units",
+   "formula": "sum over MES runs overlapping the stop of overlap_min * good_qty / run_time_min (the run's own good-output rate)",
+   "tolerance": 0.5,
+   "scenario": "B1",
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F190",
+   "category": "impact",
+   "kind": "margin_loss",
+   "params": {
+    "lost_good_fact": "F189",
+    "products": [
+     "71-0410-R",
+     "72-0520-L"
+    ]
+   },
+   "value": 26918.273909,
+   "unit": "EUR",
+   "formula": "sum_p lost_good_units_p * (list_price_p - std_cost_p)",
+   "tolerance": 1.0,
+   "scenario": "B1",
+   "source_files": [
+    "Materialstamm.xlsx#MARA"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "Potential contribution-margin loss. Do not add to downtime cost (different bases; double counting).",
+   "question_hint": ""
+  },
+  {
+   "id": "F191",
+   "category": "sensor",
+   "kind": "sensor_daily_max",
+   "params": {
+    "sensor_id": "BUR.UT.910-VT1",
+    "date_utc": "2025-11-21"
+   },
+   "value": 2.85,
+   "unit": "canonical (degC|mm/s|bar|A)",
+   "formula": "max hourly reading of the UTC day in canonical units; sentinel 9999 excluded",
+   "tolerance": 0.011,
+   "scenario": "B1",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "historian_export.csv",
+     "row": 19431,
+     "row_index": 19430,
+     "sensor": "BUR.UT.910-VT1",
+     "ts": "2025-11-21 11:00:00"
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F192",
+   "category": "sensor",
+   "kind": "sensor_daily_max",
+   "params": {
+    "sensor_id": "BUR.UT.910-VT1",
+    "date_utc": "2025-11-22"
+   },
+   "value": 2.96,
+   "unit": "canonical (degC|mm/s|bar|A)",
+   "formula": "max hourly reading of the UTC day in canonical units; sentinel 9999 excluded",
+   "tolerance": 0.011,
+   "scenario": "B1",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "historian_export.csv",
+     "row": 19446,
+     "row_index": 19445,
+     "sensor": "BUR.UT.910-VT1",
+     "ts": "2025-11-22 02:00:00"
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F193",
+   "category": "sensor",
+   "kind": "sensor_daily_max",
+   "params": {
+    "sensor_id": "BUR.UT.910-VT1",
+    "date_utc": "2025-11-23"
+   },
+   "value": 2.98,
+   "unit": "canonical (degC|mm/s|bar|A)",
+   "formula": "max hourly reading of the UTC day in canonical units; sentinel 9999 excluded",
+   "tolerance": 0.011,
+   "scenario": "B1",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "historian_export.csv",
+     "row": 19487,
+     "row_index": 19486,
+     "sensor": "BUR.UT.910-VT1",
+     "ts": "2025-11-23 19:00:00"
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F194",
+   "category": "sensor",
+   "kind": "sensor_daily_max",
+   "params": {
+    "sensor_id": "BUR.UT.910-VT1",
+    "date_utc": "2025-11-24"
+   },
+   "value": 3.96,
+   "unit": "canonical (degC|mm/s|bar|A)",
+   "formula": "max hourly reading of the UTC day in canonical units; sentinel 9999 excluded",
+   "tolerance": 0.011,
+   "scenario": "B1",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "historian_export.csv",
+     "row": 19515,
+     "row_index": 19514,
+     "sensor": "BUR.UT.910-VT1",
+     "ts": "2025-11-24 23:00:00"
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F195",
+   "category": "sensor",
+   "kind": "sensor_daily_max",
+   "params": {
+    "sensor_id": "BUR.UT.910-VT1",
+    "date_utc": "2025-11-25"
+   },
+   "value": 7.34,
+   "unit": "canonical (degC|mm/s|bar|A)",
+   "formula": "max hourly reading of the UTC day in canonical units; sentinel 9999 excluded",
+   "tolerance": 0.011,
+   "scenario": "B1",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "historian_export.csv",
+     "row": 19539,
+     "row_index": 19538,
+     "sensor": "BUR.UT.910-VT1",
+     "ts": "2025-11-25 23:00:00"
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F196",
+   "category": "sensor",
+   "kind": "sensor_daily_max",
+   "params": {
+    "sensor_id": "BUR.UT.910-VT1",
+    "date_utc": "2025-11-26"
+   },
+   "value": 7.88,
+   "unit": "canonical (degC|mm/s|bar|A)",
+   "formula": "max hourly reading of the UTC day in canonical units; sentinel 9999 excluded",
+   "tolerance": 0.011,
+   "scenario": "B1",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "historian_export.csv",
+     "row": 19542,
+     "row_index": 19541,
+     "sensor": "BUR.UT.910-VT1",
+     "ts": "2025-11-26 02:00:00"
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F197",
+   "category": "sensor",
+   "kind": "sensor_first_exceed",
+   "params": {
+    "sensor_id": "BUR.UT.910-VT1",
+    "limit": 7.1,
+    "before_utc": "2025-11-26T03:10",
+    "lookback_days": 7
+   },
+   "value": "2025-11-25T22:00",
+   "unit": "UTC timestamp",
+   "formula": "first hourly reading (UTC) in the 7 days before the stop whose canonical value exceeds the registry high limit",
+   "tolerance": null,
+   "scenario": "B1",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "historian_export.csv",
+     "row": 19538,
+     "row_index": 19537,
+     "sensor": "BUR.UT.910-VT1",
+     "ts": "2025-11-25 22:00:00"
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F198",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "71-0410-R",
+    "date": "2025-11-25"
+   },
+   "value": 6383,
+   "unit": "ST",
+   "formula": "end-of-day on-hand snapshot",
+   "tolerance": 0,
+   "scenario": "B1",
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 177,
+     "physical_row": 180
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F199",
+   "category": "inventory",
+   "kind": "below_safety_stock",
+   "params": {
+    "product_id": "71-0410-R",
+    "date": "2025-11-25"
+   },
+   "value": false,
+   "unit": "bool",
+   "formula": "on_hand_qty < safety_stock",
+   "tolerance": null,
+   "scenario": "B1",
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F200",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "71-0410-R",
+    "date": "2025-11-26"
+   },
+   "value": 1809,
+   "unit": "ST",
+   "formula": "end-of-day on-hand snapshot",
+   "tolerance": 0,
+   "scenario": "B1",
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 178,
+     "physical_row": 181
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F201",
+   "category": "inventory",
+   "kind": "below_safety_stock",
+   "params": {
+    "product_id": "71-0410-R",
+    "date": "2025-11-26"
+   },
+   "value": true,
+   "unit": "bool",
+   "formula": "on_hand_qty < safety_stock",
+   "tolerance": null,
+   "scenario": "B1",
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F202",
+   "category": "inventory",
+   "kind": "inventory_on_hand",
+   "params": {
+    "product_id": "71-0410-R",
+    "date": "2025-11-27"
+   },
+   "value": 1002,
+   "unit": "ST",
+   "formula": "end-of-day on-hand snapshot",
+   "tolerance": 0,
+   "scenario": "B1",
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "row": 179,
+     "physical_row": 182
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F203",
+   "category": "inventory",
+   "kind": "below_safety_stock",
+   "params": {
+    "product_id": "71-0410-R",
+    "date": "2025-11-27"
+   },
+   "value": true,
+   "unit": "bool",
+   "formula": "on_hand_qty < safety_stock",
+   "tolerance": null,
+   "scenario": "B1",
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F204",
+   "category": "orders",
+   "kind": "order_set",
+   "params": {
+    "product_id": "71-0410-R",
+    "rule": "late as of as_of AND would have shipped on time without the failure (counterfactual: lost good units added back on the event day)"
+   },
+   "value": [
+    "KA00001962",
+    "KA00002003",
+    "KA00002043"
+   ],
+   "unit": "order ids",
+   "formula": "see rule",
+   "tolerance": null,
+   "scenario": "B1",
+   "source_files": [
+    "erp/sd_auftraege_export.json"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "erp/sd_auftraege_export.json",
+     "sheet": null,
+     "row": 1962,
+     "json_pointer": "/export/daten/kundenauftraege/1961"
+    },
+    {
+     "file": "erp/sd_auftraege_export.json",
+     "sheet": null,
+     "row": 2003,
+     "json_pointer": "/export/daten/kundenauftraege/2002"
+    },
+    {
+     "file": "erp/sd_auftraege_export.json",
+     "sheet": null,
+     "row": 2043,
+     "json_pointer": "/export/daten/kundenauftraege/2042"
+    }
+   ],
+   "verifiable_by_script": false,
+   "note": "Counterfactual attribution is a property of the simulation; the verifier only checks that each listed order is late in the files.",
+   "question_hint": ""
+  },
+  {
+   "id": "F205",
+   "category": "impact",
+   "kind": "order_value",
+   "params": {
+    "order_ids": [
+     "KA00001962",
+     "KA00002003",
+     "KA00002043"
+    ],
+    "only_unshipped": false
+   },
+   "value": 125235.2,
+   "unit": "EUR",
+   "formula": "sum(qty * net unit price) of the delayed orders",
+   "tolerance": 0.01,
+   "scenario": "B1",
+   "source_files": [
+    "erp/sd_auftraege_export.json"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F206",
+   "category": "impact",
+   "kind": "order_value",
+   "params": {
+    "order_ids": [
+     "KA00001962",
+     "KA00002003",
+     "KA00002043"
+    ],
+    "only_unshipped": true
+   },
+   "value": 54180.0,
+   "unit": "EUR",
+   "formula": "revenue at risk = sum(qty * net unit price) of delayed orders still unshipped at as_of",
+   "tolerance": 0.01,
+   "scenario": "B1",
+   "source_files": [
+    "erp/sd_auftraege_export.json"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "Potential exposure (revenue timing/at-risk), not a realised loss.",
+   "question_hint": ""
+  },
+  {
+   "id": "F207",
+   "category": "impact",
+   "kind": "penalty_exposure",
+   "params": {
+    "order_ids": [
+     "KA00001962",
+     "KA00002003",
+     "KA00002043"
+    ],
+    "pct_per_day": 0.5,
+    "as_of": "2025-11-30"
+   },
+   "value": 623.596,
+   "unit": "EUR",
+   "formula": "sum(value * pct/100 * days_late), days_late = (ship_date or as_of) - due_date (>=0); null => penalty parameter unavailable",
+   "tolerance": 0.01,
+   "scenario": "B1",
+   "source_files": [
+    "erp/sd_auftraege_export.json",
+    "Kalkulationsparameter.xlsx#Parameter"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F208",
+   "category": "event",
+   "kind": "event_downtime",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "equipment_id": "GEB.P2.030",
+    "start_utc": "2025-10-22T10:40"
+   },
+   "value": 250,
+   "unit": "min",
+   "formula": "duration of the downtime-log row",
+   "tolerance": 0,
+   "scenario": "B2",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "row": 565,
+     "physical_row": 566
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "row": 758,
+     "physical_row": 759
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": "How long was GEB-PRS2 down because of GEB.P2.030 on 2025-10-22?"
+  },
+  {
+   "id": "F209",
+   "category": "downtime",
+   "kind": "downtime_day",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "date": "2025-10-22",
+    "category": "unplanned",
+    "basis": "local"
+   },
+   "value": 250,
+   "unit": "min",
+   "formula": "sum(duration_min) of unplanned rows starting on the local day (deduplicated)",
+   "tolerance": 0,
+   "scenario": "B2",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "utc_day_basis": 250,
+    "rows": 1
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F210",
+   "category": "impact",
+   "kind": "lost_units_capacity",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "duration_min": 250
+   },
+   "value": 2500.0,
+   "unit": "units",
+   "formula": "downtime_h * nominal_rate_per_hour (capacity basis, upper bound)",
+   "tolerance": 0.01,
+   "scenario": "B2",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv",
+    "asset_registry.xlsx#Lines"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F211",
+   "category": "impact",
+   "kind": "downtime_cost",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "duration_min": 250
+   },
+   "value": 36250.0,
+   "unit": "EUR",
+   "formula": "downtime_h * downtime_cost_per_hour(line); null => parameter unavailable",
+   "tolerance": 0.01,
+   "scenario": "B2",
+   "source_files": [
+    "Kalkulationsparameter.xlsx#Parameter"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "Kalkulationsparameter.xlsx",
+     "sheet": "Parameter",
+     "row": 3,
+     "physical_row": 4
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F212",
+   "category": "impact",
+   "kind": "lost_good_units",
+   "params": {
+    "line_ids": [
+     "GEB-PRS2"
+    ],
+    "start_utc": "2025-10-22T10:40",
+    "end_utc": "2025-10-22T14:50"
+   },
+   "value": 2243.324324,
+   "unit": "units",
+   "formula": "sum over MES runs overlapping the stop of overlap_min * good_qty / run_time_min (the run's own good-output rate)",
+   "tolerance": 0.5,
+   "scenario": "B2",
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F213",
+   "category": "impact",
+   "kind": "margin_loss",
+   "params": {
+    "lost_good_fact": "F212",
+    "products": [
+     "73-0145"
+    ]
+   },
+   "value": 17946.594595,
+   "unit": "EUR",
+   "formula": "sum_p lost_good_units_p * (list_price_p - std_cost_p)",
+   "tolerance": 1.0,
+   "scenario": "B2",
+   "source_files": [
+    "Materialstamm.xlsx#MARA"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "Potential contribution-margin loss. Do not add to downtime cost (different bases; double counting).",
+   "question_hint": ""
+  },
+  {
+   "id": "F214",
+   "category": "sensor",
+   "kind": "sensor_daily_max",
+   "params": {
+    "sensor_id": "GEB.P2.030-TT1",
+    "date_utc": "2025-10-17"
+   },
+   "value": 45.96,
+   "unit": "canonical (degC|mm/s|bar|A)",
+   "formula": "max hourly reading of the UTC day in canonical units; sentinel 9999 excluded",
+   "tolerance": 0.011,
+   "scenario": "B2",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "historian_export.csv",
+     "row": 35910,
+     "row_index": 35909,
+     "sensor": "GEB.P2.030-TT1",
+     "ts": "2025-10-17 02:00:00"
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F215",
+   "category": "sensor",
+   "kind": "sensor_daily_max",
+   "params": {
+    "sensor_id": "GEB.P2.030-TT1",
+    "date_utc": "2025-10-18"
+   },
+   "value": 46.4,
+   "unit": "canonical (degC|mm/s|bar|A)",
+   "formula": "max hourly reading of the UTC day in canonical units; sentinel 9999 excluded",
+   "tolerance": 0.011,
+   "scenario": "B2",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "historian_export.csv",
+     "row": 35944,
+     "row_index": 35943,
+     "sensor": "GEB.P2.030-TT1",
+     "ts": "2025-10-18 12:00:00"
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F216",
+   "category": "sensor",
+   "kind": "sensor_daily_max",
+   "params": {
+    "sensor_id": "GEB.P2.030-TT1",
+    "date_utc": "2025-10-19"
+   },
+   "value": 45.68,
+   "unit": "canonical (degC|mm/s|bar|A)",
+   "formula": "max hourly reading of the UTC day in canonical units; sentinel 9999 excluded",
+   "tolerance": 0.011,
+   "scenario": "B2",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "historian_export.csv",
+     "row": 35958,
+     "row_index": 35957,
+     "sensor": "GEB.P2.030-TT1",
+     "ts": "2025-10-19 02:00:00"
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F217",
+   "category": "sensor",
+   "kind": "sensor_daily_max",
+   "params": {
+    "sensor_id": "GEB.P2.030-TT1",
+    "date_utc": "2025-10-20"
+   },
+   "value": 46.49,
+   "unit": "canonical (degC|mm/s|bar|A)",
+   "formula": "max hourly reading of the UTC day in canonical units; sentinel 9999 excluded",
+   "tolerance": 0.011,
+   "scenario": "B2",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "historian_export.csv",
+     "row": 35985,
+     "row_index": 35984,
+     "sensor": "GEB.P2.030-TT1",
+     "ts": "2025-10-20 05:00:00"
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F218",
+   "category": "sensor",
+   "kind": "sensor_daily_max",
+   "params": {
+    "sensor_id": "GEB.P2.030-TT1",
+    "date_utc": "2025-10-21"
+   },
+   "value": 52.28,
+   "unit": "canonical (degC|mm/s|bar|A)",
+   "formula": "max hourly reading of the UTC day in canonical units; sentinel 9999 excluded",
+   "tolerance": 0.011,
+   "scenario": "B2",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "historian_export.csv",
+     "row": 36026,
+     "row_index": 36025,
+     "sensor": "GEB.P2.030-TT1",
+     "ts": "2025-10-21 22:00:00"
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F219",
+   "category": "sensor",
+   "kind": "sensor_daily_max",
+   "params": {
+    "sensor_id": "GEB.P2.030-TT1",
+    "date_utc": "2025-10-22"
+   },
+   "value": 54.26,
+   "unit": "canonical (degC|mm/s|bar|A)",
+   "formula": "max hourly reading of the UTC day in canonical units; sentinel 9999 excluded",
+   "tolerance": 0.011,
+   "scenario": "B2",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "historian_export.csv",
+     "row": 36028,
+     "row_index": 36027,
+     "sensor": "GEB.P2.030-TT1",
+     "ts": "2025-10-22 00:00:00"
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F220",
+   "category": "sensor",
+   "kind": "sensor_first_exceed",
+   "params": {
+    "sensor_id": "GEB.P2.030-TT1",
+    "limit": 60.0,
+    "before_utc": "2025-10-22T10:40",
+    "lookback_days": 7
+   },
+   "value": null,
+   "unit": "UTC timestamp",
+   "formula": "first hourly reading (UTC) in the 7 days before the stop whose canonical value exceeds the registry high limit",
+   "tolerance": null,
+   "scenario": "B2",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F221",
+   "category": "reliability",
+   "kind": "recurring_failures",
+   "params": {
+    "equipment_id": "BUR.K1.020",
+    "failure_mode": "Servo gun cable break"
+   },
+   "value": 10,
+   "unit": "count",
+   "formula": "corrective work orders with this failure mode on the asset",
+   "tolerance": 0,
+   "scenario": "B3",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F222",
+   "category": "reliability",
+   "kind": "recurring_interval_days",
+   "params": {
+    "equipment_id": "BUR.K1.020",
+    "failure_mode": "Servo gun cable break"
+   },
+   "value": 8.718827,
+   "unit": "days",
+   "formula": "mean days between consecutive created_ts of corrective WOs with this failure mode",
+   "tolerance": 0.0001,
+   "scenario": "B3",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F223",
+   "category": "quality",
+   "kind": "defect_rate_lims_window",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "start": "2025-10-13",
+    "end": "2025-10-17"
+   },
+   "value": 0.077778,
+   "unit": "ratio",
+   "formula": "sum(defect_qty)/sum(inspected_qty) for LIMS samples dated in [start,end]",
+   "tolerance": 0.0001,
+   "scenario": "B4",
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F224",
+   "category": "quality",
+   "kind": "defect_rate_lims_window",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "start": "2025-09-13",
+    "end": "2025-10-12"
+   },
+   "value": 0.01037,
+   "unit": "ratio",
+   "formula": "baseline: previous 30 days",
+   "tolerance": 0.0001,
+   "scenario": "B4",
+   "source_files": [
+    "kalite_muayene.csv"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F225",
+   "category": "quality",
+   "kind": "scrap_rate_mes_window",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "start": "2025-10-13",
+    "end": "2025-10-17"
+   },
+   "value": 0.06538,
+   "unit": "ratio",
+   "formula": "sum(scrap_qty)/sum(produced_qty), MES runs with local date in window",
+   "tolerance": 0.0001,
+   "scenario": "B4",
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F226",
+   "category": "genealogy",
+   "kind": "batches_with_lot",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "material_lot": "CL-2510-117"
+   },
+   "value": 15,
+   "unit": "count",
+   "formula": "MES runs/batches recorded with this material lot",
+   "tolerance": 0,
+   "scenario": "B4",
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F227",
+   "category": "bottleneck",
+   "kind": "top_downtime_asset",
+   "params": {
+    "site_id": "TR-BUR"
+   },
+   "value": "BUR.P1.040",
+   "unit": "equipment_id",
+   "formula": "asset with the largest sum of unplanned downtime minutes (each stop counted once per asset: dedupe by equipment+start)",
+   "tolerance": null,
+   "scenario": "B5",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "minutes": 5029,
+    "stops": 340,
+    "runner_up": "BUR.K1.020",
+    "runner_up_minutes": 1691
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F228",
+   "category": "bottleneck",
+   "kind": "lowest_availability_line",
+   "params": {
+    "site_id": "TR-BUR"
+   },
+   "value": "BUR-PRS1",
+   "unit": "line_id",
+   "formula": "line with the lowest period availability (ratio of sums)",
+   "tolerance": null,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {
+    "BUR-PRS1": 0.935777,
+    "BUR-KAY1": 0.965695
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F229",
+   "category": "bottleneck",
+   "kind": "top_downtime_asset",
+   "params": {
+    "site_id": "TR-GEB"
+   },
+   "value": "GEB.P2.010",
+   "unit": "equipment_id",
+   "formula": "asset with the largest sum of unplanned downtime minutes (each stop counted once per asset: dedupe by equipment+start)",
+   "tolerance": null,
+   "scenario": null,
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {
+    "minutes": 1063,
+    "stops": 57,
+    "runner_up": "GEB.P2.030",
+    "runner_up_minutes": 931
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F230",
+   "category": "bottleneck",
+   "kind": "lowest_availability_line",
+   "params": {
+    "site_id": "TR-GEB"
+   },
+   "value": "GEB-PRS2",
+   "unit": "line_id",
+   "formula": "line with the lowest period availability (ratio of sums)",
+   "tolerance": null,
+   "scenario": null,
+   "source_files": [
+    "MES_uretim_raporu.xlsx#Üretim Emirleri"
+   ],
+   "alt_values": {
+    "GEB-PRS2": 0.968599,
+    "GEB-KAY2": 0.975237
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F231",
+   "category": "contradiction",
+   "kind": "doc_stated_value",
+   "params": {
+    "file": "docs/8D_Bericht_GEB_Ziehpresse_2025-10-22.pdf",
+    "quantity": "line downtime minutes",
+    "page": 1
+   },
+   "value": 180,
+   "unit": "min",
+   "formula": "value stated in the document text",
+   "tolerance": null,
+   "scenario": "B2",
+   "source_files": [
+    "docs/8D_Bericht_GEB_Ziehpresse_2025-10-22.pdf"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": false,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F232",
+   "category": "contradiction",
+   "kind": "event_downtime",
+   "params": {
+    "line_id": "GEB-PRS2",
+    "equipment_id": "GEB.P2.030",
+    "start_utc": "2025-10-22T10:40"
+   },
+   "value": 250,
+   "unit": "min",
+   "formula": "duration of the downtime-log row",
+   "tolerance": 0,
+   "scenario": "B2",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "row": 565,
+     "physical_row": 566
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "row": 758,
+     "physical_row": 759
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F233",
+   "category": "data_quality",
+   "kind": "wo_missing_completion_count",
+   "params": {
+    "status": "completed"
+   },
+   "value": 5,
+   "unit": "count",
+   "formula": "work orders whose status is COMPLETED but the completion timestamp is empty",
+   "tolerance": 0,
+   "scenario": "B6",
+   "source_files": [
+    "SAP_PM_Stoerungen_Auftraege.csv"
+   ],
+   "alt_values": {},
+   "evidence": [
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "row": 1368,
+     "physical_row": 1369
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "row": 1395,
+     "physical_row": 1396
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "row": 1408,
+     "physical_row": 1409
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "row": 1433,
+     "physical_row": 1434
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "row": 1440,
+     "physical_row": 1441
+    }
+   ],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F234",
+   "category": "data_quality",
+   "kind": "sensor_missing_readings",
+   "params": {
+    "site_id": "TR-GEB",
+    "start_utc": "2025-10-05T00:00",
+    "end_utc": "2025-10-06T12:00"
+   },
+   "value": 468,
+   "unit": "hourly readings",
+   "formula": "expected hourly readings (sensors of the site x hours in [start,end)) minus readings present",
+   "tolerance": 0,
+   "scenario": "B6",
+   "source_files": [
+    "historian_export.csv"
+   ],
+   "alt_values": {
+    "sensors": 13,
+    "hours": 36
+   },
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F235",
+   "category": "data_quality",
+   "kind": "snapshot_missing",
+   "params": {
+    "product_id": "73-0145",
+    "date": "2025-10-09"
+   },
+   "value": true,
+   "unit": "bool",
+   "formula": "no inventory row for product/date",
+   "tolerance": null,
+   "scenario": "B6",
+   "source_files": [
+    "stok_durumu.xlsx#Günlük Stok"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F236",
+   "category": "finance",
+   "kind": "financial_param",
+   "params": {
+    "parameter": "downtime_cost_per_hour",
+    "line_id": "BUR-PRS1"
+   },
+   "value": 9400.0,
+   "unit": "EUR/h",
+   "formula": "explicit finance parameter; null = UNAVAILABLE (must be reported as unavailable, never estimated)",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "Kalkulationsparameter.xlsx#Parameter"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F237",
+   "category": "finance",
+   "kind": "financial_param",
+   "params": {
+    "parameter": "downtime_cost_per_hour",
+    "line_id": "BUR-KAY1"
+   },
+   "value": 12800.0,
+   "unit": "EUR/h",
+   "formula": "explicit finance parameter; null = UNAVAILABLE (must be reported as unavailable, never estimated)",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "Kalkulationsparameter.xlsx#Parameter"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F238",
+   "category": "finance",
+   "kind": "financial_param",
+   "params": {
+    "parameter": "downtime_cost_per_hour",
+    "line_id": "GEB-PRS2"
+   },
+   "value": 8700.0,
+   "unit": "EUR/h",
+   "formula": "explicit finance parameter; null = UNAVAILABLE (must be reported as unavailable, never estimated)",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "Kalkulationsparameter.xlsx#Parameter"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F239",
+   "category": "finance",
+   "kind": "financial_param",
+   "params": {
+    "parameter": "downtime_cost_per_hour",
+    "line_id": "GEB-KAY2"
+   },
+   "value": null,
+   "unit": null,
+   "formula": "explicit finance parameter; null = UNAVAILABLE (must be reported as unavailable, never estimated)",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "Kalkulationsparameter.xlsx#Parameter"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F240",
+   "category": "finance",
+   "kind": "financial_param",
+   "params": {
+    "parameter": "late_penalty_pct_per_day",
+    "site_id": "TR-BUR"
+   },
+   "value": 0.5,
+   "unit": "% / Tag",
+   "formula": "explicit finance parameter; null = UNAVAILABLE",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "Kalkulationsparameter.xlsx#Parameter"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  },
+  {
+   "id": "F241",
+   "category": "finance",
+   "kind": "financial_param",
+   "params": {
+    "parameter": "late_penalty_pct_per_day",
+    "site_id": "TR-GEB"
+   },
+   "value": null,
+   "unit": null,
+   "formula": "explicit finance parameter; null = UNAVAILABLE",
+   "tolerance": 0,
+   "scenario": null,
+   "source_files": [
+    "Kalkulationsparameter.xlsx#Parameter"
+   ],
+   "alt_values": {},
+   "evidence": [],
+   "verifiable_by_script": true,
+   "note": "",
+   "question_hint": ""
+  }
+ ]
+}

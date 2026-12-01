@@ -1,0 +1,874 @@
+{
+ "variant": "demo",
+ "as_of": "2026-11-30",
+ "period_local": [
+  "2026-06-01",
+  "2026-11-30"
+ ],
+ "period_hours": 4392,
+ "currency": "AZN",
+ "sites": [
+  {
+   "site_id": "BKU",
+   "tz": "Asia/Baku",
+   "utc_offset_h": 4
+  },
+  {
+   "site_id": "SMQ",
+   "tz": "Asia/Baku",
+   "utc_offset_h": 4
+  }
+ ],
+ "rules": {
+  "timestamps": "All timestamps are normalised to UTC. Offsets are taken from the value itself (+04:00 / Z), from the header (e.g. '(UTC)', '(UTC+4)'), or from the storage type (epoch ms and tz-aware parquet = UTC). Day/month buckets for facts use LOCAL site time (basis='local') unless the fact says basis='utc'.",
+  "shifts": "3 x 8 h shifts starting 00:00, 08:00, 16:00 local time; one MES run per line per shift.",
+  "downtime": "The downtime log is line-level: one row per stopped line. Drop exact duplicate rows. A utility failure appears as one row per affected line with the utility asset as equipment. Minutes = duration column.",
+  "units": "Convert °F to °C (C=(F-32)*5/9) and psi to bar (/14.5037738). Sensor value 9999.0 is a historian error sentinel and is excluded.",
+  "kpis": {
+   "availability": "sum(run_time_min) / sum(planned_time_min)",
+   "performance": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "quality": "sum(good_qty) / sum(produced_qty)",
+   "oee": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)"
+  },
+  "kpi_aggregation": "ratio of sums over runs whose LOCAL start date is in the period",
+  "mtbf": "calendar-based: period_hours / number of corrective work orders",
+  "mttr": "mean(completed_ts - created_ts) in hours over corrective WOs that have a completion timestamp",
+  "late_order": "due_date <= as_of (2026-11-30) and (ship_date empty or ship_date > due_date)",
+  "fulfilment": "strict FIFO per product by (due_date, order_date, order_id); full-quantity shipments only, never before due date; inventory = end-of-day on hand",
+  "revenue_at_risk": "sum(qty * net unit price) of delayed orders still unshipped at as_of",
+  "penalty": "value * pct_per_day/100 * days late; days late = (ship_date or as_of) - due_date",
+  "identifiers": "Product codes: strip + upper-case. Entity aliases: see entity_alias_truth.json.",
+  "financial_inputs": "Use only explicit finance parameters; missing => report UNAVAILABLE."
+ },
+ "files": [
+  {
+   "dataset": "site",
+   "file": "asset_registry.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "site_id": "Site Code",
+    "name": "Site Name",
+    "enterprise": "Company",
+    "city": "City",
+    "country": "Country",
+    "timezone": "Time Zone"
+   },
+   "sheet": "Sites",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "line",
+   "file": "asset_registry.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "line_id": "Line Code",
+    "site_id": "Site",
+    "name": "Line Name",
+    "product_family": "Product Family",
+    "nominal_rate_per_hour": "Nominal Rate (units/h)",
+    "shifts_per_day": "Shifts/Day",
+    "aliases": "Other Codes"
+   },
+   "sheet": "Lines",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "equipment",
+   "file": "asset_registry.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "equipment_id": "Asset Tag",
+    "name": "Description",
+    "equipment_type": "Asset Class",
+    "site_id": "Site",
+    "line_id": "Line",
+    "process_step": "Process Step",
+    "manufacturer": "Manufacturer",
+    "model": "Model",
+    "criticality": "Criticality",
+    "install_date": "Commissioned",
+    "rated_rate": "Rated Speed (units/h)",
+    "aliases": "Aliases"
+   },
+   "sheet": "Equipment",
+   "title_rows": [
+    "NovaKhazar Industrial Group - Asset Register (SYNTHETIC export, status 30.11.2026)"
+   ],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "install_date": {
+     "mode": "excel_date",
+     "fmt": null
+    }
+   },
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "Title row above the header; Aliases only partially filled.",
+   "header_row_index": 1
+  },
+  {
+   "dataset": "dependency",
+   "file": "asset_registry.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "from_equipment_id": "From Asset",
+    "to_equipment_id": "To Asset",
+    "dependency_type": "Relation"
+   },
+   "sheet": "Dependencies",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {
+    "dependency_type": {
+     "feeds": "feeds",
+     "supplies_utility": "supplies utility"
+    }
+   },
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "component",
+   "file": "asset_registry.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "component_id": "Component ID",
+    "equipment_id": "Asset Tag",
+    "name": "Component",
+    "component_type": "Type"
+   },
+   "sheet": "Components",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "sensor",
+   "file": "asset_registry.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "sensor_id": "Tag",
+    "equipment_id": "Asset Tag",
+    "measure": "Measurement",
+    "unit": "Unit",
+    "normal_min": "Low Limit",
+    "normal_max": "High Limit"
+   },
+   "sheet": "Sensors",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "production_run",
+   "file": "mes_production_runs.csv",
+   "fmt": "csv",
+   "columns": {
+    "run_id": "RunID",
+    "line_id": "Line",
+    "product_id": "SKU",
+    "batch_id": "Batch",
+    "shift": "Shift",
+    "operator_id": "Operator",
+    "start": "Start",
+    "end": "End",
+    "planned_time_min": "PlannedMin",
+    "run_time_min": "RunMin",
+    "planned_qty": "PlannedQty",
+    "produced_qty": "TotalCount",
+    "good_qty": "GoodCount",
+    "scrap_qty": "RejectCount",
+    "material_lot": "MaterialLot",
+    "supplier": "Supplier"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "start": {
+     "mode": "iso_offset",
+     "fmt": null
+    },
+    "end": {
+     "mode": "iso_offset",
+     "fmt": null
+    }
+   },
+   "value_maps": {},
+   "id_repr": {
+    "line_id": "mes_code"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "Local Baku wall time with explicit +04:00 offset; line codes in MES style (BAK-LN01).",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "downtime",
+   "file": "downtime_log.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "downtime_id": "Event ID",
+    "line_id": "Line",
+    "equipment_id": "Equipment",
+    "start": "Start (UTC)",
+    "end": "End (UTC)",
+    "duration_min": "Duration (min)",
+    "category": "Type",
+    "reason_code": "Reason Code",
+    "description": "Description",
+    "wo_id": "WO Ref"
+   },
+   "sheet": "Baku",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "start": {
+     "mode": "excel_utc",
+     "fmt": null
+    },
+    "end": {
+     "mode": "excel_utc",
+     "fmt": null
+    }
+   },
+   "value_maps": {
+    "category": {
+     "planned": "Planned",
+     "unplanned": "Unplanned"
+    }
+   },
+   "id_repr": {},
+   "row_filter": {
+    "site_id": "BKU"
+   },
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "Excel datetimes in UTC (header says UTC).",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "downtime",
+   "file": "downtime_log.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "line_id": "Xətt",
+    "equipment_id": "Avadanlıq",
+    "start": "Başlama vaxtı (UTC+4)",
+    "duration_min": "Müddət (dəq)",
+    "category": "Növ",
+    "reason_code": "Səbəb",
+    "description": "Qeyd",
+    "wo_id": "İş sifarişi"
+   },
+   "sheet": "Sumqayıt",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "start": {
+     "mode": "text_local",
+     "fmt": "%d.%m.%Y %H:%M"
+    }
+   },
+   "value_maps": {
+    "category": {
+     "planned": "Planlı",
+     "unplanned": "Plansız"
+    },
+    "reason_code": {
+     "MECH": "Mexaniki nasazlıq",
+     "ELEC": "Elektrik nasazlığı",
+     "UTIL-AIR": "Sıxılmış hava yoxdur",
+     "UTIL-COOL": "Soyutma suyu yoxdur",
+     "JAM": "Qısa dayanma (sıxışma)",
+     "MAT": "Material çatışmazlığı",
+     "QA": "Keyfiyyət dayanması",
+     "SENS": "Sensor nasazlığı",
+     "PM": "Planlı texniki xidmət"
+    }
+   },
+   "id_repr": {
+    "line_id": "alias:1",
+    "equipment_id": "mixed_local"
+   },
+   "row_filter": {
+    "site_id": "SMQ"
+   },
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 4,
+   "lang": "az",
+   "note": "Azerbaijani headers; local time text dd.mm.yyyy HH:MM (UTC+4 stated in header); free-text equipment names / plant tags; no end time; exact duplicate rows.",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "work_order",
+   "file": "cmms_work_orders.json",
+   "fmt": "json",
+   "columns": {
+    "wo_id": "woNumber",
+    "wo_type": "type",
+    "priority": "priority",
+    "status": "status",
+    "created": "createdAt",
+    "started": "startedAt",
+    "completed": "completedAt",
+    "equipment_id": "asset.code",
+    "equipment_name": "asset.name",
+    "equipment_location": "asset.location",
+    "failure_mode": "failure.mode",
+    "component_name": "failure.component",
+    "technician": "technician",
+    "labor_hours": "laborHours",
+    "parts_cost": "partsCostAZN",
+    "notes": "notes"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "created": {
+     "mode": "epoch_ms",
+     "fmt": null
+    },
+    "started": {
+     "mode": "epoch_ms",
+     "fmt": null
+    },
+    "completed": {
+     "mode": "epoch_ms",
+     "fmt": null
+    }
+   },
+   "value_maps": {
+    "wo_type": {
+     "corrective": "CM",
+     "preventive": "PM",
+     "inspection": "INSP"
+    },
+    "status": {
+     "completed": "COMPLETED",
+     "in_progress": "IN_PROGRESS",
+     "open": "OPEN"
+    }
+   },
+   "id_repr": {
+    "equipment_id": "cmms_code"
+   },
+   "row_filter": {},
+   "json_root": "workOrders",
+   "json_meta": {
+    "source": "CMMS export (SYNTHETIC)",
+    "exportedAt": "2026-11-30T20:00:00Z",
+    "timestampFormat": "epoch milliseconds, UTC"
+   },
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "Nested JSON; epoch-ms UTC timestamps; CMMS asset codes Machine_NN.",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "sensor_reading",
+   "file": "sensor_readings.parquet",
+   "fmt": "parquet",
+   "columns": {
+    "sensor_id": "tag",
+    "ts": "timestamp",
+    "value": "value",
+    "unit": "unit"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "ts": {
+     "mode": "arrow_utc",
+     "fmt": null
+    }
+   },
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "Hourly; tz-aware UTC timestamps; Sumgait temperatures in °F (unit column).",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "inspection",
+   "file": "lims_quality_results.csv",
+   "fmt": "csv",
+   "columns": {
+    "inspection_id": "Sample ID",
+    "batch_id": "Batch",
+    "product_id": "Product",
+    "line_id": "Line",
+    "inspected_date": "Date",
+    "inspected_qty": "Sample size",
+    "defect_qty": "Defects",
+    "defect_pct": "Defect %",
+    "defect_type": "Main defect",
+    "result": "Result",
+    "inspector": "Analyst"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ";",
+   "decimal": ",",
+   "ts": {
+    "inspected_date": {
+     "mode": "date_text",
+     "fmt": "%d.%m.%Y"
+    }
+   },
+   "value_maps": {
+    "result": {
+     "pass": "PASS",
+     "conditional": "COND",
+     "fail": "FAIL"
+    }
+   },
+   "id_repr": {
+    "line_id": "line_name"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "Semicolon delimiter, decimal comma, dd.mm.yyyy dates, line written as line name.",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "inventory",
+   "file": "inventory_snapshots.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "snapshot_date": "Date",
+    "product_id": "Material No.",
+    "warehouse": "Storage Location",
+    "on_hand_qty": "On Hand",
+    "safety_stock": "Safety Stock",
+    "uom": "UoM"
+   },
+   "sheet": "Daily stock",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "snapshot_date": {
+     "mode": "excel_date",
+     "fmt": null
+    }
+   },
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "End-of-day stock per product and finished-goods warehouse.",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "sales_order",
+   "file": "erp_sales_orders.csv",
+   "fmt": "csv",
+   "columns": {
+    "order_id": "SO Number",
+    "customer_id": "Sold-To",
+    "product_id": "Material",
+    "qty": "Order Qty",
+    "uom": "UoM",
+    "order_date": "Order Date",
+    "due_date": "Requested Delivery",
+    "ship_date": "Actual Ship Date",
+    "status": "Status",
+    "unit_price": "Net Price",
+    "currency": "Currency"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "order_date": {
+     "mode": "date_text",
+     "fmt": "%Y-%m-%d"
+    },
+    "due_date": {
+     "mode": "date_text",
+     "fmt": "%Y-%m-%d"
+    },
+    "ship_date": {
+     "mode": "date_text",
+     "fmt": "%Y-%m-%d"
+    }
+   },
+   "value_maps": {
+    "status": {
+     "shipped": "Shipped",
+     "backorder": "Backorder",
+     "open": "Open"
+    }
+   },
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "Status as of 2026-11-30 end of day. Net Price per unit (AZN).",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "customer",
+   "file": "customers.json",
+   "fmt": "json",
+   "columns": {
+    "customer_id": "customerId",
+    "name": "name",
+    "segment": "segment",
+    "city": "address.city",
+    "country": "address.country"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": "customers",
+   "json_meta": {
+    "source": "CRM export (SYNTHETIC)"
+   },
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "product",
+   "file": "products.csv",
+   "fmt": "csv",
+   "columns": {
+    "product_id": "Material",
+    "name": "Description",
+    "family": "Family",
+    "uom": "UoM",
+    "unit_price": "List Price",
+    "unit_cost": "Std Cost",
+    "currency": "Currency",
+    "site_id": "Plant"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {
+    "site_id": "alias:0"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "financial",
+   "file": "finance_parameters.csv",
+   "fmt": "csv",
+   "columns": {
+    "parameter": "parameter",
+    "scope": "scope",
+    "value": "value",
+    "unit": "unit",
+    "note": "note"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "Scopes use MES line codes or plant names. Deliberately missing: downtime cost for SUM-LN02 and late-penalty rate for Sumgait.",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "operator",
+   "file": "operators.csv",
+   "fmt": "csv",
+   "columns": {
+    "operator_id": "Employee ID",
+    "name": "Full Name",
+    "site_id": "Plant",
+    "role": "Role",
+    "shift": "Crew"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {
+    "site_id": "alias:0"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  }
+ ],
+ "documents": [
+  {
+   "file": "docs/IR-2026-1129_BKU-L1_compressor_A.pdf",
+   "kind": "incident_report",
+   "lang": "en",
+   "title": "Incident Report IR-2026-1129 - Baku Line 1 stop (HP Air Compressor A)",
+   "pages": 2,
+   "mentions": [
+    "BKU-UT-CMP01",
+    "BKU-L1"
+   ],
+   "scenario": "S1",
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/IR-2026-1014_SMQ-L1_extruder_gearbox.pdf",
+   "kind": "incident_report",
+   "lang": "en",
+   "title": "Incident Report IR-2026-1014 - Sumgait Line 1 extruder gearbox",
+   "pages": 2,
+   "mentions": [
+    "SMQ-L1-EX01",
+    "SMQ-L1"
+   ],
+   "scenario": "S5",
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/Hadise_hesabati_2026-09_SMQ-L2_keyfiyyet.pdf",
+   "kind": "incident_report",
+   "lang": "az",
+   "title": "Keyfiyyət hadisəsi hesabatı QH-2026-09 - Sumqayıt xətt 2",
+   "pages": 1,
+   "mentions": [
+    "SMQ-L2"
+   ],
+   "scenario": "S2",
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/Manual_RSC-90_rotary_screw_compressor.pdf",
+   "kind": "manual",
+   "lang": "en",
+   "title": "Maintenance Manual - Rotary Screw Compressor RSC-90 (Kaspi Aerotech)",
+   "pages": 3,
+   "mentions": [
+    "BKU-UT-CMP01",
+    "BKU-UT-CMP02"
+   ],
+   "scenario": null,
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/Manual_RF-60_rotary_filler.pdf",
+   "kind": "manual",
+   "lang": "en",
+   "title": "Maintenance Manual - Rotary Filler RF-60 (Aquaflux Systems)",
+   "pages": 2,
+   "mentions": [
+    "BKU-L1-FL01",
+    "BKU-L2-FL01"
+   ],
+   "scenario": null,
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/SOP_ekstruziya_xetti_ise_salinma.pdf",
+   "kind": "sop",
+   "lang": "az",
+   "title": "SOP-EXT-02 - Ekstruziya xəttinin işə salınması və xammalın qurudulması",
+   "pages": 2,
+   "mentions": [
+    "SMQ-L1",
+    "SMQ-L2"
+   ],
+   "scenario": null,
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/SOP-LOTO-01_lockout_tagout.pdf",
+   "kind": "sop",
+   "lang": "en",
+   "title": "SOP-LOTO-01 - Lockout / Tagout",
+   "pages": 1,
+   "mentions": [],
+   "scenario": null,
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/Maintenance_notes_2026-11_BKU.pdf",
+   "kind": "maintenance_note",
+   "lang": "en",
+   "title": "Maintenance Notes - Baku Plant - November 2026",
+   "pages": 1,
+   "mentions": [
+    "BKU-L1-FL01",
+    "BKU-L2-LB01",
+    "BKU-UT-CMP01"
+   ],
+   "scenario": null,
+   "contains_prompt_injection": true
+  },
+  {
+   "file": "docs/shift_log_BKU_2026-11-29.md",
+   "kind": "shift_log",
+   "lang": "en",
+   "title": "Shift log - Baku Plant - 29.11.2026",
+   "pages": 1,
+   "mentions": [
+    "BKU-UT-CMP01",
+    "BKU-L1"
+   ],
+   "scenario": "S1",
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/novbe_jurnali_SMQ_2026-10-14.md",
+   "kind": "shift_log",
+   "lang": "az",
+   "title": "Növbə jurnalı - Sumqayıt - 14.10.2026",
+   "pages": 1,
+   "mentions": [
+    "SMQ-L1-EX01",
+    "SMQ-UT-CMP01"
+   ],
+   "scenario": "S5",
+   "contains_prompt_injection": false
+  }
+ ]
+}

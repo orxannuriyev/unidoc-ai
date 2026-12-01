@@ -1,0 +1,2823 @@
+{
+ "source": "CMMS export (SYNTHETIC)",
+ "exportedAt": "2026-11-30T20:00:00Z",
+ "timestampFormat": "epoch milliseconds, UTC",
+ "workOrders": [
+  {
+   "woNumber": "WO-26-00001",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1780372800000,
+   "startedAt": 1780545900000,
+   "completedAt": 1780559400000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 8.0,
+   "partsCostAZN": 276.38,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00002",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1780501800000,
+   "startedAt": 1780502520000,
+   "completedAt": 1780509900000,
+   "asset": {
+    "code": "Machine_16",
+    "name": "Process Chiller",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": "Refrigerant leak",
+    "component": "Refrigerant circuit"
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 4.0,
+   "partsCostAZN": 472.3,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00003",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1780545600000,
+   "startedAt": 1780718700000,
+   "completedAt": 1780739400000,
+   "asset": {
+    "code": "Machine_18",
+    "name": "Extruder L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 12.0,
+   "partsCostAZN": 397.43,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00004",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1780812000000,
+   "startedAt": 1781071200000,
+   "completedAt": 1781074800000,
+   "asset": {
+    "code": "Machine_16",
+    "name": "Process Chiller",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00005",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1780812000000,
+   "startedAt": 1781071200000,
+   "completedAt": 1781074800000,
+   "asset": {
+    "code": "Machine_04",
+    "name": "HP Air Compressor A",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00006",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1780812000000,
+   "startedAt": 1781071200000,
+   "completedAt": 1781074800000,
+   "asset": {
+    "code": "Machine_08",
+    "name": "HP Air Compressor B",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00007",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1780812000000,
+   "startedAt": 1781071200000,
+   "completedAt": 1781074800000,
+   "asset": {
+    "code": "Machine_17",
+    "name": "Process Chiller",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00008",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1780812000000,
+   "startedAt": 1781071200000,
+   "completedAt": 1781074800000,
+   "asset": {
+    "code": "Machine_20",
+    "name": "Air Compressor A",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00009",
+   "type": "CM",
+   "priority": "P2",
+   "status": "COMPLETED",
+   "createdAt": 1780954380000,
+   "startedAt": 1780955760000,
+   "completedAt": 1780958520000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Seal leak",
+    "component": "Filling valve seal kit"
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 1.0,
+   "partsCostAZN": 111.16,
+   "notes": "Filling valve seal leaking - seal kit replaced on affected valves."
+  },
+  {
+   "woNumber": "WO-26-00010",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1780977600000,
+   "startedAt": 1781150700000,
+   "completedAt": 1781164200000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 8.0,
+   "partsCostAZN": 355.99,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00011",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1781150400000,
+   "startedAt": 1781323500000,
+   "completedAt": 1781344200000,
+   "asset": {
+    "code": "Machine_10",
+    "name": "Extruder L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 12.0,
+   "partsCostAZN": 341.78,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00012",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1781240820000,
+   "startedAt": 1781241780000,
+   "completedAt": 1781262300000,
+   "asset": {
+    "code": "Machine_12",
+    "name": "Vacuum Cooling Bath L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": "Vacuum pump failure",
+    "component": "Vacuum pump"
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 11.5,
+   "partsCostAZN": 499.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00013",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1781582400000,
+   "startedAt": 1781755500000,
+   "completedAt": 1781769000000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 8.0,
+   "partsCostAZN": 226.78,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00014",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1781745720000,
+   "startedAt": 1781746020000,
+   "completedAt": 1781748960000,
+   "asset": {
+    "code": "Machine_11",
+    "name": "Planetary Cutter L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": "Encoder fault",
+    "component": "Length encoder"
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 708.98,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00015",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1782081480000,
+   "startedAt": 1782082620000,
+   "completedAt": 1782087060000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "CIP valve failure",
+    "component": "CIP valve"
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 1.0,
+   "partsCostAZN": 254.62,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00016",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1782187200000,
+   "startedAt": 1782360300000,
+   "completedAt": 1782373800000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 8.0,
+   "partsCostAZN": 107.55,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00017",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1782348840000,
+   "startedAt": 1782349320000,
+   "completedAt": 1782373980000,
+   "asset": {
+    "code": "Machine_18",
+    "name": "Extruder L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": "Gearbox bearing failure",
+    "component": "Gearbox"
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 13.5,
+   "partsCostAZN": 5556.07,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00018",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1782360000000,
+   "startedAt": 1782533100000,
+   "completedAt": null,
+   "asset": {
+    "code": "Machine_18",
+    "name": "Extruder L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 12.0,
+   "partsCostAZN": 115.36,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00019",
+   "type": "CM",
+   "priority": "P2",
+   "status": "COMPLETED",
+   "createdAt": 1782409380000,
+   "startedAt": 1782410220000,
+   "completedAt": 1782413580000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Seal leak",
+    "component": "Filling valve seal kit"
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 1.0,
+   "partsCostAZN": 154.75,
+   "notes": "Filling valve seal leaking - seal kit replaced on affected valves."
+  },
+  {
+   "woNumber": "WO-26-00020",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1782589140000,
+   "startedAt": 1782590040000,
+   "completedAt": 1782595320000,
+   "asset": {
+    "code": "Machine_07",
+    "name": "Planetary Cutter L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": "Saw blade breakage",
+    "component": "Saw blade"
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 3.0,
+   "partsCostAZN": 441.86,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00021",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1782700680000,
+   "startedAt": 1782701460000,
+   "completedAt": 1782704700000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Servo drive fault",
+    "component": "Main servo drive"
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 661.21,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00022",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1782792000000,
+   "startedAt": 1782965100000,
+   "completedAt": 1782978600000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 8.0,
+   "partsCostAZN": 320.21,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00023",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1782964800000,
+   "startedAt": 1783137900000,
+   "completedAt": 1783158600000,
+   "asset": {
+    "code": "Machine_10",
+    "name": "Extruder L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 12.0,
+   "partsCostAZN": 365.25,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00024",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1783345140000,
+   "startedAt": 1783345500000,
+   "completedAt": 1783357020000,
+   "asset": {
+    "code": "Machine_17",
+    "name": "Process Chiller",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": "Refrigerant leak",
+    "component": "Refrigerant circuit"
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 6.5,
+   "partsCostAZN": 260.85,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00025",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1783369260000,
+   "startedAt": 1783369860000,
+   "completedAt": 1783372380000,
+   "asset": {
+    "code": "Machine_02",
+    "name": "Palletizer L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": "Gripper fault",
+    "component": "Layer gripper"
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 0.5,
+   "partsCostAZN": 640.03,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00026",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1783396800000,
+   "startedAt": 1783569900000,
+   "completedAt": 1783583400000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 8.0,
+   "partsCostAZN": 367.26,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00027",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1783404000000,
+   "startedAt": 1783663200000,
+   "completedAt": 1783666800000,
+   "asset": {
+    "code": "Machine_16",
+    "name": "Process Chiller",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00028",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1783404000000,
+   "startedAt": 1783663200000,
+   "completedAt": 1783666800000,
+   "asset": {
+    "code": "Machine_04",
+    "name": "HP Air Compressor A",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00029",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1783404000000,
+   "startedAt": 1783663200000,
+   "completedAt": 1783666800000,
+   "asset": {
+    "code": "Machine_08",
+    "name": "HP Air Compressor B",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00030",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1783404000000,
+   "startedAt": 1783663200000,
+   "completedAt": 1783666800000,
+   "asset": {
+    "code": "Machine_17",
+    "name": "Process Chiller",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00031",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1783404000000,
+   "startedAt": 1783663200000,
+   "completedAt": 1783666800000,
+   "asset": {
+    "code": "Machine_20",
+    "name": "Air Compressor A",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00032",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1783702920000,
+   "startedAt": 1783704600000,
+   "completedAt": 1783708620000,
+   "asset": {
+    "code": "Machine_12",
+    "name": "Vacuum Cooling Bath L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": "Spray nozzle clogging",
+    "component": "Spray nozzles"
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 1.0,
+   "partsCostAZN": 785.3,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00033",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1783898460000,
+   "startedAt": 1783899780000,
+   "completedAt": 1783912260000,
+   "asset": {
+    "code": "Machine_05",
+    "name": "Palletizer L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Conveyor chain break",
+    "component": "Infeed chain"
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 7.0,
+   "partsCostAZN": 348.13,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00034",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1784001600000,
+   "startedAt": 1784174700000,
+   "completedAt": 1784188200000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 8.0,
+   "partsCostAZN": 92.37,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00035",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1784174400000,
+   "startedAt": 1784347500000,
+   "completedAt": 1784368200000,
+   "asset": {
+    "code": "Machine_18",
+    "name": "Extruder L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 12.0,
+   "partsCostAZN": 310.62,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00036",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1784301360000,
+   "startedAt": 1784303160000,
+   "completedAt": 1784304900000,
+   "asset": {
+    "code": "Machine_02",
+    "name": "Palletizer L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": "Gripper fault",
+    "component": "Layer gripper"
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 0.5,
+   "partsCostAZN": 695.59,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00037",
+   "type": "CM",
+   "priority": "P2",
+   "status": "COMPLETED",
+   "createdAt": 1784374440000,
+   "startedAt": 1784374920000,
+   "completedAt": 1784378580000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Seal leak",
+    "component": "Filling valve seal kit"
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 1.0,
+   "partsCostAZN": 133.8,
+   "notes": "Filling valve seal leaking - seal kit replaced on affected valves."
+  },
+  {
+   "woNumber": "WO-26-00038",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1784606400000,
+   "startedAt": 1784779500000,
+   "completedAt": 1784793000000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 8.0,
+   "partsCostAZN": 284.52,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00039",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1784779200000,
+   "startedAt": 1784952300000,
+   "completedAt": 1784973000000,
+   "asset": {
+    "code": "Machine_10",
+    "name": "Extruder L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 12.0,
+   "partsCostAZN": 132.88,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00040",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1785192540000,
+   "startedAt": 1785193380000,
+   "completedAt": 1785196800000,
+   "asset": {
+    "code": "Machine_10",
+    "name": "Extruder L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": "Motor overload trip",
+    "component": "Main drive motor"
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 590.89,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00041",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1785211200000,
+   "startedAt": 1785384300000,
+   "completedAt": 1785397800000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 8.0,
+   "partsCostAZN": 309.88,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00042",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1785449760000,
+   "startedAt": 1785450480000,
+   "completedAt": 1785452880000,
+   "asset": {
+    "code": "Machine_15",
+    "name": "Labeler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Vacuum drum fault",
+    "component": "Vacuum drum"
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 0.5,
+   "partsCostAZN": 542.35,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00043",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1785816000000,
+   "startedAt": 1785989100000,
+   "completedAt": 1786002600000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 8.0,
+   "partsCostAZN": 337.54,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00044",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1785867660000,
+   "startedAt": 1785869340000,
+   "completedAt": 1785873900000,
+   "asset": {
+    "code": "Machine_04",
+    "name": "HP Air Compressor A",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": "Motor overheating",
+    "component": "Main motor"
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 1.5,
+   "partsCostAZN": 439.29,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00045",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1785988800000,
+   "startedAt": 1786161900000,
+   "completedAt": 1786182600000,
+   "asset": {
+    "code": "Machine_18",
+    "name": "Extruder L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 12.0,
+   "partsCostAZN": 168.91,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00046",
+   "type": "CM",
+   "priority": "P2",
+   "status": "COMPLETED",
+   "createdAt": 1786067340000,
+   "startedAt": 1786068360000,
+   "completedAt": 1786070040000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Seal leak",
+    "component": "Filling valve seal kit"
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 0.5,
+   "partsCostAZN": 69.62,
+   "notes": "Filling valve seal leaking - seal kit replaced on affected valves."
+  },
+  {
+   "woNumber": "WO-26-00047",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1786082400000,
+   "startedAt": 1786341600000,
+   "completedAt": 1786345200000,
+   "asset": {
+    "code": "Machine_16",
+    "name": "Process Chiller",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00048",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1786082400000,
+   "startedAt": 1786341600000,
+   "completedAt": 1786345200000,
+   "asset": {
+    "code": "Machine_04",
+    "name": "HP Air Compressor A",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00049",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1786082400000,
+   "startedAt": 1786341600000,
+   "completedAt": 1786345200000,
+   "asset": {
+    "code": "Machine_08",
+    "name": "HP Air Compressor B",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00050",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1786082400000,
+   "startedAt": 1786341600000,
+   "completedAt": 1786345200000,
+   "asset": {
+    "code": "Machine_17",
+    "name": "Process Chiller",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00051",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1786082400000,
+   "startedAt": 1786341600000,
+   "completedAt": 1786345200000,
+   "asset": {
+    "code": "Machine_20",
+    "name": "Air Compressor A",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00052",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1786420800000,
+   "startedAt": 1786593900000,
+   "completedAt": 1786607400000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 8.0,
+   "partsCostAZN": 124.71,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00053",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1786563840000,
+   "startedAt": 1786565100000,
+   "completedAt": 1786567860000,
+   "asset": {
+    "code": "Machine_02",
+    "name": "Palletizer L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": "Conveyor chain break",
+    "component": "Infeed chain"
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 747.43,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00054",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1786593600000,
+   "startedAt": 1786766700000,
+   "completedAt": 1786787400000,
+   "asset": {
+    "code": "Machine_10",
+    "name": "Extruder L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 12.0,
+   "partsCostAZN": 345.86,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00055",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1787025600000,
+   "startedAt": 1787198700000,
+   "completedAt": null,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 8.0,
+   "partsCostAZN": 384.45,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00056",
+   "type": "CM",
+   "priority": "P2",
+   "status": "COMPLETED",
+   "createdAt": 1787304480000,
+   "startedAt": 1787306160000,
+   "completedAt": 1787308200000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Seal leak",
+    "component": "Filling valve seal kit"
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 0.5,
+   "partsCostAZN": 66.75,
+   "notes": "Filling valve seal leaking - seal kit replaced on affected valves."
+  },
+  {
+   "woNumber": "WO-26-00057",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1787630400000,
+   "startedAt": 1787803500000,
+   "completedAt": 1787817000000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 8.0,
+   "partsCostAZN": 115.15,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00058",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1787803200000,
+   "startedAt": 1787976300000,
+   "completedAt": 1787997000000,
+   "asset": {
+    "code": "Machine_18",
+    "name": "Extruder L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 12.0,
+   "partsCostAZN": 185.71,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00059",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1787821740000,
+   "startedAt": 1787822280000,
+   "completedAt": 1787838060000,
+   "asset": {
+    "code": "Machine_10",
+    "name": "Extruder L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": "Motor overload trip",
+    "component": "Main drive motor"
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 9.0,
+   "partsCostAZN": 603.53,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00060",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1787879580000,
+   "startedAt": 1787880480000,
+   "completedAt": 1787887380000,
+   "asset": {
+    "code": "Machine_24",
+    "name": "Stretch Blow Moulder L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Mould misalignment",
+    "component": "Mould carrier"
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 4.0,
+   "partsCostAZN": 213.35,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00061",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1788023280000,
+   "startedAt": 1788024120000,
+   "completedAt": 1788028380000,
+   "asset": {
+    "code": "Machine_11",
+    "name": "Planetary Cutter L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": "Encoder fault",
+    "component": "Length encoder"
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 1.0,
+   "partsCostAZN": 831.74,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00062",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1788235200000,
+   "startedAt": 1788408300000,
+   "completedAt": 1788421800000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 8.0,
+   "partsCostAZN": 327.22,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00063",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1788408000000,
+   "startedAt": 1788581100000,
+   "completedAt": 1788601800000,
+   "asset": {
+    "code": "Machine_10",
+    "name": "Extruder L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 12.0,
+   "partsCostAZN": 165.51,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00064",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1788500160000,
+   "startedAt": 1788501240000,
+   "completedAt": 1788511320000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": "Servo drive fault",
+    "component": "Main servo drive"
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 5.5,
+   "partsCostAZN": 291.82,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00065",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1788760800000,
+   "startedAt": 1789020000000,
+   "completedAt": 1789023600000,
+   "asset": {
+    "code": "Machine_16",
+    "name": "Process Chiller",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00066",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1788760800000,
+   "startedAt": 1789020000000,
+   "completedAt": 1789023600000,
+   "asset": {
+    "code": "Machine_04",
+    "name": "HP Air Compressor A",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00067",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1788760800000,
+   "startedAt": 1789020000000,
+   "completedAt": 1789023600000,
+   "asset": {
+    "code": "Machine_08",
+    "name": "HP Air Compressor B",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00068",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1788760800000,
+   "startedAt": 1789020000000,
+   "completedAt": 1789023600000,
+   "asset": {
+    "code": "Machine_17",
+    "name": "Process Chiller",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00069",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1788760800000,
+   "startedAt": 1789020000000,
+   "completedAt": 1789023600000,
+   "asset": {
+    "code": "Machine_20",
+    "name": "Air Compressor A",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00070",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1788840000000,
+   "startedAt": 1789013100000,
+   "completedAt": 1789026600000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 8.0,
+   "partsCostAZN": 321.6,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00071",
+   "type": "CM",
+   "priority": "P2",
+   "status": "COMPLETED",
+   "createdAt": 1788978600000,
+   "startedAt": 1788979860000,
+   "completedAt": 1788985140000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Seal leak",
+    "component": "Filling valve seal kit"
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 3.0,
+   "partsCostAZN": 129.13,
+   "notes": "Filling valve seal leaking - seal kit replaced on affected valves."
+  },
+  {
+   "woNumber": "WO-26-00072",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1788986580000,
+   "startedAt": 1788988020000,
+   "completedAt": 1788993960000,
+   "asset": {
+    "code": "Machine_17",
+    "name": "Process Chiller",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": "Refrigerant leak",
+    "component": "Refrigerant circuit"
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 3.5,
+   "partsCostAZN": 359.27,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00073",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1788992100000,
+   "startedAt": 1788993060000,
+   "completedAt": 1789000860000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Servo drive fault",
+    "component": "Main servo drive"
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 4.5,
+   "partsCostAZN": 272.04,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00074",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1789280760000,
+   "startedAt": 1789281600000,
+   "completedAt": 1789286700000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": "Servo drive fault",
+    "component": "Main servo drive"
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 1.5,
+   "partsCostAZN": 626.44,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00075",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1789444800000,
+   "startedAt": 1789617900000,
+   "completedAt": 1789631400000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 8.0,
+   "partsCostAZN": 109.46,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00076",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1789617600000,
+   "startedAt": 1789790700000,
+   "completedAt": 1789811400000,
+   "asset": {
+    "code": "Machine_18",
+    "name": "Extruder L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 12.0,
+   "partsCostAZN": 177.31,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00077",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1789660620000,
+   "startedAt": 1789662000000,
+   "completedAt": 1789663140000,
+   "asset": {
+    "code": "Machine_09",
+    "name": "Capper L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": "Capping chuck wear",
+    "component": "Capping chucks"
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 0.5,
+   "partsCostAZN": 642.05,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00078",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1790049600000,
+   "startedAt": 1790222700000,
+   "completedAt": 1790236200000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 8.0,
+   "partsCostAZN": 194.81,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00079",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1790222400000,
+   "startedAt": 1790395500000,
+   "completedAt": 1790416200000,
+   "asset": {
+    "code": "Machine_10",
+    "name": "Extruder L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 12.0,
+   "partsCostAZN": 323.7,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00080",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1790449860000,
+   "startedAt": 1790450700000,
+   "completedAt": 1790455740000,
+   "asset": {
+    "code": "Machine_07",
+    "name": "Planetary Cutter L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": "Encoder fault",
+    "component": "Length encoder"
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 1.5,
+   "partsCostAZN": 561.67,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00081",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1790654400000,
+   "startedAt": 1790827500000,
+   "completedAt": 1790841000000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 8.0,
+   "partsCostAZN": 263.49,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00082",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1790942040000,
+   "startedAt": 1790943480000,
+   "completedAt": 1790950320000,
+   "asset": {
+    "code": "Machine_03",
+    "name": "Stretch Blow Moulder L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": "Blow valve block failure",
+    "component": "Blow valve block"
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 4.0,
+   "partsCostAZN": 713.97,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00083",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1790968500000,
+   "startedAt": 1790969460000,
+   "completedAt": null,
+   "asset": {
+    "code": "Machine_18",
+    "name": "Extruder L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": "Heater band failure",
+    "component": "Barrel heater bands"
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 4.0,
+   "partsCostAZN": 732.25,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00084",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1791022560000,
+   "startedAt": 1791023520000,
+   "completedAt": 1791028380000,
+   "asset": {
+    "code": "Machine_05",
+    "name": "Palletizer L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Gripper fault",
+    "component": "Layer gripper"
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 1.5,
+   "partsCostAZN": 431.7,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00085",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1791103200000,
+   "startedAt": 1791104100000,
+   "completedAt": 1791106740000,
+   "asset": {
+    "code": "Machine_08",
+    "name": "HP Air Compressor B",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": "Inlet valve failure",
+    "component": "Inlet valve"
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 0.5,
+   "partsCostAZN": 582.49,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00086",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1791259200000,
+   "startedAt": 1791432300000,
+   "completedAt": 1791445800000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 8.0,
+   "partsCostAZN": 313.67,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00087",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1791264120000,
+   "startedAt": 1791265080000,
+   "completedAt": 1791267780000,
+   "asset": {
+    "code": "Machine_18",
+    "name": "Extruder L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": "Motor overload trip",
+    "component": "Main drive motor"
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 1.0,
+   "partsCostAZN": 716.13,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00088",
+   "type": "CM",
+   "priority": "P2",
+   "status": "COMPLETED",
+   "createdAt": 1791337980000,
+   "startedAt": 1791339660000,
+   "completedAt": 1791341880000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Seal leak",
+    "component": "Filling valve seal kit"
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 0.5,
+   "partsCostAZN": 150.55,
+   "notes": "Filling valve seal leaking - seal kit replaced on affected valves."
+  },
+  {
+   "woNumber": "WO-26-00089",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1791352800000,
+   "startedAt": 1791612000000,
+   "completedAt": 1791615600000,
+   "asset": {
+    "code": "Machine_16",
+    "name": "Process Chiller",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00090",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1791352800000,
+   "startedAt": 1791612000000,
+   "completedAt": 1791615600000,
+   "asset": {
+    "code": "Machine_04",
+    "name": "HP Air Compressor A",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00091",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1791352800000,
+   "startedAt": 1791612000000,
+   "completedAt": 1791615600000,
+   "asset": {
+    "code": "Machine_08",
+    "name": "HP Air Compressor B",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00092",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1791352800000,
+   "startedAt": 1791612000000,
+   "completedAt": 1791615600000,
+   "asset": {
+    "code": "Machine_17",
+    "name": "Process Chiller",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00093",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1791352800000,
+   "startedAt": 1791612000000,
+   "completedAt": 1791615600000,
+   "asset": {
+    "code": "Machine_20",
+    "name": "Air Compressor A",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00094",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1791432000000,
+   "startedAt": 1791605100000,
+   "completedAt": 1791625800000,
+   "asset": {
+    "code": "Machine_18",
+    "name": "Extruder L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 12.0,
+   "partsCostAZN": 118.32,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00095",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1791497520000,
+   "startedAt": 1791498720000,
+   "completedAt": 1791499560000,
+   "asset": {
+    "code": "Machine_14",
+    "name": "Coiler / Packer L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": "Drive fault",
+    "component": "Coiler drive"
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 0.5,
+   "partsCostAZN": 604.13,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00096",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1791864000000,
+   "startedAt": 1792037100000,
+   "completedAt": null,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 8.0,
+   "partsCostAZN": 320.34,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00097",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1791954900000,
+   "startedAt": 1791955620000,
+   "completedAt": 1791977880000,
+   "asset": {
+    "code": "Machine_18",
+    "name": "Extruder L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": "Gearbox bearing failure",
+    "component": "Gearbox"
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 12.5,
+   "partsCostAZN": 6400.0,
+   "notes": "Extruder L1 gearbox output-shaft bearing failed (noise + vibration). Gearbox exchanged with spare unit, oil flushed. Line restarted after heat-up and first-off inspection."
+  },
+  {
+   "woNumber": "WO-26-00098",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1792036800000,
+   "startedAt": 1792209900000,
+   "completedAt": 1792230600000,
+   "asset": {
+    "code": "Machine_10",
+    "name": "Extruder L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 12.0,
+   "partsCostAZN": 347.07,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00099",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1792071060000,
+   "startedAt": 1792072860000,
+   "completedAt": 1792084740000,
+   "asset": {
+    "code": "Machine_05",
+    "name": "Palletizer L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Conveyor chain break",
+    "component": "Infeed chain"
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 6.5,
+   "partsCostAZN": 162.7,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00100",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1792391580000,
+   "startedAt": 1792393260000,
+   "completedAt": 1792393860000,
+   "asset": {
+    "code": "Machine_24",
+    "name": "Stretch Blow Moulder L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Heater lamp failure",
+    "component": "Preform oven lamp bank"
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 0.5,
+   "partsCostAZN": 759.95,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00101",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1792468800000,
+   "startedAt": 1792641900000,
+   "completedAt": 1792655400000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 8.0,
+   "partsCostAZN": 227.83,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00102",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1792780740000,
+   "startedAt": 1792781760000,
+   "completedAt": 1792786740000,
+   "asset": {
+    "code": "Machine_20",
+    "name": "Air Compressor A",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": "Bearing failure",
+    "component": "Drive-end bearing"
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 1.5,
+   "partsCostAZN": 482.79,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00103",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1793073600000,
+   "startedAt": 1793246700000,
+   "completedAt": 1793260200000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 8.0,
+   "partsCostAZN": 171.66,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00104",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1793145960000,
+   "startedAt": 1793147280000,
+   "completedAt": 1793151300000,
+   "asset": {
+    "code": "Machine_10",
+    "name": "Extruder L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": "Heater band failure",
+    "component": "Barrel heater bands"
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 1.0,
+   "partsCostAZN": 822.49,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00105",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1793246400000,
+   "startedAt": 1793419500000,
+   "completedAt": 1793440200000,
+   "asset": {
+    "code": "Machine_18",
+    "name": "Extruder L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 12.0,
+   "partsCostAZN": 202.21,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00106",
+   "type": "CM",
+   "priority": "P2",
+   "status": "COMPLETED",
+   "createdAt": 1793584380000,
+   "startedAt": 1793585700000,
+   "completedAt": 1793586900000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Seal leak",
+    "component": "Filling valve seal kit"
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 0.5,
+   "partsCostAZN": 111.46,
+   "notes": "Filling valve seal leaking - seal kit replaced on affected valves."
+  },
+  {
+   "woNumber": "WO-26-00107",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1793678400000,
+   "startedAt": 1793851500000,
+   "completedAt": null,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 8.0,
+   "partsCostAZN": 124.36,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00108",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1793851200000,
+   "startedAt": 1794024300000,
+   "completedAt": 1794045000000,
+   "asset": {
+    "code": "Machine_10",
+    "name": "Extruder L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 12.0,
+   "partsCostAZN": 110.6,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00109",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1794004500000,
+   "startedAt": 1794004860000,
+   "completedAt": 1794021240000,
+   "asset": {
+    "code": "Machine_04",
+    "name": "HP Air Compressor A",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": "Inlet valve failure",
+    "component": "Inlet valve"
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 9.0,
+   "partsCostAZN": 232.86,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00110",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1794031200000,
+   "startedAt": 1794290400000,
+   "completedAt": 1794294000000,
+   "asset": {
+    "code": "Machine_16",
+    "name": "Process Chiller",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00111",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1794031200000,
+   "startedAt": 1794290400000,
+   "completedAt": 1794294000000,
+   "asset": {
+    "code": "Machine_04",
+    "name": "HP Air Compressor A",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00112",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1794031200000,
+   "startedAt": 1794290400000,
+   "completedAt": 1794294000000,
+   "asset": {
+    "code": "Machine_08",
+    "name": "HP Air Compressor B",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00113",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1794031200000,
+   "startedAt": 1794290400000,
+   "completedAt": 1794294000000,
+   "asset": {
+    "code": "Machine_17",
+    "name": "Process Chiller",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00114",
+   "type": "INSP",
+   "priority": "P4",
+   "status": "COMPLETED",
+   "createdAt": 1794031200000,
+   "startedAt": 1794290400000,
+   "completedAt": 1794294000000,
+   "asset": {
+    "code": "Machine_20",
+    "name": "Air Compressor A",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 1.0,
+   "partsCostAZN": 0.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00115",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1794283200000,
+   "startedAt": 1794456300000,
+   "completedAt": 1794469800000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 8.0,
+   "partsCostAZN": 142.12,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00116",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1794474000000,
+   "startedAt": 1794475440000,
+   "completedAt": 1794484440000,
+   "asset": {
+    "code": "Machine_20",
+    "name": "Air Compressor A",
+    "location": "Sumgait / Sumgait Utilities"
+   },
+   "failure": {
+    "mode": "Inlet valve failure",
+    "component": "Inlet valve"
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 5.0,
+   "partsCostAZN": 283.67,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00117",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1794540240000,
+   "startedAt": 1794540780000,
+   "completedAt": 1794548760000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": "CIP valve failure",
+    "component": "CIP valve"
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 4.5,
+   "partsCostAZN": 765.54,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00118",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1794589860000,
+   "startedAt": 1794591120000,
+   "completedAt": 1794592800000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "CIP valve failure",
+    "component": "CIP valve"
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 0.5,
+   "partsCostAZN": 298.77,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00119",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1794765720000,
+   "startedAt": 1794766980000,
+   "completedAt": 1794771480000,
+   "asset": {
+    "code": "Machine_05",
+    "name": "Palletizer L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Conveyor chain break",
+    "component": "Infeed chain"
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 1.0,
+   "partsCostAZN": 768.05,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00120",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1794888000000,
+   "startedAt": 1795061100000,
+   "completedAt": 1795074600000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 8.0,
+   "partsCostAZN": 160.88,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00121",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1795060800000,
+   "startedAt": 1795233900000,
+   "completedAt": 1795254600000,
+   "asset": {
+    "code": "Machine_18",
+    "name": "Extruder L1",
+    "location": "Sumgait / Sumgait Extrusion Line 1 - large bore PE"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "N. Bağırlı",
+   "laborHours": 12.0,
+   "partsCostAZN": 171.4,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00122",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1795403580000,
+   "startedAt": 1795404000000,
+   "completedAt": 1795426680000,
+   "asset": {
+    "code": "Machine_16",
+    "name": "Process Chiller",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": "Refrigerant leak",
+    "component": "Refrigerant circuit"
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 12.5,
+   "partsCostAZN": 417.0,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00123",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1795438620000,
+   "startedAt": 1795440300000,
+   "completedAt": 1795441680000,
+   "asset": {
+    "code": "Machine_03",
+    "name": "Stretch Blow Moulder L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": "Heater lamp failure",
+    "component": "Preform oven lamp bank"
+   },
+   "technician": "E. Səfərli",
+   "laborHours": 0.5,
+   "partsCostAZN": 592.09,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00124",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1795492800000,
+   "startedAt": 1795665900000,
+   "completedAt": 1795679400000,
+   "asset": {
+    "code": "Machine_01",
+    "name": "Rotary Filler L2",
+    "location": "Baku / Baku Line 2 - Soft drinks"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 8.0,
+   "partsCostAZN": 295.46,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00125",
+   "type": "CM",
+   "priority": "P2",
+   "status": "COMPLETED",
+   "createdAt": 1795645200000,
+   "startedAt": 1795646040000,
+   "completedAt": 1795648860000,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": "Seal leak",
+    "component": "Filling valve seal kit"
+   },
+   "technician": "V. Tağızadə",
+   "laborHours": 1.0,
+   "partsCostAZN": 172.73,
+   "notes": "Filling valve seal leaking - seal kit replaced on affected valves."
+  },
+  {
+   "woNumber": "WO-26-00126",
+   "type": "PM",
+   "priority": "P3",
+   "status": "OPEN",
+   "createdAt": 1795665600000,
+   "startedAt": null,
+   "completedAt": null,
+   "asset": {
+    "code": "Machine_06",
+    "name": "Rotary Filler L1",
+    "location": "Baku / Baku Line 1 - Still water"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "R. Abbaslı",
+   "laborHours": null,
+   "partsCostAZN": null,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00127",
+   "type": "PM",
+   "priority": "P3",
+   "status": "COMPLETED",
+   "createdAt": 1795665600000,
+   "startedAt": 1795838700000,
+   "completedAt": 1795859400000,
+   "asset": {
+    "code": "Machine_10",
+    "name": "Extruder L2",
+    "location": "Sumgait / Sumgait Extrusion Line 2 - small bore PE/PP"
+   },
+   "failure": {
+    "mode": null,
+    "component": null
+   },
+   "technician": "Z. Cəfərli",
+   "laborHours": 12.0,
+   "partsCostAZN": 231.65,
+   "notes": null
+  },
+  {
+   "woNumber": "WO-26-00128",
+   "type": "CM",
+   "priority": "P1",
+   "status": "COMPLETED",
+   "createdAt": 1795920600000,
+   "startedAt": 1795921200000,
+   "completedAt": 1795946460000,
+   "asset": {
+    "code": "Machine_04",
+    "name": "HP Air Compressor A",
+    "location": "Baku / Baku Utilities"
+   },
+   "failure": {
+    "mode": "Bearing failure",
+    "component": "Drive-end bearing"
+   },
+   "technician": "T. Kərimli",
+   "laborHours": 14.0,
+   "partsCostAZN": 2350.0,
+   "notes": "EMERGENCY. HP Air Compressor A tripped on vibration high-high at 06:40. Drive-end bearing found seized; bearing 6316-C3 and coupling insert replaced, alignment checked. Vibration trend had been rising since 26-Nov (no work request raised). Line 1 restarted 14:15."
+  }
+ ]
+}

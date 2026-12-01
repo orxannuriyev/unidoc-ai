@@ -1,0 +1,62 @@
+{
+  "export": {
+    "system": "CMMS-X",
+    "generatedAt": 1710892800000,
+    "workOrders": [
+      {
+        "woNumber": "WO-5001",
+        "asset": {
+          "code": "M-001",
+          "site": "BKU"
+        },
+        "type": "Corrective",
+        "priority": "High",
+        "status": "Closed",
+        "createdAt": 1709532000000,
+        "completedAt": 1709550000000,
+        "laborHours": 3.5,
+        "notes": "replaced bearing",
+        "parts": [
+          {
+            "partNo": "BRG-6205",
+            "qty": 2
+          },
+          {
+            "partNo": "SEAL-12",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "woNumber": "WO-5002",
+        "asset": {
+          "code": "BKU-L1-FIL01",
+          "site": "BKU"
+        },
+        "type": "PM",
+        "priority": "Low",
+        "status": "Closed",
+        "createdAt": 1709704800000,
+        "completedAt": 1709712000000,
+        "laborHours": 1.0,
+        "notes": "lubrication",
+        "parts": []
+      },
+      {
+        "woNumber": "WO-5003",
+        "asset": {
+          "code": "Packer 2",
+          "site": "BKU"
+        },
+        "type": "inspection",
+        "priority": "Medium",
+        "status": "Open",
+        "createdAt": 1709877600000,
+        "completedAt": null,
+        "laborHours": null,
+        "notes": null,
+        "parts": []
+      }
+    ]
+  }
+}

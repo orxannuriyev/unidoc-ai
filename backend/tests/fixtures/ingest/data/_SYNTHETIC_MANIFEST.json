@@ -1,0 +1,46 @@
+{
+  "synthetic": true,
+  "generator": "tests/fixtures/ingest/build_fixtures.py",
+  "files": [
+    {
+      "name": "Avadanliq_reyestri.xlsx",
+      "synthetic": true
+    },
+    {
+      "name": "downtime_log.csv",
+      "synthetic": true
+    },
+    {
+      "name": "mes_production_export.csv",
+      "synthetic": true
+    },
+    {
+      "name": "cmms_export.json",
+      "synthetic": true
+    },
+    {
+      "name": "erp_products.json",
+      "synthetic": true
+    },
+    {
+      "name": "customers.jsonl",
+      "synthetic": true
+    },
+    {
+      "name": "historian_long.tsv",
+      "synthetic": true
+    },
+    {
+      "name": "sensor_wide.parquet",
+      "synthetic": true
+    },
+    {
+      "name": "maintenance_note.md",
+      "synthetic": true
+    },
+    {
+      "name": "misc_notes.csv",
+      "synthetic": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+# LLM price table used ONLY for cost ESTIMATES (LLMResponse.cost_usd, UsageMeter).
+#
+# Units: USD per 1M tokens, Standard tier, prompts <= 272K tokens.
+# Every entry is marked `status: to verify` — prices change; re-check the source before quoting a
+# cost and update `retrieved`. A model that is not listed here gets cost_usd = None (never guessed).
+# Model ids returned by the API with a dated snapshot suffix (e.g. "gpt-6.1-terra-2026-10-01") match
+# the longest listed prefix.
+#
+# cost = (input - cached_input) * input + cached_input * cached_input_price + output * output
+# (reasoning tokens are billed as output tokens and are already included in output_tokens).
+#
+# `reasoning: true` = the model accepts `reasoning.effort` and returns encrypted reasoning items
+# (Responses API). Unknown models are assumed reasoning-capable; the adapter drops the reasoning
+# parameters automatically if the API rejects them.
+currency: USD
+unit: per_1m_tokens
+models:
+  gpt-6.2-astra:
+    provider: openai
+    input: 8.00
+    cached_input: 0.40
+    output: 40.00
+    reasoning: true
+    status: to verify
+    source: "developers.openai.com models + pricing pages (summarised in RESEARCH.md §4.1)"
+    retrieved: "2026-12-01"
+  gpt-6.2-sol:
+    provider: openai
+    input: 2.00
+    cached_input: 0.10
+    output: 10.00
+    reasoning: true
+    min_effort: low          # rejects reasoning effort "none" (RESEARCH.md §4.1)
+    status: to verify
+    source: "developers.openai.com models + pricing pages (summarised in RESEARCH.md §4.1)"
+    retrieved: "2026-12-01"
+  gpt-6.1-terra:
+    provider: openai
+    input: 1.00
+    cached_input: 0.05
+    output: 5.00
+    reasoning: true
+    status: to verify
+    source: "developers.openai.com models + pricing pages (summarised in RESEARCH.md §4.1)"
+    retrieved: "2026-12-01"
+  gpt-6-luna:
+    provider: openai
+    input: 0.10
+    cached_input: 0.01
+    output: 0.50
+    reasoning: true
+    status: to verify
+    source: "developers.openai.com models + pricing pages (summarised in RESEARCH.md §4.1)"
+    retrieved: "2026-12-01"

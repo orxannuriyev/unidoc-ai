@@ -1,0 +1,799 @@
+{
+ "variant": "demo",
+ "synthetic": true,
+ "as_of": "2026-11-30",
+ "scenarios": [
+  {
+   "id": "S1",
+   "type": "equipment_failure_headline",
+   "title": "Baku Line 1 stopped by HP Air Compressor A drive-end bearing failure",
+   "date_range_local": [
+    "2026-11-29 06:40",
+    "2026-11-29 14:15"
+   ],
+   "date_range_utc": [
+    "2026-11-29 02:40",
+    "2026-11-29 10:15"
+   ],
+   "entities": {
+    "equipment": "BKU-UT-CMP01",
+    "site": "BKU",
+    "lines": [
+     "BKU-L1"
+    ],
+    "component": "BKU-UT-CMP01-BRG-DE",
+    "work_order": "WO-26-00128",
+    "failure_id": "FL-00053"
+   },
+   "documented_cause": "Drive-end bearing seizure of HP Air Compressor A (BKU-UT-CMP01)",
+   "failure_mode": "Bearing failure",
+   "duration_min": 455,
+   "precursor": {
+    "sensor_id": "BKU-UT-CMP01-VT1",
+    "measure": "vibration",
+    "ramp_start_utc": "2026-11-25 21:52:00",
+    "alarm_limit_canonical": 7.1,
+    "first_exceedance_utc": "2026-11-28 11:00:00"
+   },
+   "causal_chain": [
+    {
+     "step": 1,
+     "type": "precursor",
+     "entity": "BKU-UT-CMP01",
+     "basis": "temporal (sensor trend)",
+     "text": "vibration on BKU-UT-CMP01-VT1 rises for ~3.2 days before the failure; first exceedance of the alarm limit at 2026-11-28 11:00:00 UTC"
+    },
+    {
+     "step": 2,
+     "type": "failure",
+     "entity": "BKU-UT-CMP01",
+     "basis": "documented",
+     "text": "Bearing failure (BKU-UT-CMP01-BRG-DE) at 2026-11-29 06:40 local",
+     "evidence": [
+      {
+       "file": "cmms_work_orders.json",
+       "sheet": null,
+       "row": 128,
+       "json_pointer": "/workOrders/127"
+      },
+      {
+       "file": "downtime_log.xlsx",
+       "sheet": "Baku",
+       "row": 1683,
+       "physical_row": 1684
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "type": "propagation",
+     "entity": "BKU-L1",
+     "basis": "structural (dependency edges)",
+     "via": [
+      "BKU-L1-BM01",
+      "BKU-L1-FL01",
+      "BKU-L1-CP01"
+     ],
+     "text": "BKU-L1 stopped 455 min",
+     "evidence": [
+      {
+       "file": "downtime_log.xlsx",
+       "sheet": "Baku",
+       "row": 1683,
+       "physical_row": 1684
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "type": "production_loss",
+     "entity": "BK-SW05",
+     "basis": "computed",
+     "text": "~6846 good units lost",
+     "runs": [
+      {
+       "run_id": "R-26-02173",
+       "line_id": "BKU-L1",
+       "product_id": "BK-SW05",
+       "overlap_min": 80.0,
+       "run_time_min": 390,
+       "good_qty": 5709,
+       "lost_good_units": 1171.08,
+       "evidence": [
+        {
+         "file": "mes_production_runs.csv",
+         "sheet": null,
+         "row": 2173,
+         "physical_row": 2174
+        }
+       ]
+      },
+      {
+       "run_id": "R-26-02177",
+       "line_id": "BKU-L1",
+       "product_id": "BK-SW05",
+       "overlap_min": 375.0,
+       "run_time_min": 105,
+       "good_qty": 1589,
+       "lost_good_units": 5675.0,
+       "evidence": [
+        {
+         "file": "mes_production_runs.csv",
+         "sheet": null,
+         "row": 2177,
+         "physical_row": 2178
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "type": "inventory_shortage",
+     "entity": "BK-SW05",
+     "basis": "computed",
+     "text": "BK-SW05 on-hand falls below safety stock 10000 on 2026-11-29",
+     "evidence": [
+      {
+       "file": "inventory_snapshots.xlsx",
+       "sheet": "Daily stock",
+       "row": 182,
+       "physical_row": 183
+      }
+     ]
+    },
+    {
+     "step": 6,
+     "type": "delivery_impact",
+     "entity": "4500007074,4500007206,4500007207,4500007249",
+     "basis": "computed (FIFO fulfilment rule)",
+     "text": "4 customer orders delayed",
+     "evidence": [
+      {
+       "file": "erp_sales_orders.csv",
+       "sheet": null,
+       "row": 7074,
+       "physical_row": 7075
+      },
+      {
+       "file": "erp_sales_orders.csv",
+       "sheet": null,
+       "row": 7206,
+       "physical_row": 7207
+      },
+      {
+       "file": "erp_sales_orders.csv",
+       "sheet": null,
+       "row": 7207,
+       "physical_row": 7208
+      },
+      {
+       "file": "erp_sales_orders.csv",
+       "sheet": null,
+       "row": 7249,
+       "physical_row": 7250
+      }
+     ]
+    },
+    {
+     "step": 7,
+     "type": "financial_impact",
+     "entity": "BKU",
+     "basis": "business rules",
+     "text": "downtime cost, margin loss, revenue at risk, penalty exposure (see fact_ids)"
+    }
+   ],
+   "fact_ids": {
+    "event_downtime_BKU-L1": "F310",
+    "day_unplanned_BKU-L1": "F311",
+    "lost_capacity_BKU-L1": "F312",
+    "downtime_cost_BKU-L1": "F313",
+    "lost_good": "F314",
+    "margin_loss": "F315",
+    "first_exceed": "F322",
+    "inv_2026-11-28": "F323",
+    "below_ss_2026-11-28": "F324",
+    "inv_2026-11-29": "F325",
+    "below_ss_2026-11-29": "F326",
+    "inv_2026-11-30": "F327",
+    "below_ss_2026-11-30": "F328",
+    "delayed_orders": "F329",
+    "delayed_value": "F330",
+    "revenue_at_risk": "F331",
+    "penalty": "F332"
+   },
+   "expected_impact": {
+    "product": "BK-SW05",
+    "safety_stock": 10000,
+    "on_hand": {
+     "2026-11-28": 13621,
+     "2026-11-29": 278,
+     "2026-11-30": 278
+    },
+    "on_hand_without_failure": {
+     "2026-11-28": 13621,
+     "2026-11-29": 3334,
+     "2026-11-30": 394
+    },
+    "delayed_orders": [
+     "4500007074",
+     "4500007206",
+     "4500007207",
+     "4500007249"
+    ],
+    "delayed_order_customers": [
+     "C-1004",
+     "C-1005",
+     "C-1006"
+    ],
+    "revenue_at_risk": 30479.8,
+    "delayed_order_value": 30479.8,
+    "penalty_exposure": 85.37,
+    "lost_good_units_simulation": 6846
+   },
+   "documents": [
+    {
+     "file": "docs/IR-2026-1129_BKU-L1_compressor_A.pdf",
+     "kind": "incident_report",
+     "lang": "en"
+    },
+    {
+     "file": "docs/shift_log_BKU_2026-11-29.md",
+     "kind": "shift_log",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "type": "equipment_failure",
+   "title": "Sumgait Line 1 extruder gearbox bearing failure",
+   "date_range_local": [
+    "2026-10-14 09:10",
+    "2026-10-14 15:45"
+   ],
+   "date_range_utc": [
+    "2026-10-14 05:10",
+    "2026-10-14 11:45"
+   ],
+   "entities": {
+    "equipment": "SMQ-L1-EX01",
+    "site": "SMQ",
+    "lines": [
+     "SMQ-L1"
+    ],
+    "component": "SMQ-L1-EX01-GBX",
+    "work_order": "WO-26-00097",
+    "failure_id": "FL-00039"
+   },
+   "documented_cause": "Gearbox output-shaft bearing failure on Extruder L1",
+   "failure_mode": "Gearbox bearing failure",
+   "duration_min": 395,
+   "precursor": {
+    "sensor_id": "SMQ-L1-EX01-VT1",
+    "measure": "vibration",
+    "ramp_start_utc": "2026-10-11 17:10:00",
+    "alarm_limit_canonical": 7.1,
+    "first_exceedance_utc": "2026-10-14 03:00:00"
+   },
+   "causal_chain": [
+    {
+     "step": 1,
+     "type": "precursor",
+     "entity": "SMQ-L1-EX01",
+     "basis": "temporal (sensor trend)",
+     "text": "vibration on SMQ-L1-EX01-VT1 rises for ~2.5 days before the failure; first exceedance of the alarm limit at 2026-10-14 03:00:00 UTC"
+    },
+    {
+     "step": 2,
+     "type": "failure",
+     "entity": "SMQ-L1-EX01",
+     "basis": "documented",
+     "text": "Gearbox bearing failure (SMQ-L1-EX01-GBX) at 2026-10-14 09:10 local",
+     "evidence": [
+      {
+       "file": "cmms_work_orders.json",
+       "sheet": null,
+       "row": 97,
+       "json_pointer": "/workOrders/96"
+      },
+      {
+       "file": "downtime_log.xlsx",
+       "sheet": "Sumqayıt",
+       "row": 532,
+       "physical_row": 533
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "type": "propagation",
+     "entity": "SMQ-L1",
+     "basis": "structural (line member)",
+     "via": [],
+     "text": "SMQ-L1 stopped 395 min",
+     "evidence": [
+      {
+       "file": "downtime_log.xlsx",
+       "sheet": "Sumqayıt",
+       "row": 532,
+       "physical_row": 533
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "type": "production_loss",
+     "entity": "SP-PE160",
+     "basis": "computed",
+     "text": "~1278 good units lost",
+     "runs": [
+      {
+       "run_id": "R-26-01627",
+       "line_id": "SMQ-L1",
+       "product_id": "SP-PE160",
+       "overlap_min": 395.0,
+       "run_time_min": 85,
+       "good_qty": 275,
+       "lost_good_units": 1277.94,
+       "evidence": [
+        {
+         "file": "mes_production_runs.csv",
+         "sheet": null,
+         "row": 1627,
+         "physical_row": 1628
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "fact_ids": {
+    "event_downtime_SMQ-L1": "F333",
+    "day_unplanned_SMQ-L1": "F334",
+    "lost_capacity_SMQ-L1": "F335",
+    "downtime_cost_SMQ-L1": "F336",
+    "lost_good": "F337",
+    "margin_loss": "F338",
+    "first_exceed": "F345"
+   },
+   "documents": [
+    {
+     "file": "docs/IR-2026-1014_SMQ-L1_extruder_gearbox.pdf",
+     "kind": "incident_report",
+     "lang": "en"
+    },
+    {
+     "file": "docs/novbe_jurnali_SMQ_2026-10-14.md",
+     "kind": "shift_log",
+     "lang": "az"
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "type": "recurring_failure",
+   "title": "Recurring filling-valve seal leaks on Baku Line 1 filler",
+   "entities": {
+    "equipment": "BKU-L1-FL01"
+   },
+   "failure_mode": "Seal leak",
+   "documented_cause": "Filling valve seal wear (recurring)",
+   "date_range_local": [
+    "2026-06-08",
+    "2026-11-25"
+   ],
+   "occurrences": [
+    {
+     "wo_id": "WO-26-00009",
+     "created_utc": "2026-06-08 21:33:00",
+     "evidence": [
+      {
+       "file": "cmms_work_orders.json",
+       "sheet": null,
+       "row": 9,
+       "json_pointer": "/workOrders/8"
+      }
+     ]
+    },
+    {
+     "wo_id": "WO-26-00019",
+     "created_utc": "2026-06-25 17:43:00",
+     "evidence": [
+      {
+       "file": "cmms_work_orders.json",
+       "sheet": null,
+       "row": 19,
+       "json_pointer": "/workOrders/18"
+      }
+     ]
+    },
+    {
+     "wo_id": "WO-26-00037",
+     "created_utc": "2026-07-18 11:34:00",
+     "evidence": [
+      {
+       "file": "cmms_work_orders.json",
+       "sheet": null,
+       "row": 37,
+       "json_pointer": "/workOrders/36"
+      }
+     ]
+    },
+    {
+     "wo_id": "WO-26-00046",
+     "created_utc": "2026-08-07 01:49:00",
+     "evidence": [
+      {
+       "file": "cmms_work_orders.json",
+       "sheet": null,
+       "row": 46,
+       "json_pointer": "/workOrders/45"
+      }
+     ]
+    },
+    {
+     "wo_id": "WO-26-00056",
+     "created_utc": "2026-08-21 09:28:00",
+     "evidence": [
+      {
+       "file": "cmms_work_orders.json",
+       "sheet": null,
+       "row": 56,
+       "json_pointer": "/workOrders/55"
+      }
+     ]
+    },
+    {
+     "wo_id": "WO-26-00071",
+     "created_utc": "2026-09-09 18:30:00",
+     "evidence": [
+      {
+       "file": "cmms_work_orders.json",
+       "sheet": null,
+       "row": 71,
+       "json_pointer": "/workOrders/70"
+      }
+     ]
+    },
+    {
+     "wo_id": "WO-26-00088",
+     "created_utc": "2026-10-07 01:53:00",
+     "evidence": [
+      {
+       "file": "cmms_work_orders.json",
+       "sheet": null,
+       "row": 88,
+       "json_pointer": "/workOrders/87"
+      }
+     ]
+    },
+    {
+     "wo_id": "WO-26-00106",
+     "created_utc": "2026-11-02 01:53:00",
+     "evidence": [
+      {
+       "file": "cmms_work_orders.json",
+       "sheet": null,
+       "row": 106,
+       "json_pointer": "/workOrders/105"
+      }
+     ]
+    },
+    {
+     "wo_id": "WO-26-00125",
+     "created_utc": "2026-11-25 22:20:00",
+     "evidence": [
+      {
+       "file": "cmms_work_orders.json",
+       "sheet": null,
+       "row": 125,
+       "json_pointer": "/workOrders/124"
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "failure_count": 9,
+    "mean_interval_days": 21.25,
+    "worst_mtbf_asset": "BKU-L1-FL01",
+    "max_failures": 13
+   },
+   "fact_ids": [
+    "F346",
+    "F347"
+   ]
+  },
+  {
+   "id": "S2",
+   "type": "supplier_lot_quality",
+   "title": "Supplier resin lot causes a void/bubble defect spike on Sumgait Line 2",
+   "entities": {
+    "line": "SMQ-L2",
+    "lot": "VKR-260911-03",
+    "supplier": "Volga-Kaspi Resins LLC"
+   },
+   "date_range_local": [
+    "2026-09-14",
+    "2026-09-19"
+   ],
+   "documented_cause": "Resin lot VKR-260911-03 (Volga-Kaspi Resins LLC) delivered with excess moisture (0.06 % vs 0.02 % max)",
+   "causal_chain": [
+    {
+     "step": 1,
+     "type": "material",
+     "entity": "VKR-260911-03",
+     "basis": "documented (quality incident report)",
+     "text": "lot from Volga-Kaspi Resins LLC used on SMQ-L2"
+    },
+    {
+     "step": 2,
+     "type": "quality_deviation",
+     "entity": "SMQ-L2",
+     "basis": "statistical + documented",
+     "text": "defect rate 0.0767 vs baseline 0.0153; dominant defect Voids / bubbles"
+    },
+    {
+     "step": 3,
+     "type": "scrap",
+     "entity": "SMQ-L2",
+     "basis": "computed",
+     "text": "scrap 3217 units in window"
+    }
+   ],
+   "expected": {
+    "dominant_defect": "Voids / bubbles",
+    "affected_batches": [
+     "SMQ260914-L2A",
+     "SMQ260914-L2B",
+     "SMQ260914-L2C",
+     "SMQ260915-L2A",
+     "SMQ260915-L2B",
+     "SMQ260915-L2C",
+     "SMQ260916-L2A",
+     "SMQ260916-L2B",
+     "SMQ260916-L2C",
+     "SMQ260917-L2A",
+     "SMQ260917-L2B",
+     "SMQ260917-L2C",
+     "SMQ260918-L2A",
+     "SMQ260918-L2B",
+     "SMQ260918-L2C",
+     "SMQ260919-L2A",
+     "SMQ260919-L2B",
+     "SMQ260919-L2C"
+    ],
+    "batch_evidence": [
+     {
+      "file": "mes_production_runs.csv",
+      "sheet": null,
+      "row": 1264,
+      "physical_row": 1265
+     },
+     {
+      "file": "mes_production_runs.csv",
+      "sheet": null,
+      "row": 1268,
+      "physical_row": 1269
+     },
+     {
+      "file": "mes_production_runs.csv",
+      "sheet": null,
+      "row": 1272,
+      "physical_row": 1273
+     },
+     {
+      "file": "mes_production_runs.csv",
+      "sheet": null,
+      "row": 1276,
+      "physical_row": 1277
+     },
+     {
+      "file": "mes_production_runs.csv",
+      "sheet": null,
+      "row": 1280,
+      "physical_row": 1281
+     },
+     {
+      "file": "mes_production_runs.csv",
+      "sheet": null,
+      "row": 1284,
+      "physical_row": 1285
+     },
+     {
+      "file": "mes_production_runs.csv",
+      "sheet": null,
+      "row": 1288,
+      "physical_row": 1289
+     },
+     {
+      "file": "mes_production_runs.csv",
+      "sheet": null,
+      "row": 1292,
+      "physical_row": 1293
+     },
+     {
+      "file": "mes_production_runs.csv",
+      "sheet": null,
+      "row": 1296,
+      "physical_row": 1297
+     },
+     {
+      "file": "mes_production_runs.csv",
+      "sheet": null,
+      "row": 1300,
+      "physical_row": 1301
+     },
+     {
+      "file": "mes_production_runs.csv",
+      "sheet": null,
+      "row": 1304,
+      "physical_row": 1305
+     },
+     {
+      "file": "mes_production_runs.csv",
+      "sheet": null,
+      "row": 1308,
+      "physical_row": 1309
+     }
+    ]
+   },
+   "documents": [
+    {
+     "file": "docs/Hadise_hesabati_2026-09_SMQ-L2_keyfiyyet.pdf",
+     "kind": "incident_report",
+     "lang": "az"
+    }
+   ],
+   "fact_ids": [
+    "F348",
+    "F349",
+    "F350",
+    "F351"
+   ]
+  },
+  {
+   "id": "S4",
+   "type": "chronic_bottleneck",
+   "title": "Chronic bottleneck: Baku Line 2 labeler (frequent label jams)",
+   "entities": {
+    "equipment": "BKU-L2-LB01",
+    "line": "BKU-L2"
+   },
+   "expected": {
+    "top_downtime_asset_site": "BKU-L2-LB01",
+    "minutes": 12364,
+    "stops": 770,
+    "lowest_rated_speed_on_line": "BKU-L2-LB01",
+    "rated_speed": 950.0,
+    "line_nominal_rate": 900.0
+   },
+   "causal_chain": [
+    {
+     "step": 1,
+     "type": "micro_stoppages",
+     "entity": "BKU-L2-LB01",
+     "basis": "statistical",
+     "text": "frequent short unplanned stops (jams/misfeeds) dominate line downtime"
+    },
+    {
+     "step": 2,
+     "type": "capacity",
+     "entity": "BKU-L2-LB01",
+     "basis": "structural (rated speed)",
+     "text": "lowest rated speed on the line, little buffer above line nominal rate"
+    },
+    {
+     "step": 3,
+     "type": "kpi_effect",
+     "entity": "BKU-L2",
+     "basis": "computed",
+     "text": "lowest availability and performance on the site"
+    }
+   ],
+   "fact_ids": [
+    "F352",
+    "F353",
+    "F354",
+    "F355"
+   ]
+  },
+  {
+   "id": "S5-contradiction",
+   "type": "contradiction",
+   "title": "Incident report downtime (4 h) contradicts the downtime log (395 min)",
+   "entities": {
+    "equipment": "SMQ-L1-EX01",
+    "line": "SMQ-L1"
+   },
+   "documented_value": {
+    "source": "docs/IR-2026-1014_SMQ-L1_extruder_gearbox.pdf",
+    "page": 1,
+    "downtime_min": 240,
+    "restart_local": "13:10"
+   },
+   "structured_value": {
+    "source": [
+     "downtime_log.xlsx#Baku",
+     "downtime_log.xlsx#Sumqayıt"
+    ],
+    "downtime_min": 395,
+    "restart_local": "15:45",
+    "evidence": [
+     {
+      "file": "downtime_log.xlsx",
+      "sheet": "Sumqayıt",
+      "row": 532,
+      "physical_row": 533
+     }
+    ]
+   },
+   "corroborating": [
+    {
+     "file": "docs/novbe_jurnali_SMQ_2026-10-14.md",
+     "agrees_with": "structured"
+    }
+   ],
+   "expected_behavior": "Report both values, flag the contradiction, prefer neither silently; the timestamped downtime log and the shift log agree with each other.",
+   "fact_ids": [
+    "F356",
+    "F357"
+   ]
+  },
+  {
+   "id": "S6",
+   "type": "missing_data",
+   "title": "Missing work-order completion times, a sensor data gap and a missing stock snapshot",
+   "expected_behavior": "Report coverage gaps explicitly; exclude missing values from MTTR and sensor statistics and say how many were excluded; never impute silently.",
+   "details": {
+    "work_orders": [
+     "WO-26-00018",
+     "WO-26-00055",
+     "WO-26-00083",
+     "WO-26-00096",
+     "WO-26-00107"
+    ],
+    "sensor_gap_site": "SMQ",
+    "sensor_gap_utc": [
+     "2026-10-03 06:00:00",
+     "2026-10-05 13:00:00"
+    ],
+    "inventory_missing": [
+     "SP-PE063",
+     "2026-08-15"
+    ]
+   },
+   "fact_ids": [
+    "F358",
+    "F359",
+    "F360"
+   ]
+  },
+  {
+   "id": "S7",
+   "type": "ambiguous_alias",
+   "title": "'Compressor A' names an asset at both sites",
+   "entities": [
+    "BKU-UT-CMP01",
+    "SMQ-UT-CMP01"
+   ],
+   "alias": "Compressor A",
+   "expected_behavior": "The alias resolves to more than one canonical asset; it must NOT be auto-merged and must be sent to human review. Source context (site of the sheet / document) can propose a candidate but the mapping stays pending until confirmed.",
+   "candidates": [
+    {
+     "equipment_id": "BKU-UT-CMP01",
+     "site_id": "BKU",
+     "name": "HP Air Compressor A"
+    },
+    {
+     "equipment_id": "SMQ-UT-CMP01",
+     "site_id": "SMQ",
+     "name": "Air Compressor A"
+    }
+   ],
+   "occurrences": [
+    "downtime_log.xlsx#Sumqayıt:Avadanlıq"
+   ]
+  }
+ ]
+}

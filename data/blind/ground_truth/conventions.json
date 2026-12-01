@@ -1,0 +1,870 @@
+{
+ "variant": "blind",
+ "as_of": "2025-11-30",
+ "period_local": [
+  "2025-09-01",
+  "2025-11-30"
+ ],
+ "period_hours": 2184,
+ "currency": "EUR",
+ "sites": [
+  {
+   "site_id": "TR-BUR",
+   "tz": "Europe/Istanbul",
+   "utc_offset_h": 3
+  },
+  {
+   "site_id": "TR-GEB",
+   "tz": "Europe/Istanbul",
+   "utc_offset_h": 3
+  }
+ ],
+ "rules": {
+  "timestamps": "All timestamps are normalised to UTC. Offsets are taken from the value itself (+04:00 / Z), from the header (e.g. '(UTC)', '(UTC+4)'), or from the storage type (epoch ms and tz-aware parquet = UTC). Day/month buckets for facts use LOCAL site time (basis='local') unless the fact says basis='utc'.",
+  "shifts": "3 x 8 h shifts starting 00:00, 08:00, 16:00 local time; one MES run per line per shift.",
+  "downtime": "The downtime log is line-level: one row per stopped line. Drop exact duplicate rows. A utility failure appears as one row per affected line with the utility asset as equipment. Minutes = duration column.",
+  "units": "Convert °F to °C (C=(F-32)*5/9) and psi to bar (/14.5037738). Sensor value 9999.0 is a historian error sentinel and is excluded. Convert MPa to bar (x10).",
+  "kpis": {
+   "availability": "sum(run_time_min) / sum(planned_time_min)",
+   "performance": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "quality": "sum(good_qty) / sum(produced_qty)",
+   "oee": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)"
+  },
+  "kpi_aggregation": "ratio of sums over runs whose LOCAL start date is in the period",
+  "mtbf": "calendar-based: period_hours / number of corrective work orders",
+  "mttr": "mean(completed_ts - created_ts) in hours over corrective WOs that have a completion timestamp",
+  "late_order": "due_date <= as_of (2025-11-30) and (ship_date empty or ship_date > due_date)",
+  "fulfilment": "strict FIFO per product by (due_date, order_date, order_id); full-quantity shipments only, never before due date; inventory = end-of-day on hand",
+  "revenue_at_risk": "sum(qty * net unit price) of delayed orders still unshipped at as_of",
+  "penalty": "value * pct_per_day/100 * days late; days late = (ship_date or as_of) - due_date",
+  "identifiers": "Product codes: strip + upper-case. Entity aliases: see entity_alias_truth.json.",
+  "financial_inputs": "Use only explicit finance parameters; missing => report UNAVAILABLE."
+ },
+ "files": [
+  {
+   "dataset": "site",
+   "file": "SAP_Stammdaten_Anlagen.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "site_id": "WERKS",
+    "name": "NAME1",
+    "enterprise": "Gesellschaft",
+    "city": "ORT01",
+    "country": "LAND1",
+    "timezone": "Zeitzone"
+   },
+   "sheet": "T001W Werke",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "de",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "line",
+   "file": "SAP_Stammdaten_Anlagen.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "line_id": "Linie",
+    "site_id": "Werk",
+    "name": "Linienbezeichnung",
+    "product_family": "Produktgruppe",
+    "nominal_rate_per_hour": "Nenntakt [Stk/h]",
+    "shifts_per_day": "Schichtmodell",
+    "aliases": "Weitere Kennungen"
+   },
+   "sheet": "Linien",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "de",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "equipment",
+   "file": "SAP_Stammdaten_Anlagen.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "equipment_id": "Techn. Platz",
+    "cmms_code": "EQUNR",
+    "name": "Bezeichnung (EQKTX)",
+    "equipment_type": "Anlagenart",
+    "site_id": "Werk",
+    "line_id": "Linie",
+    "process_step": "Prozessschritt",
+    "manufacturer": "Hersteller",
+    "model": "Typbez.",
+    "criticality": "ABC-Kz.",
+    "install_date": "Inbetriebnahme",
+    "rated_rate": "Nennleistung [Stk/h]",
+    "aliases": "Kurzbez. / Alias"
+   },
+   "sheet": "Equipment",
+   "title_rows": [
+    "Equipmentliste Technische Plätze (SYNTHETIC) - Stand 30.11.2025"
+   ],
+   "footer_rows": [
+    [
+     "Summe Equipments:",
+     "{n}"
+    ]
+   ],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "install_date": {
+     "mode": "excel_date",
+     "fmt": null
+    }
+   },
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "de",
+   "note": "German + SAP field names; title row; footer row; dotted functional locations as ids; EQUNR (8-digit SAP equipment number) as an extra id column.",
+   "header_row_index": 1
+  },
+  {
+   "dataset": "dependency",
+   "file": "SAP_Stammdaten_Anlagen.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "from_equipment_id": "Von Techn. Platz",
+    "to_equipment_id": "Nach Techn. Platz",
+    "dependency_type": "Beziehungsart"
+   },
+   "sheet": "Abhängigkeiten",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {
+    "dependency_type": {
+     "feeds": "Materialfluss",
+     "supplies_utility": "Medienversorgung"
+    }
+   },
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "de",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "component",
+   "file": "SAP_Stammdaten_Anlagen.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "component_id": "Baugruppe",
+    "equipment_id": "Techn. Platz",
+    "name": "Bezeichnung",
+    "component_type": "Art"
+   },
+   "sheet": "Baugruppen",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "de",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "sensor",
+   "file": "SAP_Stammdaten_Anlagen.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "sensor_id": "Messpunkt",
+    "equipment_id": "Techn. Platz",
+    "measure": "Messgröße",
+    "unit": "ME",
+    "normal_min": "UGW",
+    "normal_max": "OGW"
+   },
+   "sheet": "Messpunkte",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {
+    "measure": {
+     "temperature": "Temperatur",
+     "vibration": "Schwingung",
+     "pressure": "Druck",
+     "current": "Strom"
+    }
+   },
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "de",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "production_run",
+   "file": "MES_uretim_raporu.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "run_id": "İş Emri",
+    "line_id": "Hat Kodu",
+    "product_id": "Malzeme",
+    "batch_id": "Parti No",
+    "shift": "Vardiya",
+    "operator_id": "Sicil",
+    "start": "Başlangıç (UTC+3)",
+    "end": "Bitiş (UTC+3)",
+    "planned_time_min": "Plan",
+    "run_time_min": "Gerçekleşen",
+    "planned_qty": "Hedef",
+    "produced_qty": "Üretilen",
+    "good_qty": "Sağlam",
+    "scrap_qty": "Hurda",
+    "material_lot": "Lot",
+    "supplier": "Tedarikçi"
+   },
+   "sheet": "Üretim Emirleri",
+   "title_rows": [
+    "MES Üretim Raporu (SYNTHETIC) 01.09.2025 - 30.11.2025"
+   ],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "start": {
+     "mode": "excel_local",
+     "fmt": null
+    },
+    "end": {
+     "mode": "excel_local",
+     "fmt": null
+    }
+   },
+   "value_maps": {},
+   "id_repr": {
+    "line_id": "mes_code"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "tr",
+   "note": "Turkish; title row + two-row header (group band 'Süre (dk)' / 'Miktar (adet)' over ambiguous sub-headers 'Plan', 'Gerçekleşen', 'Hedef'); Excel local datetimes (UTC+3).",
+   "header_groups": {
+    "start": "Zaman",
+    "end": "Zaman",
+    "planned_time_min": "Süre (dk)",
+    "run_time_min": "Süre (dk)",
+    "planned_qty": "Miktar (adet)",
+    "produced_qty": "Miktar (adet)",
+    "good_qty": "Miktar (adet)",
+    "scrap_qty": "Miktar (adet)",
+    "material_lot": "Malzeme Girdisi",
+    "supplier": "Malzeme Girdisi"
+   },
+   "header_row_index": 2
+  },
+  {
+   "dataset": "downtime",
+   "file": "SAP_PM_Stoerungen_Auftraege.csv",
+   "fmt": "csv",
+   "columns": {
+    "site_id": "Werk",
+    "line_id": "Linie",
+    "equipment_id": "Equipment",
+    "start": "Beginn (GMT+03:00)",
+    "end": "Ende (GMT+03:00)",
+    "duration_min": "Dauer [min]",
+    "category": "Stillstandsart",
+    "reason_code": "Ursache",
+    "description": "Text",
+    "wo_id": "Auftrag"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ";",
+   "decimal": ",",
+   "ts": {
+    "start": {
+     "mode": "text_local",
+     "fmt": "%d.%m.%Y %H:%M:%S"
+    },
+    "end": {
+     "mode": "text_local",
+     "fmt": "%d.%m.%Y %H:%M:%S"
+    }
+   },
+   "value_maps": {
+    "category": {
+     "planned": "geplant",
+     "unplanned": "ungeplant"
+    },
+    "reason_code": {
+     "MECH": "Mechanischer Schaden",
+     "ELEC": "Elektrischer Fehler",
+     "UTIL-AIR": "Druckluftausfall",
+     "UTIL-COOL": "Kühlwasserausfall",
+     "JAM": "Teilestau",
+     "MAT": "Materialmangel",
+     "QA": "Qualitätsprüfung",
+     "SENS": "Sensorstörung",
+     "TOOL": "Werkzeugwechsel ungeplant",
+     "PM": "Geplante Instandhaltung"
+    }
+   },
+   "id_repr": {
+    "site_id": "alias:0",
+    "line_id": "alias:2",
+    "equipment_id": "cmms_code"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 4,
+   "lang": "de",
+   "note": "Combined export: rows with Satzart=STÖR are line stoppages (one row per stopped line); German; ';' separator, decimal comma; local time with GMT+03:00 in the header; SAP equipment numbers.",
+   "const_columns": {
+    "Satzart": "STÖR"
+   },
+   "header_row_index": 0
+  },
+  {
+   "dataset": "work_order",
+   "file": "SAP_PM_Stoerungen_Auftraege.csv",
+   "fmt": "csv",
+   "columns": {
+    "wo_id": "Auftrag",
+    "wo_type": "Auftragsart",
+    "priority": "Prio",
+    "status": "Systemstatus",
+    "created": "Angelegt (GMT+03:00)",
+    "started": "Arbeitsbeginn (GMT+03:00)",
+    "completed": "Techn. Abschluss (GMT+03:00)",
+    "site_id": "Werk",
+    "equipment_id": "Equipment",
+    "equipment_name": "Equipment-Bez.",
+    "failure_mode": "Schadensbild",
+    "component_name": "Baugruppe",
+    "technician": "Techniker",
+    "labor_hours": "Ist-Arbeit [h]",
+    "parts_cost": "Materialkosten [EUR]",
+    "notes": "Text"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ";",
+   "decimal": ",",
+   "ts": {
+    "created": {
+     "mode": "text_local",
+     "fmt": "%d.%m.%Y %H:%M:%S"
+    },
+    "started": {
+     "mode": "text_local",
+     "fmt": "%d.%m.%Y %H:%M:%S"
+    },
+    "completed": {
+     "mode": "text_local",
+     "fmt": "%d.%m.%Y %H:%M:%S"
+    }
+   },
+   "value_maps": {
+    "wo_type": {
+     "corrective": "PM01",
+     "preventive": "PM02",
+     "inspection": "PM03"
+    },
+    "status": {
+     "completed": "TABG",
+     "in_progress": "FREI",
+     "open": "EROF"
+    },
+    "priority": {
+     "P1": "1-sehr hoch",
+     "P2": "2-hoch",
+     "P3": "3-mittel",
+     "P4": "4-niedrig"
+    }
+   },
+   "id_repr": {
+    "site_id": "alias:0",
+    "equipment_id": "cmms_code"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "de",
+   "note": "Same file as the stoppages: rows with Satzart=AUFTR are PM orders (PM01 corrective, PM02 preventive, PM03 inspection); status TABG = technically completed.",
+   "const_columns": {
+    "Satzart": "AUFTR"
+   },
+   "header_row_index": 0
+  },
+  {
+   "dataset": "sensor_reading",
+   "file": "historian_export.csv",
+   "fmt": "csv",
+   "columns": {
+    "sensor_id": "tagName",
+    "ts": "sampleTime",
+    "value": "pv",
+    "unit": "engUnit"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "ts": {
+     "mode": "iso_z",
+     "fmt": null
+    }
+   },
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "Hourly long format, ISO-8601 UTC (Z); Gebze pressures in MPa.",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "inspection",
+   "file": "kalite_muayene.csv",
+   "fmt": "csv",
+   "columns": {
+    "inspection_id": "Muayene No",
+    "batch_id": "Parti",
+    "product_id": "Malzeme Kodu",
+    "line_id": "Hat",
+    "inspected_date": "Muayene Tarihi",
+    "inspected_qty": "Numune",
+    "defect_qty": "Hatalı",
+    "defect_pct": "Hata Oranı",
+    "defect_type": "Hata Türü",
+    "result": "Karar",
+    "inspector": "Kontrolör"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [
+    [
+     "TOPLAM",
+     "{n} kayıt"
+    ]
+   ],
+   "sep": ";",
+   "decimal": ",",
+   "ts": {
+    "inspected_date": {
+     "mode": "date_text",
+     "fmt": "%d.%m.%Y"
+    }
+   },
+   "value_maps": {
+    "result": {
+     "pass": "UYGUN",
+     "conditional": "ŞARTLI",
+     "fail": "RET"
+    }
+   },
+   "id_repr": {
+    "line_id": "alias:1"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "tr",
+   "note": "Turkish; ';' + decimal comma; unit row directly under the header; footer row; line names.",
+   "unit_row": {
+    "inspected_date": "gg.aa.yyyy",
+    "inspected_qty": "adet",
+    "defect_qty": "adet",
+    "defect_pct": "%"
+   },
+   "header_row_index": 0
+  },
+  {
+   "dataset": "inventory",
+   "file": "stok_durumu.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "snapshot_date": "Tarih",
+    "product_id": "Malzeme",
+    "warehouse": "Depo",
+    "on_hand_qty": "Eldeki Miktar",
+    "safety_stock": "Emniyet Stoğu",
+    "uom": "Birim"
+   },
+   "sheet": "Günlük Stok",
+   "title_rows": [
+    "Günlük stok raporu (SYNTHETIC)",
+    "Kaynak: depo yönetim sistemi"
+   ],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "snapshot_date": {
+     "mode": "excel_date",
+     "fmt": null
+    }
+   },
+   "value_maps": {
+    "uom": {
+     "ST": "adet"
+    }
+   },
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "tr",
+   "note": "",
+   "header_row_index": 2
+  },
+  {
+   "dataset": "sales_order",
+   "file": "erp/sd_auftraege_export.json",
+   "fmt": "json",
+   "columns": {
+    "order_id": "belegNr",
+    "customer_id": "partner.auftraggeber.kdNr",
+    "product_id": "position.material.matNr",
+    "qty": "position.menge.wert",
+    "uom": "position.menge.me",
+    "order_date": "termine.belegDatum",
+    "due_date": "termine.wunschLieferDatum",
+    "ship_date": "termine.warenausgang.istDatum",
+    "status": "status.lieferStatus",
+    "unit_price": "position.preis.netto",
+    "currency": "position.preis.waehrung"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "order_date": {
+     "mode": "date_text",
+     "fmt": "%Y-%m-%d"
+    },
+    "due_date": {
+     "mode": "date_text",
+     "fmt": "%Y-%m-%d"
+    },
+    "ship_date": {
+     "mode": "date_text",
+     "fmt": "%Y-%m-%d"
+    }
+   },
+   "value_maps": {
+    "status": {
+     "shipped": "geliefert",
+     "backorder": "Rückstand",
+     "open": "offen"
+    }
+   },
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": "export.daten.kundenauftraege",
+   "json_meta": {
+    "export.kopf.system": "ERP SD (SYNTHETIC)",
+    "export.kopf.mandant": "100",
+    "export.kopf.stichtag": "2025-11-30"
+   },
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "Records 3 levels deep; fields nested up to 4 levels (dotted after flattening).",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "customer",
+   "file": "crm_accounts.csv",
+   "fmt": "csv",
+   "columns": {
+    "customer_id": "accountNo",
+    "name": "accountName",
+    "segment": "custSegment",
+    "city": "billingCity",
+    "country": "countryIso"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "product",
+   "file": "Materialstamm.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "product_id": "MATNR",
+    "name": "MAKTX",
+    "family": "MATKL",
+    "uom": "MEINS",
+    "unit_price": "VK-Preis",
+    "unit_cost": "Std.-Preis",
+    "currency": "Waehrung",
+    "site_id": "WERKS"
+   },
+   "sheet": "MARA",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "de",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "financial",
+   "file": "Kalkulationsparameter.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "parameter": "Kennzahl",
+    "scope": "Bezugsobjekt",
+    "value": "Wert",
+    "unit": "Einheit",
+    "note": "Bemerkung"
+   },
+   "sheet": "Parameter",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {
+    "parameter": {
+     "downtime_cost_per_hour": "Stillstandskostensatz je Std.",
+     "late_penalty_pct_per_day": "Vertragsstrafe Lieferverzug",
+     "labor_rate_per_hour": "Stundensatz Instandhaltung",
+     "scrap_cost_basis": "Ausschussbewertung"
+    }
+   },
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "de",
+   "note": "German parameter names; no downtime cost for K-HAT-02, no penalty for Gebze.",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "operator",
+   "file": "personel_listesi.csv",
+   "fmt": "csv",
+   "columns": {
+    "operator_id": "Sicil No",
+    "name": "Adı Soyadı",
+    "site_id": "Fabrika",
+    "role": "Görevi",
+    "shift": "Vardiya"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {
+    "role": {
+     "Line lead": "Hat Şefi",
+     "Relief operator": "Yedek Operatör"
+    }
+   },
+   "id_repr": {
+    "site_id": "alias:1"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "tr",
+   "note": "",
+   "header_row_index": 0
+  }
+ ],
+ "documents": [
+  {
+   "file": "docs/Olay_Raporu_BUR_Kompresor_2025-11-26.pdf",
+   "kind": "incident_report",
+   "lang": "tr",
+   "title": "Olay Raporu OR-BUR-1126 - Kompresör 1 arızası, Bursa",
+   "pages": 2,
+   "mentions": [
+    "BUR.UT.910",
+    "BUR-PRS1",
+    "BUR-KAY1"
+   ],
+   "scenario": "B1",
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/8D_Bericht_GEB_Ziehpresse_2025-10-22.pdf",
+   "kind": "incident_report",
+   "lang": "de",
+   "title": "8D-Bericht 8D-GEB-1022 - Hauptzylinder Ziehpresse Gebze",
+   "pages": 2,
+   "mentions": [
+    "GEB.P2.030",
+    "GEB-PRS2"
+   ],
+   "scenario": "B2",
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/Quality_Deviation_GEB_coil_lot_2025-10.pdf",
+   "kind": "incident_report",
+   "lang": "en",
+   "title": "Quality Deviation QD-GEB-2510 - splits on press line 2",
+   "pages": 1,
+   "mentions": [
+    "GEB-PRS2"
+   ],
+   "scenario": "B4",
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/Betriebsanleitung_Schraubenkompressor_SK.pdf",
+   "kind": "manual",
+   "lang": "de",
+   "title": "Betriebsanleitung Schraubenkompressoren SK-Baureihe",
+   "pages": 1,
+   "mentions": [
+    "BUR.UT.910",
+    "GEB.UT.910"
+   ],
+   "scenario": null,
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/Servo_Gun_Service_Notes.pdf",
+   "kind": "manual",
+   "lang": "en",
+   "title": "Service Notes - Servo welding guns SWC-4",
+   "pages": 1,
+   "mentions": [
+    "BUR.K1.020",
+    "GEB.K2.020"
+   ],
+   "scenario": null,
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/SOP_Werkzeugwechsel_Pressen.pdf",
+   "kind": "sop",
+   "lang": "de",
+   "title": "SOP-PW-07 Werkzeugwechsel an Pressenlinien",
+   "pages": 1,
+   "mentions": [],
+   "scenario": null,
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/Bakim_Bulteni_2025-11.pdf",
+   "kind": "maintenance_note",
+   "lang": "tr",
+   "title": "Bakım Bülteni - Kasım 2025",
+   "pages": 1,
+   "mentions": [
+    "BUR.K1.020",
+    "BUR.P1.040"
+   ],
+   "scenario": null,
+   "contains_prompt_injection": true
+  },
+  {
+   "file": "docs/vardiya_defteri_BUR_2025-11-26.md",
+   "kind": "shift_log",
+   "lang": "tr",
+   "title": "Vardiya Defteri BUR 26.11.2025",
+   "pages": 1,
+   "mentions": [
+    "BUR.UT.910"
+   ],
+   "scenario": "B1",
+   "contains_prompt_injection": false
+  }
+ ]
+}

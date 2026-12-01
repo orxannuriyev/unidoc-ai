@@ -1,0 +1,334 @@
+@import "tailwindcss";
+@import "../../design/tokens.css";
+@import "../../design/tailwind-theme.css";
+
+/* friendlier radii for cards and buttons (readability layer) */
+@theme {
+  --radius-md: 8px;
+  --radius-lg: 10px;
+}
+
+/* ------------------------------------------------------------------ density (DESIGN §6.6)
+ * Density changes row/control height only, never the type scale. Set on <html data-density>. */
+:root,
+:root[data-density="default"] {
+  --nx-row: var(--nx-density-default-row);
+  --nx-control: var(--nx-density-default-control);
+  --nx-cell-x: var(--nx-density-default-cellX);
+}
+:root[data-density="compact"] {
+  --nx-row: var(--nx-density-compact-row);
+  --nx-control: var(--nx-density-compact-control);
+  --nx-cell-x: var(--nx-density-compact-cellX);
+}
+:root[data-density="comfortable"] {
+  --nx-row: var(--nx-density-comfortable-row);
+  --nx-control: var(--nx-density-comfortable-control);
+  --nx-cell-x: var(--nx-density-comfortable-cellX);
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html {
+    font-family: var(--nx-font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--nx-bg-canvas);
+    color: var(--nx-text-primary);
+    font-size: var(--nx-type-body-size);
+    line-height: var(--nx-type-body-line);
+    font-variation-settings: normal;
+  }
+  :focus-visible {
+    outline: 2px solid var(--nx-accent-fill);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--nx-accent-subtle);
+    color: var(--nx-text-primary);
+  }
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--nx-font-mono);
+  }
+  [lang="az"] {
+    hyphens: manual;
+  }
+}
+
+/* ------------------------------------------------------------------ type roles not covered by text-* sizes */
+@utility tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+@utility stretch-readout {
+  font-stretch: 75%;
+}
+@utility stretch-dense {
+  font-stretch: 93%;
+}
+@utility type-readout-xl {
+  font-size: var(--nx-type-readout-xl-size);
+  line-height: var(--nx-type-readout-xl-line);
+  font-weight: var(--nx-type-readout-xl-weight);
+  letter-spacing: var(--nx-type-readout-xl-tracking);
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+@utility type-readout {
+  font-size: var(--nx-type-readout-size);
+  line-height: var(--nx-type-readout-line);
+  font-weight: var(--nx-type-readout-weight);
+  letter-spacing: var(--nx-type-readout-tracking);
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+@utility type-dense {
+  font-size: var(--nx-type-dense-size);
+  line-height: var(--nx-type-dense-line);
+  font-stretch: 93%;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-tick {
+  font-size: 11px;
+  line-height: 14px;
+  font-stretch: 93%;
+  font-variant-numeric: tabular-nums;
+}
+@utility measure {
+  max-width: 68ch;
+}
+@utility h-row {
+  height: var(--nx-row);
+}
+@utility min-h-row {
+  min-height: var(--nx-row);
+}
+@utility h-control {
+  height: var(--nx-control);
+}
+@utility px-cell {
+  padding-inline: var(--nx-cell-x);
+}
+
+/* ------------------------------------------------------------------ the line grammar of trust (DESIGN §0, §5.2)
+ * solid = verified, dashed = inferred, dotted = insufficient evidence. Survives forced-colors. */
+@utility stroke-verified {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--nx-evidence-verified-glyph);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+@utility stroke-inferred {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--nx-evidence-inferred-glyph);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+@utility stroke-insufficient {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--nx-evidence-insufficient-glyph);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Synthetic data badge: hatched (DESIGN §9 Badges). */
+@utility hatched {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--nx-bg-active) 0 3px,
+    var(--nx-bg-surface) 3px 6px
+  );
+}
+
+/* Rail: labels are always in the DOM (accessible names) but hidden while the rail is collapsed. */
+.nx-rail-label {
+  transition: opacity var(--nx-dur-fast) var(--nx-ease-standard);
+}
+.nx-rail[data-collapsed="true"]:not(:hover):not(:focus-within) .nx-rail-label {
+  opacity: 0;
+}
+
+/* Native <dialog> backdrop: a flat scrim, no blur (DESIGN §13). */
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.32);
+}
+
+/* Motion: answer actions only; honour reduced motion everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: light tokens regardless of UI theme, no chrome (DESIGN §12). */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  [data-print="hide"] {
+    display: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Readability layer (2026-12-01, user feedback: "too technical, too dense, hard to read").
+ * Larger type, clearer surfaces and more air. Overrides token defaults; dark mode keeps its palette.
+ * ------------------------------------------------------------------------------------------- */
+:root {
+  --nx-type-body-size: 15px;
+  --nx-type-body-line: 22px;
+  --nx-type-body-long-size: 16px;
+  --nx-type-body-long-line: 27px;
+  --nx-type-dense-size: 14px;
+  --nx-type-dense-line: 20px;
+  --nx-type-label-size: 13px;
+  --nx-type-label-line: 18px;
+  --nx-type-meta-size: 13px;
+  --nx-type-meta-line: 18px;
+  --nx-type-locator-size: 12.5px;
+  --nx-type-title-pane-size: 16px;
+  --nx-type-title-pane-line: 22px;
+  --nx-type-title-section-size: 20px;
+  --nx-type-title-page-size: 28px;
+  --nx-type-title-page-line: 34px;
+  --nx-type-tick-size: 12px;
+  --nx-density-default-row: 38px;
+  --nx-density-default-control: 36px;
+}
+:root:not([data-theme="dark"]) {
+  --nx-bg-canvas: #EEF0F3;
+  --nx-bg-surface: #FFFFFF;
+  --nx-bg-sunken: #F4F5F7;
+  --nx-text-secondary: #3D4440;
+  --nx-text-muted: #59605C;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --nx-bg-canvas: #151817;
+    --nx-bg-surface: #1F2422;
+    --nx-bg-sunken: #181C1B;
+    --nx-text-secondary: #B3BAB6;
+    --nx-text-muted: #959C98;
+  }
+}
+:root[data-theme="dark"] {
+  --nx-bg-canvas: #151817;
+  --nx-bg-surface: #1F2422;
+  --nx-bg-sunken: #181C1B;
+  --nx-text-secondary: #B3BAB6;
+  --nx-text-muted: #959C98;
+}
+main#main { background: var(--nx-bg-canvas); }
+
+/* Cards: panes read as distinct, titled blocks instead of a single grey sheet */
+.nx-card {
+  background: var(--nx-bg-surface);
+  border: 1px solid var(--nx-border-subtle);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
+}
+
+/* card layout: standalone panes get page gutters; panes inside grids are positioned by the grid gap */
+main#main { padding-bottom: 24px; }
+.nx-pane { margin: 16px 16px 0; }
+.nx-grid { margin: 16px 16px 0; }
+.nx-grid .nx-pane { margin: 0; }
+.nx-grid > div > .nx-pane + .nx-pane { margin-top: 16px; }
+@media (min-width: 768px) {
+  .nx-pane, .nx-grid { margin-left: 24px; margin-right: 24px; }
+  .nx-grid .nx-pane { margin: 0; }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Theme v2 "Control room" (2026-12-01, user feedback: boring/grey → engaging, simpler).
+ * Deep navy navigation + hero, white cards, teal accent, amber/red/green status. Light mode only for
+ * the content palette; dark mode keeps its token palette but shares the navy chrome.
+ * ------------------------------------------------------------------------------------------- */
+:root {
+  --nx-navy-900: #0A1422;
+  --nx-navy-800: #0F1D31;
+  --nx-navy-700: #16283F;
+  --nx-navy-line: rgba(148, 170, 200, 0.16);
+  --nx-navy-text: #C3CEDD;
+  --nx-navy-muted: #8697AE;
+  --nx-teal: #14B8A6;
+  --nx-teal-bright: #2DD4BF;
+  --nx-amber: #F5A524;
+  --nx-red: #F0505A;
+  --nx-green: #22C55E;
+}
+:root:not([data-theme="dark"]) {
+  --nx-bg-canvas: #F2F5F9;
+  --nx-accent-fill: #0F9D94;
+  --nx-accent-hover: #0C857D;
+  --nx-accent-fg: #0B766F;
+  --nx-accent-subtle: #E2F6F3;
+  --nx-accent-on: #FFFFFF;
+  --nx-border-subtle: #E3E8EF;
+}
+.nx-card { border-radius: 14px; border-color: var(--nx-border-subtle); box-shadow: 0 1px 2px rgb(15 29 49 / 0.04), 0 4px 16px rgb(15 29 49 / 0.04); }
+
+/* dark navigation */
+.nx-sidebar { background: var(--nx-navy-900) !important; color: var(--nx-navy-text); border-color: var(--nx-navy-line) !important; }
+.nx-sidebar > div { background: var(--nx-navy-900) !important; border-color: var(--nx-navy-line) !important; }
+.nx-sidebar .nx-nav-item { color: var(--nx-navy-text); border-radius: 10px; margin: 2px 8px; padding-left: 12px; }
+.nx-sidebar .nx-nav-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.nx-sidebar .nx-nav-item[aria-current="page"] { background: rgba(20, 184, 166, 0.16); color: #fff; }
+.nx-sidebar .nx-nav-item[aria-current="page"] svg { color: var(--nx-teal-bright); }
+.nx-sidebar .nx-nav-job { color: var(--nx-navy-muted); }
+.nx-sidebar .nx-nav-group { color: var(--nx-navy-muted); letter-spacing: 0.04em; text-transform: uppercase; font-size: 11px; }
+.nx-sidebar button { color: var(--nx-navy-muted); border-color: var(--nx-navy-line) !important; }
+.nx-sidebar button:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.nx-brand-mark { background: linear-gradient(135deg, var(--nx-teal) 0%, #0E7490 100%); color: #fff; border-radius: 9px; border: 0 !important; }
+
+/* hero / control-room banner: solid navy with a faint blueprint grid */
+.nx-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background-color: var(--nx-navy-800);
+  background-image:
+    linear-gradient(rgba(148, 170, 200, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 170, 200, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-radius: 18px;
+}
+.nx-hero-glow { position: absolute; right: -80px; top: -120px; width: 380px; height: 380px; border-radius: 9999px;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.28), transparent 65%); pointer-events: none; }
+.nx-hero-stat { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--nx-navy-line); border-radius: 14px; }
+
+/* status accents */
+.nx-tone-good { --tone: var(--nx-green); }
+.nx-tone-watch { --tone: var(--nx-amber); }
+.nx-tone-bad { --tone: var(--nx-red); }
+.nx-tone-neutral { --tone: #94A3B8; }
+.nx-tone-bar { position: relative; }
+.nx-tone-bar::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0; background: var(--tone); }
+.nx-tone-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600;
+  color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, transparent); }
+
+/* ---------------------------------------------------------------- motion (disabled for reduced motion) */
+@keyframes nx-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes nx-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes nx-pulse { 0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.6); } 70% { box-shadow: 0 0 0 8px rgba(45, 212, 191, 0); } 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); } }
+@keyframes nx-shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+.nx-anim { animation: nx-rise 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.nx-grow { transform-origin: left center; animation: nx-grow 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 200ms); }
+.nx-lift { transition: transform 180ms ease, box-shadow 180ms ease; }
+.nx-lift:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgb(15 29 49 / 0.10); }
+.nx-live-dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--nx-teal-bright); animation: nx-pulse 2s infinite; display: inline-block; }
+.nx-thinking { background: linear-gradient(90deg, transparent, rgba(20, 184, 166, 0.18), transparent); background-size: 200% 100%; animation: nx-shimmer 1.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .nx-anim, .nx-grow, .nx-live-dot, .nx-thinking { animation: none !important; }
+  .nx-lift, .nx-lift:hover { transition: none; transform: none; }
+}

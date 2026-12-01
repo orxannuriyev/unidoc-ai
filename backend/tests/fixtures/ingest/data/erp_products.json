@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "source": "ERP"
+  },
+  "data": {
+    "products": [
+      {
+        "sku": "P-100",
+        "details": {
+          "name": "Still water 0.5L",
+          "family": "water"
+        },
+        "pricing": {
+          "price": 0.6,
+          "currency": "AZN"
+        }
+      },
+      {
+        "sku": "P-200",
+        "details": {
+          "name": "Sparkling water 1L",
+          "family": "water"
+        },
+        "pricing": {
+          "price": 0.9,
+          "currency": "AZN"
+        }
+      },
+      {
+        "sku": "P-300",
+        "details": {
+          "name": "Lemonade 0.33L",
+          "family": "soft drinks"
+        },
+        "pricing": {
+          "price": 1.1,
+          "currency": "AZN"
+        }
+      }
+    ]
+  }
+}

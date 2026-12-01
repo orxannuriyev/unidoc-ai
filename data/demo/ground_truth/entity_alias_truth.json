@@ -1,0 +1,1784 @@
+{
+ "variant": "demo",
+ "synthetic": true,
+ "aliases": [
+  {
+   "entity_type": "equipment",
+   "alias": "Chiller 1",
+   "canonical_id": "BKU-UT-CH01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-UT-CH01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "BKU-UT-CH01"
+     ],
+     "context_resolution": "BKU-UT-CH01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Compressor A",
+   "canonical_id": null,
+   "ambiguous": true,
+   "candidate_ids": [
+    "BKU-UT-CMP01",
+    "SMQ-UT-CMP01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "pending_human_review",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "BKU-UT-CMP01",
+      "SMQ-UT-CMP01"
+     ],
+     "context_resolution": null
+    },
+    {
+     "source": "docs/novbe_jurnali_SMQ_2026-10-14.md",
+     "canonical_ids": [
+      "SMQ-UT-CMP01"
+     ],
+     "context_resolution": "SMQ-UT-CMP01"
+    },
+    {
+     "source": "docs/shift_log_BKU_2026-11-29.md",
+     "canonical_ids": [
+      "BKU-UT-CMP01"
+     ],
+     "context_resolution": "BKU-UT-CMP01"
+    },
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-UT-CMP01"
+     ],
+     "context_resolution": "SMQ-UT-CMP01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Compressor B",
+   "canonical_id": "BKU-UT-CMP02",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-UT-CMP02"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "BKU-UT-CMP02"
+     ],
+     "context_resolution": "BKU-UT-CMP02"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Doldurucu 2",
+   "canonical_id": "BKU-L2-FL01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L2-FL01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "BKU-L2-FL01"
+     ],
+     "context_resolution": "BKU-L2-FL01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Ekstruder 1",
+   "canonical_id": "SMQ-L1-EX01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-EX01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "SMQ-L1-EX01"
+     ],
+     "context_resolution": "SMQ-L1-EX01"
+    },
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L1-EX01"
+     ],
+     "context_resolution": "SMQ-L1-EX01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Ekstruder 2",
+   "canonical_id": "SMQ-L2-EX01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-EX01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "SMQ-L2-EX01"
+     ],
+     "context_resolution": "SMQ-L2-EX01"
+    },
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L2-EX01"
+     ],
+     "context_resolution": "SMQ-L2-EX01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Etiketləyici 2",
+   "canonical_id": "BKU-L2-LB01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L2-LB01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "BKU-L2-LB01"
+     ],
+     "context_resolution": "BKU-L2-LB01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Filler 2",
+   "canonical_id": "BKU-L2-FL01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L2-FL01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "BKU-L2-FL01"
+     ],
+     "context_resolution": "BKU-L2-FL01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Kompressor A",
+   "canonical_id": "BKU-UT-CMP01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-UT-CMP01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "BKU-UT-CMP01"
+     ],
+     "context_resolution": "BKU-UT-CMP01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Kəsici 1",
+   "canonical_id": "SMQ-L1-CT01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-CT01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L1-CT01"
+     ],
+     "context_resolution": "SMQ-L1-CT01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Kəsici 2",
+   "canonical_id": "SMQ-L2-CT01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-CT01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L2-CT01"
+     ],
+     "context_resolution": "SMQ-L2-CT01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Labeller 2",
+   "canonical_id": "BKU-L2-LB01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L2-LB01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "BKU-L2-LB01"
+     ],
+     "context_resolution": "BKU-L2-LB01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "M-001",
+   "canonical_id": "SMQ-L1-DR01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-DR01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "SMQ-L1-DR01"
+     ],
+     "context_resolution": "SMQ-L1-DR01"
+    },
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L1-DR01"
+     ],
+     "context_resolution": "SMQ-L1-DR01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "M-002",
+   "canonical_id": "SMQ-L1-EX01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-EX01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "SMQ-L1-EX01"
+     ],
+     "context_resolution": "SMQ-L1-EX01"
+    },
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L1-EX01"
+     ],
+     "context_resolution": "SMQ-L1-EX01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "M-003",
+   "canonical_id": "SMQ-L1-CB01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-CB01"
+   ],
+   "evidence_in_data": false,
+   "expected_status": "pending_human_review",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L1-CB01"
+     ],
+     "context_resolution": "SMQ-L1-CB01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "M-004",
+   "canonical_id": "SMQ-L1-CT01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-CT01"
+   ],
+   "evidence_in_data": false,
+   "expected_status": "pending_human_review",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L1-CT01"
+     ],
+     "context_resolution": "SMQ-L1-CT01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "M-005",
+   "canonical_id": "SMQ-L1-PK01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-PK01"
+   ],
+   "evidence_in_data": false,
+   "expected_status": "pending_human_review",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L1-PK01"
+     ],
+     "context_resolution": "SMQ-L1-PK01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "M-006",
+   "canonical_id": "SMQ-L2-DR01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-DR01"
+   ],
+   "evidence_in_data": false,
+   "expected_status": "pending_human_review",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L2-DR01"
+     ],
+     "context_resolution": "SMQ-L2-DR01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "M-007",
+   "canonical_id": "SMQ-L2-EX01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-EX01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "SMQ-L2-EX01"
+     ],
+     "context_resolution": "SMQ-L2-EX01"
+    },
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L2-EX01"
+     ],
+     "context_resolution": "SMQ-L2-EX01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "M-008",
+   "canonical_id": "SMQ-L2-CB01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-CB01"
+   ],
+   "evidence_in_data": false,
+   "expected_status": "pending_human_review",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L2-CB01"
+     ],
+     "context_resolution": "SMQ-L2-CB01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "M-009",
+   "canonical_id": "SMQ-L2-CT01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-CT01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "SMQ-L2-CT01"
+     ],
+     "context_resolution": "SMQ-L2-CT01"
+    },
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L2-CT01"
+     ],
+     "context_resolution": "SMQ-L2-CT01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "M-010",
+   "canonical_id": "SMQ-L2-PK01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-PK01"
+   ],
+   "evidence_in_data": false,
+   "expected_status": "pending_human_review",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L2-PK01"
+     ],
+     "context_resolution": "SMQ-L2-PK01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "M-011",
+   "canonical_id": "SMQ-UT-CMP01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-UT-CMP01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "SMQ-UT-CMP01"
+     ],
+     "context_resolution": "SMQ-UT-CMP01"
+    },
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-UT-CMP01"
+     ],
+     "context_resolution": "SMQ-UT-CMP01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_01",
+   "canonical_id": "BKU-L2-FL01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L2-FL01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BKU-L2-FL01"
+     ],
+     "context_resolution": "BKU-L2-FL01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "BKU-L2-FL01"
+     ],
+     "context_resolution": "BKU-L2-FL01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_02",
+   "canonical_id": "BKU-L2-PL01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L2-PL01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "BKU-L2-PL01"
+     ],
+     "context_resolution": "BKU-L2-PL01"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BKU-L2-PL01"
+     ],
+     "context_resolution": "BKU-L2-PL01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "BKU-L2-PL01"
+     ],
+     "context_resolution": "BKU-L2-PL01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_03",
+   "canonical_id": "BKU-L2-BM01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L2-BM01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BKU-L2-BM01"
+     ],
+     "context_resolution": "BKU-L2-BM01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "BKU-L2-BM01"
+     ],
+     "context_resolution": "BKU-L2-BM01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_04",
+   "canonical_id": "BKU-UT-CMP01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-UT-CMP01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BKU-UT-CMP01"
+     ],
+     "context_resolution": "BKU-UT-CMP01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "BKU-UT-CMP01"
+     ],
+     "context_resolution": "BKU-UT-CMP01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_05",
+   "canonical_id": "BKU-L1-PL01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L1-PL01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BKU-L1-PL01"
+     ],
+     "context_resolution": "BKU-L1-PL01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "BKU-L1-PL01"
+     ],
+     "context_resolution": "BKU-L1-PL01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_06",
+   "canonical_id": "BKU-L1-FL01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L1-FL01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "BKU-L1-FL01"
+     ],
+     "context_resolution": "BKU-L1-FL01"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BKU-L1-FL01"
+     ],
+     "context_resolution": "BKU-L1-FL01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "BKU-L1-FL01"
+     ],
+     "context_resolution": "BKU-L1-FL01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_07",
+   "canonical_id": "SMQ-L1-CT01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-CT01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "SMQ-L1-CT01"
+     ],
+     "context_resolution": "SMQ-L1-CT01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "SMQ-L1-CT01"
+     ],
+     "context_resolution": "SMQ-L1-CT01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_08",
+   "canonical_id": "BKU-UT-CMP02",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-UT-CMP02"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "BKU-UT-CMP02"
+     ],
+     "context_resolution": "BKU-UT-CMP02"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BKU-UT-CMP02"
+     ],
+     "context_resolution": "BKU-UT-CMP02"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "BKU-UT-CMP02"
+     ],
+     "context_resolution": "BKU-UT-CMP02"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_09",
+   "canonical_id": "BKU-L2-CP01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L2-CP01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BKU-L2-CP01"
+     ],
+     "context_resolution": "BKU-L2-CP01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "BKU-L2-CP01"
+     ],
+     "context_resolution": "BKU-L2-CP01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_10",
+   "canonical_id": "SMQ-L2-EX01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-EX01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "SMQ-L2-EX01"
+     ],
+     "context_resolution": "SMQ-L2-EX01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "SMQ-L2-EX01"
+     ],
+     "context_resolution": "SMQ-L2-EX01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_11",
+   "canonical_id": "SMQ-L2-CT01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-CT01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "SMQ-L2-CT01"
+     ],
+     "context_resolution": "SMQ-L2-CT01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "SMQ-L2-CT01"
+     ],
+     "context_resolution": "SMQ-L2-CT01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_12",
+   "canonical_id": "SMQ-L2-CB01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-CB01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "SMQ-L2-CB01"
+     ],
+     "context_resolution": "SMQ-L2-CB01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "SMQ-L2-CB01"
+     ],
+     "context_resolution": "SMQ-L2-CB01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_13",
+   "canonical_id": "BKU-L2-LB01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L2-LB01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BKU-L2-LB01"
+     ],
+     "context_resolution": "BKU-L2-LB01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_14",
+   "canonical_id": "SMQ-L1-PK01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-PK01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "SMQ-L1-PK01"
+     ],
+     "context_resolution": "SMQ-L1-PK01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "SMQ-L1-PK01"
+     ],
+     "context_resolution": "SMQ-L1-PK01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_15",
+   "canonical_id": "BKU-L1-LB01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L1-LB01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BKU-L1-LB01"
+     ],
+     "context_resolution": "BKU-L1-LB01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "BKU-L1-LB01"
+     ],
+     "context_resolution": "BKU-L1-LB01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_16",
+   "canonical_id": "BKU-UT-CH01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-UT-CH01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BKU-UT-CH01"
+     ],
+     "context_resolution": "BKU-UT-CH01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "BKU-UT-CH01"
+     ],
+     "context_resolution": "BKU-UT-CH01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_17",
+   "canonical_id": "SMQ-UT-CH01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-UT-CH01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "SMQ-UT-CH01"
+     ],
+     "context_resolution": "SMQ-UT-CH01"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "SMQ-UT-CH01"
+     ],
+     "context_resolution": "SMQ-UT-CH01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "SMQ-UT-CH01"
+     ],
+     "context_resolution": "SMQ-UT-CH01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_18",
+   "canonical_id": "SMQ-L1-EX01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-EX01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "SMQ-L1-EX01"
+     ],
+     "context_resolution": "SMQ-L1-EX01"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "SMQ-L1-EX01"
+     ],
+     "context_resolution": "SMQ-L1-EX01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "SMQ-L1-EX01"
+     ],
+     "context_resolution": "SMQ-L1-EX01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_19",
+   "canonical_id": "BKU-L1-CP01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L1-CP01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BKU-L1-CP01"
+     ],
+     "context_resolution": "BKU-L1-CP01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_20",
+   "canonical_id": "SMQ-UT-CMP01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-UT-CMP01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "SMQ-UT-CMP01"
+     ],
+     "context_resolution": "SMQ-UT-CMP01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "SMQ-UT-CMP01"
+     ],
+     "context_resolution": "SMQ-UT-CMP01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_21",
+   "canonical_id": "SMQ-L2-DR01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-DR01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "SMQ-L2-DR01"
+     ],
+     "context_resolution": "SMQ-L2-DR01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_22",
+   "canonical_id": "SMQ-L1-CB01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-CB01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "SMQ-L1-CB01"
+     ],
+     "context_resolution": "SMQ-L1-CB01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_23",
+   "canonical_id": "SMQ-L1-DR01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-DR01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "SMQ-L1-DR01"
+     ],
+     "context_resolution": "SMQ-L1-DR01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_24",
+   "canonical_id": "BKU-L1-BM01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L1-BM01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BKU-L1-BM01"
+     ],
+     "context_resolution": "BKU-L1-BM01"
+    },
+    {
+     "source": "cmms_work_orders.json:asset.code",
+     "canonical_ids": [
+      "BKU-L1-BM01"
+     ],
+     "context_resolution": "BKU-L1-BM01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Machine_25",
+   "canonical_id": "SMQ-L2-PK01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-PK01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "SMQ-L2-PK01"
+     ],
+     "context_resolution": "SMQ-L2-PK01"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "SMQ-L2-PK01"
+     ],
+     "context_resolution": "SMQ-L2-PK01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Qablaşdırıcı 1",
+   "canonical_id": "SMQ-L1-PK01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-PK01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L1-PK01"
+     ],
+     "context_resolution": "SMQ-L1-PK01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Qablaşdırıcı 2",
+   "canonical_id": "SMQ-L2-PK01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-PK01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L2-PK01"
+     ],
+     "context_resolution": "SMQ-L2-PK01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Qurutma qurğusu 1",
+   "canonical_id": "SMQ-L1-DR01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-DR01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L1-DR01"
+     ],
+     "context_resolution": "SMQ-L1-DR01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Qurutma qurğusu 2",
+   "canonical_id": "SMQ-L2-DR01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-DR01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L2-DR01"
+     ],
+     "context_resolution": "SMQ-L2-DR01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "SBM L1",
+   "canonical_id": "BKU-L1-BM01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L1-BM01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Equipment:Aliases",
+     "canonical_ids": [
+      "BKU-L1-BM01"
+     ],
+     "context_resolution": "BKU-L1-BM01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Soyuducu",
+   "canonical_id": "SMQ-UT-CH01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-UT-CH01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-UT-CH01"
+     ],
+     "context_resolution": "SMQ-UT-CH01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Soyutma vannası 1",
+   "canonical_id": "SMQ-L1-CB01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1-CB01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L1-CB01"
+     ],
+     "context_resolution": "SMQ-L1-CB01"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Soyutma vannası 2",
+   "canonical_id": "SMQ-L2-CB01",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2-CB01"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Avadanlıq",
+     "canonical_ids": [
+      "SMQ-L2-CB01"
+     ],
+     "context_resolution": "SMQ-L2-CB01"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "BAK-LN01",
+   "canonical_id": "BKU-L1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Lines:aliases",
+     "canonical_ids": [
+      "BKU-L1"
+     ],
+     "context_resolution": "BKU-L1"
+    },
+    {
+     "source": "finance_parameters.csv:scope",
+     "canonical_ids": [
+      "BKU-L1"
+     ],
+     "context_resolution": "BKU-L1"
+    },
+    {
+     "source": "mes_production_runs.csv:Line",
+     "canonical_ids": [
+      "BKU-L1"
+     ],
+     "context_resolution": "BKU-L1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "BAK-LN02",
+   "canonical_id": "BKU-L2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Lines:aliases",
+     "canonical_ids": [
+      "BKU-L2"
+     ],
+     "context_resolution": "BKU-L2"
+    },
+    {
+     "source": "finance_parameters.csv:scope",
+     "canonical_ids": [
+      "BKU-L2"
+     ],
+     "context_resolution": "BKU-L2"
+    },
+    {
+     "source": "mes_production_runs.csv:Line",
+     "canonical_ids": [
+      "BKU-L2"
+     ],
+     "context_resolution": "BKU-L2"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Baku Line 1",
+   "canonical_id": "BKU-L1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Lines:aliases",
+     "canonical_ids": [
+      "BKU-L1"
+     ],
+     "context_resolution": "BKU-L1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Baku Line 1 - Still water",
+   "canonical_id": "BKU-L1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "lims_quality_results.csv:Line",
+     "canonical_ids": [
+      "BKU-L1"
+     ],
+     "context_resolution": "BKU-L1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Baku Line 2",
+   "canonical_id": "BKU-L2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Lines:aliases",
+     "canonical_ids": [
+      "BKU-L2"
+     ],
+     "context_resolution": "BKU-L2"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Baku Line 2 - Soft drinks",
+   "canonical_id": "BKU-L2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-L2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "lims_quality_results.csv:Line",
+     "canonical_ids": [
+      "BKU-L2"
+     ],
+     "context_resolution": "BKU-L2"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Baku Utilities",
+   "canonical_id": "BKU-UT",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU-UT"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Lines:aliases",
+     "canonical_ids": [
+      "BKU-UT"
+     ],
+     "context_resolution": "BKU-UT"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "SUM-LN01",
+   "canonical_id": "SMQ-L1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Lines:aliases",
+     "canonical_ids": [
+      "SMQ-L1"
+     ],
+     "context_resolution": "SMQ-L1"
+    },
+    {
+     "source": "finance_parameters.csv:scope",
+     "canonical_ids": [
+      "SMQ-L1"
+     ],
+     "context_resolution": "SMQ-L1"
+    },
+    {
+     "source": "mes_production_runs.csv:Line",
+     "canonical_ids": [
+      "SMQ-L1"
+     ],
+     "context_resolution": "SMQ-L1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "SUM-LN02",
+   "canonical_id": "SMQ-L2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Lines:aliases",
+     "canonical_ids": [
+      "SMQ-L2"
+     ],
+     "context_resolution": "SMQ-L2"
+    },
+    {
+     "source": "mes_production_runs.csv:Line",
+     "canonical_ids": [
+      "SMQ-L2"
+     ],
+     "context_resolution": "SMQ-L2"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Sumgait Extrusion Line 1 - large bore PE",
+   "canonical_id": "SMQ-L1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "lims_quality_results.csv:Line",
+     "canonical_ids": [
+      "SMQ-L1"
+     ],
+     "context_resolution": "SMQ-L1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Sumgait Extrusion Line 2 - small bore PE/PP",
+   "canonical_id": "SMQ-L2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "lims_quality_results.csv:Line",
+     "canonical_ids": [
+      "SMQ-L2"
+     ],
+     "context_resolution": "SMQ-L2"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Sumgait Utilities",
+   "canonical_id": "SMQ-UT",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-UT"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Lines:aliases",
+     "canonical_ids": [
+      "SMQ-UT"
+     ],
+     "context_resolution": "SMQ-UT"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Xətt 1",
+   "canonical_id": "SMQ-L1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Lines:aliases",
+     "canonical_ids": [
+      "SMQ-L1"
+     ],
+     "context_resolution": "SMQ-L1"
+    },
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Xətt",
+     "canonical_ids": [
+      "SMQ-L1"
+     ],
+     "context_resolution": "SMQ-L1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Xətt 2",
+   "canonical_id": "SMQ-L2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ-L2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "asset_registry.xlsx#Lines:aliases",
+     "canonical_ids": [
+      "SMQ-L2"
+     ],
+     "context_resolution": "SMQ-L2"
+    },
+    {
+     "source": "downtime_log.xlsx#Sumqayıt:Xətt",
+     "canonical_ids": [
+      "SMQ-L2"
+     ],
+     "context_resolution": "SMQ-L2"
+    }
+   ]
+  },
+  {
+   "entity_type": "site",
+   "alias": "Baku",
+   "canonical_id": "BKU",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BKU"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "finance_parameters.csv:scope",
+     "canonical_ids": [
+      "BKU"
+     ],
+     "context_resolution": "BKU"
+    },
+    {
+     "source": "operators.csv:Plant",
+     "canonical_ids": [
+      "BKU"
+     ],
+     "context_resolution": "BKU"
+    },
+    {
+     "source": "products.csv:Plant",
+     "canonical_ids": [
+      "BKU"
+     ],
+     "context_resolution": "BKU"
+    }
+   ]
+  },
+  {
+   "entity_type": "site",
+   "alias": "Sumgait",
+   "canonical_id": "SMQ",
+   "ambiguous": false,
+   "candidate_ids": [
+    "SMQ"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "finance_parameters.csv:scope",
+     "canonical_ids": [
+      "SMQ"
+     ],
+     "context_resolution": "SMQ"
+    },
+    {
+     "source": "operators.csv:Plant",
+     "canonical_ids": [
+      "SMQ"
+     ],
+     "context_resolution": "SMQ"
+    },
+    {
+     "source": "products.csv:Plant",
+     "canonical_ids": [
+      "SMQ"
+     ],
+     "context_resolution": "SMQ"
+    }
+   ]
+  }
+ ]
+}

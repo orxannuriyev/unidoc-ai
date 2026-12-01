@@ -1,0 +1,9 @@
+parameter,scope,value,unit,note
+downtime_cost_per_hour,BAK-LN01,4200.0,AZN/h,"Fully loaded cost of an idle line (labour + fixed overhead), 2026 budget"
+downtime_cost_per_hour,BAK-LN02,3900.0,AZN/h,"Fully loaded cost of an idle line (labour + fixed overhead), 2026 budget"
+downtime_cost_per_hour,SUM-LN01,2600.0,AZN/h,"Fully loaded cost of an idle line, 2026 budget"
+labor_rate_per_hour,Baku,14.5,AZN/h,Blended operator rate
+labor_rate_per_hour,Sumgait,13.0,AZN/h,Blended operator rate
+late_penalty_pct_per_day,Baku,0.5,% of order value per day,"Standard retail delivery contract, applied per calendar day late"
+scrap_cost_basis,*,1.0,x unit_cost,Scrap valued at standard unit cost (products.csv Std Cost)
+maintenance_labor_rate_per_hour,*,22.0,AZN/h,Internal maintenance technician rate

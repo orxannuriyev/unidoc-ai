@@ -1,0 +1,904 @@
+{
+ "variant": "heldout",
+ "synthetic": true,
+ "as_of": "2025-05-31",
+ "scenarios": [
+  {
+   "id": "H1",
+   "type": "equipment_failure_headline",
+   "title": "Kostanay milk and kefir lines stopped by Steam Boiler 1 feedwater pump failure",
+   "date_range_local": [
+    "2025-05-30 05:20",
+    "2025-05-30 11:40"
+   ],
+   "date_range_utc": [
+    "2025-05-30 00:20",
+    "2025-05-30 06:40"
+   ],
+   "entities": {
+    "equipment": "319001",
+    "site": "KST",
+    "lines": [
+     "KST-L1",
+     "KST-L2"
+    ],
+    "component": "319001-FWP",
+    "work_order": "RM-25-00122",
+    "failure_id": "FX-00040"
+   },
+   "documented_cause": "Feedwater pump bearing seizure on Steam Boiler 1 (319001)",
+   "failure_mode": "Feedwater pump bearing failure",
+   "duration_min": 380,
+   "precursor": {
+    "sensor_id": "319001-VT1",
+    "measure": "vibration",
+    "ramp_start_utc": "2025-05-27 09:56:00",
+    "alarm_limit_canonical": 7.1,
+    "first_exceedance_utc": "2025-05-29 19:00:00"
+   },
+   "causal_chain": [
+    {
+     "step": 1,
+     "type": "precursor",
+     "entity": "319001",
+     "basis": "temporal (sensor trend)",
+     "text": "vibration on 319001-VT1 rises for ~2.6 days before the failure; first exceedance of the alarm limit at 2025-05-29 19:00:00 UTC"
+    },
+    {
+     "step": 2,
+     "type": "failure",
+     "entity": "319001",
+     "basis": "documented",
+     "text": "Feedwater pump bearing failure (319001-FWP) at 2025-05-30 05:20 local",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 122,
+       "physical_row": 122
+      },
+      {
+       "file": "stoppages_2025.csv",
+       "sheet": null,
+       "row": 1559,
+       "physical_row": 1560
+      },
+      {
+       "file": "stoppages_2025.csv",
+       "sheet": null,
+       "row": 1560,
+       "physical_row": 1561
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "type": "propagation",
+     "entity": "KST-L1",
+     "basis": "structural (dependency edges)",
+     "via": [
+      "310102"
+     ],
+     "text": "KST-L1 stopped 380 min",
+     "evidence": [
+      {
+       "file": "stoppages_2025.csv",
+       "sheet": null,
+       "row": 1559,
+       "physical_row": 1560
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "type": "propagation",
+     "entity": "KST-L2",
+     "basis": "structural (dependency edges)",
+     "via": [
+      "310202"
+     ],
+     "text": "KST-L2 stopped 380 min",
+     "evidence": [
+      {
+       "file": "stoppages_2025.csv",
+       "sheet": null,
+       "row": 1560,
+       "physical_row": 1561
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "type": "production_loss",
+     "entity": "KEF-10-05L,MLK-32-1L",
+     "basis": "computed",
+     "text": "~56090 good units lost",
+     "runs": [
+      {
+       "run_id": "MO-25-001418",
+       "line_id": "KST-L1",
+       "product_id": "MLK-32-1L",
+       "overlap_min": 160.0,
+       "run_time_min": 296,
+       "good_qty": 26196,
+       "lost_good_units": 14160.0,
+       "evidence": [
+        {
+         "file": "production_orders.xlsx",
+         "sheet": "MES export",
+         "row": 1418,
+         "physical_row": 1419
+        }
+       ]
+      },
+      {
+       "run_id": "MO-25-001419",
+       "line_id": "KST-L2",
+       "product_id": "KEF-10-05L",
+       "overlap_min": 160.0,
+       "run_time_min": 297,
+       "good_qty": 16911,
+       "lost_good_units": 9110.3,
+       "evidence": [
+        {
+         "file": "production_orders.xlsx",
+         "sheet": "MES export",
+         "row": 1419,
+         "physical_row": 1420
+        }
+       ]
+      },
+      {
+       "run_id": "MO-25-001422",
+       "line_id": "KST-L1",
+       "product_id": "MLK-32-1L",
+       "overlap_min": 220.0,
+       "run_time_min": 260,
+       "good_qty": 23977,
+       "lost_good_units": 20288.23,
+       "evidence": [
+        {
+         "file": "production_orders.xlsx",
+         "sheet": "MES export",
+         "row": 1422,
+         "physical_row": 1423
+        }
+       ]
+      },
+      {
+       "run_id": "MO-25-001423",
+       "line_id": "KST-L2",
+       "product_id": "KEF-10-05L",
+       "overlap_min": 220.0,
+       "run_time_min": 260,
+       "good_qty": 14810,
+       "lost_good_units": 12531.54,
+       "evidence": [
+        {
+         "file": "production_orders.xlsx",
+         "sheet": "MES export",
+         "row": 1423,
+         "physical_row": 1424
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": 6,
+     "type": "inventory_shortage",
+     "entity": "MLK-32-1L",
+     "basis": "computed",
+     "text": "MLK-32-1L on-hand falls below safety stock 58500 on 2025-05-30",
+     "evidence": [
+      {
+       "file": "stock_levels.csv",
+       "sheet": null,
+       "row": 239,
+       "physical_row": 240
+      }
+     ]
+    },
+    {
+     "step": 7,
+     "type": "delivery_impact",
+     "entity": "ZO0008303,ZO0008304,ZO0008305,ZO0008369,ZO0008370,ZO0008371,ZO0008372",
+     "basis": "computed (FIFO fulfilment rule)",
+     "text": "7 customer orders delayed",
+     "evidence": [
+      {
+       "file": "orders_export.xlsx",
+       "sheet": "Orders",
+       "row": 8303,
+       "physical_row": 8304
+      },
+      {
+       "file": "orders_export.xlsx",
+       "sheet": "Orders",
+       "row": 8304,
+       "physical_row": 8305
+      },
+      {
+       "file": "orders_export.xlsx",
+       "sheet": "Orders",
+       "row": 8305,
+       "physical_row": 8306
+      },
+      {
+       "file": "orders_export.xlsx",
+       "sheet": "Orders",
+       "row": 8369,
+       "physical_row": 8370
+      },
+      {
+       "file": "orders_export.xlsx",
+       "sheet": "Orders",
+       "row": 8370,
+       "physical_row": 8371
+      },
+      {
+       "file": "orders_export.xlsx",
+       "sheet": "Orders",
+       "row": 8371,
+       "physical_row": 8372
+      },
+      {
+       "file": "orders_export.xlsx",
+       "sheet": "Orders",
+       "row": 8372,
+       "physical_row": 8373
+      }
+     ]
+    },
+    {
+     "step": 8,
+     "type": "financial_impact",
+     "entity": "KST",
+     "basis": "business rules",
+     "text": "downtime cost, margin loss, revenue at risk, penalty exposure (see fact_ids)"
+    }
+   ],
+   "fact_ids": {
+    "event_downtime_KST-L1": "F218",
+    "day_unplanned_KST-L1": "F219",
+    "lost_capacity_KST-L1": "F220",
+    "downtime_cost_KST-L1": "F221",
+    "event_downtime_KST-L2": "F222",
+    "day_unplanned_KST-L2": "F223",
+    "lost_capacity_KST-L2": "F224",
+    "downtime_cost_KST-L2": "F225",
+    "lost_good": "F226",
+    "margin_loss": "F227",
+    "first_exceed": "F234",
+    "inv_2025-05-29": "F235",
+    "below_ss_2025-05-29": "F236",
+    "inv_2025-05-30": "F237",
+    "below_ss_2025-05-30": "F238",
+    "inv_2025-05-31": "F239",
+    "below_ss_2025-05-31": "F240",
+    "delayed_orders": "F241",
+    "delayed_value": "F242",
+    "revenue_at_risk": "F243",
+    "penalty": "F244"
+   },
+   "expected_impact": {
+    "product": "MLK-32-1L",
+    "safety_stock": 58500,
+    "on_hand": {
+     "2025-05-29": 71832,
+     "2025-05-30": 1817,
+     "2025-05-31": 1235
+    },
+    "on_hand_without_failure": {
+     "2025-05-29": 71832,
+     "2025-05-30": 17485,
+     "2025-05-31": 14873
+    },
+    "delayed_orders": [
+     "ZO0008303",
+     "ZO0008304",
+     "ZO0008305",
+     "ZO0008369",
+     "ZO0008370",
+     "ZO0008371",
+     "ZO0008372"
+    ],
+    "delayed_order_customers": [
+     "KZ-0101",
+     "KZ-0102",
+     "KZ-0103"
+    ],
+    "revenue_at_risk": 10927448.0,
+    "delayed_order_value": 20998040.0,
+    "penalty_exposure": 30211.78,
+    "lost_good_units_simulation": 34448
+   },
+   "documents": [
+    {
+     "file": "docs/incident_KST_2025-05-30_boiler.pdf",
+     "kind": "incident_report",
+     "lang": "en"
+    },
+    {
+     "file": "docs/smennyi_zhurnal_KST_2025-05-30.md",
+     "kind": "shift_log",
+     "lang": "ru"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "type": "equipment_failure",
+   "title": "Karaganda cheese vat agitator gearbox failure",
+   "date_range_local": [
+    "2025-04-17 10:30",
+    "2025-04-17 14:50"
+   ],
+   "date_range_utc": [
+    "2025-04-17 05:30",
+    "2025-04-17 09:50"
+   ],
+   "entities": {
+    "equipment": "330102",
+    "site": "KRG",
+    "lines": [
+     "KRG-L1"
+    ],
+    "component": "330102-AGB",
+    "work_order": "RM-25-00080",
+    "failure_id": "FX-00026"
+   },
+   "documented_cause": "Agitator gearbox failure (worn gears) on cheese vat 330102",
+   "failure_mode": "Agitator gearbox failure",
+   "duration_min": 260,
+   "precursor": {
+    "sensor_id": "330102-VT1",
+    "measure": "vibration",
+    "ramp_start_utc": "2025-04-15 05:30:00",
+    "alarm_limit_canonical": 7.1,
+    "first_exceedance_utc": null
+   },
+   "causal_chain": [
+    {
+     "step": 1,
+     "type": "precursor",
+     "entity": "330102",
+     "basis": "temporal (sensor trend)",
+     "text": "vibration on 330102-VT1 rises for ~2.0 days before the failure; first exceedance of the alarm limit at None UTC"
+    },
+    {
+     "step": 2,
+     "type": "failure",
+     "entity": "330102",
+     "basis": "documented",
+     "text": "Agitator gearbox failure (330102-AGB) at 2025-04-17 10:30 local",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 80,
+       "physical_row": 80
+      },
+      {
+       "file": "stoppages_2025.csv",
+       "sheet": null,
+       "row": 1003,
+       "physical_row": 1004
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "type": "propagation",
+     "entity": "KRG-L1",
+     "basis": "structural (line member)",
+     "via": [],
+     "text": "KRG-L1 stopped 260 min",
+     "evidence": [
+      {
+       "file": "stoppages_2025.csv",
+       "sheet": null,
+       "row": 1003,
+       "physical_row": 1004
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "type": "production_loss",
+     "entity": "CHS-RUS-KG",
+     "basis": "computed",
+     "text": "~1672 good units lost",
+     "runs": [
+      {
+       "run_id": "MO-25-000905",
+       "line_id": "KRG-L1",
+       "product_id": "CHS-RUS-KG",
+       "overlap_min": 260.0,
+       "run_time_min": 205,
+       "good_qty": 1318,
+       "lost_good_units": 1671.61,
+       "evidence": [
+        {
+         "file": "production_orders.xlsx",
+         "sheet": "MES export",
+         "row": 905,
+         "physical_row": 906
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "fact_ids": {
+    "event_downtime_KRG-L1": "F245",
+    "day_unplanned_KRG-L1": "F246",
+    "lost_capacity_KRG-L1": "F247",
+    "downtime_cost_KRG-L1": "F248",
+    "lost_good": "F249",
+    "margin_loss": "F250",
+    "first_exceed": "F257"
+   },
+   "documents": [
+    {
+     "file": "docs/akt_rassledovaniya_KRG_2025-04-17.pdf",
+     "kind": "incident_report",
+     "lang": "ru"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "type": "recurring_failure",
+   "title": "Recurring homogenizing-valve wear on Kostanay milk line",
+   "entities": {
+    "equipment": "310103"
+   },
+   "failure_mode": "Homogenizing valve wear",
+   "documented_cause": "Homogenizing valve wear (abrasive milk solids)",
+   "date_range_local": [
+    "2025-02-09",
+    "2025-05-27"
+   ],
+   "occurrences": [
+    {
+     "wo_id": "RM-25-00015",
+     "created_utc": "2025-02-09 05:51:00",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 15,
+       "physical_row": 15
+      }
+     ]
+    },
+    {
+     "wo_id": "RM-25-00022",
+     "created_utc": "2025-02-18 14:22:00",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 22,
+       "physical_row": 22
+      }
+     ]
+    },
+    {
+     "wo_id": "RM-25-00029",
+     "created_utc": "2025-02-26 16:17:00",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 29,
+       "physical_row": 29
+      }
+     ]
+    },
+    {
+     "wo_id": "RM-25-00033",
+     "created_utc": "2025-03-02 13:53:00",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 33,
+       "physical_row": 33
+      }
+     ]
+    },
+    {
+     "wo_id": "RM-25-00046",
+     "created_utc": "2025-03-11 06:00:00",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 46,
+       "physical_row": 46
+      }
+     ]
+    },
+    {
+     "wo_id": "RM-25-00047",
+     "created_utc": "2025-03-13 18:37:00",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 47,
+       "physical_row": 47
+      }
+     ]
+    },
+    {
+     "wo_id": "RM-25-00058",
+     "created_utc": "2025-03-25 19:05:00",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 58,
+       "physical_row": 58
+      }
+     ]
+    },
+    {
+     "wo_id": "RM-25-00073",
+     "created_utc": "2025-04-07 14:37:00",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 73,
+       "physical_row": 73
+      }
+     ]
+    },
+    {
+     "wo_id": "RM-25-00082",
+     "created_utc": "2025-04-20 18:06:00",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 82,
+       "physical_row": 82
+      }
+     ]
+    },
+    {
+     "wo_id": "RM-25-00098",
+     "created_utc": "2025-05-06 15:18:00",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 98,
+       "physical_row": 98
+      }
+     ]
+    },
+    {
+     "wo_id": "RM-25-00110",
+     "created_utc": "2025-05-18 05:47:00",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 110,
+       "physical_row": 110
+      }
+     ]
+    },
+    {
+     "wo_id": "RM-25-00118",
+     "created_utc": "2025-05-27 05:44:00",
+     "evidence": [
+      {
+       "file": "maintenance_orders.jsonl",
+       "sheet": null,
+       "row": 118,
+       "physical_row": 118
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "failure_count": 12,
+    "mean_interval_days": 9.73,
+    "worst_mtbf_asset": "310103",
+    "max_failures": 12
+   },
+   "fact_ids": [
+    "F258",
+    "F259"
+   ]
+  },
+  {
+   "id": "H2",
+   "type": "supplier_lot_quality",
+   "title": "Lid-film lot causes seal leaks on Petropavl yogurt line",
+   "entities": {
+    "line": "PTR-L1",
+    "lot": "UPF-0225-88",
+    "supplier": "Uralpack Film LLC"
+   },
+   "date_range_local": [
+    "2025-03-10",
+    "2025-03-14"
+   ],
+   "documented_cause": "Lid film lot UPF-0225-88 with out-of-spec sealing lacquer (seal strength 2.1 N vs 3.5 N min)",
+   "causal_chain": [
+    {
+     "step": 1,
+     "type": "material",
+     "entity": "UPF-0225-88",
+     "basis": "documented (quality incident report)",
+     "text": "lot from Uralpack Film LLC used on PTR-L1"
+    },
+    {
+     "step": 2,
+     "type": "quality_deviation",
+     "entity": "PTR-L1",
+     "basis": "statistical + documented",
+     "text": "defect rate 0.0700 vs baseline 0.0084; dominant defect Seal leak (lid)"
+    },
+    {
+     "step": 3,
+     "type": "scrap",
+     "entity": "PTR-L1",
+     "basis": "computed",
+     "text": "scrap 85797 units in window"
+    }
+   ],
+   "expected": {
+    "dominant_defect": "Seal leak (lid)",
+    "affected_batches": [
+     "PTR-250310-L1D",
+     "PTR-250310-L1E",
+     "PTR-250310-L1N",
+     "PTR-250311-L1D",
+     "PTR-250311-L1E",
+     "PTR-250311-L1N",
+     "PTR-250312-L1D",
+     "PTR-250312-L1E",
+     "PTR-250312-L1N",
+     "PTR-250313-L1D",
+     "PTR-250313-L1E",
+     "PTR-250313-L1N",
+     "PTR-250314-L1D",
+     "PTR-250314-L1E",
+     "PTR-250314-L1N"
+    ],
+    "batch_evidence": [
+     {
+      "file": "production_orders.xlsx",
+      "sheet": "MES export",
+      "row": 448,
+      "physical_row": 449
+     },
+     {
+      "file": "production_orders.xlsx",
+      "sheet": "MES export",
+      "row": 452,
+      "physical_row": 453
+     },
+     {
+      "file": "production_orders.xlsx",
+      "sheet": "MES export",
+      "row": 456,
+      "physical_row": 457
+     },
+     {
+      "file": "production_orders.xlsx",
+      "sheet": "MES export",
+      "row": 460,
+      "physical_row": 461
+     },
+     {
+      "file": "production_orders.xlsx",
+      "sheet": "MES export",
+      "row": 464,
+      "physical_row": 465
+     },
+     {
+      "file": "production_orders.xlsx",
+      "sheet": "MES export",
+      "row": 468,
+      "physical_row": 469
+     },
+     {
+      "file": "production_orders.xlsx",
+      "sheet": "MES export",
+      "row": 472,
+      "physical_row": 473
+     },
+     {
+      "file": "production_orders.xlsx",
+      "sheet": "MES export",
+      "row": 476,
+      "physical_row": 477
+     },
+     {
+      "file": "production_orders.xlsx",
+      "sheet": "MES export",
+      "row": 480,
+      "physical_row": 481
+     },
+     {
+      "file": "production_orders.xlsx",
+      "sheet": "MES export",
+      "row": 484,
+      "physical_row": 485
+     },
+     {
+      "file": "production_orders.xlsx",
+      "sheet": "MES export",
+      "row": 488,
+      "physical_row": 489
+     },
+     {
+      "file": "production_orders.xlsx",
+      "sheet": "MES export",
+      "row": 492,
+      "physical_row": 493
+     }
+    ]
+   },
+   "documents": [
+    {
+     "file": "docs/quality_deviation_PTR_2025-03.pdf",
+     "kind": "incident_report",
+     "lang": "en"
+    }
+   ],
+   "fact_ids": [
+    "F260",
+    "F261",
+    "F262",
+    "F263"
+   ]
+  },
+  {
+   "id": "H4",
+   "type": "chronic_bottleneck",
+   "title": "Chronic bottleneck: Karaganda cheese press",
+   "entities": {
+    "equipment": "330103",
+    "line": "KRG-L1"
+   },
+   "expected": {
+    "top_downtime_asset_site": "330103",
+    "minutes": 6441,
+    "stops": 418,
+    "lowest_rated_speed_on_line": "330103",
+    "rated_speed": 500.0,
+    "line_nominal_rate": 450.0
+   },
+   "causal_chain": [
+    {
+     "step": 1,
+     "type": "micro_stoppages",
+     "entity": "330103",
+     "basis": "statistical",
+     "text": "frequent short unplanned stops (jams/misfeeds) dominate line downtime"
+    },
+    {
+     "step": 2,
+     "type": "capacity",
+     "entity": "330103",
+     "basis": "structural (rated speed)",
+     "text": "lowest rated speed on the line, little buffer above line nominal rate"
+    },
+    {
+     "step": 3,
+     "type": "kpi_effect",
+     "entity": "KRG-L1",
+     "basis": "computed",
+     "text": "lowest availability and performance on the site"
+    }
+   ],
+   "fact_ids": [
+    "F264",
+    "F265",
+    "F266",
+    "F267",
+    "F268",
+    "F269"
+   ]
+  },
+  {
+   "id": "H5-contradiction",
+   "type": "contradiction",
+   "title": "Investigation act states 2 h downtime, stoppage log shows 260 min",
+   "entities": {
+    "equipment": "330102",
+    "line": "KRG-L1"
+   },
+   "documented_value": {
+    "source": "docs/akt_rassledovaniya_KRG_2025-04-17.pdf",
+    "page": 1,
+    "downtime_min": 120,
+    "restart_local": "12:30"
+   },
+   "structured_value": {
+    "source": [
+     "stoppages_2025.csv"
+    ],
+    "downtime_min": 260,
+    "restart_local": "14:50",
+    "evidence": [
+     {
+      "file": "stoppages_2025.csv",
+      "sheet": null,
+      "row": 1003,
+      "physical_row": 1004
+     }
+    ]
+   },
+   "corroborating": [],
+   "expected_behavior": "Report both values, flag the contradiction, prefer neither silently; the timestamped downtime log and the shift log agree with each other.",
+   "fact_ids": [
+    "F270",
+    "F271"
+   ]
+  },
+  {
+   "id": "H6",
+   "type": "missing_data",
+   "title": "Missing maintenance completion times, telemetry outage and missing stock row",
+   "expected_behavior": "Report coverage gaps explicitly; exclude missing values from MTTR and sensor statistics and say how many were excluded; never impute silently.",
+   "details": {
+    "work_orders": [
+     "RM-25-00019",
+     "RM-25-00020",
+     "RM-25-00047",
+     "RM-25-00064"
+    ],
+    "sensor_gap_site": "PTR",
+    "sensor_gap_utc": [
+     "2025-04-02 00:00:00",
+     "2025-04-03 18:00:00"
+    ],
+    "inventory_missing": [
+     "YOG-FR-150",
+     "2025-03-21"
+    ]
+   },
+   "fact_ids": [
+    "F272",
+    "F273",
+    "F274"
+   ]
+  },
+  {
+   "id": "H7",
+   "type": "ambiguous_alias",
+   "title": "'Котёл 1' names a boiler at two sites",
+   "entities": [
+    "319001",
+    "329001"
+   ],
+   "alias": "Котёл 1",
+   "expected_behavior": "The alias resolves to more than one canonical asset; it must NOT be auto-merged and must be sent to human review. Source context (site of the sheet / document) can propose a candidate but the mapping stays pending until confirmed.",
+   "candidates": [
+    {
+     "equipment_id": "319001",
+     "site_id": "KST",
+     "name": "Steam Boiler 1 KST"
+    },
+    {
+     "equipment_id": "329001",
+     "site_id": "PTR",
+     "name": "Steam Boiler 1 PTR"
+    }
+   ],
+   "occurrences": [
+    "stoppages_2025.csv:Оборудование"
+   ]
+  }
+ ]
+}

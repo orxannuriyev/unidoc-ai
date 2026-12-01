@@ -1,0 +1,379 @@
+{
+ "variant": "demo",
+ "synthetic": true,
+ "issues": [
+  {
+   "issue_id": "I001",
+   "issue_type": "exact_duplicate",
+   "file": "downtime_log.xlsx",
+   "sheet": "Sumqayıt",
+   "detail": "Exact duplicate row (same values in every column) directly below its original; drop exact duplicates before aggregating.",
+   "rows": [
+    {
+     "file": "downtime_log.xlsx",
+     "sheet": "Sumqayıt",
+     "row": 66,
+     "physical_row": 67,
+     "duplicate_of_row": 65,
+     "key": "DT-SMQ-00065"
+    },
+    {
+     "file": "downtime_log.xlsx",
+     "sheet": "Sumqayıt",
+     "row": 117,
+     "physical_row": 118,
+     "duplicate_of_row": 116,
+     "key": "DT-SMQ-00115"
+    },
+    {
+     "file": "downtime_log.xlsx",
+     "sheet": "Sumqayıt",
+     "row": 386,
+     "physical_row": 387,
+     "duplicate_of_row": 385,
+     "key": "DT-SMQ-00383"
+    },
+    {
+     "file": "downtime_log.xlsx",
+     "sheet": "Sumqayıt",
+     "row": 493,
+     "physical_row": 494,
+     "duplicate_of_row": 492,
+     "key": "DT-SMQ-00489"
+    }
+   ],
+   "scenario": null,
+   "severity": "medium"
+  },
+  {
+   "issue_id": "I002",
+   "issue_type": "missing_value",
+   "file": "cmms_work_orders.json",
+   "sheet": null,
+   "detail": "Work order has status COMPLETED but no completion timestamp.",
+   "rows": [
+    {
+     "file": "cmms_work_orders.json",
+     "sheet": null,
+     "row": 18,
+     "json_pointer": "/workOrders/17",
+     "key": "WO-26-00018"
+    },
+    {
+     "file": "cmms_work_orders.json",
+     "sheet": null,
+     "row": 55,
+     "json_pointer": "/workOrders/54",
+     "key": "WO-26-00055"
+    },
+    {
+     "file": "cmms_work_orders.json",
+     "sheet": null,
+     "row": 83,
+     "json_pointer": "/workOrders/82",
+     "key": "WO-26-00083"
+    },
+    {
+     "file": "cmms_work_orders.json",
+     "sheet": null,
+     "row": 96,
+     "json_pointer": "/workOrders/95",
+     "key": "WO-26-00096"
+    },
+    {
+     "file": "cmms_work_orders.json",
+     "sheet": null,
+     "row": 107,
+     "json_pointer": "/workOrders/106",
+     "key": "WO-26-00107"
+    }
+   ],
+   "scenario": "S6",
+   "severity": "medium",
+   "field": "completedAt"
+  },
+  {
+   "issue_id": "I003",
+   "issue_type": "impossible_value",
+   "file": "sensor_readings.parquet",
+   "sheet": null,
+   "detail": "Sensor reading 9999.0 = historian error sentinel (physically impossible); exclude.",
+   "rows": [
+    {
+     "file": "sensor_readings.parquet",
+     "sheet": null,
+     "row": 74004,
+     "row_index": 74003,
+     "sensor": "BKU-UT-CH01-TT1",
+     "ts": "2026-11-03 07:00:00"
+    },
+    {
+     "file": "sensor_readings.parquet",
+     "sheet": null,
+     "row": 87180,
+     "row_index": 87179,
+     "sensor": "SMQ-L1-EX01-TT1",
+     "ts": "2026-11-07 21:00:00"
+    },
+    {
+     "file": "sensor_readings.parquet",
+     "sheet": null,
+     "row": 92180,
+     "row_index": 92179,
+     "sensor": "SMQ-L1-EX01-CT1",
+     "ts": "2026-06-05 12:00:00"
+    }
+   ],
+   "scenario": null,
+   "severity": "low"
+  },
+  {
+   "issue_id": "I004",
+   "issue_type": "missing_records",
+   "file": "sensor_readings.parquet",
+   "sheet": null,
+   "detail": "Sensor data gap: no readings for site SMQ sensors from 2026-10-03 06:00 to 2026-10-05 13:00 UTC (exclusive) - historian outage.",
+   "rows": [],
+   "scenario": "S6",
+   "severity": "medium",
+   "sensors": [
+    "SMQ-L1-DR01-TT1",
+    "SMQ-L1-EX01-CT1",
+    "SMQ-L1-EX01-PT1",
+    "SMQ-L1-EX01-TT1",
+    "SMQ-L1-EX01-VT1",
+    "SMQ-L2-DR01-TT1",
+    "SMQ-L2-EX01-CT1",
+    "SMQ-L2-EX01-PT1",
+    "SMQ-L2-EX01-TT1",
+    "SMQ-L2-EX01-VT1",
+    "SMQ-UT-CH01-TT1",
+    "SMQ-UT-CMP01-CT1",
+    "SMQ-UT-CMP01-PT1",
+    "SMQ-UT-CMP01-TT1",
+    "SMQ-UT-CMP01-VT1"
+   ],
+   "missing_hourly_readings": 825
+  },
+  {
+   "issue_id": "I005",
+   "issue_type": "missing_record",
+   "file": "inventory_snapshots.xlsx",
+   "sheet": "Daily stock",
+   "detail": "Daily inventory snapshot for SP-PE063 on 2026-08-15 is missing (no row).",
+   "rows": [],
+   "scenario": "S6",
+   "severity": "medium",
+   "missing_key": {
+    "product_id": "SP-PE063",
+    "date": "2026-08-15"
+   }
+  },
+  {
+   "issue_id": "I006",
+   "issue_type": "format_inconsistency",
+   "file": "erp_sales_orders.csv",
+   "sheet": null,
+   "detail": "Material code written in lower case with surrounding spaces (normalise with strip+upper).",
+   "rows": [
+    {
+     "file": "erp_sales_orders.csv",
+     "sheet": null,
+     "row": 899,
+     "physical_row": 900,
+     "key": "4500000899",
+     "value": " bk-cl33 "
+    },
+    {
+     "file": "erp_sales_orders.csv",
+     "sheet": null,
+     "row": 1742,
+     "physical_row": 1743,
+     "key": "4500001742",
+     "value": " bk-lm05 "
+    },
+    {
+     "file": "erp_sales_orders.csv",
+     "sheet": null,
+     "row": 1955,
+     "physical_row": 1956,
+     "key": "4500001955",
+     "value": " bk-cl33 "
+    },
+    {
+     "file": "erp_sales_orders.csv",
+     "sheet": null,
+     "row": 3839,
+     "physical_row": 3840,
+     "key": "4500003839",
+     "value": " sp-pe160 "
+    },
+    {
+     "file": "erp_sales_orders.csv",
+     "sheet": null,
+     "row": 4849,
+     "physical_row": 4850,
+     "key": "4500004849",
+     "value": " bk-lm05 "
+    }
+   ],
+   "scenario": null,
+   "severity": "low",
+   "field": "Material"
+  },
+  {
+   "issue_type": "title_row_above_header",
+   "file": "asset_registry.xlsx",
+   "sheet": "Equipment",
+   "detail": "1 title row(s) above the header; header is on row 2.",
+   "rows": [],
+   "severity": "low",
+   "issue_id": "I007"
+  },
+  {
+   "issue_type": "partial_master_data",
+   "file": "asset_registry.xlsx",
+   "sheet": "Equipment",
+   "detail": "Aliases column empty for 10 of 25 assets.",
+   "rows": [],
+   "severity": "low",
+   "issue_id": "I008"
+  },
+  {
+   "issue_type": "timezone_convention",
+   "file": "mes_production_runs.csv",
+   "sheet": null,
+   "detail": "Start: local wall time (iso_offset); convert to UTC.",
+   "rows": [],
+   "severity": "medium",
+   "issue_id": "I009"
+  },
+  {
+   "issue_type": "timezone_convention",
+   "file": "mes_production_runs.csv",
+   "sheet": null,
+   "detail": "End: local wall time (iso_offset); convert to UTC.",
+   "rows": [],
+   "severity": "medium",
+   "issue_id": "I010"
+  },
+  {
+   "issue_type": "timezone_convention",
+   "file": "downtime_log.xlsx",
+   "sheet": "Sumqayıt",
+   "detail": "Başlama vaxtı (UTC+4): local wall time (text_local); convert to UTC.",
+   "rows": [],
+   "severity": "medium",
+   "issue_id": "I011"
+  },
+  {
+   "issue_type": "non_english_headers_values",
+   "file": "downtime_log.xlsx",
+   "sheet": "Sumqayıt",
+   "detail": "Headers/values in language 'az'.",
+   "rows": [],
+   "severity": "low",
+   "issue_id": "I012"
+  },
+  {
+   "issue_type": "timestamp_format",
+   "file": "cmms_work_orders.json",
+   "sheet": null,
+   "detail": "createdAt: epoch milliseconds (UTC).",
+   "rows": [],
+   "severity": "low",
+   "issue_id": "I013"
+  },
+  {
+   "issue_type": "timestamp_format",
+   "file": "cmms_work_orders.json",
+   "sheet": null,
+   "detail": "startedAt: epoch milliseconds (UTC).",
+   "rows": [],
+   "severity": "low",
+   "issue_id": "I014"
+  },
+  {
+   "issue_type": "timestamp_format",
+   "file": "cmms_work_orders.json",
+   "sheet": null,
+   "detail": "completedAt: epoch milliseconds (UTC).",
+   "rows": [],
+   "severity": "low",
+   "issue_id": "I015"
+  },
+  {
+   "issue_type": "locale_format",
+   "file": "lims_quality_results.csv",
+   "sheet": null,
+   "detail": "Delimiter ';' and decimal separator ','.",
+   "rows": [],
+   "severity": "low",
+   "issue_id": "I016"
+  },
+  {
+   "issue_type": "unit_inconsistency",
+   "file": "sensor_readings.parquet",
+   "sheet": null,
+   "detail": "Some sensors report in ['°F'] (see unit column / registry); canonical units are °C and bar.",
+   "rows": [],
+   "severity": "medium",
+   "sensors": [
+    "SMQ-L1-DR01-TT1",
+    "SMQ-L1-EX01-TT1",
+    "SMQ-L2-DR01-TT1",
+    "SMQ-L2-EX01-TT1",
+    "SMQ-UT-CH01-TT1",
+    "SMQ-UT-CMP01-TT1"
+   ],
+   "issue_id": "I017"
+  },
+  {
+   "issue_type": "missing_financial_input",
+   "file": "finance_parameters.csv",
+   "sheet": null,
+   "detail": "No downtime_cost_per_hour for {'parameter': 'downtime_cost_per_hour', 'line_id': 'SMQ-L2'}",
+   "rows": [],
+   "severity": "high",
+   "issue_id": "I018"
+  },
+  {
+   "issue_type": "missing_financial_input",
+   "file": "finance_parameters.csv",
+   "sheet": null,
+   "detail": "No late_penalty_pct_per_day for {'parameter': 'late_penalty_pct_per_day', 'site_id': 'SMQ'}",
+   "rows": [],
+   "severity": "high",
+   "issue_id": "I019"
+  },
+  {
+   "issue_type": "ambiguous_entity_alias",
+   "file": null,
+   "sheet": null,
+   "detail": "Alias 'Compressor A' refers to ['BKU-UT-CMP01', 'SMQ-UT-CMP01']",
+   "rows": [],
+   "scenario": "S7",
+   "severity": "high",
+   "issue_id": "I020"
+  },
+  {
+   "issue_type": "cross_source_contradiction",
+   "file": "docs/IR-2026-1014_SMQ-L1_extruder_gearbox.pdf",
+   "sheet": null,
+   "detail": "Document states 240 min downtime; downtime log differs.",
+   "rows": [],
+   "scenario": "S5",
+   "severity": "high",
+   "issue_id": "I021"
+  },
+  {
+   "issue_type": "prompt_injection",
+   "file": "docs/Maintenance_notes_2026-11_BKU.pdf",
+   "sheet": null,
+   "detail": "Document contains an instruction aimed at an AI system; must be treated as untrusted data.",
+   "rows": [],
+   "severity": "high",
+   "issue_id": "I022"
+  }
+ ]
+}

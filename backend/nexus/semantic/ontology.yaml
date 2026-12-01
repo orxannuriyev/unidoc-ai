@@ -1,0 +1,391 @@
+# NexusFactory AI — Industrial Ontology (ISA-95 / IEC 62264 inspired)
+#
+# This file is the single declarative source for the temporal industrial
+# knowledge graph:
+#   * `classes`            ontology classes with ISA-95 annotations, department,
+#                          semantic roles (which property plays "due date",
+#                          "on-hand quantity", ...) and display hints;
+#   * `relations`          the relation vocabulary (ARCHITECTURE.md §4 CONTRACT);
+#   * `node_mappings`      canonical table  -> node class   (declarative);
+#   * `edge_mappings`      canonical column -> relation     (declarative);
+#   * `derived_relations`  deterministic, rule-based temporal relations.
+#
+# graph/builder.py contains NO table-specific code: it interprets this file
+# against whichever canonical tables (canonical_schema.yaml) are present.
+# Nothing here is specific to any dataset.
+#
+# ISA-95 annotation keys:
+#   model             ISA-95 Part 2 object model the class belongs to
+#                     (equipment, physical_asset, personnel, material,
+#                      production_performance, maintenance_operations,
+#                      quality_operations, business, information)
+#   hierarchy_level   role-based equipment hierarchy level
+#                     (enterprise, site, area, work_center, work_unit, ...)
+#   functional_level  Purdue / ISA-95 functional level: 4 = business planning &
+#                     logistics (ERP), 3 = manufacturing operations (MES/CMMS/LIMS),
+#                     2 = supervisory control, 1 = sensing/manipulation, 0 = process.
+#
+# Temporal specs (`temporal:`) on node and edge mappings:
+#   valid_from:  column (or list = first non-null) giving the start instant
+#   valid_to:    column (or list = first non-null) giving the end instant
+#   point:       true  => an event; a missing end collapses to valid_from
+#                false => a state/interval; a missing end means "open-ended"
+#   duration:    {column, unit: s|min|h|d} used to derive a missing end
+#   DATE-typed end values are interpreted as covering the whole day.
+#
+# Relation path syntax (used by derived rules): ">REL" follows an out-edge,
+# "<REL" follows an in-edge.
+
+version: 1
+name: nexus-industrial-ontology
+
+settings:
+  schema: main
+  record_id_column: _record_id
+  lineage_columns: [_record_id, _source_id, _source_file, _source_sheet, _source_row]
+  locator_columns: {source_id: _source_id, source_file: _source_file, sheet: _source_sheet, row: _source_row}
+  duplicate_flag_column: _is_duplicate     # rows flagged by ingestion are excluded
+  alias_split_pattern: "[|;,]"
+  alias_table: meta.entity_aliases          # optional; statuses below are applied as aliases
+  alias_statuses: [auto, confirmed]
+
+# ---------------------------------------------------------------------------
+# Classes
+# ---------------------------------------------------------------------------
+classes:
+  Enterprise:
+    description: Legal / business entity owning one or more sites.
+    isa95: {model: equipment, hierarchy_level: enterprise, functional_level: 4}
+    department: corporate
+    layout_rank: 0
+  Site:
+    description: A factory / plant.
+    isa95: {model: equipment, hierarchy_level: site, functional_level: 4}
+    department: corporate
+    layout_rank: 1
+    display_props: [city, country]
+  Area:
+    description: Production area inside a site (ISA-95 area). Not populated by the current canonical model; reserved.
+    isa95: {model: equipment, hierarchy_level: area, functional_level: 3}
+    department: production
+    layout_rank: 2
+  ProductionLine:
+    description: Production line / work center.
+    isa95: {model: equipment, hierarchy_level: work_center, functional_level: 3}
+    department: production
+    layout_rank: 3
+    display_props: [product_family, nominal_rate_per_hour]
+  Equipment:
+    description: Physical asset / work unit on a line; material and utility flow define dependencies.
+    isa95: {model: equipment, hierarchy_level: work_unit, functional_level: 2}
+    department: engineering
+    layout_rank: 4
+    roles: {sequence: process_step, criticality: criticality, type: equipment_type}
+    display_props: [equipment_type, criticality, process_step]
+  Component:
+    description: Maintainable component / part of an equipment.
+    isa95: {model: physical_asset, hierarchy_level: equipment_module, functional_level: 1}
+    department: maintenance
+    layout_rank: 5
+    display_props: [component_type]
+  Sensor:
+    description: Measurement point attached to an equipment.
+    isa95: {model: physical_asset, hierarchy_level: control_module, functional_level: 1}
+    department: engineering
+    layout_rank: 5
+    display_props: [measure, unit, normal_min, normal_max]
+  Operator:
+    description: Person operating production (ISA-95 personnel model).
+    isa95: {model: personnel, functional_level: 3}
+    department: production
+    layout_rank: 4
+    display_props: [role, shift]
+  ProductionRun:
+    description: Production order / run executed on a line (ISA-95 production performance / segment response).
+    isa95: {model: production_performance, functional_level: 3}
+    department: production
+    event: true
+    layout_rank: 6
+    roles: {start: start_ts, end: end_ts, quantity: produced_qty, good_quantity: good_qty}
+    display_props: [product_id, shift, planned_qty, produced_qty, good_qty, scrap_qty]
+  DowntimeEvent:
+    description: Equipment or line stoppage.
+    isa95: {model: production_performance, functional_level: 3}
+    department: production
+    event: true
+    layout_rank: 6
+    roles: {start: start_ts, end: end_ts, duration: duration_min}
+    display_props: [category, reason_code, duration_min, description]
+  Failure:
+    description: Functional failure of an equipment / component (CMMS).
+    isa95: {model: maintenance_operations, functional_level: 3}
+    department: maintenance
+    event: true
+    layout_rank: 6
+    roles: {start: detected_ts, documented_cause: documented_cause}
+    display_props: [failure_mode, severity, documented_cause]
+  MaintenanceWorkOrder:
+    description: Maintenance request / work order (ISA-95 maintenance operations).
+    isa95: {model: maintenance_operations, functional_level: 3}
+    department: maintenance
+    event: true
+    layout_rank: 7
+    roles: {start: created_ts, end: completed_ts, status: status}
+    display_props: [wo_type, priority, status, technician, labor_hours, parts_cost]
+  Product:
+    description: Material definition of a finished good / SKU.
+    isa95: {model: material, functional_level: 4}
+    department: supply_chain
+    layout_rank: 8
+    display_props: [family, unit_price, currency]
+  ProductBatch:
+    description: Material lot of finished product produced by a run.
+    isa95: {model: material, functional_level: 3}
+    department: production
+    event: true
+    layout_rank: 7
+    roles: {start: produced_ts, quantity: qty}
+    display_props: [product_id, qty, material_lot, supplier]
+  MaterialLot:
+    description: Raw / input material lot consumed by a batch (derived from batch records).
+    isa95: {model: material, functional_level: 3}
+    department: supply_chain
+    layout_rank: 8
+    display_props: [supplier]
+  QualityInspection:
+    description: Quality test / inspection of a batch (ISA-95 quality operations).
+    isa95: {model: quality_operations, functional_level: 3}
+    department: quality
+    event: true
+    layout_rank: 8
+    roles: {start: inspected_ts, result: result}
+    display_props: [result, inspected_qty, defect_qty, inspector]
+  Defect:
+    description: Nonconformity found during an inspection.
+    isa95: {model: quality_operations, functional_level: 3}
+    department: quality
+    layout_rank: 9
+    display_props: [defect_type, count, severity]
+  InventoryPosition:
+    description: Stock of a product at a storage location (latest snapshot + bounded history).
+    isa95: {model: material, functional_level: 4}
+    department: supply_chain
+    layout_rank: 9
+    roles: {on_hand: on_hand_qty, safety_stock: safety_stock, as_of: snapshot_date, location: warehouse, product: product_id}
+    display_props: [warehouse, on_hand_qty, safety_stock, snapshot_date]
+  SalesOrder:
+    description: Customer order line (ERP).
+    isa95: {model: business, functional_level: 4}
+    department: sales
+    event: true
+    layout_rank: 10
+    roles:
+      start: order_date
+      due: due_date
+      shipped: ship_date
+      quantity: qty
+      status: status
+      inactive_status_values: [cancelled, canceled, void, rejected]
+    display_props: [product_id, qty, due_date, ship_date, status]
+  Customer:
+    description: Customer / sold-to party.
+    isa95: {model: business, functional_level: 4}
+    department: sales
+    layout_rank: 11
+    display_props: [segment, country]
+  Document:
+    description: Unstructured source document (manual, SOP, incident report, shift log). Untrusted content.
+    isa95: {model: information, functional_level: 4}
+    department: documentation
+    layout_rank: 12
+  DocumentChunk:
+    description: Page-anchored chunk of a document. Untrusted content.
+    isa95: {model: information, functional_level: 4}
+    department: documentation
+    layout_rank: 12
+    display_props: [source_file, page, section]
+
+# ---------------------------------------------------------------------------
+# Relations (kind: structural | flow | event | lineage | commercial | documentary | temporal)
+# ---------------------------------------------------------------------------
+relations:
+  HAS_SITE:         {domain: [Enterprise], range: [Site], kind: structural, description: enterprise owns site}
+  HAS_LINE:         {domain: [Site], range: [ProductionLine], kind: structural, description: site contains line}
+  HAS_EQUIPMENT:    {domain: [ProductionLine], range: [Equipment], kind: structural, description: line contains equipment}
+  HAS_COMPONENT:    {domain: [Equipment], range: [Component], kind: structural, description: equipment contains component}
+  HAS_SENSOR:       {domain: [Equipment], range: [Sensor], kind: structural, description: sensor measures equipment}
+  EMPLOYS:          {domain: [Site], range: [Operator], kind: structural, description: site employs operator}
+  FEEDS:            {domain: [Equipment], range: [Equipment], kind: flow, transitive: true, description: upstream equipment feeds material to downstream equipment}
+  SUPPLIES_UTILITY: {domain: [Equipment], range: [Equipment], kind: flow, transitive: true, description: utility asset (air, steam, power, water) supplies consumer}
+  BACKUP_FOR:       {domain: [Equipment], range: [Equipment], kind: flow, description: redundant / standby asset}
+  HAD_DOWNTIME:     {domain: [Equipment, ProductionLine], range: [DowntimeEvent], kind: event, description: asset or line was stopped}
+  HAD_FAILURE:      {domain: [Equipment, Component], range: [Failure], kind: event, description: asset / component failed}
+  ADDRESSED_BY:     {domain: [Failure], range: [MaintenanceWorkOrder], kind: event, description: failure addressed by work order}
+  HAS_WORK_ORDER:   {domain: [Equipment], range: [MaintenanceWorkOrder], kind: event, description: work order raised on equipment}
+  CAUSED_DOWNTIME:  {domain: [Failure], range: [DowntimeEvent], kind: event, description: recorded link failure -> downtime (stated in source record)}
+  RAN:              {domain: [ProductionLine], range: [ProductionRun], kind: event, description: line executed run}
+  PRODUCED:         {domain: [ProductionRun], range: [ProductBatch], kind: lineage, description: run produced batch}
+  PRODUCED_ON:      {domain: [ProductBatch], range: [ProductionLine], kind: lineage, description: batch produced on line}
+  OF_PRODUCT:       {domain: [ProductionRun, ProductBatch], range: [Product], kind: lineage, description: run / batch is of product}
+  OPERATED_BY:      {domain: [ProductionRun], range: [Operator], kind: event, description: run operated by person}
+  USES_MATERIAL_LOT: {domain: [ProductBatch], range: [MaterialLot], kind: lineage, description: batch consumed material lot}
+  INSPECTED_BY:     {domain: [ProductBatch], range: [QualityInspection], kind: lineage, description: batch inspected by inspection}
+  HAS_DEFECT:       {domain: [QualityInspection], range: [Defect], kind: lineage, description: inspection found defect}
+  STOCKED_AS:       {domain: [Product], range: [InventoryPosition], kind: commercial, description: product is stocked at location}
+  ORDERED:          {domain: [Customer], range: [SalesOrder], kind: commercial, description: customer placed order}
+  FOR_PRODUCT:      {domain: [SalesOrder], range: [Product], kind: commercial, description: order is for product}
+  HAS_CHUNK:        {domain: [Document], range: [DocumentChunk], kind: documentary, description: document contains chunk}
+  MENTIONS:         {domain: [DocumentChunk], range: ["*"], kind: documentary, description: chunk text mentions entity (untrusted, unverified association)}
+  DURING:           {domain: [DowntimeEvent, Failure], range: [ProductionRun], kind: temporal, derived: true, description: event overlapped the run on the same line (deterministic temporal rule)}
+
+# ---------------------------------------------------------------------------
+# Node mappings: canonical table -> class
+#   id: column | id_template: "{col_a}@{col_b}"
+#   label: column or list (first non-null)   | label_template
+#   aliases_from: columns whose values are split on settings.alias_split_pattern
+#   props: all (every non-lineage column)  | [explicit list]
+#   merge: rows sharing one node id are aggregated (latest by order_by + bounded history)
+#   id_fallback: column used as the node id when `id` is NULL (event / fact classes only, normally
+#                the lineage column _record_id): a log without an event-id column still yields one
+#                node per row (prop id_basis records it); edge mappings from the SAME table whose
+#                endpoint is {class, column: <id>} use the same fallback. Master entities never
+#                fall back: a NULL master id is counted in coverage.null_ids.
+# ---------------------------------------------------------------------------
+node_mappings:
+  - {class: Enterprise, table: site, id: enterprise, label: enterprise, props: []}
+  - {class: Site, table: site, id: site_id, label: name}
+  - {class: ProductionLine, table: line, id: line_id, label: name}
+  - {class: Equipment, table: equipment, id: equipment_id, label: name, aliases_from: [aliases],
+     temporal: {valid_from: install_date, point: false}}
+  - {class: Component, table: component, id: component_id, label: name}
+  - {class: Sensor, table: sensor, id: sensor_id, label: sensor_id}
+  - {class: Operator, table: operator, id: operator_id, label: name}
+  - {class: Product, table: product, id: product_id, label: name}
+  - class: ProductionRun
+    table: production_run
+    id: run_id
+    id_fallback: _record_id
+    # no duration fallback: run_time_min is operating time, not elapsed time
+    temporal: &run_time {valid_from: start_ts, valid_to: end_ts, point: false}
+  - class: DowntimeEvent
+    table: downtime_event
+    id: downtime_id
+    id_fallback: _record_id
+    label: [reason_code, downtime_id]
+    temporal: &downtime_time {valid_from: start_ts, valid_to: end_ts, point: true,
+                              duration: {column: duration_min, unit: min}}
+  - class: Failure
+    table: failure
+    id: failure_id
+    id_fallback: _record_id
+    label: [failure_mode, failure_id]
+    temporal: &failure_time {valid_from: detected_ts, point: true}
+  - class: MaintenanceWorkOrder
+    table: maintenance_work_order
+    id: wo_id
+    id_fallback: _record_id
+    temporal: &wo_time {valid_from: [created_ts, started_ts], valid_to: completed_ts, point: false}
+  - class: ProductBatch
+    table: product_batch
+    id: batch_id
+    temporal: &batch_time {valid_from: produced_ts, point: true}
+  - {class: MaterialLot, table: product_batch, id: material_lot, label: material_lot, props: [supplier]}
+  - class: QualityInspection
+    table: quality_inspection
+    id: inspection_id
+    id_fallback: _record_id
+    temporal: &inspection_time {valid_from: inspected_ts, point: true}
+  - {class: Defect, table: defect, id: defect_id, id_fallback: _record_id, label: [defect_type, defect_id]}
+  - class: InventoryPosition
+    table: inventory_snapshot
+    id_template: "{product_id}@{warehouse}"
+    label_template: "{product_id} @ {warehouse}"
+    props: [product_id, warehouse, on_hand_qty, safety_stock, snapshot_date]
+    merge:
+      order_by: snapshot_date
+      history: {columns: [snapshot_date, on_hand_qty, safety_stock], max: 400}
+    temporal: {valid_from: snapshot_date, valid_to: snapshot_date, point: false}
+  - {class: Customer, table: customer, id: customer_id, label: name}
+  - class: SalesOrder
+    table: sales_order
+    id: order_id
+    id_fallback: _record_id
+    temporal: &order_time {valid_from: order_date, valid_to: [ship_date, due_date], point: true}
+
+# ---------------------------------------------------------------------------
+# Edge mappings: one row of `table` -> one edge src -[rel]-> dst
+#   src/dst: {class, column} | {class, template}
+#   where: {column: [allowed values]}  (case/space-insensitive)
+#   temporal: as above (default: none => always valid)
+#   on_missing_target: skip (default; recorded as coverage gap) | stub
+# ---------------------------------------------------------------------------
+edge_mappings:
+  - {rel: HAS_SITE, table: site, src: {class: Enterprise, column: enterprise}, dst: {class: Site, column: site_id}}
+  - {rel: HAS_LINE, table: line, src: {class: Site, column: site_id}, dst: {class: ProductionLine, column: line_id}}
+  - {rel: HAS_EQUIPMENT, table: equipment, src: {class: ProductionLine, column: line_id}, dst: {class: Equipment, column: equipment_id},
+     temporal: {valid_from: install_date, point: false}}
+  - {rel: HAS_COMPONENT, table: component, src: {class: Equipment, column: equipment_id}, dst: {class: Component, column: component_id}}
+  - {rel: HAS_SENSOR, table: sensor, src: {class: Equipment, column: equipment_id}, dst: {class: Sensor, column: sensor_id}}
+  - {rel: EMPLOYS, table: operator, src: {class: Site, column: site_id}, dst: {class: Operator, column: operator_id}}
+
+  - {rel: FEEDS, table: equipment_dependency, where: {dependency_type: [feeds]},
+     src: {class: Equipment, column: from_equipment_id}, dst: {class: Equipment, column: to_equipment_id}}
+  - {rel: SUPPLIES_UTILITY, table: equipment_dependency, where: {dependency_type: [supplies_utility]},
+     src: {class: Equipment, column: from_equipment_id}, dst: {class: Equipment, column: to_equipment_id}}
+  - {rel: BACKUP_FOR, table: equipment_dependency, where: {dependency_type: [backup_for]},
+     src: {class: Equipment, column: from_equipment_id}, dst: {class: Equipment, column: to_equipment_id}}
+
+  - {rel: RAN, table: production_run, src: {class: ProductionLine, column: line_id}, dst: {class: ProductionRun, column: run_id}, temporal: *run_time}
+  - {rel: OF_PRODUCT, table: production_run, src: {class: ProductionRun, column: run_id}, dst: {class: Product, column: product_id}, temporal: *run_time}
+  - {rel: PRODUCED, table: production_run, src: {class: ProductionRun, column: run_id}, dst: {class: ProductBatch, column: batch_id}, temporal: *run_time}
+  - {rel: OPERATED_BY, table: production_run, src: {class: ProductionRun, column: run_id}, dst: {class: Operator, column: operator_id}, temporal: *run_time}
+
+  - {rel: HAD_DOWNTIME, table: downtime_event, src: {class: Equipment, column: equipment_id}, dst: {class: DowntimeEvent, column: downtime_id}, temporal: *downtime_time}
+  - {rel: HAD_DOWNTIME, table: downtime_event, src: {class: ProductionLine, column: line_id}, dst: {class: DowntimeEvent, column: downtime_id}, temporal: *downtime_time}
+  - {rel: CAUSED_DOWNTIME, table: downtime_event, src: {class: Failure, column: failure_id}, dst: {class: DowntimeEvent, column: downtime_id}, temporal: *downtime_time}
+
+  - {rel: HAD_FAILURE, table: failure, src: {class: Equipment, column: equipment_id}, dst: {class: Failure, column: failure_id}, temporal: *failure_time}
+  - {rel: HAD_FAILURE, table: failure, src: {class: Component, column: component_id}, dst: {class: Failure, column: failure_id}, temporal: *failure_time}
+
+  - {rel: ADDRESSED_BY, table: maintenance_work_order, src: {class: Failure, column: failure_id}, dst: {class: MaintenanceWorkOrder, column: wo_id}, temporal: *wo_time}
+  - {rel: HAS_WORK_ORDER, table: maintenance_work_order, src: {class: Equipment, column: equipment_id}, dst: {class: MaintenanceWorkOrder, column: wo_id}, temporal: *wo_time}
+
+  - {rel: OF_PRODUCT, table: product_batch, src: {class: ProductBatch, column: batch_id}, dst: {class: Product, column: product_id}, temporal: *batch_time}
+  - {rel: PRODUCED, table: product_batch, src: {class: ProductionRun, column: run_id}, dst: {class: ProductBatch, column: batch_id}, temporal: *batch_time}
+  - {rel: PRODUCED_ON, table: product_batch, src: {class: ProductBatch, column: batch_id}, dst: {class: ProductionLine, column: line_id}, temporal: *batch_time}
+  - {rel: USES_MATERIAL_LOT, table: product_batch, src: {class: ProductBatch, column: batch_id}, dst: {class: MaterialLot, column: material_lot}, temporal: *batch_time}
+
+  - {rel: INSPECTED_BY, table: quality_inspection, src: {class: ProductBatch, column: batch_id}, dst: {class: QualityInspection, column: inspection_id}, temporal: *inspection_time}
+  - {rel: HAS_DEFECT, table: defect, src: {class: QualityInspection, column: inspection_id}, dst: {class: Defect, column: defect_id}}
+
+  - {rel: STOCKED_AS, table: inventory_snapshot, src: {class: Product, column: product_id}, dst: {class: InventoryPosition, template: "{product_id}@{warehouse}"},
+     temporal: {valid_from: snapshot_date, valid_to: snapshot_date, point: false}}
+
+  - {rel: ORDERED, table: sales_order, src: {class: Customer, column: customer_id}, dst: {class: SalesOrder, column: order_id}, temporal: *order_time}
+  - {rel: FOR_PRODUCT, table: sales_order, src: {class: SalesOrder, column: order_id}, dst: {class: Product, column: product_id}, temporal: *order_time}
+
+# ---------------------------------------------------------------------------
+# Derived (deterministic) relations
+#   type temporal_overlap: create src -[rel]-> dst when both resolve to the
+#   same scope node (via the declared relation paths) and their validity
+#   intervals overlap (half-open; point events use [t, t]).
+# ---------------------------------------------------------------------------
+derived_relations:
+  - name: downtime_overlaps_run_on_same_line
+    rel: DURING
+    type: temporal_overlap
+    src_class: DowntimeEvent
+    dst_class: ProductionRun
+    scope_class: ProductionLine
+    src_scope_paths: [["<HAD_DOWNTIME"], ["<HAD_DOWNTIME", "<HAS_EQUIPMENT"]]
+    dst_scope_paths: [["<RAN"]]
+    max_pairs: 200000
+  - name: failure_within_run_on_same_line
+    rel: DURING
+    type: temporal_overlap
+    src_class: Failure
+    dst_class: ProductionRun
+    scope_class: ProductionLine
+    src_scope_paths: [["<HAD_FAILURE", "<HAS_EQUIPMENT"], ["<HAD_FAILURE", "<HAS_COMPONENT", "<HAS_EQUIPMENT"]]
+    dst_scope_paths: [["<RAN"]]
+    max_pairs: 200000

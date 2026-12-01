@@ -1,0 +1,9 @@
+SHIFT HANDOVER REPORT - LINE L2
+
+Wednesday night shift
+Supervisor: A. Rahimov. Packaging machine stopped 3 times due to film breaks. Compressor CMP-08 discharge
+temperature 88 °C, normal. Conveyor belt on CNV-14 slightly off-center, tracking adjusted.
+
+Thursday morning shift
+Supervisor: L. Karimova. Line L2 ran 7 hours of 8 planned. One hour lost waiting for packaging film delivery.
+Vibration on pump PMP-205 measured at 3.2 mm/s, within limits.

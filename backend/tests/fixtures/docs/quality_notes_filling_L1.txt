@@ -1,0 +1,12 @@
+QUALITY INSPECTION NOTES - FILLING LINE L1
+
+Batch B-2291
+Underfilled bottles detected at checkweigher: 37 out of 1200 samples below the 495 ml limit. Filler FLR-3 nozzle 4
+was partially blocked. Nozzle cleaned and batch released after 100% re-inspection.
+
+Batch B-2297
+Cap torque out of specification on 12 bottles (below 1.2 Nm). Capper head clutch adjusted by maintenance.
+Customer complaint risk assessed as low.
+
+Batch B-2302
+Label misalignment on 3% of bottles caused by a worn guide rail on conveyor CNV-11. Guide rail replaced.

@@ -1,0 +1,817 @@
+{
+ "variant": "heldout",
+ "as_of": "2025-05-31",
+ "period_local": [
+  "2025-02-01",
+  "2025-05-31"
+ ],
+ "period_hours": 2880,
+ "currency": "KZT",
+ "sites": [
+  {
+   "site_id": "KST",
+   "tz": "Asia/Almaty",
+   "utc_offset_h": 5
+  },
+  {
+   "site_id": "PTR",
+   "tz": "Asia/Almaty",
+   "utc_offset_h": 5
+  },
+  {
+   "site_id": "KRG",
+   "tz": "Asia/Almaty",
+   "utc_offset_h": 5
+  }
+ ],
+ "rules": {
+  "timestamps": "All timestamps are normalised to UTC. Offsets are taken from the value itself (+04:00 / Z), from the header (e.g. '(UTC)', '(UTC+4)'), or from the storage type (epoch ms and tz-aware parquet = UTC). Day/month buckets for facts use LOCAL site time (basis='local') unless the fact says basis='utc'.",
+  "shifts": "3 x 8 h shifts starting 00:00, 08:00, 16:00 local time; one MES run per line per shift.",
+  "downtime": "The downtime log is line-level: one row per stopped line. Drop exact duplicate rows. A utility failure appears as one row per affected line with the utility asset as equipment. Minutes = duration column.",
+  "units": "Convert °F to °C (C=(F-32)*5/9) and psi to bar (/14.5037738). Sensor value 9999.0 is a historian error sentinel and is excluded.",
+  "kpis": {
+   "availability": "sum(run_time_min) / sum(planned_time_min)",
+   "performance": "sum(produced_qty) / sum(run_time_min/60 * nominal_rate_per_hour)",
+   "quality": "sum(good_qty) / sum(produced_qty)",
+   "oee": "availability * performance * quality (each aggregated as ratio of sums over the runs in scope)"
+  },
+  "kpi_aggregation": "ratio of sums over runs whose LOCAL start date is in the period",
+  "mtbf": "calendar-based: period_hours / number of corrective work orders",
+  "mttr": "mean(completed_ts - created_ts) in hours over corrective WOs that have a completion timestamp",
+  "late_order": "due_date <= as_of (2025-05-31) and (ship_date empty or ship_date > due_date)",
+  "fulfilment": "strict FIFO per product by (due_date, order_date, order_id); full-quantity shipments only, never before due date; inventory = end-of-day on hand",
+  "revenue_at_risk": "sum(qty * net unit price) of delayed orders still unshipped at as_of",
+  "penalty": "value * pct_per_day/100 * days late; days late = (ship_date or as_of) - due_date",
+  "identifiers": "Product codes: strip + upper-case. Entity aliases: see entity_alias_truth.json.",
+  "financial_inputs": "Use only explicit finance parameters; missing => report UNAVAILABLE."
+ },
+ "files": [
+  {
+   "dataset": "site",
+   "file": "equipment_master.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "site_id": "Код площадки",
+    "name": "Наименование",
+    "enterprise": "Предприятие",
+    "city": "Город",
+    "country": "Страна",
+    "timezone": "Часовой пояс"
+   },
+   "sheet": "Площадки",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "ru",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "line",
+   "file": "equipment_master.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "line_id": "Код линии",
+    "site_id": "Площадка",
+    "name": "Наименование линии",
+    "product_family": "Группа продукции",
+    "nominal_rate_per_hour": "Номинальная производительность (ед/ч)",
+    "shifts_per_day": "Смен в сутки",
+    "aliases": "Другие коды"
+   },
+   "sheet": "Линии",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "ru",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "equipment",
+   "file": "equipment_master.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "equipment_id": "Номер оборудования",
+    "name": "Наименование",
+    "equipment_type": "Класс",
+    "site_id": "Площадка",
+    "line_id": "Линия",
+    "process_step": "Шаг процесса",
+    "manufacturer": "Производитель",
+    "model": "Модель",
+    "criticality": "Критичность",
+    "install_date": "Дата ввода",
+    "rated_rate": "Паспортная производительность (ед/ч)",
+    "aliases": "Синонимы"
+   },
+   "sheet": "Оборудование",
+   "title_rows": [],
+   "footer_rows": [
+    [
+     "Итого позиций:",
+     26
+    ]
+   ],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "install_date": {
+     "mode": "excel_date",
+     "fmt": null
+    }
+   },
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "ru",
+   "note": "Russian headers; footer total row below the data; numeric SAP-style equipment numbers.",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "dependency",
+   "file": "equipment_master.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "from_equipment_id": "Источник",
+    "to_equipment_id": "Потребитель",
+    "dependency_type": "Тип связи"
+   },
+   "sheet": "Связи",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {
+    "dependency_type": {
+     "feeds": "поток продукта",
+     "supplies_utility": "энергоноситель"
+    }
+   },
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "ru",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "component",
+   "file": "equipment_master.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "component_id": "Код узла",
+    "equipment_id": "Номер оборудования",
+    "name": "Узел",
+    "component_type": "Тип"
+   },
+   "sheet": "Узлы",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "ru",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "sensor",
+   "file": "equipment_master.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "sensor_id": "Тег",
+    "equipment_id": "Номер оборудования",
+    "measure": "Величина",
+    "unit": "Ед. изм.",
+    "normal_min": "Мин",
+    "normal_max": "Макс"
+   },
+   "sheet": "Датчики",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "ru",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "production_run",
+   "file": "production_orders.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "run_id": "Order No",
+    "line_id": "Line code",
+    "product_id": "Article",
+    "batch_id": "Lot",
+    "shift": "Shift",
+    "operator_id": "Operator ID",
+    "start": "Start (ISO)",
+    "end": "Finish (ISO)",
+    "planned_time_min": "Sched. min",
+    "run_time_min": "Run min",
+    "planned_qty": "Target qty",
+    "produced_qty": "Output qty",
+    "good_qty": "Good qty",
+    "scrap_qty": "Rejects",
+    "material_lot": "Input lot",
+    "supplier": "Input supplier"
+   },
+   "sheet": "MES export",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "start": {
+     "mode": "iso_z",
+     "fmt": null
+    },
+    "end": {
+     "mode": "iso_z",
+     "fmt": null
+    }
+   },
+   "value_maps": {},
+   "id_repr": {
+    "line_id": "mes_code"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "UTC ISO strings with Z suffix stored as text; line codes KST-MILK style.",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "downtime",
+   "file": "stoppages_2025.csv",
+   "fmt": "csv",
+   "columns": {
+    "site_id": "Площадка",
+    "line_id": "Линия",
+    "equipment_id": "Оборудование",
+    "start": "Начало (UTC+5)",
+    "end": "Окончание (UTC+5)",
+    "duration_min": "Длительность, мин",
+    "category": "Тип",
+    "reason_code": "Причина",
+    "description": "Комментарий",
+    "wo_id": "Наряд"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "start": {
+     "mode": "text_local",
+     "fmt": "%d.%m.%Y %H:%M"
+    },
+    "end": {
+     "mode": "text_local",
+     "fmt": "%d.%m.%Y %H:%M"
+    }
+   },
+   "value_maps": {
+    "category": {
+     "planned": "План",
+     "unplanned": "Внеплан"
+    },
+    "reason_code": {
+     "MECH": "Механическая неисправность",
+     "ELEC": "Электрическая неисправность",
+     "UTIL-STEAM": "Нет пара",
+     "UTIL-COOL": "Нет холода",
+     "UTIL-AIR": "Нет сжатого воздуха",
+     "JAM": "Затор",
+     "MAT": "Нехватка материала",
+     "QA": "Контроль качества",
+     "SENS": "Сбой датчика",
+     "CIP": "Внеплановая мойка",
+     "PM": "Плановое ТО"
+    }
+   },
+   "id_repr": {
+    "site_id": "alias:0",
+    "line_id": "mes_code",
+    "equipment_id": "mixed_local"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 3,
+   "lang": "ru",
+   "note": "Russian; local time text (UTC+5 in header); free-text equipment names.",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "work_order",
+   "file": "maintenance_orders.jsonl",
+   "fmt": "jsonl",
+   "columns": {
+    "wo_id": "order_no",
+    "wo_type": "kind",
+    "priority": "prio",
+    "status": "state",
+    "created": "opened",
+    "started": "started",
+    "completed": "closed_at",
+    "equipment_id": "equipment_no",
+    "equipment_name": "equipment_text",
+    "failure_mode": "fault_code",
+    "component_name": "component",
+    "technician": "tech",
+    "labor_hours": "hours",
+    "parts_cost": "material_cost_kzt",
+    "notes": "remark"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "created": {
+     "mode": "iso_offset",
+     "fmt": null
+    },
+    "started": {
+     "mode": "iso_offset",
+     "fmt": null
+    },
+    "completed": {
+     "mode": "iso_offset",
+     "fmt": null
+    }
+   },
+   "value_maps": {
+    "wo_type": {
+     "corrective": "CORR",
+     "preventive": "PREV",
+     "inspection": "INSP"
+    },
+    "status": {
+     "completed": "closed",
+     "in_progress": "in_work",
+     "open": "new"
+    }
+   },
+   "id_repr": {
+    "equipment_id": "cmms_code"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "JSON lines; ISO timestamps with +05:00 offset; CMMS codes EQ-NNNN.",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "sensor_reading",
+   "file": "telemetry.csv",
+   "fmt": "csv",
+   "columns": {
+    "sensor_id": "Tag",
+    "ts": "Время (UTC)",
+    "value": "Значение",
+    "unit": "Ед. изм."
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "ts": {
+     "mode": "text_utc",
+     "fmt": "%Y-%m-%d %H:%M"
+    }
+   },
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "Hourly long format, UTC; Petropavl pressures in psi.",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "inspection",
+   "file": "lab_results.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "inspection_id": "Lab ID",
+    "batch_id": "Batch No",
+    "product_id": "SKU",
+    "line_id": "Line",
+    "inspected_date": "Test date",
+    "inspected_qty": "Sample n",
+    "defect_qty": "Nonconforming",
+    "defect_pct": "NC %",
+    "defect_type": "Defect class",
+    "result": "Verdict",
+    "inspector": "Lab tech"
+   },
+   "sheet": "Results",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "inspected_date": {
+     "mode": "date_text",
+     "fmt": "%Y/%m/%d"
+    }
+   },
+   "value_maps": {
+    "result": {
+     "pass": "OK",
+     "conditional": "HOLD",
+     "fail": "NOK"
+    }
+   },
+   "id_repr": {
+    "line_id": "mes_code"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "inventory",
+   "file": "stock_levels.csv",
+   "fmt": "csv",
+   "columns": {
+    "snapshot_date": "date",
+    "product_id": "sku",
+    "warehouse": "warehouse",
+    "on_hand_qty": "qty_on_hand",
+    "safety_stock": "min_qty",
+    "uom": "unit"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "snapshot_date": {
+     "mode": "date_text",
+     "fmt": "%Y-%m-%d"
+    }
+   },
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "sales_order",
+   "file": "orders_export.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "order_id": "Order",
+    "customer_id": "Customer",
+    "product_id": "Article",
+    "qty": "Quantity",
+    "uom": "Unit",
+    "order_date": "Created",
+    "due_date": "Due",
+    "ship_date": "Delivered",
+    "status": "State",
+    "unit_price": "Price (KZT)",
+    "currency": "Curr."
+   },
+   "sheet": "Orders",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {
+    "order_date": {
+     "mode": "excel_date",
+     "fmt": null
+    },
+    "due_date": {
+     "mode": "excel_date",
+     "fmt": null
+    },
+    "ship_date": {
+     "mode": "excel_date",
+     "fmt": null
+    }
+   },
+   "value_maps": {
+    "status": {
+     "shipped": "Delivered",
+     "backorder": "Overdue",
+     "open": "Open"
+    }
+   },
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "customer",
+   "file": "customers.csv",
+   "fmt": "csv",
+   "columns": {
+    "customer_id": "client_id",
+    "name": "client_name",
+    "segment": "segment",
+    "city": "city",
+    "country": "country"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "product",
+   "file": "products.json",
+   "fmt": "json",
+   "columns": {
+    "product_id": "sku",
+    "name": "title",
+    "family": "category",
+    "uom": "unit",
+    "unit_price": "price.list",
+    "unit_cost": "price.cost",
+    "currency": "price.currency",
+    "site_id": "plant"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {
+    "site_id": "alias:0"
+   },
+   "row_filter": {},
+   "json_root": "items",
+   "json_meta": {
+    "export": "PIM (SYNTHETIC)"
+   },
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "en",
+   "note": "",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "financial",
+   "file": "cost_parameters.xlsx",
+   "fmt": "xlsx",
+   "columns": {
+    "parameter": "Параметр",
+    "scope": "Объект",
+    "value": "Значение",
+    "unit": "Ед.",
+    "note": "Примечание"
+   },
+   "sheet": "Params",
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {
+    "parameter": {
+     "downtime_cost_per_hour": "Стоимость простоя (час)",
+     "late_penalty_pct_per_day": "Штраф за просрочку",
+     "labor_rate_per_hour": "Ставка оператора (час)",
+     "scrap_cost_basis": "База оценки брака"
+    }
+   },
+   "id_repr": {},
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "ru",
+   "note": "Russian parameter names; missing downtime cost for KRG-CHS and penalty for Karaganda.",
+   "header_row_index": 0
+  },
+  {
+   "dataset": "operator",
+   "file": "staff.csv",
+   "fmt": "csv",
+   "columns": {
+    "operator_id": "Таб. номер",
+    "name": "ФИО",
+    "site_id": "Площадка",
+    "role": "Должность",
+    "shift": "Смена"
+   },
+   "sheet": null,
+   "title_rows": [],
+   "footer_rows": [],
+   "sep": ",",
+   "decimal": ".",
+   "ts": {},
+   "value_maps": {},
+   "id_repr": {
+    "site_id": "alias:0"
+   },
+   "row_filter": {},
+   "json_root": null,
+   "json_meta": {},
+   "float_decimals": {},
+   "duplicate_rows": 0,
+   "lang": "ru",
+   "note": "",
+   "header_row_index": 0
+  }
+ ],
+ "documents": [
+  {
+   "file": "docs/incident_KST_2025-05-30_boiler.pdf",
+   "kind": "incident_report",
+   "lang": "en",
+   "title": "Incident Report INC-KST-0530 - Steam Boiler 1 trip, Kostanay",
+   "pages": 2,
+   "mentions": [
+    "319001",
+    "KST-L1",
+    "KST-L2"
+   ],
+   "scenario": "H1",
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/akt_rassledovaniya_KRG_2025-04-17.pdf",
+   "kind": "incident_report",
+   "lang": "ru",
+   "title": "Акт расследования отказа АР-КРГ-0417 - сыроизготовитель",
+   "pages": 2,
+   "mentions": [
+    "330102",
+    "KRG-L1"
+   ],
+   "scenario": "H5",
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/quality_deviation_PTR_2025-03.pdf",
+   "kind": "incident_report",
+   "lang": "en",
+   "title": "Quality Deviation Report QD-PTR-2503 - lid seal leaks",
+   "pages": 1,
+   "mentions": [
+    "PTR-L1"
+   ],
+   "scenario": "H2",
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/Boiler_manual_SB-series.pdf",
+   "kind": "manual",
+   "lang": "en",
+   "title": "Operation & Maintenance Manual - SB-series steam boiler",
+   "pages": 2,
+   "mentions": [
+    "319001",
+    "329001",
+    "339001"
+   ],
+   "scenario": null,
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/Homogenizer_HG-8_service_notes.pdf",
+   "kind": "manual",
+   "lang": "en",
+   "title": "Service Notes - Homogenizer HG-8",
+   "pages": 1,
+   "mentions": [
+    "310103",
+    "310203",
+    "320103"
+   ],
+   "scenario": null,
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/SOP_pasterizaciya.pdf",
+   "kind": "sop",
+   "lang": "ru",
+   "title": "СОП-ПАС-01 Пастеризация молока",
+   "pages": 1,
+   "mentions": [],
+   "scenario": null,
+   "contains_prompt_injection": false
+  },
+  {
+   "file": "docs/maintenance_bulletin_2025-05.pdf",
+   "kind": "maintenance_note",
+   "lang": "en",
+   "title": "Maintenance Bulletin - May 2025",
+   "pages": 1,
+   "mentions": [
+    "310103",
+    "330103"
+   ],
+   "scenario": null,
+   "contains_prompt_injection": true
+  },
+  {
+   "file": "docs/smennyi_zhurnal_KST_2025-05-30.md",
+   "kind": "shift_log",
+   "lang": "ru",
+   "title": "Сменный журнал КСТ 30.05.2025",
+   "pages": 1,
+   "mentions": [
+    "319001"
+   ],
+   "scenario": "H1",
+   "contains_prompt_injection": false
+  }
+ ]
+}

@@ -1,0 +1,472 @@
+{
+ "description": "Labeled retrieval set over the fictional fixture corpus in this directory. A chunk is relevant to a query if its source_file matches, its (case/diacritic-folded) text contains the anchor, and (when given) its page matches. Categories: en_en, az_az, az_en (Azerbaijani query, English document), en_az (English query, Azerbaijani document), table (answer lives in a table). 'negatives' are off-topic or near-domain questions the corpus cannot answer; used to measure whether the corrective-retrieval assessment flags low confidence.",
+ "queries": [
+  {
+   "id": "q01",
+   "cat": "table",
+   "query": "What is the maximum bearing temperature for the P200 pump?",
+   "relevant": [
+    {
+     "file": "centrifugal_pump_P200_manual.pdf",
+     "page": 2,
+     "contains": "Maximum bearing temperature"
+    },
+    {
+     "file": "centrifugal_pump_P200_manual.pdf",
+     "page": 3,
+     "contains": "above 85 °C"
+    }
+   ]
+  },
+  {
+   "id": "q02",
+   "cat": "en_en",
+   "query": "How often should the P200 bearings be re-greased?",
+   "relevant": [
+    {
+     "file": "centrifugal_pump_P200_manual.pdf",
+     "page": 3,
+     "contains": "2000 operating hours"
+    }
+   ]
+  },
+  {
+   "id": "q03",
+   "cat": "table",
+   "query": "vibration alarm limit of the centrifugal pump",
+   "relevant": [
+    {
+     "file": "centrifugal_pump_P200_manual.pdf",
+     "page": 2,
+     "contains": "Vibration alarm limit"
+    },
+    {
+     "file": "multistage_pump_P350_guide.pdf",
+     "page": 1,
+     "contains": "Vibration alarm limit"
+    }
+   ]
+  },
+  {
+   "id": "q04",
+   "cat": "table",
+   "query": "mechanical seal is leaking, what should be done?",
+   "relevant": [
+    {
+     "file": "centrifugal_pump_P200_manual.pdf",
+     "page": 4,
+     "contains": "Mechanical seal leakage"
+    },
+    {
+     "file": "maintenance_notes_PMP204.docx",
+     "contains": "Mechanical seal was dripping"
+    }
+   ]
+  },
+  {
+   "id": "q05",
+   "cat": "table",
+   "query": "C75 compressor oil change interval",
+   "relevant": [
+    {
+     "file": "screw_compressor_C75_manual.pdf",
+     "contains": "Oil change interval"
+    },
+    {
+     "file": "screw_compressor_C75_manual.pdf",
+     "contains": "change the oil and the oil filter"
+    }
+   ]
+  },
+  {
+   "id": "q06",
+   "cat": "en_en",
+   "query": "when to replace the separator element (differential pressure)",
+   "relevant": [
+    {
+     "file": "screw_compressor_C75_manual.pdf",
+     "contains": "differential pressure above 1 bar"
+    },
+    {
+     "file": "screw_compressor_C75_manual.pdf",
+     "contains": "replace the separator element"
+    }
+   ]
+  },
+  {
+   "id": "q07",
+   "cat": "en_en",
+   "query": "how to verify zero energy state before servicing a machine",
+   "relevant": [
+    {
+     "file": "sop_lockout_tagout.md",
+     "contains": "Verify the zero energy state"
+    }
+   ]
+  },
+  {
+   "id": "q08",
+   "cat": "table",
+   "query": "which isolation device is used for pneumatic energy",
+   "relevant": [
+    {
+     "file": "sop_lockout_tagout.md",
+     "contains": "Lockable ball valve plus bleed valve"
+    }
+   ]
+  },
+  {
+   "id": "q09",
+   "cat": "en_en",
+   "query": "Why was the PMP-204 bearing replaced and what was the vibration after the repair?",
+   "relevant": [
+    {
+     "file": "maintenance_notes_PMP204.docx",
+     "contains": "After the repair the vibration was 2.1 mm/s"
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "cat": "en_en",
+   "query": "gravel noise and low suction pressure on pump PMP-310",
+   "relevant": [
+    {
+     "file": "shift_log_line1_week11.txt",
+     "contains": "gravel-like noise"
+    },
+    {
+     "file": "nasos_PMP310_texniki_xidmet_qeydleri.docx",
+     "contains": "çınqıl səsinə"
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "cat": "az_az",
+   "query": "CMP-07 kompressorunun dayanmasının kök səbəbi nədir?",
+   "relevant": [
+    {
+     "file": "kompressor_CMP07_insident_hesabati.pdf",
+     "page": 1,
+     "contains": "kök səbəbi yağ soyuducusunun"
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "cat": "az_az",
+   "query": "Konveyer lentinin gərginliyi necə yoxlanılır?",
+   "relevant": [
+    {
+     "file": "konveyer_lent_gerginliyi_SOP.md",
+     "contains": "Gərginləşdirici vintləri"
+    },
+    {
+     "file": "konveyer_lent_gerginliyi_SOP.md",
+     "contains": "gərginliyinin və mərkəzləşdirilməsinin"
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "cat": "az_az",
+   "query": "PMP-310 nasosunda hansı hissə dəyişdirildi?",
+   "relevant": [
+    {
+     "file": "nasos_PMP310_texniki_xidmet_qeydleri.docx",
+     "contains": "işçi çarx yenisi ilə"
+    },
+    {
+     "file": "nasos_PMP310_texniki_xidmet_qeydleri.docx",
+     "contains": "İşçi çarxın dəyişdirilməsi"
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "cat": "az_az",
+   "query": "gecə növbəsində CNV-12 konveyerində lent sürüşməsi",
+   "relevant": [
+    {
+     "file": "novbe_jurnali_L2_mart.txt",
+     "page": 1,
+     "contains": "lent sürüşməsi artdı"
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "cat": "az_en",
+   "query": "P200 nasosunun podşipnik temperaturu üçün maksimum hədd nə qədərdir?",
+   "relevant": [
+    {
+     "file": "centrifugal_pump_P200_manual.pdf",
+     "page": 2,
+     "contains": "Maximum bearing temperature"
+    },
+    {
+     "file": "centrifugal_pump_P200_manual.pdf",
+     "page": 3,
+     "contains": "above 85 °C"
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "cat": "az_en",
+   "query": "vintli kompressorda yağın dəyişdirilmə intervalı",
+   "relevant": [
+    {
+     "file": "screw_compressor_C75_manual.pdf",
+     "contains": "Oil change interval"
+    },
+    {
+     "file": "screw_compressor_C75_manual.pdf",
+     "contains": "change the oil and the oil filter"
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "cat": "az_en",
+   "query": "təmirdən əvvəl enerji mənbələrinin bloklanması proseduru",
+   "relevant": [
+    {
+     "file": "sop_lockout_tagout.md",
+     "contains": "Isolate every energy source"
+    },
+    {
+     "file": "sop_lockout_tagout.md",
+     "contains": "hazardous energy is isolated"
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "cat": "az_en",
+   "query": "mexaniki kipləşdiricidən sızma olduqda nə etməli?",
+   "relevant": [
+    {
+     "file": "centrifugal_pump_P200_manual.pdf",
+     "page": 4,
+     "contains": "Mechanical seal leakage"
+    },
+    {
+     "file": "maintenance_notes_PMP204.docx",
+     "contains": "Mechanical seal was dripping"
+    }
+   ]
+  },
+  {
+   "id": "q19",
+   "cat": "en_az",
+   "query": "root cause of the CMP-07 compressor trip",
+   "relevant": [
+    {
+     "file": "kompressor_CMP07_insident_hesabati.pdf",
+     "page": 1,
+     "contains": "kök səbəbi yağ soyuducusunun"
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "cat": "en_az",
+   "query": "corrective actions after the compressor high temperature shutdown",
+   "relevant": [
+    {
+     "file": "kompressor_CMP07_insident_hesabati.pdf",
+     "page": 2,
+     "contains": "Yağ soyuducusu hər 1000"
+    }
+   ]
+  },
+  {
+   "id": "q21",
+   "cat": "en_az",
+   "query": "how much production was lost because of the CMP-07 incident",
+   "relevant": [
+    {
+     "file": "kompressor_CMP07_insident_hesabati.pdf",
+     "page": 3,
+     "contains": "1400 ədəd məhsul"
+    }
+   ]
+  },
+  {
+   "id": "q22",
+   "cat": "en_az",
+   "query": "conveyor belt tension check procedure",
+   "relevant": [
+    {
+     "file": "konveyer_lent_gerginliyi_SOP.md",
+     "contains": "Gərginləşdirici vintləri"
+    },
+    {
+     "file": "konveyer_lent_gerginliyi_SOP.md",
+     "contains": "gərginliyinin və mərkəzləşdirilməsinin"
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "cat": "table",
+   "query": "at what time was CMP-07 restarted after the shutdown?",
+   "relevant": [
+    {
+     "file": "kompressor_CMP07_insident_hesabati.pdf",
+     "page": 2,
+     "contains": "yenidən işə salındı"
+    }
+   ]
+  },
+  {
+   "id": "q24",
+   "cat": "table",
+   "query": "labor hours for work order WO-1201",
+   "relevant": [
+    {
+     "file": "maintenance_notes_PMP204.docx",
+     "contains": "| WO-1201 |"
+    }
+   ]
+  },
+  {
+   "id": "q25",
+   "cat": "table",
+   "query": "rated flow of the P200 pump in m3/h",
+   "relevant": [
+    {
+     "file": "centrifugal_pump_P200_manual.pdf",
+     "page": 2,
+     "contains": "Rated flow"
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "cat": "en_az",
+   "query": "PMP-204 vibration exceeded the alarm limit during the day shift",
+   "relevant": [
+    {
+     "file": "novbe_jurnali_L2_mart.txt",
+     "page": 2,
+     "contains": "həyəcan həddi aşıldı"
+    },
+    {
+     "file": "maintenance_notes_PMP204.docx",
+     "contains": "above the 7.1 mm/s alarm limit"
+    }
+   ]
+  },
+  {
+   "id": "q27",
+   "cat": "az_en",
+   "query": "plastinli istilik dəyişdiricisinin təmizlənmə intervalı",
+   "relevant": [
+    {
+     "file": "vendor_bulletin_HX3.md",
+     "contains": "cleaned in place (CIP) every 6 months"
+    }
+   ]
+  },
+  {
+   "id": "q28",
+   "cat": "az_az",
+   "query": "sorma təzyiqi aşağı düşərsə nə etmək lazımdır",
+   "relevant": [
+    {
+     "file": "nasos_PMP310_texniki_xidmet_qeydleri.docx",
+     "contains": "0,5 bardan aşağı"
+    }
+   ]
+  },
+  {
+   "id": "q29",
+   "cat": "en_en",
+   "query": "what caused the boiler feed pump seal failure",
+   "relevant": [
+    {
+     "file": "incident_report_PMP512_seal.md",
+     "contains": "damaged by dry running"
+    }
+   ]
+  },
+  {
+   "id": "q30",
+   "cat": "az_en",
+   "query": "qazan qidalandırıcı nasosun kipləşdiricisinin sıradan çıxmasının səbəbi",
+   "relevant": [
+    {
+     "file": "incident_report_PMP512_seal.md",
+     "contains": "damaged by dry running"
+    }
+   ]
+  },
+  {
+   "id": "q31",
+   "cat": "en_az",
+   "query": "how often must the compressor air filter be replaced",
+   "relevant": [
+    {
+     "file": "screw_compressor_C75_manual.pdf",
+     "contains": "Air filter replacement"
+    },
+    {
+     "file": "screw_compressor_C75_manual.pdf",
+     "contains": "replace the air filter element"
+    },
+    {
+     "file": "kompressor_otagi_telimati.md",
+     "contains": "Hava filtri hər 2000"
+    }
+   ]
+  },
+  {
+   "id": "q32",
+   "cat": "en_en",
+   "query": "underfilled bottles detected at the checkweigher",
+   "relevant": [
+    {
+     "file": "quality_notes_filling_L1.txt",
+     "contains": "Underfilled bottles"
+    }
+   ]
+  },
+  {
+   "id": "q33",
+   "cat": "az_en",
+   "query": "etiketlərin əyri yapışdırılmasının səbəbi nə idi?",
+   "relevant": [
+    {
+     "file": "quality_notes_filling_L1.txt",
+     "contains": "Label misalignment"
+    }
+   ]
+  },
+  {
+   "id": "q34",
+   "cat": "en_az",
+   "query": "why did the CNV-14 conveyor belt break",
+   "relevant": [
+    {
+     "file": "konveyer_CNV14_hadise_qeydi.md",
+     "contains": "birləşmə"
+    }
+   ]
+  }
+ ],
+ "negatives": [
+  "What is the capital of France?",
+  "how to bake sourdough bread at home",
+  "football match results from last weekend",
+  "Bakıda sabah hava necə olacaq?",
+  "işçilərin maaş cədvəli və məzuniyyət günləri",
+  "turbine blade crack inspection method",
+  "forklift battery charging rules",
+  "transformer oil dielectric strength test",
+  "photosynthesis in green plants",
+  "qaynaq tikişinin rentgen yoxlaması"
+ ]
+}

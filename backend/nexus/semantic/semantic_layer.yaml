@@ -1,0 +1,642 @@
+# NexusFactory AI — Industrial Semantic Layer
+#
+# Business meaning on top of the canonical data model (canonical_schema.yaml).
+# Consumed by nexus/semantic/layer.py (typed + validated against the canonical
+# schema at load time), the KPI engine (nexus/analytics/kpi.py), the offline
+# semantic router and the Text-to-SQL prompt builder (compact_context).
+#
+# Dataset-agnostic: only canonical table/column names, generic EN/AZ industrial
+# vocabulary and allowed category values appear here. No equipment ids, site
+# names or demo-specific facts.
+#
+# Glossary forms are matched after case/diacritic folding (ə->e, ı->i, ş->s,
+# ç->c, ö->o, ü->u, ğ->g) and Azerbaijani suffix stripping (plural, case,
+# possessive and common verb endings), so "dayanmalar", "dayanmaların",
+# "nasazlığı", "sifarişlərin" all resolve without listing every inflection.
+
+version: 1
+name: nexus-industrial-semantic-layer
+
+# ---------------------------------------------------------------------------
+# Glossary: natural-language terms (EN + AZ) -> tables / columns / filters
+#   kind: entity    -> a canonical table
+#         attribute -> a column
+#         value     -> a filter on a column (op '=' / 'in') or a SQL predicate
+#                      (op 'sql', may use {alias} and {as_of_date} placeholders)
+# ---------------------------------------------------------------------------
+glossary:
+  # ---- entities -----------------------------------------------------------
+  - id: site
+    kind: entity
+    en: [site, plant, factory, facility, sites, plants, factories]
+    az: [zavod, müəssisə, fabrik, sahə]
+    maps_to: [{table: site}]
+  - id: line
+    kind: entity
+    en: [production line, line, lines, work center]
+    az: [istehsal xətti, xətt, xət]
+    maps_to: [{table: line}]
+  - id: equipment
+    kind: entity
+    en: [equipment, machine, machines, asset, assets]
+    az: [avadanlıq, maşın, qurğu, dəzgah, aqreqat]
+    maps_to: [{table: equipment}]
+  - id: dependency
+    kind: entity
+    en: [dependency, dependencies, upstream, downstream, feeds]
+    az: [asılılıq, yuxarı axın, aşağı axın]
+    maps_to: [{table: equipment_dependency}]
+  - id: component
+    kind: entity
+    en: [component, components, part, parts, spare part]
+    az: [komponent, hissə, detal, ehtiyat hissə]
+    maps_to: [{table: component}]
+  - id: sensor
+    kind: entity
+    en: [sensor, sensors, signal, tag]
+    az: [sensor, datçik, verici]
+    maps_to: [{table: sensor}]
+  - id: sensor_reading
+    kind: entity
+    en: [reading, readings, measurement, measurements, telemetry]
+    az: [ölçmə, göstərici, oxunuş, telemetriya]
+    maps_to: [{table: sensor_reading}]
+  - id: operator
+    kind: entity
+    en: [operator, operators, employee, worker, crew]
+    az: [operator, işçi, əməkdaş, briqada]
+    maps_to: [{table: operator}]
+  - id: product
+    kind: entity
+    en: [product, products, sku, item, material]
+    az: [məhsul, mal, material]
+    maps_to: [{table: product}]
+  - id: production
+    kind: entity
+    en: [production run, production order, production, run, runs, output, manufacturing]
+    az: [istehsal, istehsal sifarişi, buraxılış, məhsul buraxılışı]
+    maps_to: [{table: production_run}]
+  - id: downtime
+    kind: entity
+    en: [downtime, stoppage, stop, stops, outage, halt, standstill, interruption]
+    az: [dayanma, boşdayanma, fasilə, dayan, dayandırılma, kəsinti]
+    maps_to: [{table: downtime_event}]
+  - id: failure
+    kind: entity
+    en: [failure, failures, breakdown, fault, malfunction]
+    az: [nasazlıq, imtina, sıradan çıxma, xəta, qəza]
+    maps_to: [{table: failure}]
+  - id: work_order
+    kind: entity
+    en: [work order, maintenance, repair, ticket, wo]
+    az: [iş sifarişi, texniki xidmət, təmir, baxım]
+    maps_to: [{table: maintenance_work_order}]
+  - id: batch
+    kind: entity
+    en: [batch, batches, lot, lots]
+    az: [partiya, lot]
+    maps_to: [{table: product_batch}]
+  - id: inspection
+    kind: entity
+    en: [inspection, inspections, quality check, quality control, qc]
+    az: [yoxlama, keyfiyyət yoxlaması, keyfiyyət nəzarəti, sınaq]
+    maps_to: [{table: quality_inspection}]
+  - id: defect
+    kind: entity
+    en: [defect, defects, nonconformity, nonconformance]
+    az: [qüsur, defekt, uyğunsuzluq]
+    maps_to: [{table: defect}, {table: quality_inspection, column: defect_qty}]
+  - id: inventory
+    kind: entity
+    en: [inventory, stock, on hand, stock level]
+    az: [ehtiyat, anbar qalığı, qalıq, inventar, anbar]
+    maps_to: [{table: inventory_snapshot}]
+  - id: customer
+    kind: entity
+    en: [customer, customers, client, clients]
+    az: [müştəri, sifarişçi]
+    maps_to: [{table: customer}]
+  - id: sales_order
+    kind: entity
+    en: [sales order, customer order, order, orders, delivery, deliveries, shipment]
+    az: [sifariş, satış sifarişi, çatdırılma, göndəriş, tədarük]
+    maps_to: [{table: sales_order}]
+  - id: financial_parameter
+    kind: entity
+    en: [cost rate, financial parameter, penalty rate]
+    az: [maliyyə parametri, xərc dərəcəsi]
+    maps_to: [{table: financial_parameter}]
+
+  # ---- attributes ---------------------------------------------------------
+  - id: scrap
+    kind: attribute
+    en: [scrap, reject, rejects, waste]
+    az: [brak, tullantı]
+    maps_to: [{table: production_run, column: scrap_qty}]
+  - id: rework
+    kind: attribute
+    en: [rework]
+    az: [yenidən emal, təkrar emal]
+    maps_to: [{table: production_run, column: rework_qty}]
+  - id: good_units
+    kind: attribute
+    en: [good units, good count, good parts]
+    az: [yararlı, keyfiyyətli məhsul]
+    maps_to: [{table: production_run, column: good_qty}]
+  - id: shift
+    kind: attribute
+    en: [shift, shifts]
+    az: [növbə]
+    maps_to: [{table: production_run, column: shift}, {table: operator, column: shift}]
+  - id: cause
+    kind: attribute
+    en: [root cause, cause, reason]
+    az: [kök səbəb, səbəb]
+    maps_to: [{table: failure, column: documented_cause}, {table: downtime_event, column: reason_code}]
+  - id: duration
+    kind: attribute
+    en: [duration, how long, minutes]
+    az: [müddət, nə qədər, dəqiqə]
+    maps_to: [{table: downtime_event, column: duration_min}]
+  - id: price
+    kind: attribute
+    en: [price, revenue, sales value]
+    az: [qiymət, gəlir]
+    maps_to: [{table: product, column: unit_price}, {table: sales_order, column: unit_price}]
+  - id: cost
+    kind: attribute
+    en: [cost, unit cost]
+    az: [xərc, maya dəyəri]
+    maps_to: [{table: product, column: unit_cost}, {table: maintenance_work_order, column: parts_cost}]
+  - id: due_date
+    kind: attribute
+    en: [due date, deadline, promised date]
+    az: [təhvil tarixi, son tarix, müddət bitməsi]
+    maps_to: [{table: sales_order, column: due_date}]
+
+  # ---- values (filters) ---------------------------------------------------
+  - id: planned
+    kind: value
+    en: [planned, scheduled]
+    az: [planlı, planlaşdırılmış, plan üzrə]
+    maps_to: [{table: downtime_event, column: category, op: "=", value: planned}]
+  - id: unplanned
+    kind: value
+    en: [unplanned, unscheduled, unexpected, breakdown stop]
+    az: [plansız, gözlənilməz, qəfil, qeyri-planlı]
+    maps_to: [{table: downtime_event, column: category, op: "=", value: unplanned}]
+  - id: late
+    kind: value
+    en: [late, delayed, overdue, delay, delays]
+    az: [gecikmə, gecikən, gecikmiş, gecik, vaxtı keçmiş]
+    maps_to:
+      - table: sales_order
+        op: sql
+        sql: "({alias}.ship_date > {alias}.due_date OR ({alias}.ship_date IS NULL AND {alias}.due_date < DATE '{as_of_date}'))"
+  - id: on_time
+    kind: value
+    en: [on time, on-time, punctual]
+    az: [vaxtında, vaxtlı-vaxtında]
+    maps_to:
+      - table: sales_order
+        op: sql
+        sql: "({alias}.ship_date IS NOT NULL AND {alias}.ship_date <= {alias}.due_date)"
+  - id: corrective
+    kind: value
+    en: [corrective, reactive, breakdown maintenance]
+    az: [düzəldici, korrektiv, qəza təmiri]
+    maps_to: [{table: maintenance_work_order, column: wo_type, op: "=", value: corrective}]
+  - id: preventive
+    kind: value
+    en: [preventive, preventative, planned maintenance]
+    az: [profilaktik, planlı təmir, planlı texniki xidmət]
+    maps_to: [{table: maintenance_work_order, column: wo_type, op: "=", value: preventive}]
+  - id: predictive
+    kind: value
+    en: [predictive, condition based]
+    az: [proqnozlaşdırıcı, vəziyyətə əsaslanan]
+    maps_to: [{table: maintenance_work_order, column: wo_type, op: "=", value: predictive}]
+  - id: critical
+    kind: value
+    en: [critical]
+    az: [kritik]
+    maps_to: [{table: failure, column: severity, op: "=", value: critical}]
+  - id: failed_inspection
+    kind: value
+    en: [failed inspection, failed, rejected batch]
+    az: [uğursuz, keçməyən, rədd edilmiş]
+    maps_to: [{table: quality_inspection, column: result, op: "=", value: fail}]
+  - id: temperature
+    kind: value
+    en: [temperature, overheating, overheat]
+    az: [temperatur, istilik, qızma, həddindən artıq qızma]
+    maps_to: [{table: sensor, column: measure, op: "=", value: temperature}]
+  - id: vibration
+    kind: value
+    en: [vibration]
+    az: [vibrasiya, titrəmə]
+    maps_to: [{table: sensor, column: measure, op: "=", value: vibration}]
+  - id: pressure
+    kind: value
+    en: [pressure]
+    az: [təzyiq]
+    maps_to: [{table: sensor, column: measure, op: "=", value: pressure}]
+  - id: current
+    kind: value
+    en: [electric current, amperage]
+    az: [cərəyan]
+    maps_to: [{table: sensor, column: measure, op: "=", value: current}]
+  - id: speed
+    kind: value
+    en: [speed, rpm]
+    az: [sürət, dövr]
+    maps_to: [{table: sensor, column: measure, op: "=", value: speed}]
+  - id: flow
+    kind: value
+    en: [flow, flow rate]
+    az: [axın, sərf]
+    maps_to: [{table: sensor, column: measure, op: "=", value: flow}]
+  - id: humidity
+    kind: value
+    en: [humidity, moisture]
+    az: [rütubət, nəmlik]
+    maps_to: [{table: sensor, column: measure, op: "=", value: humidity}]
+  - id: below_safety_stock
+    kind: value
+    en: [shortage, stockout, below safety stock, out of stock]
+    az: [çatışmazlıq, kəsir, ehtiyat çatışmazlığı]
+    maps_to:
+      - table: inventory_snapshot
+        op: sql
+        sql: "({alias}.on_hand_qty < {alias}.safety_stock)"
+
+# ---------------------------------------------------------------------------
+# Entities: business descriptions (complements canonical_schema descriptions)
+# ---------------------------------------------------------------------------
+entities:
+  site: {label_az: Zavod, description: "Factory / plant.", display_column: name, grain: one row per site}
+  line: {label_az: İstehsal xətti, description: "Production line (ISA-95 work center); nominal_rate_per_hour is the ideal rate used for Performance.", display_column: name, grain: one row per line}
+  equipment: {label_az: Avadanlıq, description: "Physical asset on a line; failures, downtime and work orders refer to it.", display_column: name, grain: one row per asset}
+  equipment_dependency: {label_az: Avadanlıq asılılığı, description: "Directed asset dependency (feeds / supplies_utility / backup_for).", grain: one row per directed edge}
+  component: {label_az: Komponent, description: "Sub-component of an asset.", display_column: name, grain: one row per component}
+  sensor: {label_az: Sensor, description: "Sensor on an asset with normal operating band [normal_min, normal_max].", grain: one row per sensor}
+  sensor_reading: {label_az: Sensor ölçməsi, description: "Time series of sensor values (canonical units).", grain: one row per sensor per timestamp}
+  operator: {label_az: Operator, description: "Person operating lines.", display_column: name, grain: one row per person}
+  product: {label_az: Məhsul, description: "Finished good with unit price and unit cost.", display_column: name, grain: one row per product}
+  production_run: {label_az: İstehsal sifarişi, description: "One production run / order on a line; basis for OEE, output, scrap and rework.", grain: one row per run}
+  downtime_event: {label_az: Dayanma hadisəsi, description: "A stop of an asset or line with duration, planned/unplanned category and reason.", grain: one row per stop}
+  failure: {label_az: Nasazlıq, description: "A detected equipment failure; documented_cause only when a source states it.", grain: one row per failure}
+  maintenance_work_order: {label_az: Texniki xidmət sifarişi, description: "CMMS work order (corrective / preventive / predictive / inspection).", grain: one row per work order}
+  product_batch: {label_az: Partiya, description: "Produced batch / lot, linked to its run and raw-material lot (genealogy).", grain: one row per batch}
+  quality_inspection: {label_az: Keyfiyyət yoxlaması, description: "Inspection of a batch with inspected and defective quantities.", grain: one row per inspection}
+  defect: {label_az: Qüsur, description: "Defect type counts found in an inspection.", grain: one row per defect type per inspection}
+  inventory_snapshot: {label_az: Anbar qalığı, description: "On-hand stock per product, warehouse and date; compare with safety_stock.", grain: one row per product per warehouse per date}
+  customer: {label_az: Müştəri, description: "Customer account.", display_column: name, grain: one row per customer}
+  sales_order: {label_az: Satış sifarişi, description: "Customer order with due and ship dates; late if shipped after due or unshipped past due.", grain: one row per order line}
+  financial_parameter: {label_az: Maliyyə parametri, description: "Explicit business-rule inputs (e.g. downtime cost per hour) by scope ('*' = global).", grain: one row per parameter and scope}
+
+# ---------------------------------------------------------------------------
+# Joins: key joins are DERIVED from canonical `references` by layer.py.
+# Listed here: additional semantically valid joins (temporal / shared keys).
+# {left} / {right} are replaced by table aliases.
+# ---------------------------------------------------------------------------
+extra_joins:
+  - left: downtime_event
+    right: production_run
+    kind: temporal
+    condition: "{left}.line_id = {right}.line_id AND {left}.start_ts < {right}.end_ts AND coalesce({left}.end_ts, {left}.start_ts) > {right}.start_ts"
+    note: "stops that occurred during a production run on the same line (time overlap)"
+  - left: failure
+    right: sensor
+    kind: shared_key
+    condition: "{left}.equipment_id = {right}.equipment_id"
+    note: "sensors on the failed asset (combine with sensor_reading time window before detected_ts)"
+  - left: sales_order
+    right: inventory_snapshot
+    kind: shared_key
+    condition: "{left}.product_id = {right}.product_id"
+    note: "stock of the ordered product (many-to-many over time: always filter snapshot_date)"
+
+# ---------------------------------------------------------------------------
+# Temporal semantics
+# ---------------------------------------------------------------------------
+temporal:
+  timezone_note: "All timestamps are normalized to UTC-naive at ingestion."
+  week_start: monday
+  as_of:
+    order: [setting, build_info, max_event_time]
+    setting_env: NEXUS_AS_OF
+    build_info_key: as_of
+    note: "Relative expressions (yesterday, last week, dünən, ötən həftə) are resolved against as_of, which defaults to the latest event timestamp in the data, not the wall clock."
+  interval_rule: "Interval facts (runs, downtime) are prorated by wall-clock overlap with each time bucket / filter window."
+  tables:
+    production_run: {start: start_ts, end: end_ts, kind: interval}
+    downtime_event: {start: start_ts, end: end_ts, kind: interval, duration_column: duration_min}
+    failure: {start: detected_ts, kind: point}
+    maintenance_work_order: {start: created_ts, end: completed_ts, kind: interval}
+    product_batch: {start: produced_ts, kind: point}
+    quality_inspection: {start: inspected_ts, kind: point}
+    sensor_reading: {start: ts, kind: point}
+    inventory_snapshot: {start: snapshot_date, kind: snapshot}
+    sales_order: {start: order_date, kind: point, due: due_date, done: ship_date}
+  shifts:
+    default_shift_hours: 8
+    default_pattern:
+      - {name: morning, az: səhər, start: "06:00", end: "14:00"}
+      - {name: afternoon, az: günorta, start: "14:00", end: "22:00"}
+      - {name: night, az: gecə, start: "22:00", end: "06:00"}
+    note: "Shift labels in the data (production_run.shift, operator.shift) take precedence; the default pattern is only an assumption for time-of-day questions and for capacity (shifts_per_day x default_shift_hours)."
+
+# ---------------------------------------------------------------------------
+# Financial parameter vocabulary. financial_parameter.parameter is free text in the sources
+# ("downtime_cost_per_hour", "Dayanma xərci (saat)", "Стоимость простоя (час)"); impact
+# calculations look parameters up by a canonical name through these aliases (compared after
+# case folding + transliteration, see financial_parameter_names()). Values are never invented:
+# a parameter missing for a scope stays unavailable.
+# ---------------------------------------------------------------------------
+financial_parameters:
+  downtime_cost_per_hour:
+    unit: currency/h
+    aliases: [downtime cost per hour, downtime_cost_hour, downtime_cost_per_h, cost_per_downtime_hour, downtime cost rate,
+              dayanma xərci saat, dayanma xərci (saat), saatlıq dayanma xərci,
+              стоимость простоя (час), стоимость простоя в час, стоимость часа простоя, стоимость простоя]
+  downtime_cost_per_minute:
+    unit: currency/min
+    aliases: [downtime_cost_per_min, downtime cost per minute, dayanma xərci dəqiqə, стоимость простоя (мин), стоимость минуты простоя]
+  late_penalty_pct_per_day:
+    unit: "% of order value per day"
+    aliases: [late penalty pct per day, late delivery penalty, late penalty, delay penalty, gecikmə cəriməsi, gecikmə cəriməsi (gün),
+              штраф за просрочку, штраф за просрочку поставки, пеня за просрочку]
+  labor_rate_per_hour:
+    unit: currency/h
+    aliases: [labour rate per hour, operator rate, labor rate, əmək haqqı dərəcəsi (saat), operator dərəcəsi,
+              ставка оператора (час), ставка оператора, часовая ставка]
+  maintenance_labor_rate_per_hour:
+    unit: currency/h
+    aliases: [maintenance labour rate, technician rate, texnik dərəcəsi, ставка техника, ставка ремонтника]
+  scrap_cost_basis:
+    unit: x unit_cost
+    aliases: [scrap valuation basis, brak dəyəri əsası, база оценки брака]
+
+# ---------------------------------------------------------------------------
+# Units
+# ---------------------------------------------------------------------------
+units:
+  canonical:
+    duration: min
+    labor: h
+    quantity: units
+    rate: units/h
+    ratio: "fraction 0..1 (display as %)"
+    currency: "as stated in product.currency / financial_parameter.unit (never converted implicitly)"
+  conversions:
+    h_to_min: 60
+    d_to_min: 1440
+  sensor_units: {temperature: degC, vibration: mm/s, pressure: bar, current: A, speed: rpm, flow: m3/h, humidity: "%"}
+
+# ---------------------------------------------------------------------------
+# Metrics. Implemented deterministically in nexus/analytics/kpi.py; formula /
+# required inputs / grains / assumptions below are surfaced with every result.
+#   required: columns that MUST be present (non-null in scope) to compute.
+#   dimensions: allowed filter / group-by dimensions (site, line, equipment, product).
+# ---------------------------------------------------------------------------
+metrics:
+  availability:
+    label: {en: Availability, az: Əlçatanlıq}
+    aliases: {en: [availability, uptime ratio], az: [əlçatanlıq, işləmə əmsalı, hazırlıq]}
+    unit: ratio
+    direction: higher_is_better
+    formula: "Availability = Σ run_time_min / Σ planned_time_min"
+    fact_table: production_run
+    required: [production_run.planned_time_min, production_run.run_time_min]
+    dimensions: [site, line, product]
+    time_grains: [day, week, month]
+    assumptions:
+      - "Run time and planned production time come from production runs (MES); runs with either value missing are excluded and counted in coverage."
+      - "Runs crossing a bucket boundary are prorated by wall-clock overlap."
+  performance:
+    label: {en: Performance, az: Məhsuldarlıq}
+    aliases: {en: [performance, performance rate, speed efficiency], az: [məhsuldarlıq, performans, sürət effektivliyi]}
+    unit: ratio
+    direction: higher_is_better
+    formula: "Performance = Σ produced_qty / Σ (run_time_min / 60 × line.nominal_rate_per_hour)"
+    fact_table: production_run
+    required: [production_run.run_time_min, production_run.produced_qty, line.nominal_rate_per_hour]
+    dimensions: [site, line, product]
+    time_grains: [day, week, month]
+    assumptions:
+      - "Ideal rate = line.nominal_rate_per_hour (product-specific ideal rates are not in the canonical model)."
+      - "Values above 100% are reported as-is and flagged: they indicate an understated nominal rate."
+  quality_rate:
+    label: {en: Quality rate, az: Keyfiyyət əmsalı}
+    aliases: {en: [quality rate, quality, yield, first pass yield, good rate], az: [keyfiyyət əmsalı, keyfiyyət, çıxım, yararlılıq]}
+    unit: ratio
+    direction: higher_is_better
+    formula: "Quality = Σ good_qty / Σ produced_qty"
+    fact_table: production_run
+    required: [production_run.produced_qty, production_run.good_qty]
+    dimensions: [site, line, product]
+    time_grains: [day, week, month]
+    assumptions:
+      - "good_qty is taken as reported; it is not derived from scrap/rework."
+  oee:
+    label: {en: Overall Equipment Effectiveness, az: Avadanlığın Ümumi Effektivliyi}
+    aliases: {en: [oee, overall equipment effectiveness], az: [oee, ümumi effektivlik, avadanlığın ümumi effektivliyi]}
+    unit: ratio
+    direction: higher_is_better
+    formula: "OEE = Availability × Performance × Quality"
+    fact_table: production_run
+    required: [production_run.planned_time_min, production_run.run_time_min, production_run.produced_qty, production_run.good_qty, line.nominal_rate_per_hour]
+    dimensions: [site, line, product]
+    time_grains: [day, week, month]
+    components: [availability, performance, quality_rate]
+    assumptions:
+      - "Components are computed from aggregated sums (not averages of per-run OEE) over runs that have ALL inputs, so A × P × Q is internally consistent."
+      - "Line-level metric: equipment-level OEE is not derivable from run-level MES data."
+  downtime:
+    label: {en: Downtime, az: Dayanma müddəti}
+    aliases: {en: [downtime, total downtime, stoppage time], az: [dayanma müddəti, dayanma, boşdayanma]}
+    unit: min
+    direction: lower_is_better
+    formula: "Downtime = Σ duration_min (planned + unplanned)"
+    fact_table: downtime_event
+    required: [downtime_event.start_ts]
+    dimensions: [site, line, equipment]
+    time_grains: [day, week, month]
+    assumptions:
+      - "Duration = duration_min; when missing, end_ts − start_ts. Events with neither are excluded."
+      - "Line of an event = downtime_event.line_id, else the line of its equipment."
+      - "Events crossing a bucket boundary are prorated by wall-clock overlap."
+  planned_downtime:
+    label: {en: Planned downtime, az: Planlı dayanma}
+    aliases: {en: [planned downtime, scheduled downtime], az: [planlı dayanma, planlaşdırılmış dayanma]}
+    unit: min
+    direction: lower_is_better
+    formula: "Planned downtime = Σ duration_min where category = 'planned'"
+    fact_table: downtime_event
+    required: [downtime_event.start_ts, downtime_event.category]
+    dimensions: [site, line, equipment]
+    time_grains: [day, week, month]
+    assumptions: ["Same duration rules as downtime; events without a category are excluded."]
+  unplanned_downtime:
+    label: {en: Unplanned downtime, az: Plansız dayanma}
+    aliases: {en: [unplanned downtime, breakdown time, unscheduled downtime], az: [plansız dayanma, gözlənilməz dayanma, qəza dayanması]}
+    unit: min
+    direction: lower_is_better
+    formula: "Unplanned downtime = Σ duration_min where category = 'unplanned'"
+    fact_table: downtime_event
+    required: [downtime_event.start_ts, downtime_event.category]
+    dimensions: [site, line, equipment]
+    time_grains: [day, week, month]
+    assumptions: ["Same duration rules as downtime; events without a category are excluded."]
+  mtbf:
+    label: {en: Mean Time Between Failures, az: Nasazlıqlar arası orta vaxt}
+    aliases: {en: [mtbf, mean time between failures], az: [mtbf, nasazlıqlar arası orta vaxt, imtinalar arası orta vaxt]}
+    unit: min
+    direction: higher_is_better
+    formula: "MTBF = operating time / number of failures; operating time = Σ run_time_min of the lines in scope"
+    fact_table: failure
+    required: [failure.detected_ts, failure.equipment_id, production_run.run_time_min]
+    dimensions: [site, line, equipment]
+    time_grains: [week, month]
+    assumptions:
+      - "Operating time is the run time of the production line(s) in scope; an asset is assumed to operate whenever its line runs."
+      - "Failures are counted by detected_ts inside the window; with zero failures MTBF is undefined (not infinite) and the failure-free operating time is reported instead."
+      - "Assets or lines without production runs (e.g. utility areas) have no operating time of their own: their MTBF is undefined (value null with a reason), never 0. At site level their failures are counted against the producing lines' operating time (stated per result)."
+  mttr:
+    label: {en: Mean Time To Repair, az: Təmirə orta vaxt}
+    aliases: {en: [mttr, mean time to repair, mean time to restore, repair time], az: [mttr, təmirə orta vaxt, bərpaya orta vaxt, təmir müddəti]}
+    unit: min
+    direction: lower_is_better
+    formula: "MTTR = Σ repair time / number of repaired failures"
+    fact_table: failure
+    required: [failure.detected_ts]
+    dimensions: [site, line, equipment]
+    time_grains: [week, month]
+    assumptions:
+      - "Repair time of a failure = time to restore from the downtime events linked by failure_id, with overlapping events merged (one stoppage recorded once per affected line counts once); if none, completed_ts − started_ts of its work order(s), also merged. Other bases via basis=wo_created_to_completed | wo_started_to_completed."
+      - "Failures with neither are excluded and counted in coverage."
+  defect_rate:
+    label: {en: Defect rate, az: Qüsur faizi}
+    aliases: {en: [defect rate, defect ratio, reject rate, ppm], az: [qüsur faizi, qüsur dərəcəsi, qüsurluluq]}
+    unit: ratio
+    direction: lower_is_better
+    formula: "Defect rate = Σ defect_qty / Σ inspected_qty"
+    fact_table: quality_inspection
+    required: [quality_inspection.inspected_qty, quality_inspection.defect_qty]
+    dimensions: [site, line, product]
+    time_grains: [day, week, month]
+    assumptions:
+      - "Product and line of an inspection come from its batch (product_batch)."
+      - "Sampling inspections: the rate describes inspected units, not total production."
+  output:
+    label: {en: Production output, az: İstehsal həcmi}
+    aliases: {en: [output, production volume, units produced, produced], az: [istehsal həcmi, buraxılış, istehsal olunan]}
+    unit: units
+    direction: higher_is_better
+    formula: "Output = Σ produced_qty (good units Σ good_qty reported alongside)"
+    fact_table: production_run
+    required: [production_run.produced_qty]
+    dimensions: [site, line, product]
+    time_grains: [day, week, month]
+    assumptions: ["Runs crossing a bucket boundary are prorated assuming a uniform production rate."]
+  throughput:
+    label: {en: Throughput, az: Ötürmə qabiliyyəti}
+    aliases: {en: [throughput, production rate, units per hour], az: [ötürmə qabiliyyəti, istehsal sürəti, saatlıq istehsal]}
+    unit: units/h
+    direction: higher_is_better
+    formula: "Throughput = Σ produced_qty / (Σ run_time_min / 60)"
+    fact_table: production_run
+    required: [production_run.produced_qty, production_run.run_time_min]
+    dimensions: [site, line, product]
+    time_grains: [day, week, month]
+    assumptions: ["Rate per operating (run) hour."]
+  capacity_utilization:
+    label: {en: Capacity utilization, az: Güc istifadəsi}
+    aliases: {en: [capacity utilization, utilization, capacity usage], az: [güc istifadəsi, gücdən istifadə, istehsal gücündən istifadə]}
+    unit: ratio
+    direction: higher_is_better
+    formula: "Capacity utilization = Σ produced_qty / Σ (nominal_rate_per_hour × available hours); available hours = calendar hours × min(1, shifts_per_day × default_shift_hours / 24)"
+    fact_table: production_run
+    required: [production_run.produced_qty, line.nominal_rate_per_hour]
+    dimensions: [site, line]
+    time_grains: [day, week, month]
+    assumptions:
+      - "Calendar window = requested time range, else the span of the data in scope (whole days)."
+      - "When shifts_per_day is missing the line is assumed to be staffed 24 h."
+  order_fulfillment:
+    label: {en: On-time order fulfillment, az: Sifarişlərin vaxtında icrası}
+    aliases: {en: [order fulfillment, on-time delivery, otd, otif, delivery performance], az: [sifarişlərin vaxtında icrası, vaxtında çatdırılma, sifariş icrası]}
+    unit: ratio
+    direction: higher_is_better
+    formula: "On-time rate = orders shipped on or before due_date / orders due by as_of"
+    fact_table: sales_order
+    required: [sales_order.due_date]
+    dimensions: [product]
+    time_grains: [week, month]
+    assumptions:
+      - "Orders are attributed to the period of their due_date; orders not yet due at as_of are excluded."
+      - "Unshipped orders past due are counted as late; cancelled orders are excluded."
+      - "In-full cannot be measured (no shipped quantity in the canonical model), so this is on-time delivery, not OTIF."
+  late_orders:
+    label: {en: Late orders, az: Gecikən sifarişlər}
+    aliases: {en: [late orders, delayed orders, overdue orders], az: [gecikən sifarişlər, gecikmiş sifarişlər, gecikmə]}
+    unit: orders
+    direction: lower_is_better
+    formula: "Late orders = count(orders due by as_of with ship_date > due_date or unshipped)"
+    fact_table: sales_order
+    required: [sales_order.due_date]
+    dimensions: [product]
+    time_grains: [week, month]
+    assumptions: ["Days late of unshipped orders are measured up to as_of."]
+  scrap_rate:
+    label: {en: Scrap rate, az: Brak faizi}
+    aliases: {en: [scrap rate, scrap ratio], az: [brak faizi, tullantı faizi, brak dərəcəsi]}
+    unit: ratio
+    direction: lower_is_better
+    formula: "Scrap rate = Σ scrap_qty / Σ produced_qty"
+    fact_table: production_run
+    required: [production_run.scrap_qty, production_run.produced_qty]
+    dimensions: [site, line, product]
+    time_grains: [day, week, month]
+    assumptions: []
+  rework_rate:
+    label: {en: Rework rate, az: Yenidən emal faizi}
+    aliases: {en: [rework rate, rework ratio], az: [yenidən emal faizi, təkrar emal faizi]}
+    unit: ratio
+    direction: lower_is_better
+    formula: "Rework rate = Σ rework_qty / Σ produced_qty"
+    fact_table: production_run
+    required: [production_run.rework_qty, production_run.produced_qty]
+    dimensions: [site, line, product]
+    time_grains: [day, week, month]
+    assumptions: []
+  lost_units:
+    label: {en: Lost production, az: İtirilmiş istehsal}
+    aliases: {en: [lost units, lost production, production loss, lost output], az: [itirilmiş istehsal, istehsal itkisi, itki]}
+    unit: units
+    direction: lower_is_better
+    formula: "Lost units = Σ downtime_min / 60 × line.nominal_rate_per_hour (unplanned downtime by default)"
+    fact_table: downtime_event
+    required: [downtime_event.start_ts, line.nominal_rate_per_hour]
+    dimensions: [site, line, equipment]
+    time_grains: [day, week, month]
+    assumptions:
+      - "Opportunity loss at the nominal line rate; a stop of any asset is assumed to stop its line (no buffers)."
+      - "Overlapping stops on the same line are not de-duplicated (upper bound)."
+  downtime_cost:
+    label: {en: Downtime cost, az: Dayanma xərci}
+    aliases: {en: [downtime cost, cost of downtime], az: [dayanma xərci, dayanmanın dəyəri]}
+    unit: currency
+    direction: lower_is_better
+    formula: "Downtime cost = Σ downtime_h × downtime cost rate (financial_parameter, most specific scope: equipment > line > site > '*')"
+    fact_table: downtime_event
+    required: [downtime_event.start_ts, financial_parameter.value]
+    dimensions: [site, line, equipment]
+    time_grains: [day, week, month]
+    parameters:
+      # canonical names of financial_parameters (aliases there); per-minute rates end in _minute/_min
+      cost_rate_names: [downtime_cost_per_hour, downtime_cost_per_minute]
+    assumptions:
+      - "The cost rate must be an explicit financial parameter; it is never invented. Parameters whose name ends in _min/_minute are per minute, otherwise per hour."
+      - "Unplanned downtime by default."

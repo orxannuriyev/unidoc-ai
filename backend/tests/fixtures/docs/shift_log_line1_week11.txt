@@ -1,0 +1,13 @@
+SHIFT LOG - LINE L1 - WEEK 11
+
+Monday morning shift
+Supervisor: K. Brown. Line L1 ran to plan. Filler FLR-3 jammed twice on bottle neck guides, cleared by operator.
+Pump PMP-310 makes a gravel-like noise at full flow; suction pressure reads 0.4 bar, lower than usual.
+
+Monday night shift
+Supervisor: T. Novak. Strainer on PMP-310 suction cleaned, a plastic bag was removed. Suction pressure back to
+1.1 bar and the cavitation noise disappeared. Bearing temperature on PMP-204 read 71 °C.
+
+Tuesday morning shift
+Supervisor: K. Brown. Planned stop 06:00-08:00 for changeover to product SKU 330 ml. Conveyor CNV-11 restarted
+without issues. No safety incidents. Handover to the afternoon shift completed at 14:00.

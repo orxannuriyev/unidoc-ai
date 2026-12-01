@@ -1,0 +1,327 @@
+# NexusFactory AI — Canonical Industrial Data Model (ISA-95 / IEC 62264 inspired)
+#
+# This is the CONTRACT between ingestion (which maps arbitrary messy source
+# files INTO these tables), the semantic layer / KPI engine, the knowledge
+# graph builder and the agent tools. It is dataset-agnostic: nothing here is
+# specific to the synthetic demo data.
+#
+# Every canonical table additionally carries lineage columns (added by the
+# ingestion pipeline, never by hand):
+#   _record_id    TEXT  stable id "<source_id>:<sheet_or_dash>:<row_number>"
+#   _source_id    TEXT  id in meta.sources
+#   _source_file  TEXT  original file name
+#   _source_sheet TEXT  sheet / JSON path / '-' when not applicable
+#   _source_row   INT   PHYSICAL 1-based row in the ORIGINAL file/sheet: the Excel row number,
+#                       the text line on which a CSV record starts, the 1-based record ordinal of
+#                       a JSON array / Parquet file, the line number of a JSONL record.
+#   _is_duplicate BOOL  row duplicates another row (exact copy or same key); excluded by analytics
+#   Suffixes on _record_id: '#<column>' rows unpivoted from wide sensor tables,
+#   '#sensor:<measure>' sensors derived from them, '#<table>' rows derived via `derive_from`.
+#
+# `derive_from` (optional, per table): many sources describe an entity only implicitly inside
+# another record (a batch inside an MES run, a failure inside a corrective work order, a defect
+# type inside a lab result). The ingestion pipeline then PROJECTS rows of this table from the
+# parent table's mapped rows (same source row => same lineage, `_record_id` + '#<table>'):
+#   parent:    canonical table whose source rows are projected
+#   key:       column of the PARENT holding this table's primary key
+#   synthesize_key_from: parent column used as the key when `key` is empty (the parent's `key`
+#              column is then back-filled with it) — e.g. a failure identified by its work order
+#   when:      {parent column: [allowed normalized values]} row filter
+#   require:   columns of THIS table that must be non-null for a row to be derived
+#   columns:   {this column: parent column} copied values (already normalized + resolved)
+# Columns of this table not listed in `columns` are mapped from the parent source's otherwise
+# UNMAPPED columns by the normal schema-mapping evidence (e.g. MaterialLot -> material_lot).
+# Derived rows never overwrite rows of a primary source for the same key (they only fill gaps).
+#
+# `fill_from` (optional, per column): {via: <reference column of this table>, column: <column of
+# the referenced table>} — when empty, the value is taken from the record the row references
+# (e.g. a downtime record citing work order W inherits W's failure_id). Recorded links only.
+#
+# `synonyms` (English + Azerbaijani + common abbreviations) drive the
+# schema-mapping engine together with fuzzy matching, value-profile checks
+# and (optionally) LLM-assisted mapping. Types: id, text, int, float, ts
+# (timestamp, normalized to UTC-naive ISO), date, bool, category.
+
+version: 1
+
+entities:
+  site:
+    ontology_class: Site
+    description: A factory / plant belonging to the enterprise.
+    primary_key: site_id
+    columns:
+      site_id:   {type: id,   synonyms: [plant, plant_id, factory, factory_id, site, zavod, müəssisə, sahə, площадка, код площадки, завод, код завода]}
+      name:      {type: text, synonyms: [site_name, plant_name, factory_name, ad, наименование площадки, название площадки, название завода]}
+      enterprise: {type: text, synonyms: [company, enterprise, şirkət, предприятие, компания, организация]}
+      country:   {type: text, synonyms: [country, ölkə, страна]}
+      city:      {type: text, synonyms: [city, location, şəhər, город]}
+      timezone:  {type: text, synonyms: [tz, timezone, saat_qurşağı, часовой пояс, time_zone]}
+
+  line:
+    ontology_class: ProductionLine
+    description: A production line inside a site (ISA-95 work center / line).
+    primary_key: line_id
+    columns:
+      line_id:      {type: id,   synonyms: [line, line_code, line_id, xətt, istehsal_xətti, work_center, линия, код линии, производственная линия]}
+      site_id:      {type: id,   references: site.site_id, synonyms: [plant, site, factory, zavod, площадка, завод]}
+      name:         {type: text, synonyms: [line_name, xəttin_adı, наименование линии, название линии]}
+      product_family: {type: text, synonyms: [family, product_family, məhsul_ailəsi, группа продукции, семейство продукции, вид продукции]}
+      nominal_rate_per_hour: {type: float, unit: units/h, synonyms: [nominal_rate, ideal_rate, design_rate, capacity_per_hour, nominal_sürət, номинальная производительность, проектная производительность, производительность]}
+      shifts_per_day: {type: int, synonyms: [shifts, shifts/day, növbə_sayı, смен в сутки, количество смен, сменность], note: "0 or null with a null nominal_rate_per_hour marks a non-producing (e.g. utility) area; production KPIs skip it"}
+
+  equipment:
+    ontology_class: Equipment
+    description: A physical asset on a line. Process order + dependencies define material flow.
+    primary_key: equipment_id
+    columns:
+      equipment_id: {type: id,   synonyms: [asset, asset_id, asset_code, machine, machine_id, equipment, tag, avadanlıq, avadanlıq_kodu, maşın, qurğu, номер оборудования, код оборудования, инвентарный номер, оборудование, equipment_no, equipment_number]}
+      line_id:      {type: id,   references: line.line_id, synonyms: [line, xətt, линия]}
+      name:         {type: text, synonyms: [asset_name, machine_name, description, avadanlığın_adı, наименование оборудования, название оборудования]}
+      equipment_type: {type: category, synonyms: [type, class, asset_type, növ, tip, класс оборудования, тип оборудования, вид оборудования, класс]}
+      manufacturer: {type: text, synonyms: [vendor, oem, make, istehsalçı, производитель, изготовитель]}
+      model:        {type: text, synonyms: [model, модель]}
+      criticality:  {type: category, synonyms: [criticality, abc_class, kritiklik, критичность, класс критичности], allowed: [A, B, C]}
+      install_date: {type: date, synonyms: [installed, commissioning_date, commissioned, quraşdırılma_tarixi, дата ввода, дата ввода в эксплуатацию, дата монтажа]}
+      process_step: {type: int,  synonyms: [sequence, step, order, process_order, mərhələ, шаг процесса, технологический шаг, этап процесса]}
+      aliases:      {type: text, synonyms: [aliases, alt_names, other_names, alternativ_adlar, синонимы, другие коды, альтернативные коды, other_codes], note: "pipe- or comma-separated list"}
+
+  equipment_dependency:
+    ontology_class: AssetDependency
+    description: Directed dependency between assets (upstream FEEDS downstream, or utility SUPPLIES consumer).
+    primary_key: [from_equipment_id, to_equipment_id]
+    columns:
+      from_equipment_id: {type: id, references: equipment.equipment_id, synonyms: [upstream, from, source_asset, supplier_asset, источник, поставщик ресурса]}
+      to_equipment_id:   {type: id, references: equipment.equipment_id, synonyms: [downstream, to, target_asset, consumer_asset, потребитель, приемник]}
+      dependency_type:   {type: category, allowed: [feeds, supplies_utility, backup_for], synonyms: [relation, type, тип связи, вид связи, relation_type]}
+
+  component:
+    ontology_class: Component
+    primary_key: component_id
+    columns:
+      component_id: {type: id, synonyms: [component, part, part_id, hissə, komponent, код узла, код компонента, номер детали, component_code]}
+      equipment_id: {type: id, references: equipment.equipment_id}
+      name:         {type: text, synonyms: [узел, компонент, наименование узла, наименование компонента]}
+      component_type: {type: category, synonyms: [type, part_type, тип узла, тип компонента]}
+
+  sensor:
+    ontology_class: Sensor
+    primary_key: sensor_id
+    columns:
+      sensor_id:    {type: id, synonyms: [sensor, tag, signal, point, sensor_kodu, датчик, тег, код датчика, точка измерения]}
+      equipment_id: {type: id, references: equipment.equipment_id, synonyms: [asset, machine, avadanlıq, оборудование]}
+      measure:      {type: category, synonyms: [measurement, quantity, variable, parameter, ölçü, kəmiyyət, величина, измеряемая величина, параметр измерения], allowed: [temperature, vibration, pressure, current, speed, flow, humidity]}
+      unit:         {type: text, synonyms: [uom, unit, vahid, единица измерения, ед. изм., ед изм], note: "canonical units after normalization: degC, mm/s, bar, A, rpm, m3/h, %"}
+      normal_min:   {type: float, synonyms: [lower_limit, lo, min_normal, low_limit, мин, минимум, нижний предел, нижняя граница, min, minimum], note: "converted with the same unit conversion as the sensor's readings"}
+      normal_max:   {type: float, synonyms: [upper_limit, hi, max_normal, alarm_limit, high_limit, макс, максимум, верхний предел, верхняя граница, max, maximum], note: "converted with the same unit conversion as the sensor's readings"}
+
+  sensor_reading:
+    ontology_class: Measurement
+    primary_key: [sensor_id, ts]
+    time_column: ts
+    columns:
+      sensor_id: {type: id, references: sensor.sensor_id}
+      ts:        {type: ts, synonyms: [timestamp, time, datetime, reading_time, vaxt, zaman, время, дата и время, метка времени]}
+      value:     {type: float, synonyms: [value, reading, measurement, val, dəyər, значение, показание]}
+
+  operator:
+    ontology_class: Person
+    primary_key: operator_id
+    columns:
+      operator_id: {type: id, synonyms: [operator, employee_id, badge, işçi, operator_kodu, табельный номер, таб. номер, таб номер, сотрудник, код сотрудника]}
+      name:        {type: text, synonyms: [фио, ф.и.о., сотрудник фио, full_name]}
+      site_id:     {type: id, references: site.site_id, synonyms: [площадка, завод]}
+      role:        {type: category, synonyms: [role, position, vəzifə, должность, роль]}
+      shift:       {type: category, synonyms: [shift, crew, növbə, смена, бригада]}
+
+  product:
+    ontology_class: Product
+    primary_key: product_id
+    columns:
+      product_id:  {type: id, synonyms: [sku, item, item_code, material, material_number, product, məhsul, məhsul_kodu, артикул, код продукта, код материала, материал]}
+      name:        {type: text, synonyms: [description, product_name, məhsulun_adı, наименование продукта, наименование, название]}
+      family:      {type: text, synonyms: [family, category, kateqoriya, группа, категория]}
+      unit_price:  {type: float, unit: currency/unit, synonyms: [price, list_price, qiymət, цена, прайс, цена за единицу]}
+      unit_cost:   {type: float, unit: currency/unit, synonyms: [cost, std_cost, standard_cost, maya_dəyəri, себестоимость, стоимость, нормативная себестоимость]}
+      currency:    {type: text, synonyms: [currency, valyuta, валюта]}
+
+  production_run:
+    ontology_class: ProductionEvent
+    description: One production order / run on a line (MES). Basis for OEE.
+    primary_key: run_id
+    time_column: start_ts
+    columns:
+      run_id:        {type: id, synonyms: [run, order, work_order, production_order, job, sifariş, istehsal_sifarişi, производственный заказ, номер заказа, заказ на производство, order_no]}
+      line_id:       {type: id, references: line.line_id}
+      product_id:    {type: id, references: product.product_id}
+      batch_id:      {type: id, references: product_batch.batch_id, synonyms: [batch, lot, partiya, партия, лот, номер партии]}
+      shift:         {type: category, synonyms: [shift, növbə, смена]}
+      operator_id:   {type: id, references: operator.operator_id, synonyms: [оператор, табельный номер]}
+      start_ts:      {type: ts, synonyms: [start, start_time, begin, başlama, başlama_vaxtı, начало, время начала]}
+      end_ts:        {type: ts, synonyms: [end, end_time, finish, bitmə, bitmə_vaxtı, окончание, конец, время окончания]}
+      planned_time_min: {type: float, unit: min, synonyms: [planned_production_time, scheduled_minutes, planlaşdırılmış_vaxt, плановое время, сменное время]}
+      run_time_min:  {type: float, unit: min, synonyms: [operating_time, runtime, iş_vaxtı, время работы, рабочее время]}
+      planned_qty:   {type: float, unit: units, synonyms: [target_qty, plan, planned, plan_miqdarı, план, плановое количество]}
+      produced_qty:  {type: float, unit: units, synonyms: [total_count, output, produced, istehsal_olunan, выпуск, произведено, выработка]}
+      good_qty:      {type: float, unit: units, synonyms: [good_count, good, yararlı, годные, годная продукция, годных]}
+      scrap_qty:     {type: float, unit: units, synonyms: [scrap, reject, reject_count, brak, tullantı, брак, отбраковано]}
+      rework_qty:    {type: float, unit: units, synonyms: [rework, yenidən_emal, доработка, переработка]}
+
+  downtime_event:
+    ontology_class: DowntimeEvent
+    primary_key: downtime_id
+    time_column: start_ts
+    columns:
+      downtime_id:  {type: id, synonyms: [event_id, stop_id, dayanma_id, номер простоя, код простоя, id простоя]}
+      equipment_id: {type: id, references: equipment.equipment_id, synonyms: [asset, machine, avadanlıq, оборудование]}
+      line_id:      {type: id, references: line.line_id, synonyms: [линия]}
+      start_ts:     {type: ts, synonyms: [start, stop_start, başlama_vaxtı, dayanma_başlanğıcı, начало, начало простоя]}
+      end_ts:       {type: ts, synonyms: [end, restart, bitmə_vaxtı, bərpa_vaxtı, окончание, конец простоя]}
+      duration_min: {type: float, unit: min, synonyms: [duration, minutes, müddət, müddət_dəq, длительность, продолжительность, длительность простоя]}
+      category:     {type: category, allowed: [planned, unplanned], synonyms: [type, planned_unplanned, növ, тип, вид простоя, тип простоя]}
+      reason_code:  {type: category, synonyms: [reason, cause_code, səbəb_kodu, причина, код причины, причина простоя]}
+      description:  {type: text, synonyms: [comment, notes, remarks, qeyd, şərh, təsvir, комментарий, примечание, описание]}
+      failure_id:   {type: id, references: failure.failure_id, fill_from: {via: wo_id, column: failure_id}}
+      wo_id:        {type: id, references: maintenance_work_order.wo_id, synonyms: [wo, wo_ref, wo_number, work_order, work_order_ref, iş_sifarişi, наряд, номер наряда, наряд-заказ]}
+
+  failure:
+    ontology_class: Failure
+    primary_key: failure_id
+    time_column: detected_ts
+    columns:
+      failure_id:   {type: id, synonyms: [failure, breakdown_id, nasazlıq_id]}
+      equipment_id: {type: id, references: equipment.equipment_id}
+      component_id: {type: id, references: component.component_id}
+      failure_mode: {type: category, synonyms: [mode, failure_type, nasazlıq_növü, вид отказа, код неисправности, неисправность, fault_code, fault]}
+      detected_ts:  {type: ts, synonyms: [detected, reported, aşkarlanma_vaxtı]}
+      severity:     {type: category, allowed: [low, medium, high, critical]}
+      documented_cause: {type: text, synonyms: [root_cause, cause, kök_səbəb, səbəb, причина отказа, коренная причина], note: "only when a source document/record states it"}
+    derive_from:
+      - parent: maintenance_work_order
+        key: failure_id
+        synthesize_key_from: wo_id
+        when: {wo_type: [corrective]}
+        columns: {equipment_id: equipment_id, detected_ts: created_ts}
+
+  maintenance_work_order:
+    ontology_class: MaintenanceWorkOrder
+    primary_key: wo_id
+    time_column: created_ts
+    columns:
+      wo_id:        {type: id, synonyms: [work_order, wo, wo_number, ticket, iş_sifarişi, наряд, номер наряда, наряд-заказ, order_no]}
+      equipment_id: {type: id, references: equipment.equipment_id}
+      failure_id:   {type: id, references: failure.failure_id}
+      wo_type:      {type: category, allowed: [corrective, preventive, predictive, inspection], synonyms: [type, maintenance_type, вид работ, тип работ, вид обслуживания, kind, work_type, order_type]}
+      priority:     {type: category, synonyms: [priority, prioritet, приоритет, prio]}
+      status:       {type: category, allowed: [open, in_progress, completed, cancelled], synonyms: [state, status, vəziyyət, статус, состояние]}
+      created_ts:   {type: ts, synonyms: [created, reported, opened, yaradılma, создан, открыт, дата создания]}
+      started_ts:   {type: ts, synonyms: [started, başlama, начат, начало работ]}
+      completed_ts: {type: ts, synonyms: [completed, closed, finished, tamamlanma, закрыт, завершен, дата закрытия, closed_at]}
+      technician:   {type: text, synonyms: [assignee, technician, usta, texnik, исполнитель, техник, слесарь, tech]}
+      labor_hours:  {type: float, unit: h, synonyms: [hours, labor, man_hours, iş_saatı, трудозатраты, часы, человеко-часы]}
+      parts_cost:   {type: float, unit: currency, synonyms: [material_cost, parts, ehtiyat_hissə_xərci, стоимость материалов, затраты на материалы]}
+      notes:        {type: text, synonyms: [description, comments, findings, qeydlər, примечание, комментарий, remark, remarks]}
+
+  product_batch:
+    ontology_class: ProductBatch
+    primary_key: batch_id
+    time_column: produced_ts
+    columns:
+      batch_id:     {type: id, synonyms: [batch, lot, lot_number, partiya]}
+      product_id:   {type: id, references: product.product_id}
+      line_id:      {type: id, references: line.line_id}
+      run_id:       {type: id, references: production_run.run_id}
+      produced_ts:  {type: ts, synonyms: [production_date, manufactured, istehsal_tarixi]}
+      qty:          {type: float, unit: units, synonyms: [quantity, miqdar]}
+      material_lot: {type: id, synonyms: [raw_material_lot, supplier_lot, xammal_partiyası, партия сырья, лот сырья, input_lot, входная партия]}
+      supplier:     {type: text, synonyms: [vendor, təchizatçı, поставщик]}
+    derive_from:
+      - parent: production_run
+        key: batch_id
+        columns: {product_id: product_id, line_id: line_id, run_id: run_id, produced_ts: end_ts, qty: good_qty}
+      - parent: quality_inspection
+        key: batch_id
+
+  quality_inspection:
+    ontology_class: QualityInspection
+    primary_key: inspection_id
+    time_column: inspected_ts
+    columns:
+      inspection_id: {type: id, synonyms: [inspection, test_id, sample_id, yoxlama, проба, номер пробы, номер анализа, lab_id, sample_no]}
+      batch_id:      {type: id, references: product_batch.batch_id}
+      inspected_ts:  {type: ts, synonyms: [date, test_date, yoxlama_tarixi, дата анализа, дата испытания, дата пробы]}
+      inspected_qty: {type: float, unit: units, synonyms: [sample_size, inspected, yoxlanılan, объем выборки, размер выборки, sample_n]}
+      defect_qty:    {type: float, unit: units, synonyms: [defects, nonconforming, qüsurlu, несоответствующие, дефектные, количество дефектов]}
+      result:        {type: category, allowed: [pass, fail, conditional], synonyms: [status, verdict, nəticə, результат, заключение, вердикт]}
+      inspector:     {type: text, synonyms: [лаборант, контролер, analyst, lab_tech]}
+
+  defect:
+    ontology_class: Defect
+    primary_key: defect_id
+    columns:
+      defect_id:     {type: id}
+      inspection_id: {type: id, references: quality_inspection.inspection_id}
+      defect_type:   {type: category, synonyms: [type, defect_code, defect, main_defect, defect_name, qüsur, qüsur_növü, дефект, вид дефекта, класс дефекта, defect_class]}
+      count:         {type: float, unit: units, synonyms: [qty, quantity, say]}
+      severity:      {type: category}
+    derive_from:
+      - parent: quality_inspection
+        key: defect_id
+        synthesize_key_from: inspection_id
+        require: [defect_type]
+        columns: {inspection_id: inspection_id, count: defect_qty}
+
+  inventory_snapshot:
+    ontology_class: Inventory
+    primary_key: [product_id, warehouse, snapshot_date]
+    time_column: snapshot_date
+    columns:
+      product_id:    {type: id, references: product.product_id}
+      warehouse:     {type: text, synonyms: [location, store, anbar, склад, место хранения]}
+      snapshot_date: {type: date, synonyms: [date, as_of, tarix, дата]}
+      on_hand_qty:   {type: float, unit: units, synonyms: [stock, on_hand, qty, qalıq, ehtiyat, остаток, запас, в наличии]}
+      safety_stock:  {type: float, unit: units, synonyms: [min_stock, safety, təhlükəsizlik_ehtiyatı, страховой запас, минимальный запас, min_qty, minimum_stock]}
+
+  customer:
+    ontology_class: Customer
+    primary_key: customer_id
+    columns:
+      customer_id: {type: id, synonyms: [customer, client, account, sold_to, müştəri, клиент, покупатель, заказчик, код клиента]}
+      name:        {type: text, synonyms: [наименование клиента]}
+      segment:     {type: category, synonyms: [tier, class, seqment, сегмент]}
+      country:     {type: text, synonyms: [страна]}
+
+  sales_order:
+    ontology_class: SalesOrder
+    primary_key: order_id
+    time_column: order_date
+    columns:
+      order_id:      {type: id, synonyms: [so, so_number, order, sales_order, sifariş, заказ клиента, номер заказа]}
+      customer_id:   {type: id, references: customer.customer_id}
+      product_id:    {type: id, references: product.product_id}
+      qty:           {type: float, unit: units, synonyms: [quantity, ordered_qty, miqdar, количество]}
+      order_date:    {type: date, synonyms: [created, ordered, sifariş_tarixi, дата заказа]}
+      due_date:      {type: date, synonyms: [requested_date, requested_delivery, promise_date, delivery_date, təhvil_tarixi, срок поставки, срок]}
+      ship_date:     {type: date, synonyms: [shipped, actual_delivery, göndərilmə_tarixi, дата отгрузки, отгружено, delivered, shipped_date]}
+      status:        {type: category, synonyms: [state, status, статус]}
+      unit_price:    {type: float, unit: currency/unit, synonyms: [net_price, price, цена]}
+      currency:      {type: text, synonyms: [currency, curr, valyuta, валюта]}
+      late_penalty_per_day: {type: float, unit: currency/day, synonyms: [penalty, ld_rate, cərimə, штраф]}
+
+  financial_parameter:
+    ontology_class: FinancialParameter
+    description: Explicit business-rule inputs for impact calculations (never invented by the system).
+    primary_key: [parameter, scope]
+    columns:
+      parameter: {type: id, synonyms: [name, key, parametr, параметр, показатель]}
+      scope:     {type: text, synonyms: [applies_to, entity, line, site, объект, область применения], references_any: [equipment, line, site], note: "'*' for global, otherwise an entity id (resolved like a reference; original value in scope_raw)"}
+      value:     {type: float, synonyms: [значение]}
+      unit:      {type: text, synonyms: [ед., единица, единица измерения]}
+      note:      {type: text, synonyms: [примечание, комментарий]}
+
+documents:
+  description: >
+    Unstructured sources (PDF, DOCX, MD, TXT): maintenance manuals, SOPs,
+    incident reports, shift logs, maintenance notes. Parsed into
+    page-anchored, heading-aware chunks stored in meta.document_chunks with
+    (doc_id, source_file, page, section, chunk_id, text, lang). Mentions of
+    canonical entities are linked into the knowledge graph (MENTIONS edges).

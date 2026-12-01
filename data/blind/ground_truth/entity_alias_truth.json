@@ -1,0 +1,1328 @@
+{
+ "variant": "blind",
+ "synthetic": true,
+ "aliases": [
+  {
+   "entity_type": "equipment",
+   "alias": "10000017",
+   "canonical_id": "GEB.P2.010",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.P2.010"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "GEB.P2.010"
+     ],
+     "context_resolution": "GEB.P2.010"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "GEB.P2.010"
+     ],
+     "context_resolution": "GEB.P2.010"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000018",
+   "canonical_id": "GEB.P2.050",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.P2.050"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "GEB.P2.050"
+     ],
+     "context_resolution": "GEB.P2.050"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "GEB.P2.050"
+     ],
+     "context_resolution": "GEB.P2.050"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000019",
+   "canonical_id": "GEB.UT.910",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.UT.910"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "GEB.UT.910"
+     ],
+     "context_resolution": "GEB.UT.910"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "GEB.UT.910"
+     ],
+     "context_resolution": "GEB.UT.910"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000020",
+   "canonical_id": "GEB.P2.030",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.P2.030"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "GEB.P2.030"
+     ],
+     "context_resolution": "GEB.P2.030"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "GEB.P2.030"
+     ],
+     "context_resolution": "GEB.P2.030"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000021",
+   "canonical_id": "BUR.K1.040",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.K1.040"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "BUR.K1.040"
+     ],
+     "context_resolution": "BUR.K1.040"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BUR.K1.040"
+     ],
+     "context_resolution": "BUR.K1.040"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000022",
+   "canonical_id": "BUR.K1.020",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.K1.020"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "BUR.K1.020"
+     ],
+     "context_resolution": "BUR.K1.020"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BUR.K1.020"
+     ],
+     "context_resolution": "BUR.K1.020"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000023",
+   "canonical_id": "GEB.UT.920",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.UT.920"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "GEB.UT.920"
+     ],
+     "context_resolution": "GEB.UT.920"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "GEB.UT.920"
+     ],
+     "context_resolution": "GEB.UT.920"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000024",
+   "canonical_id": "GEB.K2.010",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.K2.010"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "GEB.K2.010"
+     ],
+     "context_resolution": "GEB.K2.010"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "GEB.K2.010"
+     ],
+     "context_resolution": "GEB.K2.010"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000025",
+   "canonical_id": "BUR.P1.010",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.P1.010"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "BUR.P1.010"
+     ],
+     "context_resolution": "BUR.P1.010"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BUR.P1.010"
+     ],
+     "context_resolution": "BUR.P1.010"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000026",
+   "canonical_id": "BUR.P1.030",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.P1.030"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "BUR.P1.030"
+     ],
+     "context_resolution": "BUR.P1.030"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BUR.P1.030"
+     ],
+     "context_resolution": "BUR.P1.030"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000027",
+   "canonical_id": "BUR.P1.050",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.P1.050"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "BUR.P1.050"
+     ],
+     "context_resolution": "BUR.P1.050"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BUR.P1.050"
+     ],
+     "context_resolution": "BUR.P1.050"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000028",
+   "canonical_id": "GEB.K2.020",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.K2.020"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "GEB.K2.020"
+     ],
+     "context_resolution": "GEB.K2.020"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "GEB.K2.020"
+     ],
+     "context_resolution": "GEB.K2.020"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000029",
+   "canonical_id": "BUR.UT.910",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.UT.910"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "BUR.UT.910"
+     ],
+     "context_resolution": "BUR.UT.910"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BUR.UT.910"
+     ],
+     "context_resolution": "BUR.UT.910"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000030",
+   "canonical_id": "BUR.UT.920",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.UT.920"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "BUR.UT.920"
+     ],
+     "context_resolution": "BUR.UT.920"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BUR.UT.920"
+     ],
+     "context_resolution": "BUR.UT.920"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000031",
+   "canonical_id": "BUR.P1.020",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.P1.020"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "BUR.P1.020"
+     ],
+     "context_resolution": "BUR.P1.020"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BUR.P1.020"
+     ],
+     "context_resolution": "BUR.P1.020"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000032",
+   "canonical_id": "GEB.P2.040",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.P2.040"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "GEB.P2.040"
+     ],
+     "context_resolution": "GEB.P2.040"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "GEB.P2.040"
+     ],
+     "context_resolution": "GEB.P2.040"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000033",
+   "canonical_id": "GEB.K2.030",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.K2.030"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "GEB.K2.030"
+     ],
+     "context_resolution": "GEB.K2.030"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "GEB.K2.030"
+     ],
+     "context_resolution": "GEB.K2.030"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000034",
+   "canonical_id": "GEB.K2.050",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.K2.050"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "GEB.K2.050"
+     ],
+     "context_resolution": "GEB.K2.050"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "GEB.K2.050"
+     ],
+     "context_resolution": "GEB.K2.050"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000035",
+   "canonical_id": "BUR.K1.030",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.K1.030"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "BUR.K1.030"
+     ],
+     "context_resolution": "BUR.K1.030"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BUR.K1.030"
+     ],
+     "context_resolution": "BUR.K1.030"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000036",
+   "canonical_id": "GEB.P2.020",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.P2.020"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "GEB.P2.020"
+     ],
+     "context_resolution": "GEB.P2.020"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "GEB.P2.020"
+     ],
+     "context_resolution": "GEB.P2.020"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000037",
+   "canonical_id": "BUR.P1.040",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.P1.040"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "BUR.P1.040"
+     ],
+     "context_resolution": "BUR.P1.040"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BUR.P1.040"
+     ],
+     "context_resolution": "BUR.P1.040"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000038",
+   "canonical_id": "GEB.K2.040",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.K2.040"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "GEB.K2.040"
+     ],
+     "context_resolution": "GEB.K2.040"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "GEB.K2.040"
+     ],
+     "context_resolution": "GEB.K2.040"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000039",
+   "canonical_id": "BUR.K1.050",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.K1.050"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "BUR.K1.050"
+     ],
+     "context_resolution": "BUR.K1.050"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BUR.K1.050"
+     ],
+     "context_resolution": "BUR.K1.050"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "10000040",
+   "canonical_id": "BUR.K1.010",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.K1.010"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Equipment",
+     "canonical_ids": [
+      "BUR.K1.010"
+     ],
+     "context_resolution": "BUR.K1.010"
+    },
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "BUR.K1.010"
+     ],
+     "context_resolution": "BUR.K1.010"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Kesme Presi 1",
+   "canonical_id": "BUR.P1.020",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.P1.020"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Equipment:Kurzbez. / Alias",
+     "canonical_ids": [
+      "BUR.P1.020"
+     ],
+     "context_resolution": "BUR.P1.020"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Kesme Presi 2",
+   "canonical_id": "GEB.P2.020",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.P2.020"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Equipment:Kurzbez. / Alias",
+     "canonical_ids": [
+      "GEB.P2.020"
+     ],
+     "context_resolution": "GEB.P2.020"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Kompresör 1",
+   "canonical_id": null,
+   "ambiguous": true,
+   "candidate_ids": [
+    "BUR.UT.910",
+    "GEB.UT.910"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "pending_human_review",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Equipment:Kurzbez. / Alias",
+     "canonical_ids": [
+      "BUR.UT.910",
+      "GEB.UT.910"
+     ],
+     "context_resolution": null
+    },
+    {
+     "source": "docs/vardiya_defteri_BUR_2025-11-26.md",
+     "canonical_ids": [
+      "BUR.UT.910"
+     ],
+     "context_resolution": "BUR.UT.910"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Punta Kaynak Hücresi 1",
+   "canonical_id": "BUR.K1.020",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.K1.020"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Equipment:Kurzbez. / Alias",
+     "canonical_ids": [
+      "BUR.K1.020"
+     ],
+     "context_resolution": "BUR.K1.020"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Punta Kaynak Hücresi 2",
+   "canonical_id": "GEB.K2.020",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.K2.020"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Equipment:Kurzbez. / Alias",
+     "canonical_ids": [
+      "GEB.K2.020"
+     ],
+     "context_resolution": "GEB.K2.020"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Çekme Presi 1",
+   "canonical_id": "BUR.P1.030",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR.P1.030"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Equipment:Kurzbez. / Alias",
+     "canonical_ids": [
+      "BUR.P1.030"
+     ],
+     "context_resolution": "BUR.P1.030"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Çekme Presi 2",
+   "canonical_id": "GEB.P2.030",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB.P2.030"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Equipment:Kurzbez. / Alias",
+     "canonical_ids": [
+      "GEB.P2.030"
+     ],
+     "context_resolution": "GEB.P2.030"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "BUR-MEDIEN",
+   "canonical_id": "BUR-UTIL",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR-UTIL"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "BUR-UTIL"
+     ],
+     "context_resolution": "BUR-UTIL"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Bursa Yardımcı Tesisler",
+   "canonical_id": "BUR-UTIL",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR-UTIL"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "BUR-UTIL"
+     ],
+     "context_resolution": "BUR-UTIL"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "GEB-MEDIEN",
+   "canonical_id": "GEB-UTIL",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB-UTIL"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "GEB-UTIL"
+     ],
+     "context_resolution": "GEB-UTIL"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Gebze Yardımcı Tesisler",
+   "canonical_id": "GEB-UTIL",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB-UTIL"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "GEB-UTIL"
+     ],
+     "context_resolution": "GEB-UTIL"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "K-HAT-01",
+   "canonical_id": "BUR-KAY1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR-KAY1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "Kalkulationsparameter.xlsx:scope",
+     "canonical_ids": [
+      "BUR-KAY1"
+     ],
+     "context_resolution": "BUR-KAY1"
+    },
+    {
+     "source": "MES_uretim_raporu.xlsx#Üretim Emirleri:Hat Kodu",
+     "canonical_ids": [
+      "BUR-KAY1"
+     ],
+     "context_resolution": "BUR-KAY1"
+    },
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "BUR-KAY1"
+     ],
+     "context_resolution": "BUR-KAY1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "K-HAT-02",
+   "canonical_id": "GEB-KAY2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB-KAY2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "MES_uretim_raporu.xlsx#Üretim Emirleri:Hat Kodu",
+     "canonical_ids": [
+      "GEB-KAY2"
+     ],
+     "context_resolution": "GEB-KAY2"
+    },
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "GEB-KAY2"
+     ],
+     "context_resolution": "GEB-KAY2"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Kaynak Hattı 1",
+   "canonical_id": "BUR-KAY1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR-KAY1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "BUR-KAY1"
+     ],
+     "context_resolution": "BUR-KAY1"
+    },
+    {
+     "source": "kalite_muayene.csv:Hat",
+     "canonical_ids": [
+      "BUR-KAY1"
+     ],
+     "context_resolution": "BUR-KAY1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Kaynak Hattı 2",
+   "canonical_id": "GEB-KAY2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB-KAY2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "GEB-KAY2"
+     ],
+     "context_resolution": "GEB-KAY2"
+    },
+    {
+     "source": "kalite_muayene.csv:Hat",
+     "canonical_ids": [
+      "GEB-KAY2"
+     ],
+     "context_resolution": "GEB-KAY2"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "P-HAT-01",
+   "canonical_id": "BUR-PRS1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR-PRS1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "Kalkulationsparameter.xlsx:scope",
+     "canonical_ids": [
+      "BUR-PRS1"
+     ],
+     "context_resolution": "BUR-PRS1"
+    },
+    {
+     "source": "MES_uretim_raporu.xlsx#Üretim Emirleri:Hat Kodu",
+     "canonical_ids": [
+      "BUR-PRS1"
+     ],
+     "context_resolution": "BUR-PRS1"
+    },
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "BUR-PRS1"
+     ],
+     "context_resolution": "BUR-PRS1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "P-HAT-02",
+   "canonical_id": "GEB-PRS2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB-PRS2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "Kalkulationsparameter.xlsx:scope",
+     "canonical_ids": [
+      "GEB-PRS2"
+     ],
+     "context_resolution": "GEB-PRS2"
+    },
+    {
+     "source": "MES_uretim_raporu.xlsx#Üretim Emirleri:Hat Kodu",
+     "canonical_ids": [
+      "GEB-PRS2"
+     ],
+     "context_resolution": "GEB-PRS2"
+    },
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "GEB-PRS2"
+     ],
+     "context_resolution": "GEB-PRS2"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Pres Hattı 1",
+   "canonical_id": "BUR-PRS1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR-PRS1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "BUR-PRS1"
+     ],
+     "context_resolution": "BUR-PRS1"
+    },
+    {
+     "source": "kalite_muayene.csv:Hat",
+     "canonical_ids": [
+      "BUR-PRS1"
+     ],
+     "context_resolution": "BUR-PRS1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Pres Hattı 2",
+   "canonical_id": "GEB-PRS2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB-PRS2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "GEB-PRS2"
+     ],
+     "context_resolution": "GEB-PRS2"
+    },
+    {
+     "source": "kalite_muayene.csv:Hat",
+     "canonical_ids": [
+      "GEB-PRS2"
+     ],
+     "context_resolution": "GEB-PRS2"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Pressenlinie 1",
+   "canonical_id": "BUR-PRS1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR-PRS1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Linie",
+     "canonical_ids": [
+      "BUR-PRS1"
+     ],
+     "context_resolution": "BUR-PRS1"
+    },
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "BUR-PRS1"
+     ],
+     "context_resolution": "BUR-PRS1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Pressenlinie 2",
+   "canonical_id": "GEB-PRS2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB-PRS2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Linie",
+     "canonical_ids": [
+      "GEB-PRS2"
+     ],
+     "context_resolution": "GEB-PRS2"
+    },
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "GEB-PRS2"
+     ],
+     "context_resolution": "GEB-PRS2"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Schweißlinie 1",
+   "canonical_id": "BUR-KAY1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "BUR-KAY1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Linie",
+     "canonical_ids": [
+      "BUR-KAY1"
+     ],
+     "context_resolution": "BUR-KAY1"
+    },
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "BUR-KAY1"
+     ],
+     "context_resolution": "BUR-KAY1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Schweißlinie 2",
+   "canonical_id": "GEB-KAY2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "GEB-KAY2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Linie",
+     "canonical_ids": [
+      "GEB-KAY2"
+     ],
+     "context_resolution": "GEB-KAY2"
+    },
+    {
+     "source": "SAP_Stammdaten_Anlagen.xlsx#Linien:aliases",
+     "canonical_ids": [
+      "GEB-KAY2"
+     ],
+     "context_resolution": "GEB-KAY2"
+    }
+   ]
+  },
+  {
+   "entity_type": "site",
+   "alias": "Bursa",
+   "canonical_id": "TR-BUR",
+   "ambiguous": false,
+   "candidate_ids": [
+    "TR-BUR"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Werk",
+     "canonical_ids": [
+      "TR-BUR"
+     ],
+     "context_resolution": "TR-BUR"
+    }
+   ]
+  },
+  {
+   "entity_type": "site",
+   "alias": "Bursa Fabrikası",
+   "canonical_id": "TR-BUR",
+   "ambiguous": false,
+   "candidate_ids": [
+    "TR-BUR"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "personel_listesi.csv:Fabrika",
+     "canonical_ids": [
+      "TR-BUR"
+     ],
+     "context_resolution": "TR-BUR"
+    }
+   ]
+  },
+  {
+   "entity_type": "site",
+   "alias": "Gebze",
+   "canonical_id": "TR-GEB",
+   "ambiguous": false,
+   "candidate_ids": [
+    "TR-GEB"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "SAP_PM_Stoerungen_Auftraege.csv:Werk",
+     "canonical_ids": [
+      "TR-GEB"
+     ],
+     "context_resolution": "TR-GEB"
+    }
+   ]
+  },
+  {
+   "entity_type": "site",
+   "alias": "Gebze Fabrikası",
+   "canonical_id": "TR-GEB",
+   "ambiguous": false,
+   "candidate_ids": [
+    "TR-GEB"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "personel_listesi.csv:Fabrika",
+     "canonical_ids": [
+      "TR-GEB"
+     ],
+     "context_resolution": "TR-GEB"
+    }
+   ]
+  },
+  {
+   "entity_type": "site",
+   "alias": "Werk Bursa-Nilüfer",
+   "canonical_id": "TR-BUR",
+   "ambiguous": false,
+   "candidate_ids": [
+    "TR-BUR"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "Kalkulationsparameter.xlsx:scope",
+     "canonical_ids": [
+      "TR-BUR"
+     ],
+     "context_resolution": "TR-BUR"
+    }
+   ]
+  }
+ ]
+}

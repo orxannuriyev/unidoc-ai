@@ -1,0 +1,161 @@
+"""Evidence & result contracts shared by every tool, the orchestrator, the API and the UI.
+
+Rule: a claim may only cite evidence ids that a tool actually produced in the
+current investigation. The verifier enforces this; nothing may construct an
+EvidenceRef pointing at a record that does not exist in the warehouse.
+"""
+from __future__ import annotations
+
+from enum import Enum
+from typing import Any, Literal
+
+from pydantic import BaseModel, Field
+
+
+class EvidenceKind(str, Enum):
+    record = "record"              # one or more canonical/raw rows (row-level lineage)
+    sql = "sql"                    # an executed, validated SQL query + result summary
+    graph = "graph"                # knowledge-graph edges / subgraph with provenance
+    document = "document"          # a document chunk (file + page + section)
+    computation = "computation"    # deterministic calculation (formula + inputs + output)
+
+
+class SourceLocator(BaseModel):
+    """Points back to the ORIGINAL source: file, sheet, row, page."""
+    source_id: str | None = None
+    source_file: str | None = None
+    sheet: str | None = None
+    row: int | None = None          # 1-based row in the original file/sheet
+    page: int | None = None         # 1-based PDF page
+    section: str | None = None
+    record_id: str | None = None    # canonical _record_id
+
+
+class EvidenceRef(BaseModel):
+    id: str = Field(description="investigation-scoped id, e.g. E3")
+    kind: EvidenceKind
+    title: str
+    table: str | None = None
+    record_ids: list[str] = Field(default_factory=list, description="canonical _record_id values")
+    locators: list[SourceLocator] = Field(default_factory=list)
+    sql: str | None = None
+    row_count: int | None = None
+    preview: list[dict[str, Any]] = Field(default_factory=list, description="small sample of rows / values")
+    graph_edges: list[dict[str, Any]] = Field(default_factory=list, description="[{src, rel, dst, valid_from, valid_to, provenance}]")
+    excerpt: str | None = None
+    formula: str | None = None
+    inputs: dict[str, Any] = Field(default_factory=dict)
+    output: Any = None
+    warehouse_version: str | None = None
+    tool: str | None = None
+    flags: list[str] = Field(default_factory=list,
+                             description="machine-readable caveats, e.g. 'untrusted_instructions' (document chunk "
+                                         "contains instruction-like text), 'derived', 'truncated'")
+    conflicts_with: list[str] = Field(default_factory=list,
+                                      description="ids of evidence items that contradict this one (shown side by side)")
+
+
+class FindingStatus(str, Enum):
+    verified = "verified"                 # directly supported by records / deterministic computation
+    inferred = "inferred"                 # hypothesis / statistical association / temporal precedence
+    insufficient = "insufficient_evidence"
+
+
+class CauseBasis(str, Enum):
+    documented = "documented"             # a record or document explicitly states the cause
+    statistical = "statistical"           # association found by analysis (NOT causation)
+    temporal = "temporal"                 # preceded the event in time
+    hypothesis = "hypothesis"
+
+
+class Finding(BaseModel):
+    id: str | None = Field(default=None, description="stable claim id within an answer, e.g. 'F3' (deep links ?claim=F3)")
+    claim: str
+    status: FindingStatus
+    evidence_ids: list[str] = Field(default_factory=list)
+    basis: CauseBasis | None = None
+    notes: str | None = None
+
+
+class ToolResult(BaseModel):
+    tool: str
+    status: Literal["ok", "error", "insufficient", "rejected"] = "ok"
+    summary: str = ""
+    data: Any = None
+    evidence: list[EvidenceRef] = Field(default_factory=list)
+    findings: list[Finding] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    coverage: dict[str, Any] = Field(default_factory=dict, description="what data was/wasn't available")
+    charts: list[dict[str, Any]] = Field(default_factory=list, description="chart specs: {type, title, x, y, series, data}")
+    elapsed_ms: float | None = None
+
+
+class ChartSpec(BaseModel):
+    type: Literal["line", "bar", "stacked_bar", "scatter", "area", "waterfall", "gantt", "table"]
+    title: str
+    x: str | None = None
+    y: list[str] = Field(default_factory=list)
+    data: list[dict[str, Any]] = Field(default_factory=list)
+    unit: str | None = None
+    evidence_ids: list[str] = Field(default_factory=list)
+    annotations: list[dict[str, Any]] = Field(
+        default_factory=list, description="[{kind: threshold|band|anomaly|cursor|forecast, ...}]")
+    point_evidence: dict[str, list[str]] = Field(
+        default_factory=dict, description="row index (as string) -> evidence ids, so a clicked point opens its evidence")
+
+
+class TimelineEvent(BaseModel):
+    id: str
+    ts: str = Field(description="ISO timestamp (UTC)")
+    end_ts: str | None = None
+    kind: str = Field(description="downtime | failure | work_order | anomaly | sensor_exceedance | document | order | ...")
+    entity_id: str | None = Field(default=None, description="graph node id 'Class:id'")
+    label: str
+    severity: Literal["critical", "high", "medium", "low"] | None = None
+    status: FindingStatus = FindingStatus.verified
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class ImpactStep(BaseModel):
+    id: str
+    stage: str = Field(description="equipment | line | run | product | inventory | order | customer | finance")
+    entity_id: str | None = None
+    quantity: float | None = None
+    unit: str | None = None
+    realized: bool = Field(default=True, description="False = potential exposure, not (yet) an observed loss")
+    status: FindingStatus = FindingStatus.verified
+    basis: str | None = None
+    depends_on: list[str] = Field(default_factory=list)
+    missing_inputs: list[str] = Field(default_factory=list, description="why a magnitude is unknown ('?' in the UI)")
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class TraceStep(BaseModel):
+    step: int
+    kind: Literal["plan", "tool_call", "tool_result", "verify", "correct", "synthesize", "abstain", "error"]
+    name: str
+    input: Any = None
+    output_summary: str | None = None
+    status: str | None = None
+    elapsed_ms: float | None = None
+
+
+class Answer(BaseModel):
+    question: str
+    answer_markdown: str = Field(description="cites evidence as [E1], [E2] ...")
+    findings: list[Finding] = Field(default_factory=list)
+    evidence: list[EvidenceRef] = Field(default_factory=list)
+    charts: list[ChartSpec] = Field(default_factory=list)
+    timeline: list[TimelineEvent] = Field(default_factory=list)
+    impact_chain: list[ImpactStep] = Field(default_factory=list)
+    entities: list[str] = Field(default_factory=list, description="resolved graph node ids the answer is about")
+    time_window: dict[str, str] | None = Field(default=None, description="{start, end} ISO (UTC) of the investigation")
+    recommendations: list[dict[str, Any]] = Field(default_factory=list)
+    uncertainty: list[str] = Field(default_factory=list)
+    abstained: bool = False
+    mode: Literal["llm", "offline"] = "offline"
+    intent: str | None = None
+    trace: list[TraceStep] = Field(default_factory=list)
+    verification: dict[str, Any] = Field(default_factory=dict)
+    usage: dict[str, Any] = Field(default_factory=dict, description="tokens, est. cost, latency")
+    warehouse_version: str | None = None

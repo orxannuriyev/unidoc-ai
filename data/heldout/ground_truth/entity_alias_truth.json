@@ -1,0 +1,1760 @@
+{
+ "variant": "heldout",
+ "synthetic": true,
+ "aliases": [
+  {
+   "entity_type": "equipment",
+   "alias": "Boiler 1",
+   "canonical_id": "319001",
+   "ambiguous": false,
+   "candidate_ids": [
+    "319001"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Оборудование:Синонимы",
+     "canonical_ids": [
+      "319001"
+     ],
+     "context_resolution": "319001"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0001",
+   "canonical_id": "329002",
+   "ambiguous": false,
+   "candidate_ids": [
+    "329002"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "329002"
+     ],
+     "context_resolution": "329002"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "329002"
+     ],
+     "context_resolution": "329002"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0002",
+   "canonical_id": "320104",
+   "ambiguous": false,
+   "candidate_ids": [
+    "320104"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "320104"
+     ],
+     "context_resolution": "320104"
+    },
+    {
+     "source": "equipment_master.xlsx#Оборудование:Синонимы",
+     "canonical_ids": [
+      "320104"
+     ],
+     "context_resolution": "320104"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "320104"
+     ],
+     "context_resolution": "320104"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0003",
+   "canonical_id": "330105",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330105"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "330105"
+     ],
+     "context_resolution": "330105"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0004",
+   "canonical_id": "310102",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310102"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "310102"
+     ],
+     "context_resolution": "310102"
+    },
+    {
+     "source": "equipment_master.xlsx#Оборудование:Синонимы",
+     "canonical_ids": [
+      "310102"
+     ],
+     "context_resolution": "310102"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "310102"
+     ],
+     "context_resolution": "310102"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0005",
+   "canonical_id": "319003",
+   "ambiguous": false,
+   "candidate_ids": [
+    "319003"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "319003"
+     ],
+     "context_resolution": "319003"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "319003"
+     ],
+     "context_resolution": "319003"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0006",
+   "canonical_id": "320105",
+   "ambiguous": false,
+   "candidate_ids": [
+    "320105"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "320105"
+     ],
+     "context_resolution": "320105"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0007",
+   "canonical_id": "310204",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310204"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "310204"
+     ],
+     "context_resolution": "310204"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "310204"
+     ],
+     "context_resolution": "310204"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0008",
+   "canonical_id": "320101",
+   "ambiguous": false,
+   "candidate_ids": [
+    "320101"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "320101"
+     ],
+     "context_resolution": "320101"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "320101"
+     ],
+     "context_resolution": "320101"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0009",
+   "canonical_id": "310203",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310203"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "310203"
+     ],
+     "context_resolution": "310203"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0010",
+   "canonical_id": "310101",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310101"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "310101"
+     ],
+     "context_resolution": "310101"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "310101"
+     ],
+     "context_resolution": "310101"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0011",
+   "canonical_id": "310202",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310202"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "310202"
+     ],
+     "context_resolution": "310202"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "310202"
+     ],
+     "context_resolution": "310202"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0012",
+   "canonical_id": "310205",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310205"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "310205"
+     ],
+     "context_resolution": "310205"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "310205"
+     ],
+     "context_resolution": "310205"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0013",
+   "canonical_id": "330101",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330101"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "330101"
+     ],
+     "context_resolution": "330101"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "330101"
+     ],
+     "context_resolution": "330101"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0014",
+   "canonical_id": "320102",
+   "ambiguous": false,
+   "candidate_ids": [
+    "320102"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "320102"
+     ],
+     "context_resolution": "320102"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "320102"
+     ],
+     "context_resolution": "320102"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0015",
+   "canonical_id": "339001",
+   "ambiguous": false,
+   "candidate_ids": [
+    "339001"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "339001"
+     ],
+     "context_resolution": "339001"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "339001"
+     ],
+     "context_resolution": "339001"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0016",
+   "canonical_id": "310104",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310104"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "310104"
+     ],
+     "context_resolution": "310104"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0017",
+   "canonical_id": "330102",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330102"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "330102"
+     ],
+     "context_resolution": "330102"
+    },
+    {
+     "source": "equipment_master.xlsx#Оборудование:Синонимы",
+     "canonical_ids": [
+      "330102"
+     ],
+     "context_resolution": "330102"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "330102"
+     ],
+     "context_resolution": "330102"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0018",
+   "canonical_id": "320103",
+   "ambiguous": false,
+   "candidate_ids": [
+    "320103"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "320103"
+     ],
+     "context_resolution": "320103"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "320103"
+     ],
+     "context_resolution": "320103"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0019",
+   "canonical_id": "319002",
+   "ambiguous": false,
+   "candidate_ids": [
+    "319002"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "319002"
+     ],
+     "context_resolution": "319002"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "319002"
+     ],
+     "context_resolution": "319002"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0020",
+   "canonical_id": "310103",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310103"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "310103"
+     ],
+     "context_resolution": "310103"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "310103"
+     ],
+     "context_resolution": "310103"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0021",
+   "canonical_id": "319001",
+   "ambiguous": false,
+   "candidate_ids": [
+    "319001"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "319001"
+     ],
+     "context_resolution": "319001"
+    },
+    {
+     "source": "equipment_master.xlsx#Оборудование:Синонимы",
+     "canonical_ids": [
+      "319001"
+     ],
+     "context_resolution": "319001"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "319001"
+     ],
+     "context_resolution": "319001"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0022",
+   "canonical_id": "330103",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330103"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "330103"
+     ],
+     "context_resolution": "330103"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "330103"
+     ],
+     "context_resolution": "330103"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0023",
+   "canonical_id": "310201",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310201"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "310201"
+     ],
+     "context_resolution": "310201"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "310201"
+     ],
+     "context_resolution": "310201"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0024",
+   "canonical_id": "310105",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310105"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "310105"
+     ],
+     "context_resolution": "310105"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "310105"
+     ],
+     "context_resolution": "310105"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0025",
+   "canonical_id": "329001",
+   "ambiguous": false,
+   "candidate_ids": [
+    "329001"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "329001"
+     ],
+     "context_resolution": "329001"
+    },
+    {
+     "source": "maintenance_orders.jsonl:equipment_no",
+     "canonical_ids": [
+      "329001"
+     ],
+     "context_resolution": "329001"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "EQ-0026",
+   "canonical_id": "330104",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330104"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cmms (asset.code)",
+     "canonical_ids": [
+      "330104"
+     ],
+     "context_resolution": "330104"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "K-01",
+   "canonical_id": "330101",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330101"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Оборудование:Синонимы",
+     "canonical_ids": [
+      "330101"
+     ],
+     "context_resolution": "330101"
+    },
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "330101"
+     ],
+     "context_resolution": "330101"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "K-02",
+   "canonical_id": "330102",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330102"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Оборудование:Синонимы",
+     "canonical_ids": [
+      "330102"
+     ],
+     "context_resolution": "330102"
+    },
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "330102"
+     ],
+     "context_resolution": "330102"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "K-03",
+   "canonical_id": "330103",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330103"
+   ],
+   "evidence_in_data": false,
+   "expected_status": "pending_human_review",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "330103"
+     ],
+     "context_resolution": "330103"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "K-04",
+   "canonical_id": "330104",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330104"
+   ],
+   "evidence_in_data": false,
+   "expected_status": "pending_human_review",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "330104"
+     ],
+     "context_resolution": "330104"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "K-05",
+   "canonical_id": "330105",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330105"
+   ],
+   "evidence_in_data": false,
+   "expected_status": "pending_human_review",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "330105"
+     ],
+     "context_resolution": "330105"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Вакуумный упаковщик KRG",
+   "canonical_id": "330105",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330105"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "330105"
+     ],
+     "context_resolution": "330105"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Гомогенизатор PTR 1",
+   "canonical_id": "320103",
+   "ambiguous": false,
+   "candidate_ids": [
+    "320103"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "320103"
+     ],
+     "context_resolution": "320103"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Гомогенизатор №1",
+   "canonical_id": "310103",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310103"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Оборудование:Синонимы",
+     "canonical_ids": [
+      "310103"
+     ],
+     "context_resolution": "310103"
+    },
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "310103"
+     ],
+     "context_resolution": "310103"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Гомогенизатор №2",
+   "canonical_id": "310203",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310203"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Оборудование:Синонимы",
+     "canonical_ids": [
+      "310203"
+     ],
+     "context_resolution": "310203"
+    },
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "310203"
+     ],
+     "context_resolution": "310203"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Котёл 1",
+   "canonical_id": null,
+   "ambiguous": true,
+   "candidate_ids": [
+    "319001",
+    "329001"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "pending_human_review",
+   "sources": [
+    {
+     "source": "docs/smennyi_zhurnal_KST_2025-05-30.md",
+     "canonical_ids": [
+      "319001"
+     ],
+     "context_resolution": "319001"
+    },
+    {
+     "source": "equipment_master.xlsx#Оборудование:Синонимы",
+     "canonical_ids": [
+      "319001",
+      "329001"
+     ],
+     "context_resolution": null
+    },
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "319001"
+     ],
+     "context_resolution": "319001"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Пастеризатор KRG",
+   "canonical_id": "330101",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330101"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "330101"
+     ],
+     "context_resolution": "330101"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Пастеризатор PTR 1",
+   "canonical_id": "320102",
+   "ambiguous": false,
+   "candidate_ids": [
+    "320102"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "320102"
+     ],
+     "context_resolution": "320102"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Пастеризатор №1",
+   "canonical_id": "310102",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310102"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Оборудование:Синонимы",
+     "canonical_ids": [
+      "310102"
+     ],
+     "context_resolution": "310102"
+    },
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "310102"
+     ],
+     "context_resolution": "310102"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Пастеризатор №2",
+   "canonical_id": "310202",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310202"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Оборудование:Синонимы",
+     "canonical_ids": [
+      "310202"
+     ],
+     "context_resolution": "310202"
+    },
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "310202"
+     ],
+     "context_resolution": "310202"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Пресс KRG",
+   "canonical_id": "330103",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330103"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "330103"
+     ],
+     "context_resolution": "330103"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Разливочный автомат PTR 1",
+   "canonical_id": "320104",
+   "ambiguous": false,
+   "candidate_ids": [
+    "320104"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "320104"
+     ],
+     "context_resolution": "320104"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Разливочный автомат №1",
+   "canonical_id": "310104",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310104"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "310104"
+     ],
+     "context_resolution": "310104"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Разливочный автомат №2",
+   "canonical_id": "310204",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310204"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "310204"
+     ],
+     "context_resolution": "310204"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Сепаратор PTR 1",
+   "canonical_id": "320101",
+   "ambiguous": false,
+   "candidate_ids": [
+    "320101"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "320101"
+     ],
+     "context_resolution": "320101"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Сепаратор №1",
+   "canonical_id": "310101",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310101"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "310101"
+     ],
+     "context_resolution": "310101"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Сепаратор №2",
+   "canonical_id": "310201",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310201"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "310201"
+     ],
+     "context_resolution": "310201"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Солильный бассейн KRG",
+   "canonical_id": "330104",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330104"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "330104"
+     ],
+     "context_resolution": "330104"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Сыроизготовитель KRG",
+   "canonical_id": "330102",
+   "ambiguous": false,
+   "candidate_ids": [
+    "330102"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "330102"
+     ],
+     "context_resolution": "330102"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Упаковщик PTR 1",
+   "canonical_id": "320105",
+   "ambiguous": false,
+   "candidate_ids": [
+    "320105"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "320105"
+     ],
+     "context_resolution": "320105"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Упаковщик №1",
+   "canonical_id": "310105",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310105"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "310105"
+     ],
+     "context_resolution": "310105"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Упаковщик №2",
+   "canonical_id": "310205",
+   "ambiguous": false,
+   "candidate_ids": [
+    "310205"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "310205"
+     ],
+     "context_resolution": "310205"
+    }
+   ]
+  },
+  {
+   "entity_type": "equipment",
+   "alias": "Чиллер ПТР",
+   "canonical_id": "329002",
+   "ambiguous": false,
+   "candidate_ids": [
+    "329002"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "stoppages_2025.csv:Оборудование",
+     "canonical_ids": [
+      "329002"
+     ],
+     "context_resolution": "329002"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "KRG utilities",
+   "canonical_id": "KRG-UT",
+   "ambiguous": false,
+   "candidate_ids": [
+    "KRG-UT"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Линии:aliases",
+     "canonical_ids": [
+      "KRG-UT"
+     ],
+     "context_resolution": "KRG-UT"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "KRG-CHS",
+   "canonical_id": "KRG-L1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "KRG-L1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Линии:aliases",
+     "canonical_ids": [
+      "KRG-L1"
+     ],
+     "context_resolution": "KRG-L1"
+    },
+    {
+     "source": "lab_results.xlsx#Results:Line",
+     "canonical_ids": [
+      "KRG-L1"
+     ],
+     "context_resolution": "KRG-L1"
+    },
+    {
+     "source": "production_orders.xlsx#MES export:Line code",
+     "canonical_ids": [
+      "KRG-L1"
+     ],
+     "context_resolution": "KRG-L1"
+    },
+    {
+     "source": "stoppages_2025.csv:Линия",
+     "canonical_ids": [
+      "KRG-L1"
+     ],
+     "context_resolution": "KRG-L1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "KST utilities",
+   "canonical_id": "KST-UT",
+   "ambiguous": false,
+   "candidate_ids": [
+    "KST-UT"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Линии:aliases",
+     "canonical_ids": [
+      "KST-UT"
+     ],
+     "context_resolution": "KST-UT"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "KST-KEFR",
+   "canonical_id": "KST-L2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "KST-L2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cost_parameters.xlsx:scope",
+     "canonical_ids": [
+      "KST-L2"
+     ],
+     "context_resolution": "KST-L2"
+    },
+    {
+     "source": "equipment_master.xlsx#Линии:aliases",
+     "canonical_ids": [
+      "KST-L2"
+     ],
+     "context_resolution": "KST-L2"
+    },
+    {
+     "source": "lab_results.xlsx#Results:Line",
+     "canonical_ids": [
+      "KST-L2"
+     ],
+     "context_resolution": "KST-L2"
+    },
+    {
+     "source": "production_orders.xlsx#MES export:Line code",
+     "canonical_ids": [
+      "KST-L2"
+     ],
+     "context_resolution": "KST-L2"
+    },
+    {
+     "source": "stoppages_2025.csv:Линия",
+     "canonical_ids": [
+      "KST-L2"
+     ],
+     "context_resolution": "KST-L2"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "KST-MILK",
+   "canonical_id": "KST-L1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "KST-L1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cost_parameters.xlsx:scope",
+     "canonical_ids": [
+      "KST-L1"
+     ],
+     "context_resolution": "KST-L1"
+    },
+    {
+     "source": "equipment_master.xlsx#Линии:aliases",
+     "canonical_ids": [
+      "KST-L1"
+     ],
+     "context_resolution": "KST-L1"
+    },
+    {
+     "source": "lab_results.xlsx#Results:Line",
+     "canonical_ids": [
+      "KST-L1"
+     ],
+     "context_resolution": "KST-L1"
+    },
+    {
+     "source": "production_orders.xlsx#MES export:Line code",
+     "canonical_ids": [
+      "KST-L1"
+     ],
+     "context_resolution": "KST-L1"
+    },
+    {
+     "source": "stoppages_2025.csv:Линия",
+     "canonical_ids": [
+      "KST-L1"
+     ],
+     "context_resolution": "KST-L1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "PTR utilities",
+   "canonical_id": "PTR-UT",
+   "ambiguous": false,
+   "candidate_ids": [
+    "PTR-UT"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Линии:aliases",
+     "canonical_ids": [
+      "PTR-UT"
+     ],
+     "context_resolution": "PTR-UT"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "PTR-YOG",
+   "canonical_id": "PTR-L1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "PTR-L1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cost_parameters.xlsx:scope",
+     "canonical_ids": [
+      "PTR-L1"
+     ],
+     "context_resolution": "PTR-L1"
+    },
+    {
+     "source": "equipment_master.xlsx#Линии:aliases",
+     "canonical_ids": [
+      "PTR-L1"
+     ],
+     "context_resolution": "PTR-L1"
+    },
+    {
+     "source": "lab_results.xlsx#Results:Line",
+     "canonical_ids": [
+      "PTR-L1"
+     ],
+     "context_resolution": "PTR-L1"
+    },
+    {
+     "source": "production_orders.xlsx#MES export:Line code",
+     "canonical_ids": [
+      "PTR-L1"
+     ],
+     "context_resolution": "PTR-L1"
+    },
+    {
+     "source": "stoppages_2025.csv:Линия",
+     "canonical_ids": [
+      "PTR-L1"
+     ],
+     "context_resolution": "PTR-L1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Линия йогурта ПТР",
+   "canonical_id": "PTR-L1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "PTR-L1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Линии:aliases",
+     "canonical_ids": [
+      "PTR-L1"
+     ],
+     "context_resolution": "PTR-L1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Линия кефира КСТ",
+   "canonical_id": "KST-L2",
+   "ambiguous": false,
+   "candidate_ids": [
+    "KST-L2"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Линии:aliases",
+     "canonical_ids": [
+      "KST-L2"
+     ],
+     "context_resolution": "KST-L2"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Линия молока КСТ",
+   "canonical_id": "KST-L1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "KST-L1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Линии:aliases",
+     "canonical_ids": [
+      "KST-L1"
+     ],
+     "context_resolution": "KST-L1"
+    }
+   ]
+  },
+  {
+   "entity_type": "line",
+   "alias": "Линия сыра КРГ",
+   "canonical_id": "KRG-L1",
+   "ambiguous": false,
+   "candidate_ids": [
+    "KRG-L1"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "equipment_master.xlsx#Линии:aliases",
+     "canonical_ids": [
+      "KRG-L1"
+     ],
+     "context_resolution": "KRG-L1"
+    }
+   ]
+  },
+  {
+   "entity_type": "site",
+   "alias": "Караганда",
+   "canonical_id": "KRG",
+   "ambiguous": false,
+   "candidate_ids": [
+    "KRG"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "products.json:plant",
+     "canonical_ids": [
+      "KRG"
+     ],
+     "context_resolution": "KRG"
+    },
+    {
+     "source": "staff.csv:Площадка",
+     "canonical_ids": [
+      "KRG"
+     ],
+     "context_resolution": "KRG"
+    },
+    {
+     "source": "stoppages_2025.csv:Площадка",
+     "canonical_ids": [
+      "KRG"
+     ],
+     "context_resolution": "KRG"
+    }
+   ]
+  },
+  {
+   "entity_type": "site",
+   "alias": "Костанай",
+   "canonical_id": "KST",
+   "ambiguous": false,
+   "candidate_ids": [
+    "KST"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cost_parameters.xlsx:scope",
+     "canonical_ids": [
+      "KST"
+     ],
+     "context_resolution": "KST"
+    },
+    {
+     "source": "products.json:plant",
+     "canonical_ids": [
+      "KST"
+     ],
+     "context_resolution": "KST"
+    },
+    {
+     "source": "staff.csv:Площадка",
+     "canonical_ids": [
+      "KST"
+     ],
+     "context_resolution": "KST"
+    },
+    {
+     "source": "stoppages_2025.csv:Площадка",
+     "canonical_ids": [
+      "KST"
+     ],
+     "context_resolution": "KST"
+    }
+   ]
+  },
+  {
+   "entity_type": "site",
+   "alias": "Петропавловск",
+   "canonical_id": "PTR",
+   "ambiguous": false,
+   "candidate_ids": [
+    "PTR"
+   ],
+   "evidence_in_data": true,
+   "expected_status": "auto",
+   "sources": [
+    {
+     "source": "cost_parameters.xlsx:scope",
+     "canonical_ids": [
+      "PTR"
+     ],
+     "context_resolution": "PTR"
+    },
+    {
+     "source": "products.json:plant",
+     "canonical_ids": [
+      "PTR"
+     ],
+     "context_resolution": "PTR"
+    },
+    {
+     "source": "staff.csv:Площадка",
+     "canonical_ids": [
+      "PTR"
+     ],
+     "context_resolution": "PTR"
+    },
+    {
+     "source": "stoppages_2025.csv:Площадка",
+     "canonical_ids": [
+      "PTR"
+     ],
+     "context_resolution": "PTR"
+    }
+   ]
+  }
+ ]
+}

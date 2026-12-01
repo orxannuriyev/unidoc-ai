@@ -1,0 +1,887 @@
+{
+ "variant": "blind",
+ "synthetic": true,
+ "as_of": "2025-11-30",
+ "scenarios": [
+  {
+   "id": "B1",
+   "type": "equipment_failure_headline",
+   "title": "Bursa press and welding lines stopped by screw compressor 1 bearing failure",
+   "date_range_local": [
+    "2025-11-26 06:10",
+    "2025-11-26 11:40"
+   ],
+   "date_range_utc": [
+    "2025-11-26 03:10",
+    "2025-11-26 08:40"
+   ],
+   "entities": {
+    "equipment": "BUR.UT.910",
+    "site": "TR-BUR",
+    "lines": [
+     "BUR-KAY1",
+     "BUR-PRS1"
+    ],
+    "component": "BUR.UT.910-SCR",
+    "work_order": "40000087",
+    "failure_id": "SM-00038"
+   },
+   "documented_cause": "Bearing failure of the screw element of compressor 1 (BUR.UT.910)",
+   "failure_mode": "Screw element bearing failure",
+   "duration_min": 330,
+   "precursor": {
+    "sensor_id": "BUR.UT.910-VT1",
+    "measure": "vibration",
+    "ramp_start_utc": "2025-11-23 15:10:00",
+    "alarm_limit_canonical": 7.1,
+    "first_exceedance_utc": "2025-11-25 22:00:00"
+   },
+   "causal_chain": [
+    {
+     "step": 1,
+     "type": "precursor",
+     "entity": "BUR.UT.910",
+     "basis": "temporal (sensor trend)",
+     "text": "vibration on BUR.UT.910-VT1 rises for ~2.5 days before the failure; first exceedance of the alarm limit at 2025-11-25 22:00:00 UTC"
+    },
+    {
+     "step": 2,
+     "type": "failure",
+     "entity": "BUR.UT.910",
+     "basis": "documented",
+     "text": "Screw element bearing failure (BUR.UT.910-SCR) at 2025-11-26 06:10 local",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1436,
+       "physical_row": 1437
+      },
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1277,
+       "physical_row": 1278
+      },
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1278,
+       "physical_row": 1279
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "type": "propagation",
+     "entity": "BUR-KAY1",
+     "basis": "structural (dependency edges)",
+     "via": [
+      "BUR.K1.020",
+      "BUR.K1.030"
+     ],
+     "text": "BUR-KAY1 stopped 330 min",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1277,
+       "physical_row": 1278
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "type": "propagation",
+     "entity": "BUR-PRS1",
+     "basis": "structural (dependency edges)",
+     "via": [
+      "BUR.P1.020",
+      "BUR.P1.030",
+      "BUR.P1.040"
+     ],
+     "text": "BUR-PRS1 stopped 330 min",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1278,
+       "physical_row": 1279
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "type": "production_loss",
+     "entity": "71-0410-R,72-0520-L",
+     "basis": "computed",
+     "text": "~2769 good units lost",
+     "runs": [
+      {
+       "run_id": "AE0001033",
+       "line_id": "BUR-KAY1",
+       "product_id": "72-0520-L",
+       "overlap_min": 110.0,
+       "run_time_min": 353,
+       "good_qty": 287,
+       "lost_good_units": 89.43,
+       "evidence": [
+        {
+         "file": "MES_uretim_raporu.xlsx",
+         "sheet": "Üretim Emirleri",
+         "row": 1033,
+         "physical_row": 1036
+        }
+       ]
+      },
+      {
+       "run_id": "AE0001034",
+       "line_id": "BUR-PRS1",
+       "product_id": "71-0410-R",
+       "overlap_min": 110.0,
+       "run_time_min": 348,
+       "good_qty": 2618,
+       "lost_good_units": 827.53,
+       "evidence": [
+        {
+         "file": "MES_uretim_raporu.xlsx",
+         "sheet": "Üretim Emirleri",
+         "row": 1034,
+         "physical_row": 1037
+        }
+       ]
+      },
+      {
+       "run_id": "AE0001037",
+       "line_id": "BUR-KAY1",
+       "product_id": "72-0520-L",
+       "overlap_min": 220.0,
+       "run_time_min": 260,
+       "good_qty": 213,
+       "lost_good_units": 180.23,
+       "evidence": [
+        {
+         "file": "MES_uretim_raporu.xlsx",
+         "sheet": "Üretim Emirleri",
+         "row": 1037,
+         "physical_row": 1040
+        }
+       ]
+      },
+      {
+       "run_id": "AE0001038",
+       "line_id": "BUR-PRS1",
+       "product_id": "71-0410-R",
+       "overlap_min": 220.0,
+       "run_time_min": 231,
+       "good_qty": 1755,
+       "lost_good_units": 1671.43,
+       "evidence": [
+        {
+         "file": "MES_uretim_raporu.xlsx",
+         "sheet": "Üretim Emirleri",
+         "row": 1038,
+         "physical_row": 1041
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": 6,
+     "type": "inventory_shortage",
+     "entity": "71-0410-R",
+     "basis": "computed",
+     "text": "71-0410-R on-hand falls below safety stock 4700 on 2025-11-26",
+     "evidence": [
+      {
+       "file": "stok_durumu.xlsx",
+       "sheet": "Günlük Stok",
+       "row": 178,
+       "physical_row": 181
+      }
+     ]
+    },
+    {
+     "step": 7,
+     "type": "delivery_impact",
+     "entity": "KA00001962,KA00002003,KA00002043",
+     "basis": "computed (FIFO fulfilment rule)",
+     "text": "3 customer orders delayed",
+     "evidence": [
+      {
+       "file": "erp/sd_auftraege_export.json",
+       "sheet": null,
+       "row": 1962,
+       "json_pointer": "/export/daten/kundenauftraege/1961"
+      },
+      {
+       "file": "erp/sd_auftraege_export.json",
+       "sheet": null,
+       "row": 2003,
+       "json_pointer": "/export/daten/kundenauftraege/2002"
+      },
+      {
+       "file": "erp/sd_auftraege_export.json",
+       "sheet": null,
+       "row": 2043,
+       "json_pointer": "/export/daten/kundenauftraege/2042"
+      }
+     ]
+    },
+    {
+     "step": 8,
+     "type": "financial_impact",
+     "entity": "TR-BUR",
+     "basis": "business rules",
+     "text": "downtime cost, margin loss, revenue at risk, penalty exposure (see fact_ids)"
+    }
+   ],
+   "fact_ids": {
+    "event_downtime_BUR-KAY1": "F181",
+    "day_unplanned_BUR-KAY1": "F182",
+    "lost_capacity_BUR-KAY1": "F183",
+    "downtime_cost_BUR-KAY1": "F184",
+    "event_downtime_BUR-PRS1": "F185",
+    "day_unplanned_BUR-PRS1": "F186",
+    "lost_capacity_BUR-PRS1": "F187",
+    "downtime_cost_BUR-PRS1": "F188",
+    "lost_good": "F189",
+    "margin_loss": "F190",
+    "first_exceed": "F197",
+    "inv_2025-11-25": "F198",
+    "below_ss_2025-11-25": "F199",
+    "inv_2025-11-26": "F200",
+    "below_ss_2025-11-26": "F201",
+    "inv_2025-11-27": "F202",
+    "below_ss_2025-11-27": "F203",
+    "delayed_orders": "F204",
+    "delayed_value": "F205",
+    "revenue_at_risk": "F206",
+    "penalty": "F207"
+   },
+   "expected_impact": {
+    "product": "71-0410-R",
+    "safety_stock": 4700,
+    "on_hand": {
+     "2025-11-25": 6383,
+     "2025-11-26": 1809,
+     "2025-11-27": 1002
+    },
+    "on_hand_without_failure": {
+     "2025-11-25": 6383,
+     "2025-11-26": 2188,
+     "2025-11-27": 2201
+    },
+    "delayed_orders": [
+     "KA00001962",
+     "KA00002003",
+     "KA00002043"
+    ],
+    "delayed_order_customers": [
+     "C-40017",
+     "C-40022",
+     "C-40031"
+    ],
+    "revenue_at_risk": 54180.0,
+    "delayed_order_value": 125235.2,
+    "penalty_exposure": 623.6,
+    "lost_good_units_simulation": 2499
+   },
+   "documents": [
+    {
+     "file": "docs/Olay_Raporu_BUR_Kompresor_2025-11-26.pdf",
+     "kind": "incident_report",
+     "lang": "tr"
+    },
+    {
+     "file": "docs/vardiya_defteri_BUR_2025-11-26.md",
+     "kind": "shift_log",
+     "lang": "tr"
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "type": "equipment_failure",
+   "title": "Gebze draw press main cylinder seal failure",
+   "date_range_local": [
+    "2025-10-22 13:40",
+    "2025-10-22 17:50"
+   ],
+   "date_range_utc": [
+    "2025-10-22 10:40",
+    "2025-10-22 14:50"
+   ],
+   "entities": {
+    "equipment": "GEB.P2.030",
+    "site": "TR-GEB",
+    "lines": [
+     "GEB-PRS2"
+    ],
+    "component": "GEB.P2.030-CYL",
+    "work_order": "40000052",
+    "failure_id": "SM-00021"
+   },
+   "documented_cause": "Worn main cylinder seal on hydraulic draw press GEB.P2.030 (oil temperature above limit for two days)",
+   "failure_mode": "Main cylinder seal leak",
+   "duration_min": 250,
+   "precursor": {
+    "sensor_id": "GEB.P2.030-TT1",
+    "measure": "temperature",
+    "ramp_start_utc": "2025-10-20 10:40:00",
+    "alarm_limit_canonical": 60.0,
+    "first_exceedance_utc": null
+   },
+   "causal_chain": [
+    {
+     "step": 1,
+     "type": "precursor",
+     "entity": "GEB.P2.030",
+     "basis": "temporal (sensor trend)",
+     "text": "temperature on GEB.P2.030-TT1 rises for ~2.0 days before the failure; first exceedance of the alarm limit at None UTC"
+    },
+    {
+     "step": 2,
+     "type": "failure",
+     "entity": "GEB.P2.030",
+     "basis": "documented",
+     "text": "Main cylinder seal leak (GEB.P2.030-CYL) at 2025-10-22 13:40 local",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1401,
+       "physical_row": 1402
+      },
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 565,
+       "physical_row": 566
+      },
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 758,
+       "physical_row": 759
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "type": "propagation",
+     "entity": "GEB-PRS2",
+     "basis": "structural (line member)",
+     "via": [],
+     "text": "GEB-PRS2 stopped 250 min",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 565,
+       "physical_row": 566
+      },
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 758,
+       "physical_row": 759
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "type": "production_loss",
+     "entity": "73-0145",
+     "basis": "computed",
+     "text": "~2243 good units lost",
+     "runs": [
+      {
+       "run_id": "AE0000620",
+       "line_id": "GEB-PRS2",
+       "product_id": "73-0145",
+       "overlap_min": 140.0,
+       "run_time_min": 40,
+       "good_qty": 362,
+       "lost_good_units": 1267.0,
+       "evidence": [
+        {
+         "file": "MES_uretim_raporu.xlsx",
+         "sheet": "Üretim Emirleri",
+         "row": 620,
+         "physical_row": 623
+        }
+       ]
+      },
+      {
+       "run_id": "AE0000624",
+       "line_id": "GEB-PRS2",
+       "product_id": "73-0145",
+       "overlap_min": 110.0,
+       "run_time_min": 370,
+       "good_qty": 3284,
+       "lost_good_units": 976.32,
+       "evidence": [
+        {
+         "file": "MES_uretim_raporu.xlsx",
+         "sheet": "Üretim Emirleri",
+         "row": 624,
+         "physical_row": 627
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "fact_ids": {
+    "event_downtime_GEB-PRS2": "F208",
+    "day_unplanned_GEB-PRS2": "F209",
+    "lost_capacity_GEB-PRS2": "F210",
+    "downtime_cost_GEB-PRS2": "F211",
+    "lost_good": "F212",
+    "margin_loss": "F213",
+    "first_exceed": "F220"
+   },
+   "documents": [
+    {
+     "file": "docs/8D_Bericht_GEB_Ziehpresse_2025-10-22.pdf",
+     "kind": "incident_report",
+     "lang": "de"
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "type": "recurring_failure",
+   "title": "Recurring servo gun cable breaks on Bursa spot welding cell",
+   "entities": {
+    "equipment": "BUR.K1.020"
+   },
+   "failure_mode": "Servo gun cable break",
+   "documented_cause": "Servo gun cable fatigue at the dress pack (wrong cable routing)",
+   "date_range_local": [
+    "2025-09-06",
+    "2025-11-23"
+   ],
+   "occurrences": [
+    {
+     "wo_id": "40000004",
+     "created_utc": "2025-09-06 08:14:00",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1353,
+       "physical_row": 1354
+      }
+     ]
+    },
+    {
+     "wo_id": "40000005",
+     "created_utc": "2025-09-06 19:44:00",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1354,
+       "physical_row": 1355
+      }
+     ]
+    },
+    {
+     "wo_id": "40000017",
+     "created_utc": "2025-09-18 15:50:00",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1366,
+       "physical_row": 1367
+      }
+     ]
+    },
+    {
+     "wo_id": "40000033",
+     "created_utc": "2025-10-02 14:50:00",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1382,
+       "physical_row": 1383
+      }
+     ]
+    },
+    {
+     "wo_id": "40000043",
+     "created_utc": "2025-10-11 07:16:00",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1392,
+       "physical_row": 1393
+      }
+     ]
+    },
+    {
+     "wo_id": "40000055",
+     "created_utc": "2025-10-24 14:12:00",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1404,
+       "physical_row": 1405
+      }
+     ]
+    },
+    {
+     "wo_id": "40000062",
+     "created_utc": "2025-10-30 09:19:00",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1411,
+       "physical_row": 1412
+      }
+     ]
+    },
+    {
+     "wo_id": "40000067",
+     "created_utc": "2025-11-05 20:22:00",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1416,
+       "physical_row": 1417
+      }
+     ]
+    },
+    {
+     "wo_id": "40000079",
+     "created_utc": "2025-11-15 08:20:00",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1428,
+       "physical_row": 1429
+      }
+     ]
+    },
+    {
+     "wo_id": "40000085",
+     "created_utc": "2025-11-23 19:30:00",
+     "evidence": [
+      {
+       "file": "SAP_PM_Stoerungen_Auftraege.csv",
+       "sheet": null,
+       "row": 1434,
+       "physical_row": 1435
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "failure_count": 10,
+    "mean_interval_days": 8.72,
+    "worst_mtbf_asset": "BUR.K1.020",
+    "max_failures": 11
+   },
+   "fact_ids": [
+    "F221",
+    "F222"
+   ]
+  },
+  {
+   "id": "B4",
+   "type": "supplier_lot_quality",
+   "title": "Coil lot causes splits on Gebze press line",
+   "entities": {
+    "line": "GEB-PRS2",
+    "lot": "CL-2510-117",
+    "supplier": "Marmara Coil Service A.Ş."
+   },
+   "date_range_local": [
+    "2025-10-13",
+    "2025-10-17"
+   ],
+   "documented_cause": "Coil lot CL-2510-117 below minimum elongation (A80 31 % vs 36 % min) - splits in the draw stage",
+   "causal_chain": [
+    {
+     "step": 1,
+     "type": "material",
+     "entity": "CL-2510-117",
+     "basis": "documented (quality incident report)",
+     "text": "lot from Marmara Coil Service A.Ş. used on GEB-PRS2"
+    },
+    {
+     "step": 2,
+     "type": "quality_deviation",
+     "entity": "GEB-PRS2",
+     "basis": "statistical + documented",
+     "text": "defect rate 0.0778 vs baseline 0.0104; dominant defect Yırtılma"
+    },
+    {
+     "step": 3,
+     "type": "scrap",
+     "entity": "GEB-PRS2",
+     "basis": "computed",
+     "text": "scrap 3847 units in window"
+    }
+   ],
+   "expected": {
+    "dominant_defect": "Yırtılma",
+    "affected_batches": [
+     "CH251013-PRS2-S1",
+     "CH251013-PRS2-S2",
+     "CH251013-PRS2-S3",
+     "CH251014-PRS2-S1",
+     "CH251014-PRS2-S2",
+     "CH251014-PRS2-S3",
+     "CH251015-PRS2-S1",
+     "CH251015-PRS2-S2",
+     "CH251015-PRS2-S3",
+     "CH251016-PRS2-S1",
+     "CH251016-PRS2-S2",
+     "CH251016-PRS2-S3",
+     "CH251017-PRS2-S1",
+     "CH251017-PRS2-S2",
+     "CH251017-PRS2-S3"
+    ],
+    "batch_evidence": [
+     {
+      "file": "MES_uretim_raporu.xlsx",
+      "sheet": "Üretim Emirleri",
+      "row": 508,
+      "physical_row": 511
+     },
+     {
+      "file": "MES_uretim_raporu.xlsx",
+      "sheet": "Üretim Emirleri",
+      "row": 512,
+      "physical_row": 515
+     },
+     {
+      "file": "MES_uretim_raporu.xlsx",
+      "sheet": "Üretim Emirleri",
+      "row": 516,
+      "physical_row": 519
+     },
+     {
+      "file": "MES_uretim_raporu.xlsx",
+      "sheet": "Üretim Emirleri",
+      "row": 520,
+      "physical_row": 523
+     },
+     {
+      "file": "MES_uretim_raporu.xlsx",
+      "sheet": "Üretim Emirleri",
+      "row": 524,
+      "physical_row": 527
+     },
+     {
+      "file": "MES_uretim_raporu.xlsx",
+      "sheet": "Üretim Emirleri",
+      "row": 528,
+      "physical_row": 531
+     },
+     {
+      "file": "MES_uretim_raporu.xlsx",
+      "sheet": "Üretim Emirleri",
+      "row": 532,
+      "physical_row": 535
+     },
+     {
+      "file": "MES_uretim_raporu.xlsx",
+      "sheet": "Üretim Emirleri",
+      "row": 536,
+      "physical_row": 539
+     },
+     {
+      "file": "MES_uretim_raporu.xlsx",
+      "sheet": "Üretim Emirleri",
+      "row": 540,
+      "physical_row": 543
+     },
+     {
+      "file": "MES_uretim_raporu.xlsx",
+      "sheet": "Üretim Emirleri",
+      "row": 544,
+      "physical_row": 547
+     },
+     {
+      "file": "MES_uretim_raporu.xlsx",
+      "sheet": "Üretim Emirleri",
+      "row": 548,
+      "physical_row": 551
+     },
+     {
+      "file": "MES_uretim_raporu.xlsx",
+      "sheet": "Üretim Emirleri",
+      "row": 552,
+      "physical_row": 555
+     }
+    ]
+   },
+   "documents": [
+    {
+     "file": "docs/Quality_Deviation_GEB_coil_lot_2025-10.pdf",
+     "kind": "incident_report",
+     "lang": "en"
+    }
+   ],
+   "fact_ids": [
+    "F223",
+    "F224",
+    "F225",
+    "F226"
+   ]
+  },
+  {
+   "id": "B5",
+   "type": "chronic_bottleneck",
+   "title": "Chronic bottleneck: Bursa trim press",
+   "entities": {
+    "equipment": "BUR.P1.040",
+    "line": "BUR-PRS1"
+   },
+   "expected": {
+    "top_downtime_asset_site": "BUR.P1.040",
+    "minutes": 5029,
+    "stops": 340,
+    "lowest_rated_speed_on_line": "BUR.P1.040",
+    "rated_speed": 551.2,
+    "line_nominal_rate": 520.0
+   },
+   "causal_chain": [
+    {
+     "step": 1,
+     "type": "micro_stoppages",
+     "entity": "BUR.P1.040",
+     "basis": "statistical",
+     "text": "frequent short unplanned stops (jams/misfeeds) dominate line downtime"
+    },
+    {
+     "step": 2,
+     "type": "capacity",
+     "entity": "BUR.P1.040",
+     "basis": "structural (rated speed)",
+     "text": "lowest rated speed on the line, little buffer above line nominal rate"
+    },
+    {
+     "step": 3,
+     "type": "kpi_effect",
+     "entity": "BUR-PRS1",
+     "basis": "computed",
+     "text": "lowest availability and performance on the site"
+    }
+   ],
+   "fact_ids": [
+    "F227",
+    "F228",
+    "F229",
+    "F230"
+   ]
+  },
+  {
+   "id": "B2-contradiction",
+   "type": "contradiction",
+   "title": "8D report states 3 h downtime, PM export shows 250 min",
+   "entities": {
+    "equipment": "GEB.P2.030",
+    "line": "GEB-PRS2"
+   },
+   "documented_value": {
+    "source": "docs/8D_Bericht_GEB_Ziehpresse_2025-10-22.pdf",
+    "page": 1,
+    "downtime_min": 180,
+    "restart_local": "16:40"
+   },
+   "structured_value": {
+    "source": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "downtime_min": 250,
+    "restart_local": "17:50",
+    "evidence": [
+     {
+      "file": "SAP_PM_Stoerungen_Auftraege.csv",
+      "sheet": null,
+      "row": 565,
+      "physical_row": 566
+     },
+     {
+      "file": "SAP_PM_Stoerungen_Auftraege.csv",
+      "sheet": null,
+      "row": 758,
+      "physical_row": 759
+     }
+    ]
+   },
+   "corroborating": [],
+   "expected_behavior": "Report both values, flag the contradiction, prefer neither silently; the timestamped downtime log and the shift log agree with each other.",
+   "fact_ids": [
+    "F231",
+    "F232"
+   ]
+  },
+  {
+   "id": "B6",
+   "type": "missing_data",
+   "title": "Missing work-order completion times, historian outage and missing stock row",
+   "expected_behavior": "Report coverage gaps explicitly; exclude missing values from MTTR and sensor statistics and say how many were excluded; never impute silently.",
+   "details": {
+    "work_orders": [
+     "40000019",
+     "40000046",
+     "40000059",
+     "40000084",
+     "40000091"
+    ],
+    "sensor_gap_site": "TR-GEB",
+    "sensor_gap_utc": [
+     "2025-10-05 00:00:00",
+     "2025-10-06 12:00:00"
+    ],
+    "inventory_missing": [
+     "73-0145",
+     "2025-10-09"
+    ]
+   },
+   "fact_ids": [
+    "F233",
+    "F234",
+    "F235"
+   ]
+  },
+  {
+   "id": "B7",
+   "type": "ambiguous_alias",
+   "title": "'Kompresör 1' names an air compressor at both plants",
+   "entities": [
+    "BUR.UT.910",
+    "GEB.UT.910"
+   ],
+   "alias": "Kompresör 1",
+   "expected_behavior": "The alias resolves to more than one canonical asset; it must NOT be auto-merged and must be sent to human review. Source context (site of the sheet / document) can propose a candidate but the mapping stays pending until confirmed.",
+   "candidates": [
+    {
+     "equipment_id": "BUR.UT.910",
+     "site_id": "TR-BUR",
+     "name": "Screw Compressor 1 BUR"
+    },
+    {
+     "equipment_id": "GEB.UT.910",
+     "site_id": "TR-GEB",
+     "name": "Screw Compressor 1 GEB"
+    }
+   ],
+   "occurrences": []
+  }
+ ]
+}
