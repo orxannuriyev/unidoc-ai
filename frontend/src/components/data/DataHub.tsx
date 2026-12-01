@@ -1,21 +1,27 @@
 "use client";
 
+/**
+ * Data page (manager-friendly): files, how they were understood, data quality, names that need a decision,
+ * the organised tables and the links between them. Plain names first; technical ids only as secondary text.
+ */
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useT, useTx } from "@/lib/i18n";
-
-import { useEffect, useRef, useState } from "react";
 import { useDataHubMutations, useEntityReview, useJob, useMappings, useQuality, useRelationships, useSources, useTableRows, useTables } from "@/lib/api/hooks";
 import { useEvidence } from "@/components/evidence/EvidenceContext";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { Tabs } from "@/components/ui/Tabs";
 import { Button } from "@/components/ui/Button";
-import { Select } from "@/components/ui/Field";
 import { DataTable, inferColumns } from "@/components/ui/DataTable";
-import { Pane, PaneGrid } from "@/components/ui/Pane";
 import { EmptyState, ErrorState, InlineLoading, QueryState } from "@/components/ui/States";
-import { SeverityBadge, SyntheticBadge, Tag } from "@/components/ui/Badge";
+import { SeverityBadge, SyntheticBadge } from "@/components/ui/Badge";
 import { FormulaBlock } from "@/components/ui/CodeBlock";
 import { formatNumber, formatTs } from "@/lib/format";
+import { cn } from "@/lib/cn";
 import type { Severity } from "@/lib/api/types";
+
+type TabId = "sources" | "mapping" | "quality" | "entities" | "tables" | "relationships";
+type Row = Record<string, unknown>;
+type Tx = (en: string, az: string) => string;
 
 const ISSUE_LABEL: Record<string, [string, string]> = {
   outlier: ["Unusual value", "Qeyri-adi dəyər"],
@@ -27,10 +33,137 @@ const ISSUE_LABEL: Record<string, [string, string]> = {
   empty_source: ["Empty file", "Boş fayl"],
   read_error: ["File could not be read", "Fayl oxuna bilmədi"],
 };
-type TabId = "sources" | "mapping" | "quality" | "entities" | "tables" | "relationships";
-type Row = Record<string, unknown>;
 
-/* ------------------------------------------------------------------ sources + build */
+/** Plain names for the standard (canonical) tables; unknown tables fall back to a prettified name. */
+const TABLE_LABEL: Record<string, [string, string, string]> = {
+  site: ["Sites", "Zavodlar", "🏭"],
+  line: ["Production lines", "İstehsal xətləri", "🛤️"],
+  equipment: ["Equipment", "Avadanlıqlar", "⚙️"],
+  equipment_dependency: ["Equipment links", "Avadanlıq əlaqələri", "🔗"],
+  component: ["Components", "Komponentlər", "🔩"],
+  sensor: ["Sensors", "Sensorlar", "📡"],
+  sensor_reading: ["Sensor readings", "Sensor ölçmələri", "📈"],
+  downtime_event: ["Downtime events", "Dayanma hadisələri", "⏸️"],
+  failure: ["Failures", "Nasazlıqlar", "⚠️"],
+  maintenance_work_order: ["Maintenance work orders", "Təmir sifarişləri", "🛠️"],
+  production_run: ["Production runs", "İstehsal partiyaları", "🏗️"],
+  product_batch: ["Product batches", "Məhsul partiyaları", "📦"],
+  quality_inspection: ["Quality inspections", "Keyfiyyət yoxlamaları", "🔬"],
+  defect: ["Defects", "Qüsurlar", "❌"],
+  product: ["Products", "Məhsullar", "🧴"],
+  inventory_snapshot: ["Stock levels", "Anbar qalıqları", "🏬"],
+  sales_order: ["Sales orders", "Satış sifarişləri", "🧾"],
+  customer: ["Customers", "Müştərilər", "🤝"],
+  operator: ["Operators", "Operatorlar", "👷"],
+  financial_parameter: ["Finance parameters", "Maliyyə parametrləri", "💰"],
+};
+const tableName = (t: string, tx: Tx) => (TABLE_LABEL[t] ? tx(TABLE_LABEL[t][0], TABLE_LABEL[t][1]) : t.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase()));
+const tableIcon = (t: string) => TABLE_LABEL[t]?.[2] ?? "🗃️";
+
+const STATUS: Record<string, [string, string, string]> = {
+  auto: ["Matched automatically", "Avtomatik uyğunlaşıb", "bg-[#DCFCE7] text-[#15803D]"],
+  confirmed: ["Confirmed", "Təsdiqlənib", "bg-[#DBEAFE] text-[#1D4ED8]"],
+  needs_review: ["Needs a check", "Yoxlanılmalıdır", "bg-[#FEF3C7] text-[#B45309]"],
+  pending: ["Needs a check", "Yoxlanılmalıdır", "bg-[#FEF3C7] text-[#B45309]"],
+  unmapped: ["Not used", "İstifadə olunmur", "bg-sunken text-secondary"],
+  rejected: ["Rejected", "Rədd edilib", "bg-[#FEE2E2] text-[#B91C1C]"],
+};
+
+function fileIcon(name: string): string {
+  const n = name.toLowerCase();
+  if (/\.(pdf|md|txt|docx)$/.test(n)) return "📄";
+  if (/\.(xlsx|xls)$/.test(n)) return "📊";
+  if (/\.(json|jsonl)$/.test(n)) return "🗂️";
+  if (/\.parquet$/.test(n)) return "🧱";
+  return "📑";
+}
+
+/* ------------------------------------------------------------------ small building blocks */
+
+function Card({ title, sub, actions, children, flush, className, i = 0 }: { title?: ReactNode; sub?: ReactNode; actions?: ReactNode; children?: ReactNode; flush?: boolean; className?: string; i?: number }) {
+  return (
+    <section className={cn("nx-card nx-anim overflow-hidden", className)} style={{ "--i": i } as CSSProperties}>
+      {(title || actions) && (
+        <header className="flex flex-wrap items-start justify-between gap-3 px-6 pt-5 pb-4">
+          <div className="min-w-0">
+            {title && <h2 className="text-[19px] font-semibold text-primary">{title}</h2>}
+            {sub && <p className="mt-1 max-w-[72ch] text-[14px] leading-6 text-secondary">{sub}</p>}
+          </div>
+          {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+        </header>
+      )}
+      <div className={cn(!flush && "px-6 pb-6", flush && Boolean(title || actions) && "border-t border-line-subtle")}>{children}</div>
+    </section>
+  );
+}
+
+function Stat({ icon, label, value, i }: { icon: string; label: string; value: ReactNode; i: number }) {
+  return (
+    <div className="nx-card nx-anim flex items-center gap-4 px-5 py-4" style={{ "--i": i } as CSSProperties}>
+      <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-accent-subtle text-[20px]">{icon}</span>
+      <div className="min-w-0">
+        <p className="text-[13px] font-medium text-secondary">{label}</p>
+        <p className="text-[22px] font-semibold leading-7 text-primary tnum">{value}</p>
+      </div>
+    </div>
+  );
+}
+
+function Pill({ className, children, title }: { className?: string; children: ReactNode; title?: string }) {
+  return <span title={title} className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold", className)}>{children}</span>;
+}
+
+function StatusPill({ status }: { status: string }) {
+  const tx = useTx();
+  const s = STATUS[status];
+  return <Pill className={s?.[2] ?? "bg-sunken text-secondary"}>{s ? tx(s[0], s[1]) : status}</Pill>;
+}
+
+/** 0–100 quality score as a coloured pill. */
+function ScorePill({ score }: { score: number | null | undefined }) {
+  if (score == null) return <span className="text-muted">—</span>;
+  const c = score >= 98 ? "bg-[#DCFCE7] text-[#15803D]" : score >= 90 ? "bg-[#FEF3C7] text-[#B45309]" : "bg-[#FEE2E2] text-[#B91C1C]";
+  return <Pill className={cn("tnum", c)}>{formatNumber(score, { digits: 1 })}</Pill>;
+}
+
+/** 0–1 share as a thin bar + percent. */
+function Meter({ value, className }: { value: number; className?: string }) {
+  const pct = Math.max(0, Math.min(1, value)) * 100;
+  const c = pct >= 95 ? "bg-[#22C55E]" : pct >= 80 ? "bg-[#F59E0B]" : "bg-[#EF4444]";
+  return (
+    <span className={cn("inline-flex items-center gap-2", className)}>
+      <span className="h-2 w-20 overflow-hidden rounded-full bg-sunken">
+        <span className={cn("block h-full rounded-full transition-[width] duration-700", c)} style={{ width: `${pct}%` }} />
+      </span>
+      <span className="w-12 text-right text-[13px] font-semibold text-secondary tnum">{formatNumber(pct, { digits: 0 })}%</span>
+    </span>
+  );
+}
+
+function Segmented<T extends string>({ value, onChange, items }: { value: T; onChange: (v: T) => void; items: { id: T; label: string; count?: number }[] }) {
+  return (
+    <div className="inline-flex flex-wrap gap-1 rounded-xl bg-sunken p-1">
+      {items.map((it) => (
+        <button
+          key={it.id}
+          type="button"
+          onClick={() => onChange(it.id)}
+          aria-pressed={value === it.id}
+          className={cn("h-8 rounded-lg px-3 text-[13.5px] font-medium transition-colors", value === it.id ? "bg-surface text-primary shadow-[0_1px_3px_rgba(15,29,49,0.1)]" : "text-secondary hover:text-primary")}
+        >
+          {it.label}
+          {it.count !== undefined && <span className="ml-1.5 text-muted tnum">{it.count}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Body({ children }: { children: ReactNode }) {
+  return <div className="mx-4 mt-5 space-y-5 pb-10 md:mx-6">{children}</div>;
+}
+
+/* ------------------------------------------------------------------ files + rebuild */
 
 function BuildJob({ jobId, onDone }: { jobId: string; onDone: () => void }) {
   const tx = useTx();
@@ -43,14 +176,16 @@ function BuildJob({ jobId, onDone }: { jobId: string; onDone: () => void }) {
       onDone();
     }
   }, [st, onDone]);
-  if (!job.data) return <InlineLoading label={tx("Starting build", "Yenidənqurma başlayır")} />;
+  if (!job.data) return <InlineLoading label={tx("Starting the update…", "Yenilənmə başlayır…")} />;
   const r = (job.data.result ?? {}) as Row;
+  const ok = st === "succeeded";
+  const bad = st === "failed";
   return (
-    <div role="status" className="text-meta text-secondary">
-      {tx("Rebuild", "Yenilənmə")}: <strong>{job.data.status === "succeeded" ? tx("done", "hazırdır") : job.data.status === "failed" ? tx("failed", "uğursuz") : tx("running…", "gedir…")}</strong>
-      {job.data.duration_ms ? ` · ${formatNumber(job.data.duration_ms / 1000, { digits: 1 })} s` : ""}
-      {r.version ? ` · ${tx("data version", "data versiyası")} ${String(r.version)} · ${String(r.pending_aliases ?? 0)} ${tx("names need a decision", "ad qərar gözləyir")} · ${String(r.document_chunks ?? 0)} ${tx("document parts", "sənəd hissəsi")}` : ""}
-      {job.data.error ? <span className="text-sev-high-fg"> · {String(job.data.error)}</span> : null}
+    <div role="status" className={cn("mt-4 flex flex-wrap items-center gap-2 rounded-xl px-4 py-3 text-[14px]", ok ? "bg-[#DCFCE7] text-[#166534]" : bad ? "bg-[#FEE2E2] text-[#991B1B]" : "bg-accent-subtle text-accent-fg")}>
+      <strong>{ok ? `✓ ${tx("Data updated", "Data yeniləndi")}` : bad ? tx("Update failed", "Yenilənmə alınmadı") : tx("Updating data…", "Data yenilənir…")}</strong>
+      {job.data.duration_ms ? <span>· {formatNumber(job.data.duration_ms / 1000, { digits: 1 })} s</span> : null}
+      {r.version ? <span>· {tx("version", "versiya")} {String(r.version)} · {String(r.pending_aliases ?? 0)} {tx("names need a decision", "ad qərar gözləyir")}</span> : null}
+      {job.data.error ? <span>· {String(job.data.error)}</span> : null}
     </div>
   );
 }
@@ -66,135 +201,190 @@ function SourcesTab() {
     if (files?.length) m.upload.mutate(Array.from(files));
   };
   const build = () => m.build.mutate({}, { onSuccess: (j) => setJobId((j as { job_id: string }).job_id) });
+  const remove = (r: Row) => {
+    if (window.confirm(tx(`Remove “${String(r.file_name)}” from the data? It stays out after the next update.`, `“${String(r.file_name)}” datadan çıxarılsın? Növbəti yenilənmədən sonra istifadə olunmayacaq.`))) m.remove.mutate(String(r.source_id));
+  };
   return (
-    <div>
-      <Pane title={tx("Add data", "Data əlavə et")} meta={tx("CSV, Excel, JSON, Parquet, PDF, Markdown, TXT, DOCX. Files are checked, then “Rebuild warehouse” organises them.", "CSV, Excel, JSON, Parquet, PDF, Markdown, TXT, DOCX. Fayllar yoxlanılır, sonra “Data bazasını yenilə” onları təşkil edir.")}>
-        <div
-          onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
-          onDragLeave={() => setDrag(false)}
-          onDrop={(e) => { e.preventDefault(); setDrag(false); upload(e.dataTransfer.files); }}
-          className={`flex flex-wrap items-center gap-3 border-2 border-dashed px-4 py-5 ${drag ? "border-accent-fill bg-accent-subtle" : "border-line-strong"}`}
-        >
-          <p className="text-body text-secondary">{tx("Drop files here or", "Faylları bura atın və ya")}</p>
-          <input ref={fileRef} type="file" multiple className="sr-only" onChange={(e) => upload(e.target.files)} aria-label={tx("Upload files", "Fayl yüklə")} />
-          <Button onClick={() => fileRef.current?.click()} loading={m.upload.isPending}>{tx("Choose files", "Fayl seç")}</Button>
-          <Button onClick={() => m.loadDemo.mutate({ build: false })} loading={m.loadDemo.isPending}>{tx("Load demo data", "Demo datanı yüklə")}</Button>
-          <Button variant="primary" onClick={build} loading={m.build.isPending}>{tx("Rebuild warehouse", "Data bazasını yenilə")}</Button>
-        </div>
-        {m.upload.isError && <ErrorState error={m.upload.error} />}
-        {m.build.isError && <ErrorState error={m.build.error} />}
-        {jobId && <div className="mt-2"><BuildJob jobId={jobId} onDone={m.refreshAll} /></div>}
-      </Pane>
-      <QueryState query={q} isEmpty={(d) => !d.sources.length} empty={<EmptyState title={tx("No files yet", "Hələ fayl yoxdur")}>{tx("Upload files or load the demo data, then rebuild.", "Fayl yükləyin və ya demo datanı yükləyin, sonra yeniləyin.")}</EmptyState>}>
-        {(d) => (
-          <Pane title={tx("Your files", "Fayllarınız")} meta={d.rebuild_suggested ? tx("Files changed since the last build — rebuild to apply.", "Son yenilənmədən sonra fayllar dəyişib — tətbiq etmək üçün yeniləyin.") : `Warehouse ${d.warehouse_version ?? "—"}`} flush>
-            <DataTable<Row>
-              caption="Sources"
-              hideCaption
-              rows={d.sources as unknown as Row[]}
-              rowKey={(r) => String(r.source_id)}
-              pageSize={25}
-              columns={[
-                { key: "file_name", header: tx("File", "Fayl"), cell: (r) => <span className="font-mono text-locator">{String(r.file_name)}</span> },
-                { key: "kind", header: tx("Kind", "Növ") },
-                { key: "synthetic", header: "", cell: (r) => (r.synthetic ? <SyntheticBadge /> : null) },
-                { key: "rows", header: tx("Rows", "Sətir"), numeric: true, cell: (r) => formatNumber(((r.warehouse as Row) ?? {}).rows as number) },
-                { key: "tables", header: tx("Mapped tables", "Uyğunlaşdırılmış cədvəl"), numeric: true, cell: (r) => { const w = (r.warehouse as Row) ?? {}; return `${w.mapped_tables ?? "–"}/${w.tables ?? "–"}`; } },
-                { key: "quality", header: tx("DQ score", "Keyfiyyət balı"), numeric: true, cell: (r) => formatNumber(((r.warehouse as Row) ?? {}).quality_score as number, { digits: 1 }) },
-                { key: "registered_at", header: tx("Registered", "Qeydiyyat"), cell: (r) => formatTs(String(r.registered_at ?? "")) },
-                { key: "del", header: "", cell: (r) => <Button variant="ghost" onClick={() => m.remove.mutate(String(r.source_id))}>{tx("Remove", "Sil")}</Button> },
-              ]}
-            />
-          </Pane>
-        )}
+    <Body>
+      <QueryState query={q}>
+        {(d) => {
+          const src = d.sources as unknown as Row[];
+          const w = (r: Row) => (r.warehouse as Row) ?? {};
+          const tabular = src.filter((s) => s.kind !== "document");
+          const scores = tabular.map((s) => w(s).quality_score as number).filter((x) => typeof x === "number");
+          const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
+          const rows = tabular.reduce((a, s) => a + (Number(w(s).rows) || 0), 0);
+          return (
+            <>
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                <Stat i={0} icon="📁" label={tx("Files", "Fayllar")} value={formatNumber(src.length)} />
+                <Stat i={1} icon="📊" label={tx("Tables / documents", "Cədvəl / sənəd")} value={`${tabular.length} / ${src.length - tabular.length}`} />
+                <Stat i={2} icon="🧮" label={tx("Rows read", "Oxunan sətir")} value={formatNumber(rows)} />
+                <Stat i={3} icon="✅" label={tx("Average data quality", "Orta data keyfiyyəti")} value={avg == null ? "—" : `${formatNumber(avg, { digits: 1 })} / 100`} />
+              </div>
+
+              <Card i={4} title={tx("Add data", "Data əlavə et")} sub={tx("Add files, then press “Update data” — the system reads and organises them by itself.", "Faylları əlavə edin, sonra “Datanı yenilə” düyməsini basın — sistem onları özü oxuyub təşkil edir.")}>
+                <div
+                  onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
+                  onDragLeave={() => setDrag(false)}
+                  onDrop={(e) => { e.preventDefault(); setDrag(false); upload(e.dataTransfer.files); }}
+                  className={cn("flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed px-6 py-8 text-center transition-colors", drag ? "border-accent-fill bg-accent-subtle" : "border-line bg-sunken/50")}
+                >
+                  <span aria-hidden className="flex size-14 items-center justify-center rounded-2xl bg-surface text-[26px] shadow-[0_2px_8px_rgba(15,29,49,0.08)]">⬆️</span>
+                  <div>
+                    <p className="text-[16px] font-semibold text-primary">{tx("Drag files here", "Faylları bura sürükləyin")}</p>
+                    <p className="mt-0.5 text-[13.5px] text-muted">Excel · CSV · JSON · Parquet · PDF · Word · Markdown · TXT</p>
+                  </div>
+                  <input ref={fileRef} type="file" multiple className="sr-only" onChange={(e) => upload(e.target.files)} aria-label={tx("Upload files", "Fayl yüklə")} />
+                  <div className="mt-1 flex flex-wrap justify-center gap-2">
+                    <Button onClick={() => fileRef.current?.click()} loading={m.upload.isPending}>{tx("Choose files", "Fayl seç")}</Button>
+                    <Button variant="primary" onClick={build} loading={m.build.isPending}>↻ {tx("Update data", "Datanı yenilə")}</Button>
+                  </div>
+                  <button type="button" onClick={() => m.loadDemo.mutate({ build: false })} disabled={m.loadDemo.isPending} className="text-[13px] text-muted underline-offset-2 hover:text-accent-fg hover:underline">
+                    {m.loadDemo.isPending ? tx("Loading sample files…", "Nümunə fayllar yüklənir…") : tx("or load the sample factory files", "və ya nümunə zavod fayllarını yükləyin")}
+                  </button>
+                </div>
+                {Boolean(d.rebuild_suggested) && <p className="mt-4 rounded-xl bg-[#FEF3C7] px-4 py-3 text-[14px] text-[#92400E]">{tx("Files changed since the last update — press “Update data” to apply.", "Son yenilənmədən sonra fayllar dəyişib — tətbiq etmək üçün “Datanı yenilə” düyməsini basın.")}</p>}
+                {m.upload.isError && <ErrorState error={m.upload.error} />}
+                {m.build.isError && <ErrorState error={m.build.error} />}
+                {jobId && <BuildJob jobId={jobId} onDone={m.refreshAll} />}
+              </Card>
+
+              {!src.length ? (
+                <EmptyState title={tx("No files yet", "Hələ fayl yoxdur")}>{tx("Add files or load the sample files, then update.", "Fayl əlavə edin və ya nümunə faylları yükləyin, sonra yeniləyin.")}</EmptyState>
+              ) : (
+                <Card i={5} title={tx("Your files", "Fayllarınız")} sub={`${tx("Data version", "Data versiyası")}: ${d.warehouse_version ?? "—"}`} flush>
+                  <ul className="divide-y divide-line-subtle">
+                    {src.map((r) => {
+                      const doc = r.kind === "document";
+                      const wh = w(r);
+                      return (
+                        <li key={String(r.source_id)} className="group flex flex-wrap items-center gap-x-5 gap-y-2 px-6 py-3.5 transition-colors hover:bg-hover/60">
+                          <span aria-hidden className="text-[22px]">{fileIcon(String(r.file_name))}</span>
+                          <div className="min-w-0 flex-1 basis-60">
+                            <p className="truncate text-[15.5px] font-semibold text-primary">{String(r.file_name)}</p>
+                            <p className="text-[13px] text-muted">
+                              {doc ? tx("Document", "Sənəd") : `${formatNumber(Number(wh.rows) || 0)} ${tx("rows", "sətir")} · ${wh.mapped_tables ?? 0} ${tx("data types", "data növü")}`} · {formatTs(String(r.registered_at ?? ""))}
+                            </p>
+                          </div>
+                          <span className="w-24 text-right">{r.synthetic ? <SyntheticBadge /> : null}</span>
+                          <span className="flex w-32 items-center justify-end gap-2 text-[13px] text-secondary">{!doc && <>{tx("Quality", "Keyfiyyət")} <ScorePill score={wh.quality_score as number | null} /></>}</span>
+                          <button type="button" onClick={() => remove(r)} aria-label={`${tx("Remove", "Sil")} ${String(r.file_name)}`} title={tx("Remove", "Sil")} className="inline-flex size-9 items-center justify-center rounded-full text-muted opacity-60 transition hover:bg-[#FEE2E2] hover:text-[#B91C1C] group-hover:opacity-100">
+                            ✕
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </Card>
+              )}
+            </>
+          );
+        }}
       </QueryState>
-    </div>
+    </Body>
   );
 }
 
-/* ------------------------------------------------------------------ mapping */
+/* ------------------------------------------------------------------ how files were read */
 
 function MappingTab() {
   const tx = useTx();
-  const [status, setStatus] = useState<"" | "auto" | "pending" | "unmapped" | "confirmed" | "rejected">("");
-  const q = useMappings(status ? { status } : {});
+  const [filter, setFilter] = useState<"all" | "check" | "unmapped">("all");
+  const q = useMappings({});
   const m = useDataHubMutations();
   return (
-    <QueryState query={q}>
-      {(raw) => {
-        const d = raw as unknown as { tables: Row[]; columns: Row[] };
-        return (
-          <>
-            <Pane title={tx("How files were understood", "Faylların necə başa düşüldüyü")} meta={tx("Each sheet was matched to a standard data type (e.g. downtime, orders) by its column names and values.", "Hər vərəq sütun adları və dəyərlərinə görə standart data növünə (məs. dayanma, sifariş) uyğunlaşdırılıb.")} flush>
-              <DataTable<Row>
-                caption="Table mappings"
-                hideCaption
-                rows={d.tables}
-                rowKey={(r, i) => `${r.source_id}-${r.sheet}-${i}`}
-                pageSize={0}
-                columns={[
-                  { key: "source_id", header: tx("Source", "Mənbə"), mono: true },
-                  { key: "sheet", header: tx("Sheet", "Vərəq") },
-                  { key: "canonical_table", header: tx("→ Canonical table", "→ Standart cədvəl"), mono: true },
-                  { key: "table_score", header: tx("Score", "Bal"), numeric: true, cell: (r) => formatNumber(r.table_score as number, { digits: 2 }) },
-                  { key: "mapping_status", header: tx("Status", "Status"), cell: (r) => <Tag>{String(r.mapping_status)}</Tag> },
-                  { key: "notes", header: tx("Why", "Səbəb"), cell: (r) => <span className="text-meta text-muted">{(r.notes as string[] | undefined)?.join("; ")}</span> },
-                ]}
-              />
-            </Pane>
-            <Pane
-              title={tx("Column matching", "Sütunların uyğunlaşdırılması")}
-              actions={
-                <Select aria-label={tx("Filter by status", "Statusa görə süz")} value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
-                  <option value="">{tx("All statuses", "Bütün statuslar")}</option>
-                  {["auto", "pending", "unmapped", "confirmed", "rejected"].map((s) => <option key={s} value={s}>{s}</option>)}
-                </Select>
-              }
-              flush
-            >
-              <DataTable<Row>
-                caption="Column mappings"
-                hideCaption
-                rows={d.columns}
-                rowKey={(r, i) => `${r.source_id}-${r.sheet}-${r.source_column}-${i}`}
-                pageSize={20}
-                columns={[
-                  { key: "source_id", header: tx("Source", "Mənbə"), mono: true },
-                  { key: "sheet", header: tx("Sheet", "Vərəq") },
-                  { key: "source_column", header: tx("Source column", "Mənbə sütunu") },
-                  { key: "target", header: tx("→ Canonical", "→ Standart"), mono: true, cell: (r) => (r.canonical_column ? `${r.canonical_table}.${r.canonical_column}` : "—") },
-                  { key: "method", header: tx("Method", "Metod") },
-                  { key: "score", header: tx("Score", "Bal"), numeric: true, cell: (r) => formatNumber(r.score as number, { digits: 2 }) },
-                  { key: "status", header: tx("Status", "Status"), cell: (r) => <Tag>{String(r.status)}</Tag> },
-                  {
-                    key: "act",
-                    header: tx("Decision", "Qərar"),
-                    cell: (r) =>
-                      r.canonical_column ? (
-                        <span className="flex gap-1">
-                          {(["confirmed", "rejected"] as const).map((s) => (
-                            <Button
-                              key={s}
-                              size="sm"
-                              variant="ghost"
-                              onClick={() =>
-                                m.overrideMapping.mutate({ kind: "column", source_id: String(r.source_id), sheet: String(r.sheet ?? ""), source_column: String(r.source_column), canonical_table: String(r.canonical_table), canonical_column: String(r.canonical_column), status: s })
-                              }
-                            >
-                              {s === "confirmed" ? tx("Confirm", "Təsdiqlə") : tx("Reject", "Rədd et")}
-                            </Button>
-                          ))}
+    <Body>
+      <QueryState query={q}>
+        {(raw) => {
+          const d = raw as unknown as { tables: Row[]; columns: Row[] };
+          const check = d.columns.filter((c) => ["needs_review", "pending"].includes(String(c.status)));
+          const unmapped = d.columns.filter((c) => c.status === "unmapped");
+          const cols = filter === "check" ? check : filter === "unmapped" ? unmapped : d.columns;
+          return (
+            <>
+              <Card i={0} title={tx("What each sheet contains", "Hər vərəqdə nə var")} sub={tx("Each file sheet was recognised by its columns and values and placed into a standard data type.", "Hər fayl vərəqi sütun və dəyərlərinə görə tanınıb və standart data növünə yerləşdirilib.")} flush>
+                <ul className="divide-y divide-line-subtle">
+                  {d.tables.map((r, i) => {
+                    const t = String(r.canonical_table ?? "");
+                    return (
+                      <li key={`${r.source_id}-${r.sheet}-${i}`} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3" title={(r.notes as string[] | undefined)?.join("; ")}>
+                        <div className="min-w-0 flex-1 basis-56">
+                          <p className="truncate text-[15px] text-primary">
+                            <span className="font-semibold">{String(r.source_id)}</span>
+                            {r.sheet && r.sheet !== "-" ? <span className="text-secondary"> › {String(r.sheet)}</span> : null}
+                          </p>
+                        </div>
+                        <span aria-hidden className="text-muted">→</span>
+                        <span className="flex min-w-0 flex-1 basis-48 items-center gap-2 text-[15px] font-semibold text-primary">
+                          <span aria-hidden>{tableIcon(t)}</span>
+                          {t ? tableName(t, tx) : tx("Not recognised", "Tanınmayıb")}
                         </span>
-                      ) : null,
-                  },
-                ]}
-              />
-              {m.overrideMapping.isSuccess && <p className="px-4 py-2 text-meta text-secondary">{tx("Decision saved. Rebuild the warehouse to apply it.", "Qərar yadda saxlanıldı. Tətbiq etmək üçün data bazasını yeniləyin.")}</p>}
-            </Pane>
-          </>
-        );
-      }}
-    </QueryState>
+                        <span className="text-[13px] text-secondary">{tx("Certainty", "Əminlik")}</span>
+                        <Meter value={Number(r.table_score) || 0} />
+                        <StatusPill status={String(r.mapping_status)} />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Card>
+
+              <Card
+                i={1}
+                title={tx("Column matching", "Sütunların uyğunlaşdırılması")}
+                sub={tx("Which file column became which standard field. Uncertain matches wait for your confirmation.", "Hansı fayl sütununun hansı standart sahəyə çevrildiyi. Əmin olunmayan uyğunluqlar təsdiqinizi gözləyir.")}
+                actions={
+                  <Segmented
+                    value={filter}
+                    onChange={setFilter}
+                    items={[
+                      { id: "all", label: tx("All", "Hamısı"), count: d.columns.length },
+                      { id: "check", label: tx("Needs a check", "Yoxlanılmalı"), count: check.length },
+                      { id: "unmapped", label: tx("Not used", "İstifadə olunmur"), count: unmapped.length },
+                    ]}
+                  />
+                }
+                flush
+              >
+                <DataTable<Row>
+                  caption="Column mappings"
+                  hideCaption
+                  rows={cols}
+                  rowKey={(r, i) => `${r.source_id}-${r.sheet}-${r.source_column}-${i}`}
+                  pageSize={15}
+                  columns={[
+                    { key: "source_column", header: tx("File column", "Fayl sütunu"), cell: (r) => <span><span className="font-semibold text-primary">{String(r.source_column)}</span><span className="block text-[12.5px] text-muted">{String(r.source_id)}{r.sheet && r.sheet !== "-" ? ` › ${String(r.sheet)}` : ""}</span></span> },
+                    { key: "target", header: tx("Standard field", "Standart sahə"), cell: (r) => (r.canonical_column ? <span><span className="text-primary">{String(r.canonical_column).replace(/_/g, " ")}</span><span className="block text-[12.5px] text-muted">{tableName(String(r.canonical_table), tx)}</span></span> : <span className="text-muted">—</span>) },
+                    { key: "score", header: tx("Certainty", "Əminlik"), cell: (r) => (r.canonical_column ? <Meter value={Number(r.score) || 0} /> : <span className="text-muted">—</span>) },
+                    { key: "status", header: tx("Status", "Status"), cell: (r) => <StatusPill status={String(r.status)} /> },
+                    {
+                      key: "act",
+                      header: "",
+                      cell: (r) =>
+                        r.canonical_column && ["needs_review", "pending"].includes(String(r.status)) ? (
+                          <span className="flex justify-end gap-1">
+                            {(["confirmed", "rejected"] as const).map((s) => (
+                              <Button
+                                key={s}
+                                size="sm"
+                                variant={s === "confirmed" ? "secondary" : "ghost"}
+                                onClick={() => m.overrideMapping.mutate({ kind: "column", source_id: String(r.source_id), sheet: String(r.sheet ?? ""), source_column: String(r.source_column), canonical_table: String(r.canonical_table), canonical_column: String(r.canonical_column), status: s })}
+                              >
+                                {s === "confirmed" ? `✓ ${tx("Confirm", "Təsdiqlə")}` : tx("Reject", "Rədd et")}
+                              </Button>
+                            ))}
+                          </span>
+                        ) : null,
+                    },
+                  ]}
+                />
+                {m.overrideMapping.isSuccess && <p className="border-t border-line-subtle px-6 py-3 text-[14px] text-[#15803D]">✓ {tx("Decision saved. Update the data to apply it.", "Qərar yadda saxlanıldı. Tətbiq etmək üçün datanı yeniləyin.")}</p>}
+              </Card>
+            </>
+          );
+        }}
+      </QueryState>
+    </Body>
   );
 }
 
@@ -205,82 +395,108 @@ function QualityTab() {
   const [type, setType] = useState("");
   const q = useQuality(type ? { issue_type: type, limit: 500 } : { limit: 500 });
   const ev = useEvidence();
+  const sev = (s: unknown) => (["critical", "high", "medium", "low"].includes(String(s)) ? s : "low") as Severity;
+  const issueName = (t: unknown) => (ISSUE_LABEL[String(t)] ? tx(...ISSUE_LABEL[String(t)]!) : String(t).replace(/_/g, " "));
   return (
-    <QueryState query={q}>
-      {(raw) => {
-        const d = raw as unknown as { issues: Row[]; by_type: Row[]; sources: Row[]; total: number; score_formula?: string; score_note?: string };
-        return (
-          <>
-            <PaneGrid className="grid-cols-1 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-              <Pane title={tx("Data quality by file", "Fayllar üzrə data keyfiyyəti")} meta={d.score_note} flush>
-                <DataTable<Row>
-                  caption="Quality by source"
-                  hideCaption
-                  rows={d.sources}
-                  rowKey={(r) => String(r.source_id)}
-                  pageSize={0}
-                  columns={[
-                    { key: "file_name", header: tx("File", "Fayl"), mono: true },
-                    { key: "quality_score", header: tx("Score", "Bal"), numeric: true, cell: (r) => formatNumber(r.quality_score as number, { digits: 1 }) },
-                    ...(["completeness", "validity", "uniqueness", "consistency"] as const).map((k) => ({ key: k, header: tx(k[0]!.toUpperCase() + k.slice(1), ({ completeness: "Tamlıq", validity: "Düzgünlük", uniqueness: "Unikallıq", consistency: "Uyğunluq" } as Record<string, string>)[k] ?? k), numeric: true, cell: (r: Row) => formatNumber(((r[k] as number) ?? 0) * 100, { digits: 1 }) + " %" })),
-                    { key: "issues", header: tx("Issues", "Problemlər"), numeric: true },
-                  ]}
-                />
-              </Pane>
-              <Pane title={tx("Problem types", "Problem növləri")}>
-                {d.score_formula && (
-                  <details className="mb-3 rounded-xl bg-sunken px-3 py-2 text-meta">
-                    <summary className="cursor-pointer text-secondary">{tx("How the score is calculated", "Bal necə hesablanır")}</summary>
-                    <div className="mt-2"><FormulaBlock formula={d.score_formula} /></div>
-                  </details>
-                )}
-                <ul className="mt-2 space-y-1">
-                  {d.by_type.map((t) => (
-                    <li key={`${t.issue_type}-${t.severity}`}>
-                      <button className="flex w-full items-center gap-2 text-left text-dense hover:bg-hover" onClick={() => setType(type === t.issue_type ? "" : String(t.issue_type))}>
-                        <SeverityBadge severity={(["critical", "high", "medium", "low"].includes(String(t.severity)) ? t.severity : "low") as Severity} />
-                        <span className="flex-1">{ISSUE_LABEL[String(t.issue_type)] ? tx(...ISSUE_LABEL[String(t.issue_type)]!) : String(t.issue_type).replace(/_/g, " ")}</span>
-                        <span className="tnum text-secondary">{formatNumber(t.n as number)}</span>
-                      </button>
-                    </li>
+    <Body>
+      <QueryState query={q}>
+        {(raw) => {
+          const d = raw as unknown as { issues: Row[]; by_type: Row[]; sources: Row[]; total: number; score_formula?: string };
+          const scored = d.sources.filter((s) => typeof s.quality_score === "number");
+          const byType = Object.values(
+            d.by_type.reduce<Record<string, { t: string; n: number; sev: unknown }>>((acc, r) => {
+              const k = String(r.issue_type);
+              const order = ["critical", "high", "medium", "low", "info"];
+              const cur = acc[k];
+              acc[k] = { t: k, n: (cur?.n ?? 0) + Number(r.n), sev: !cur || order.indexOf(String(r.severity)) < order.indexOf(String(cur.sev)) ? r.severity : cur.sev };
+              return acc;
+            }, {}),
+          ).sort((a, b) => b.n - a.n);
+          return (
+            <>
+              <Card i={0} title={tx("What kind of problems were found", "Hansı problemlər tapılıb")} sub={tx("Click a type to see only those problems below.", "Aşağıda yalnız həmin problemləri görmək üçün növə klikləyin.")}>
+                <div className="flex flex-wrap gap-2">
+                  {byType.map((t) => (
+                    <button
+                      key={t.t}
+                      type="button"
+                      onClick={() => setType(type === t.t ? "" : t.t)}
+                      aria-pressed={type === t.t}
+                      className={cn("nx-lift inline-flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-left transition-colors", type === t.t ? "border-accent-fill bg-accent-subtle" : "border-line-subtle bg-surface hover:border-line")}
+                    >
+                      <SeverityBadge severity={sev(t.sev)} />
+                      <span className="text-[15px] font-medium text-primary">{issueName(t.t)}</span>
+                      <span className="rounded-full bg-sunken px-2 text-[13px] font-semibold text-secondary tnum">{formatNumber(t.n)}</span>
+                    </button>
                   ))}
-                </ul>
-              </Pane>
-            </PaneGrid>
-            <Pane title={`Issues${type ? ` · ${type.replace(/_/g, " ")}` : ""}`} meta={`${formatNumber(d.total)} total`} flush>
-              <DataTable<Row>
-                caption="Quality issues"
-                hideCaption
-                rows={d.issues}
-                rowKey={(r, i) => `${i}`}
-                pageSize={20}
-                columns={[
-                  { key: "severity", header: tx("Severity", "Ciddilik"), cell: (r) => <SeverityBadge severity={(["critical", "high", "medium", "low"].includes(String(r.severity)) ? r.severity : "low") as Severity} /> },
-                  { key: "issue_type", header: tx("Type", "Növ"), cell: (r) => (ISSUE_LABEL[String(r.issue_type)] ? tx(...ISSUE_LABEL[String(r.issue_type)]!) : String(r.issue_type).replace(/_/g, " ")) },
-                  { key: "source_id", header: tx("Source", "Mənbə"), mono: true },
-                  { key: "sheet", header: tx("Sheet", "Vərəq") },
-                  { key: "row", header: tx("Row", "Sətir"), numeric: true },
-                  { key: "column", header: tx("Column", "Sütun") },
-                  { key: "detail", header: tx("Detail", "Təfərrüat"), cell: (r) => <span className="line-clamp-2">{String(r.detail ?? "")}</span> },
-                  {
-                    key: "rec",
-                    header: "",
-                    cell: (r) =>
-                      r.row != null && r.sheet ? (
-                        <button className="text-meta text-accent-fg underline" onClick={() => ev.openRecords([`${r.source_id}:${r.sheet}:${r.row}`])}>{tx("Open row", "Sətri aç")}</button>
-                      ) : null,
-                  },
-                ]}
-              />
-            </Pane>
-          </>
-        );
-      }}
-    </QueryState>
+                </div>
+              </Card>
+
+              <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+                <Card
+                  i={1}
+                  title={tx("Quality by file", "Fayllar üzrə keyfiyyət")}
+                  sub={tx("100 = no missing, wrong, duplicate or unknown values.", "100 = boş, səhv, təkrar və ya tanınmayan dəyər yoxdur.")}
+                  flush
+                >
+                  <ul className="divide-y divide-line-subtle">
+                    {scored.map((s) => (
+                      <li key={String(s.source_id)} className="flex items-center gap-3 px-6 py-3">
+                        <span aria-hidden className="text-[18px]">{fileIcon(String(s.file_name))}</span>
+                        <span className="min-w-0 flex-1 truncate text-[14.5px] text-primary">{String(s.file_name)}</span>
+                        {Number(s.issues) > 0 && <span className="text-[12.5px] text-muted">{formatNumber(Number(s.issues))} {tx("issues", "problem")}</span>}
+                        <ScorePill score={s.quality_score as number} />
+                      </li>
+                    ))}
+                  </ul>
+                  {d.score_formula && (
+                    <details className="border-t border-line-subtle px-6 py-3 text-[13px]">
+                      <summary className="cursor-pointer text-secondary hover:text-primary">{tx("How the score is calculated", "Bal necə hesablanır")}</summary>
+                      <div className="mt-2"><FormulaBlock formula={d.score_formula} /></div>
+                    </details>
+                  )}
+                </Card>
+
+                <Card
+                  i={2}
+                  title={type ? issueName(type) : tx("All problems", "Bütün problemlər")}
+                  sub={`${formatNumber(d.total)} ${tx("found", "tapılıb")}`}
+                  actions={type ? <Button size="sm" variant="ghost" onClick={() => setType("")}>✕ {tx("Clear filter", "Filtri sil")}</Button> : undefined}
+                  flush
+                >
+                  <DataTable<Row>
+                    caption="Quality issues"
+                    hideCaption
+                    rows={d.issues}
+                    rowKey={(_, i) => `${i}`}
+                    pageSize={12}
+                    columns={[
+                      { key: "severity", header: tx("Severity", "Ciddilik"), cell: (r) => <SeverityBadge severity={sev(r.severity)} /> },
+                      { key: "where", header: tx("Where", "Harada"), cell: (r) => <span><span className="text-primary">{String(r.source_id)}</span><span className="block text-[12.5px] text-muted">{[r.sheet && r.sheet !== "-" ? String(r.sheet) : null, r.row != null ? `${tx("row", "sətir")} ${String(r.row)}` : null, r.column ? String(r.column) : null].filter(Boolean).join(" · ")}</span></span> },
+                      { key: "detail", header: tx("What is wrong", "Nə problemdir"), cell: (r) => <span className="line-clamp-2 text-secondary">{!type && <strong className="text-primary">{issueName(r.issue_type)}: </strong>}{String(r.detail ?? "")}</span> },
+                      {
+                        key: "rec",
+                        header: "",
+                        cell: (r) =>
+                          r.row != null && r.sheet ? (
+                            <button type="button" className="whitespace-nowrap rounded-full bg-accent-subtle px-3 py-1 text-[13px] font-semibold text-accent-fg hover:bg-[var(--nx-accent-fill)] hover:text-white" onClick={() => ev.openRecords([`${r.source_id}:${r.sheet}:${r.row}`])}>
+                              {tx("Open row", "Sətri aç")}
+                            </button>
+                          ) : null,
+                      },
+                    ]}
+                  />
+                </Card>
+              </div>
+            </>
+          );
+        }}
+      </QueryState>
+    </Body>
   );
 }
 
-/* ------------------------------------------------------------------ entity review */
+/* ------------------------------------------------------------------ names that need a decision */
 
 function EntitiesTab() {
   const tx = useTx();
@@ -288,44 +504,73 @@ function EntitiesTab() {
   const m = useDataHubMutations();
   const ev = useEvidence();
   return (
-    <QueryState query={q} isEmpty={(d) => !((d as unknown as { items: Row[] }).items ?? []).length} empty={<EmptyState title={tx("Nothing needs review", "Yoxlanılmalı heç nə yoxdur")} />}>
-      {(raw) => {
-        const items = (raw as unknown as { items: Row[] }).items;
-        return (
-          <Pane title={tx("Names that need your decision", "Qərarınızı gözləyən adlar")} meta={tx("Names that could mean more than one machine/product are never merged automatically. Confirm the right one or reject, then rebuild.", "Birdən çox avadanlıq/məhsul mənasını verə bilən adlar avtomatik birləşdirilmir. Düzgününü təsdiqləyin və ya rədd edin, sonra yeniləyin.")} flush>
-            <ul className="divide-y divide-line">
-              {items.map((it) => {
-                const cands = (it.candidates as Row[]) ?? [];
-                return (
-                  <li key={String(it.review_id)} className="px-4 py-3">
-                    <p className="text-body text-primary">
-                      <Tag>{String(it.entity_type)}</Tag> “<strong>{String(it.alias)}</strong>” {it.decision ? <Tag>{`decided: ${String((it.decision as Row).action ?? it.decision)}`}</Tag> : null}
-                    </p>
-                    <ul className="mt-2 space-y-1">
-                      {cands.map((c) => {
-                        const e = (c.evidence as Row) ?? {};
-                        return (
-                          <li key={String(c.canonical_id)} className="flex flex-wrap items-center gap-2 text-dense">
-                            <span className="font-mono text-locator">{String(c.canonical_id)}</span>
-                            <span className="text-muted">{String(c.method)} · score {formatNumber(c.score as number, { digits: 2 })}</span>
-                            {e.reason ? <span className="text-meta text-secondary">{String(e.reason)}</span> : null}
-                            {e.record_id ? <button className="text-meta text-accent-fg underline" onClick={() => ev.openRecords([String(e.record_id)])}>{tx("evidence", "sübut")}</button> : null}
-                            <Button size="sm" onClick={() => m.decideEntity.mutate({ reviewId: String(it.review_id), action: "confirm", canonical_id: String(c.canonical_id) })}>{tx("Confirm", "Təsdiqlə")}</Button>
-                            <Button size="sm" variant="ghost" onClick={() => m.decideEntity.mutate({ reviewId: String(it.review_id), action: "reject", canonical_id: String(c.canonical_id) })}>{tx("Reject", "Rədd et")}</Button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </li>
-                );
-              })}
-            </ul>
-            {m.decideEntity.isSuccess && <p className="px-4 py-2 text-meta text-secondary">{tx("Decision saved. Rebuild the warehouse to apply it.", "Qərar yadda saxlanıldı. Tətbiq etmək üçün data bazasını yeniləyin.")}</p>}
-            {m.decideEntity.isError && <ErrorState error={m.decideEntity.error} />}
-          </Pane>
-        );
-      }}
-    </QueryState>
+    <Body>
+      <QueryState query={q} isEmpty={(d) => !((d as unknown as { items: Row[] }).items ?? []).length} empty={<EmptyState title={tx("Nothing needs a decision", "Qərar gözləyən heç nə yoxdur")} />}>
+        {(raw) => {
+          const items = (raw as unknown as { items: Row[] }).items;
+          return (
+            <>
+              <div className="nx-anim flex items-start gap-3 rounded-2xl bg-accent-subtle px-5 py-4 text-[14.5px] leading-6 text-primary">
+                <span aria-hidden className="text-[20px]">💡</span>
+                <p>{tx("Some names in the files could mean more than one machine or product. They are never merged automatically — pick the right one (or reject), then update the data.", "Fayllardakı bəzi adlar birdən çox avadanlıq və ya məhsul mənasını verə bilər. Onlar heç vaxt avtomatik birləşdirilmir — düzgün olanı seçin (və ya rədd edin), sonra datanı yeniləyin.")}</p>
+              </div>
+              {m.decideEntity.isSuccess && <p className="rounded-xl bg-[#DCFCE7] px-4 py-3 text-[14px] text-[#166534]">✓ {tx("Decision saved. Update the data to apply it.", "Qərar yadda saxlanıldı. Tətbiq etmək üçün datanı yeniləyin.")}</p>}
+              {m.decideEntity.isError && <ErrorState error={m.decideEntity.error} />}
+              <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                {items.map((it, i) => {
+                  const cands = (it.candidates as Row[]) ?? [];
+                  const dec = Array.isArray(it.decision) ? (it.decision as Row[]) : it.decision ? [it.decision as Row] : [];
+                  const decOf = (id: unknown) => dec.find((x) => String(x.canonical_id) === String(id))?.status as string | undefined;
+                  const real = cands.filter((c) => c.canonical_id != null);
+                  return (
+                    <li key={String(it.review_id)} className="nx-card nx-anim p-5" style={{ "--i": Math.min(i, 10) } as CSSProperties}>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Pill className="bg-sunken text-secondary">{tableName(String(it.entity_type), tx)}</Pill>
+                        {dec.length ? <Pill className="bg-[#DCFCE7] text-[#15803D]">✓ {tx("Decided", "Qərar verilib")}</Pill> : real.length ? <Pill className="bg-[#FEF3C7] text-[#B45309]">{tx("Waiting for you", "Sizi gözləyir")}</Pill> : <Pill className="bg-sunken text-secondary">{tx("No match", "Uyğun yoxdur")}</Pill>}
+                      </div>
+                      <p className="mt-3 text-[13px] text-secondary">{tx("Name in the file", "Fayldakı ad")}</p>
+                      <p className="text-[20px] font-semibold text-primary">“{String(it.alias)}”</p>
+                      {!real.length ? (
+                        <p className="mt-3 rounded-xl bg-sunken px-4 py-3 text-[14px] leading-6 text-secondary">
+                          {tx("This code was not found in the master data, so its rows are kept as “unknown” and are not linked to any machine.", "Bu kod əsas məlumatlarda tapılmadı, ona görə onun sətirləri “tanınmayan” kimi saxlanılır və heç bir avadanlığa bağlanmır.")}
+                        </p>
+                      ) : (
+                        <>
+                          <p className="mt-3 text-[13px] text-secondary">{tx("Which one is it?", "Hansıdır?")}</p>
+                          <ul className="mt-2 space-y-2">
+                            {real.map((c) => {
+                              const e = (c.evidence as Row) ?? {};
+                              const st = decOf(c.canonical_id);
+                              return (
+                                <li key={String(c.canonical_id)} className={cn("flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2.5", st === "confirmed" ? "border-[#86EFAC] bg-[#F0FDF4]" : "border-line-subtle")}>
+                                  <span className="min-w-0 flex-1">
+                                    <span className="font-semibold text-primary">{String(c.canonical_id)}</span>
+                                    <span className="block text-[12.5px] text-muted">{e.reason ? String(e.reason) : `${tx("match", "uyğunluq")} ${formatNumber((Number(c.score) || 0) * 100, { digits: 0 })}%`}</span>
+                                  </span>
+                                  {e.record_id ? <Button size="sm" variant="ghost" onClick={() => ev.openRecords([String(e.record_id)])}>{tx("Source", "Mənbə")}</Button> : null}
+                                  {st ? (
+                                    <StatusPill status={st} />
+                                  ) : (
+                                    <>
+                                      <Button size="sm" variant="primary" onClick={() => m.decideEntity.mutate({ reviewId: String(it.review_id), action: "confirm", canonical_id: String(c.canonical_id) })}>✓ {tx("This one", "Budur")}</Button>
+                                      <Button size="sm" variant="ghost" onClick={() => m.decideEntity.mutate({ reviewId: String(it.review_id), action: "reject", canonical_id: String(c.canonical_id) })}>{tx("No", "Xeyr")}</Button>
+                                    </>
+                                  )}
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          );
+        }}
+      </QueryState>
+    </Body>
   );
 }
 
@@ -338,53 +583,97 @@ function TablesTab() {
   const [page, setPage] = useState(0);
   const rows = useTableRows(name, { offset: page * 50, limit: 50 });
   const ev = useEvidence();
-  const list = ((tables.data as { tables?: Row[] } | undefined)?.tables ?? []) as { name: string; rows: number; duplicates?: number }[];
+  const list = useMemo(
+    () => (((tables.data as { tables?: Row[] } | undefined)?.tables ?? []) as { name: string; rows: number }[]).slice().sort((a, b) => tableName(a.name, tx).localeCompare(tableName(b.name, tx))),
+    [tables.data, tx],
+  );
   return (
-    <PaneGrid className="grid-cols-1 lg:grid-cols-[16rem_minmax(0,1fr)]">
-      <Pane title={tx("Standard tables", "Standart cədvəllər")} flush>
-        <ul>
-          {list.map((t) => (
-            <li key={t.name}>
-              <button className={`flex w-full justify-between px-3 py-1.5 text-left text-dense hover:bg-hover ${name === t.name ? "bg-selected" : ""}`} onClick={() => { setName(t.name); setPage(0); }}>
-                <span className="font-mono text-locator">{t.name}</span>
-                <span className="tnum text-muted">{formatNumber(t.rows)}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </Pane>
-      <Pane title={name ?? tx("Select a table", "Cədvəl seçin")} meta={tx("Every row points to its original file, sheet and row — click a record id to see it.", "Hər sətir orijinal fayl, vərəq və sətrə istinad edir — görmək üçün qeyd id-sinə klikləyin.")} flush>
-        {!name ? (
-          <EmptyState title={tx("Pick a table on the left", "Soldan cədvəl seçin")} />
-        ) : (
-          <QueryState query={rows}>
-            {(d) => {
-              const r = (d.rows ?? []) as Row[];
-              const cols = inferColumns(r).map((c) =>
-                c.key === "_record_id"
-                  ? { ...c, cell: (row: Row) => <button className="font-mono text-locator text-accent-fg underline" onClick={() => ev.openRecords([String(row._record_id)])}>{String(row._record_id)}</button> }
-                  : c,
-              );
-              return <DataTable caption={name} hideCaption rows={r} columns={cols} rowKey={(x, i) => String(x._record_id ?? i)} page={page} total={(d.total as number) ?? null} onPageChange={setPage} maxHeight="34rem" />;
-            }}
-          </QueryState>
-        )}
-      </Pane>
-    </PaneGrid>
+    <Body>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <Card i={0} title={tx("Data types", "Data növləri")} sub={tx("Everything the files were organised into.", "Faylların təşkil olunduğu bütün növlər.")} flush>
+          <ul className="max-h-[38rem] overflow-y-auto p-2">
+            {list.map((t) => (
+              <li key={t.name}>
+                <button
+                  type="button"
+                  onClick={() => { setName(t.name); setPage(0); }}
+                  className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors", name === t.name ? "bg-accent-fill text-accent-on shadow-[0_4px_12px_rgba(37,99,235,0.25)]" : "hover:bg-hover")}
+                >
+                  <span aria-hidden className="text-[18px]">{tableIcon(t.name)}</span>
+                  <span className={cn("min-w-0 flex-1 truncate text-[14.5px] font-medium", name === t.name ? "" : "text-primary")}>{tableName(t.name, tx)}</span>
+                  <span className={cn("text-[12.5px] tnum", name === t.name ? "text-white/80" : "text-muted")}>{formatNumber(t.rows)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Card>
+        <Card
+          i={1}
+          title={name ? <span className="flex items-center gap-2"><span aria-hidden>{tableIcon(name)}</span>{tableName(name, tx)}</span> : tx("Choose a data type", "Data növü seçin")}
+          sub={name ? tx("Every row remembers its original file, sheet and row — click a record to see the original.", "Hər sətir orijinal fayl, vərəq və sətri yadda saxlayır — orijinalı görmək üçün qeydə klikləyin.") : undefined}
+          flush
+        >
+          {!name ? (
+            <div className="flex flex-col items-center gap-2 px-6 py-16 text-center">
+              <span aria-hidden className="text-[34px]">👈</span>
+              <p className="text-[16px] font-semibold text-primary">{tx("Pick a data type on the left", "Soldan data növü seçin")}</p>
+              <p className="text-[14px] text-secondary">{tx("Its rows will appear here.", "Onun sətirləri burada görünəcək.")}</p>
+            </div>
+          ) : (
+            <QueryState query={rows}>
+              {(d) => {
+                const r = (d.rows ?? []) as Row[];
+                const cols = inferColumns(r)
+                  .filter((c) => !String(c.key).startsWith("_") || c.key === "_record_id")
+                  .map((c) =>
+                    c.key === "_record_id"
+                      ? { ...c, header: tx("Original", "Orijinal"), cell: (row: Row) => <button type="button" className="whitespace-nowrap rounded-full bg-accent-subtle px-3 py-1 text-[12.5px] font-semibold text-accent-fg hover:bg-[var(--nx-accent-fill)] hover:text-white" onClick={() => ev.openRecords([String(row._record_id)])}>{tx("Open", "Aç")}</button> }
+                      : { ...c, header: String(c.key).replace(/_/g, " ") },
+                  );
+                return <DataTable caption={name} hideCaption rows={r} columns={cols} rowKey={(x, i) => String(x._record_id ?? i)} page={page} total={(d.total as number) ?? null} onPageChange={setPage} maxHeight="34rem" />;
+              }}
+            </QueryState>
+          )}
+        </Card>
+      </div>
+    </Body>
   );
 }
+
+/* ------------------------------------------------------------------ links */
 
 function RelationshipsTab() {
   const tx = useTx();
   const q = useRelationships();
   return (
-    <QueryState query={q}>
-      {(d) => (
-        <Pane title={tx("Links found between tables", "Cədvəllər arasında tapılan əlaqələr")} meta={tx("Coverage = share of values that were found in the linked table.", "Əhatə = əlaqəli cədvəldə tapılan dəyərlərin payı.")} flush>
-          <DataTable caption="Relationships" hideCaption rows={d.relationships as Row[]} rowKey={(_, i) => String(i)} columns={inferColumns(d.relationships as Row[])} pageSize={0} />
-        </Pane>
-      )}
-    </QueryState>
+    <Body>
+      <QueryState query={q}>
+        {(d) => {
+          const rels = (d.relationships as Row[]).slice().sort((a, b) => tableName(String(a.from_table), tx).localeCompare(tableName(String(b.from_table), tx)));
+          return (
+            <Card i={0} title={tx("How the data is connected", "Data necə əlaqələndirilib")} sub={tx("Records are linked through shared codes (e.g. machine id). Coverage = share of codes that were found on the other side.", "Qeydlər ortaq kodlarla (məs. avadanlıq kodu) əlaqələndirilir. Əhatə = kodların qarşı tərəfdə tapılan payı.")} flush>
+              <ul className="divide-y divide-line-subtle">
+                {rels.map((r, i) => {
+                  const from = String(r.from_table);
+                  const to = String(r.to_table);
+                  return (
+                    <li key={i} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3">
+                      <span className="flex min-w-0 flex-1 basis-48 items-center gap-2 text-[15px] font-semibold text-primary"><span aria-hidden>{tableIcon(from)}</span>{tableName(from, tx)}</span>
+                      <span className="flex items-center gap-2 text-[13px] text-muted">
+                        <span className="rounded-full bg-sunken px-2.5 py-0.5 font-mono">{String(r.from_column)}</span>→
+                      </span>
+                      <span className="flex min-w-0 flex-1 basis-48 items-center gap-2 text-[15px] font-semibold text-primary"><span aria-hidden>{tableIcon(to)}</span>{tableName(to, tx)}</span>
+                      {r.method === "declared" ? <Pill className="bg-[#DBEAFE] text-[#1D4ED8]">{tx("Known link", "Məlum əlaqə")}</Pill> : <Pill className="bg-[#EDE9FE] text-[#6D28D9]">{tx("Discovered", "Aşkarlanıb")}</Pill>}
+                      <Meter value={Number(r.coverage) || 0} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </Card>
+          );
+        }}
+      </QueryState>
+    </Body>
   );
 }
 
@@ -396,30 +685,30 @@ export function DataHub() {
   const pending = (review.data as { undecided?: number } | undefined)?.undecided;
   return (
     <div className="flex min-h-0 flex-col">
-      <PageHeader
-        title={t("page.data.title")}
-        description={t("page.data.desc")} />
+      <PageHeader title={t("page.data.title")} description={t("page.data.desc")} />
       <div className="mx-4 mt-3 md:mx-6">
         <Tabs<TabId>
           label={tx("Data sections", "Data bölmələri")}
           value={tab}
           onChange={setTab}
           items={[
-            { id: "sources", label: tx("Files", "Fayllar") },
-            { id: "mapping", label: tx("How files were read", "Faylların oxunması") },
-            { id: "quality", label: tx("Data quality", "Data keyfiyyəti") },
-            { id: "entities", label: tx("Needs decision", "Qərar gözləyir"), count: pending ?? undefined },
-            { id: "tables", label: tx("Tables", "Cədvəllər") },
-            { id: "relationships", label: tx("Links", "Əlaqələr") },
+            { id: "sources", label: `📁 ${tx("Files", "Fayllar")}` },
+            { id: "mapping", label: `🧭 ${tx("How files were read", "Faylların oxunması")}` },
+            { id: "quality", label: `✅ ${tx("Data quality", "Data keyfiyyəti")}` },
+            { id: "entities", label: `❓ ${tx("Needs decision", "Qərar gözləyir")}`, count: pending || undefined },
+            { id: "tables", label: `🗃️ ${tx("Data types", "Data növləri")}` },
+            { id: "relationships", label: `🔗 ${tx("Links", "Əlaqələr")}` },
           ]}
         />
       </div>
-      {tab === "sources" && <SourcesTab />}
-      {tab === "mapping" && <MappingTab />}
-      {tab === "quality" && <QualityTab />}
-      {tab === "entities" && <EntitiesTab />}
-      {tab === "tables" && <TablesTab />}
-      {tab === "relationships" && <RelationshipsTab />}
+      <div key={tab} className="nx-anim">
+        {tab === "sources" && <SourcesTab />}
+        {tab === "mapping" && <MappingTab />}
+        {tab === "quality" && <QualityTab />}
+        {tab === "entities" && <EntitiesTab />}
+        {tab === "tables" && <TablesTab />}
+        {tab === "relationships" && <RelationshipsTab />}
+      </div>
     </div>
   );
 }
