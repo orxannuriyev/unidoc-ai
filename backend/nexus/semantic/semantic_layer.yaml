@@ -1,4 +1,4 @@
-# NexusFactory AI — Industrial Semantic Layer
+# UniDocAI — Industrial Semantic Layer
 #
 # Business meaning on top of the canonical data model (canonical_schema.yaml).
 # Consumed by nexus/semantic/layer.py (typed + validated against the canonical

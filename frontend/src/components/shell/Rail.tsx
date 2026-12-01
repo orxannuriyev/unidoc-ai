@@ -89,7 +89,7 @@ export function Rail() {
         <div className="flex h-16 shrink-0 items-center pl-4">
           <span aria-hidden className="nx-brand-mark inline-flex size-9 items-center justify-center text-[15px] font-bold tracking-tight">NF</span>
           <span className="nx-rail-label ml-3 flex flex-col whitespace-nowrap">
-            <span className="text-[16px] font-semibold text-white">NexusFactory</span>
+            <span className="text-[16px] font-semibold text-white">UniDocAI</span>
             <span className="text-meta text-[var(--nx-navy-muted)]">Industrial AI</span>
           </span>
         </div>

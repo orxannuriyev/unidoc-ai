@@ -321,7 +321,7 @@ def render_pdf(doc: ReportDoc) -> bytes:
     # footer on every page (version, synthetic label, page x / n)
     pdf = pymupdf.open(stream=buf.getvalue(), filetype="pdf")
     n = pdf.page_count
-    left = f"NexusFactory AI · {doc.kind} report · warehouse {doc.warehouse_version or '-'}"
+    left = f"UniDocAI · {doc.kind} report · warehouse {doc.warehouse_version or '-'}"
     if doc.synthetic:
         left += " · SYNTHETIC DATA"
     for i, page in enumerate(pdf):
@@ -329,7 +329,7 @@ def render_pdf(doc: ReportDoc) -> bytes:
         page.insert_text((PAGE_MARGIN, y), left, fontsize=7, color=(0.42, 0.45, 0.52))
         label = f"page {i + 1} / {n}"
         page.insert_text((page.rect.width - PAGE_MARGIN - 50, y), label, fontsize=7, color=(0.42, 0.45, 0.52))
-    pdf.set_metadata({"title": doc.title, "creator": "NexusFactory AI", "producer": "pymupdf",
+    pdf.set_metadata({"title": doc.title, "creator": "UniDocAI", "producer": "pymupdf",
                       "subject": f"{doc.kind} report", "keywords": "synthetic" if doc.synthetic else ""})
     out = pdf.tobytes(garbage=3, deflate=True)
     pdf.close()

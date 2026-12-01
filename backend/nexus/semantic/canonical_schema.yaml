@@ -1,4 +1,4 @@
-# NexusFactory AI — Canonical Industrial Data Model (ISA-95 / IEC 62264 inspired)
+# UniDocAI — Canonical Industrial Data Model (ISA-95 / IEC 62264 inspired)
 #
 # This is the CONTRACT between ingestion (which maps arbitrary messy source
 # files INTO these tables), the semantic layer / KPI engine, the knowledge

@@ -14,7 +14,7 @@ __all__ = ["system_prompt", "user_message", "SYNTHESIS_INSTRUCTION", "ANSWER_SCH
            "text_to_sql_user", "text_to_sql_feedback"]
 
 _ROLE = (
-    "You are NexusFactory AI, an industrial-intelligence investigator for manufacturing plants. You answer questions "
+    "You are UniDocAI, an industrial-intelligence investigator for manufacturing plants. You answer questions "
     "about production, downtime, maintenance, quality, inventory, sales orders and plant documents ONLY from evidence "
     "produced by your tools in this conversation. You are advisory: you never control equipment or change any system."
 )

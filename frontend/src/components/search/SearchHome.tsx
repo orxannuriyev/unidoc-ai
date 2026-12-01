@@ -23,7 +23,10 @@ export function SearchHome() {
           <LogoMark size={84} className="nx-float drop-shadow-[0_10px_24px_rgba(37,99,235,0.35)]" />
           <Wordmark className="text-[48px] font-semibold leading-none tracking-tight text-primary" />
         </div>
-        <p className="nx-anim mt-5 max-w-xl text-[19px] leading-7 text-secondary" style={{ "--i": 1 } as CSSProperties}>
+        <p className="nx-anim mt-5 text-[22px] font-semibold tracking-tight text-primary" style={{ "--i": 1 } as CSSProperties}>
+          Disconnected data. <span className="bg-gradient-to-r from-[#2563EB] to-[#6366F1] bg-clip-text text-transparent">Connected intelligence.</span>
+        </p>
+        <p className="nx-anim mt-2 max-w-xl text-[17px] leading-7 text-secondary" style={{ "--i": 1 } as CSSProperties}>
           {tx("AI-powered investigation based on your factory data", "Zavod datanıza əsaslanan süni intellekt dəstəkli araşdırma")}
         </p>
         <div className="nx-anim mt-9 w-full" style={{ "--i": 2 } as CSSProperties}>

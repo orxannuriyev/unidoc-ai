@@ -91,7 +91,7 @@ def render_xlsx(doc: ReportDoc) -> bytes:
     wb = xlsxwriter.Workbook(buf, {"in_memory": True, "strings_to_formulas": False, "strings_to_urls": False,
                                    "nan_inf_to_errors": True})
     w = _Writer(wb)
-    wb.set_properties({"title": doc.title, "subject": f"{doc.kind} report", "author": "NexusFactory AI",
+    wb.set_properties({"title": doc.title, "subject": f"{doc.kind} report", "author": "UniDocAI",
                        "keywords": "synthetic" if doc.synthetic else "", "comments": doc.disclaimer})
 
     # ---------------------------------------------------------------- summary

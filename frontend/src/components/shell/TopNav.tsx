@@ -35,7 +35,7 @@ export function TopNav() {
   return (
     <header data-print="hide" className="relative z-20 shrink-0 border-b border-line bg-surface/85 backdrop-blur">
       <div className="mx-auto flex h-[76px] max-w-[1480px] items-center gap-4 px-4 md:px-8">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="NexusFactory AI">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="UniDocAI">
           <LogoMark size={42} className="drop-shadow-[0_4px_10px_rgba(37,99,235,0.30)]" />
           <Wordmark className="hidden text-[21px] font-semibold tracking-tight text-primary sm:inline" />
         </Link>

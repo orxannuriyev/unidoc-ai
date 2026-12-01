@@ -9,7 +9,7 @@ const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], varia
 const plexMono = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "NexusFactory AI", template: "%s — NexusFactory AI" },
+  title: { default: "UniDocAI", template: "%s — UniDocAI" },
   description: "Industrial intelligence: evidence-graded answers, investigations and impact analysis over your plant data.",
 };
 

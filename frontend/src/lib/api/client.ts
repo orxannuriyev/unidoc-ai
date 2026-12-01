@@ -1,5 +1,5 @@
 /**
- * Fetch wrapper for the NexusFactory API.
+ * Fetch wrapper for the UniDocAI API.
  *
  * - Base URL from NEXT_PUBLIC_API_BASE (default http://localhost:8000); every path starts with /api.
  * - Normalises every failure into ApiError with a `kind` the UI can render honestly:

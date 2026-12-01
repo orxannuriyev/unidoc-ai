@@ -207,7 +207,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             threading.Thread(target=_warm, args=(state,), name="nexus-warm", daemon=True).start()
         yield
 
-    app = FastAPI(title="NexusFactory AI API", version=API_VERSION, default_response_class=SafeJSONResponse,
+    app = FastAPI(title="UniDocAI API", version=API_VERSION, default_response_class=SafeJSONResponse,
                   docs_url=f"{API_PREFIX}/docs", openapi_url=f"{API_PREFIX}/openapi.json", redoc_url=None,
                   lifespan=lifespan)
     app.state.nexus = state
