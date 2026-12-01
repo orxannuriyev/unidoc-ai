@@ -55,7 +55,7 @@ export function ProvenanceStrip({ className }: { className?: string }) {
   return <ProvenanceView wh={wh} llmOn={Boolean(llm?.available)} synthetic={Boolean(s?.synthetic)} building={Boolean(building)} graphDown={Boolean(s?.graph && !s.graph.loaded)} message={s?.message} className={className} />;
 }
 
-function ProvenanceView({ wh, llmOn, synthetic, building, graphDown, message, className }: {
+function ProvenanceView({ wh, building, graphDown, message, className }: {
   wh: { version?: string | null; as_of?: string | null; as_of_source?: string | null; ready?: boolean } | undefined;
   llmOn: boolean; synthetic: boolean; building: boolean; graphDown: boolean; message?: string; className?: string;
 }) {
@@ -66,8 +66,6 @@ function ProvenanceView({ wh, llmOn, synthetic, building, graphDown, message, cl
         <span className="nx-live-dot" aria-hidden />
         {t("bar.asOf")} <span className="tnum font-semibold text-primary">{wh?.as_of ? formatTs(wh.as_of) : "—"}</span>
       </span>
-      {synthetic ? <span className="nx-tone-chip nx-tone-watch" title="Synthetic demonstration data">{t("bar.synthetic")}</span> : null}
-      <span className={cn("nx-tone-chip", llmOn ? "nx-tone-good" : "nx-tone-neutral")}>{llmOn ? t("bar.ai") : t("bar.noAi")}</span>
       {building ? <span className="text-meta text-secondary whitespace-nowrap" role="status">Build…</span> : null}
       {!wh?.ready ? (
         <span className="inline-flex items-center gap-1 text-meta text-sev-medium-fg whitespace-nowrap" title={message}>

@@ -9,6 +9,7 @@ import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { useTx } from "@/lib/i18n";
 import { Icon } from "@/components/ui/Icon";
+import { LogoMark, Wordmark } from "@/components/brand/Logo";
 import { LangSwitch, ProvenanceStrip } from "./ContextBar";
 import { usePreferences, type ThemePref } from "./Preferences";
 
@@ -35,10 +36,8 @@ export function TopNav() {
     <header data-print="hide" className="relative z-20 shrink-0 border-b border-line bg-surface/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-3 px-4 md:px-6">
         <Link href="/" className="flex items-center gap-2.5" aria-label="NexusFactory AI">
-          <span aria-hidden className="nx-brand-mark inline-flex size-9 items-center justify-center text-[15px] font-bold">NF</span>
-          <span className="hidden text-[17px] font-bold tracking-tight text-primary sm:inline">
-            NEXUSFACTORY<span className="text-accent-fg">.AI</span>
-          </span>
+          <LogoMark size={36} className="drop-shadow-[0_4px_10px_rgba(37,99,235,0.30)]" />
+          <Wordmark className="hidden text-[18px] font-semibold tracking-tight text-primary sm:inline" />
         </Link>
         <nav aria-label="Main" className="ml-4 hidden items-center gap-1 md:flex">
           {main.map((l) => (

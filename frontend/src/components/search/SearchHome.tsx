@@ -5,6 +5,7 @@ import { useState, type CSSProperties } from "react";
 import type { CopilotMode } from "@/lib/api/types";
 import { useT, useTx } from "@/lib/i18n";
 import { SearchBox } from "./SearchBox";
+import { LogoMark, Wordmark } from "@/components/brand/Logo";
 import { useTopics } from "./topics";
 
 export function SearchHome() {
@@ -19,10 +20,8 @@ export function SearchHome() {
       <div className="nx-home-glow" aria-hidden />
       <section className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-16 text-center">
         <div className="nx-anim flex items-center gap-3">
-          <span aria-hidden className="nx-brand-mark nx-float inline-flex size-14 items-center justify-center rounded-2xl text-[22px] font-bold">NF</span>
-          <span className="text-[34px] font-bold tracking-tight text-primary">
-            NEXUSFACTORY<span className="text-accent-fg">.AI</span>
-          </span>
+          <LogoMark size={64} className="nx-float drop-shadow-[0_10px_24px_rgba(37,99,235,0.35)]" />
+          <Wordmark className="text-[38px] font-semibold tracking-tight text-primary" />
         </div>
         <p className="nx-anim mt-4 max-w-md text-body-long text-secondary" style={{ "--i": 1 } as CSSProperties}>
           {tx("AI-powered investigation based on your factory data", "Zavod datanıza əsaslanan süni intellekt dəstəkli araşdırma")}

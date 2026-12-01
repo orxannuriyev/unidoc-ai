@@ -39,7 +39,7 @@ export function SearchBox({
             autoFocus={autoFocus}
             aria-label={tx("Ask a question about your factory", "Zavodunuz haqqında sual verin")}
             placeholder={tx("e.g. Why did production stop yesterday?", "məs. Dünən istehsal niyə dayandı?")}
-            className={cn("min-w-0 flex-1 bg-transparent text-primary placeholder:text-muted focus:outline-none", size === "lg" ? "text-[18px]" : "text-body")}
+            className={cn("nx-search-input min-w-0 flex-1 bg-transparent text-primary placeholder:text-muted focus:outline-none", size === "lg" ? "text-[18px]" : "text-body")}
           />
           <button
             type="submit"

@@ -19,6 +19,7 @@ import { saveBlob } from "@/lib/api/client";
 import { formatDuration, formatNumber, formatTs } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { Markdown } from "./Markdown";
+import { LogoMark } from "@/components/brand/Logo";
 
 const STATUS_ORDER: FindingStatus[] = ["verified", "inferred", "insufficient_evidence"];
 const STATUS_TITLE: Record<FindingStatus, string> = {
@@ -287,7 +288,7 @@ function AnalysisCard({ answer, headline, body, detailsOpen, onToggleDetails }: 
       <div className="rounded-[18px] bg-surface p-6 md:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="flex items-center gap-2 text-label font-semibold text-primary">
-            <span aria-hidden className="nx-brand-mark inline-flex size-7 items-center justify-center text-[11px] font-bold">AI</span>
+            <LogoMark size={28} />
             {tx("AI analysis", "Süni intellekt əsaslı təhlil")}
             <span className={cn("nx-tone-chip", answer.mode === "llm" ? "nx-tone-good" : "nx-tone-neutral")}>
               {answer.mode === "llm" ? "AI" : tx("rule-based", "qayda əsaslı")}
