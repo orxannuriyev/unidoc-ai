@@ -4,6 +4,7 @@
  * Providers: React Query, preferences, time window, evidence, toasts.
  */
 import { useCallback, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { isApiError } from "@/lib/api/client";
 import { ToastProvider } from "@/components/ui/Toast";
@@ -48,6 +49,7 @@ export function Providers({ children }: { children: ReactNode }) {
 }
 
 function Frame({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const openPalette = useCallback(() => setPaletteOpen(true), []);
@@ -62,7 +64,8 @@ function Frame({ children }: { children: ReactNode }) {
       <div className="flex flex-col flex-1 min-w-0 min-h-0">
         <TopNav />
         <main id="main" tabIndex={-1} className="flex-1 min-h-0 overflow-auto outline-none">
-          {children}
+          {/* keyed by route: every page change replays a short fade/slide-in */}
+          <div key={pathname} className="nx-page min-h-full">{children}</div>
         </main>
       </div>
       <EvidenceDrawer />

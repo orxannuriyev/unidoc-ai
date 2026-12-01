@@ -19,7 +19,7 @@ export function SearchHome() {
       <div className="nx-home-glow" aria-hidden />
       <section className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-16 text-center">
         <div className="nx-anim flex items-center gap-3">
-          <span aria-hidden className="nx-brand-mark inline-flex size-14 items-center justify-center text-[22px] font-bold">NF</span>
+          <span aria-hidden className="nx-brand-mark nx-float inline-flex size-14 items-center justify-center rounded-2xl text-[22px] font-bold">NF</span>
           <span className="text-[34px] font-bold tracking-tight text-primary">
             NEXUSFACTORY<span className="text-accent-fg">.AI</span>
           </span>
