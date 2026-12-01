@@ -139,6 +139,9 @@ _DIM_WORDS = {"line": ["line", "lines", "xett", "xetti", "xettler", "xetler", "x
               "product": ["product", "products", "sku", "mehsul", "mehsullar"]}
 _FOLLOWUP_START = re.compile(r"^\s*(and|what about|how about|same for|also|then|ve|bes|bəs|elece|həmçinin|hemcinin|a|i|"
                              r"a chto|i dlya)\b", re.I)
+# references back to the previous answer ("about this", "bu barədə", "həmin dayanma") mark a follow-up anywhere in the text
+_FOLLOWUP_REF = re.compile(r"\b(bu barədə|bu barede|bununla|bunun|onun|həmin|hemin|o dayanma|bu dayanma|about (this|that|it)|"
+                           r"(this|that|the same) (stop|event|incident|line|machine|order|failure)|it was|for it)\b", re.I)
 _OTHER_WORDS = ["other", "another", "the rest", "digər", "diger", "başqa", "basqa", "o biri", "drugoy", "drugaya", "drugie"]
 
 _AZ_LETTERS = set("əğışçöüƏĞİŞÇÖÜ")
@@ -347,7 +350,7 @@ def route(ctx: Any, question: str, *, history: list[dict[str, Any]] | None = Non
 
     # --- follow-up carry-over (before intent: entities may come from memory)
     prev = (history or [])[-1] if history else None
-    is_followup = bool(prev) and (bool(_FOLLOWUP_START.match(question)) or len(norm.split()) <= 4
+    is_followup = bool(prev) and (bool(_FOLLOWUP_START.match(question)) or bool(_FOLLOWUP_REF.search(question)) or len(norm.split()) <= 4
                                   or any(_phrase_hit(norm, stems, w) for w in _OTHER_WORDS))
     if prev and is_followup:
         u.followup = True

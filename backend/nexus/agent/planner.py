@@ -374,7 +374,11 @@ def make_plan(u: Understanding, sem: Any, available: set[str]) -> Plan:
         return b.plan()
 
     if intent == "document_question":
-        p = {"query": u.question, "k": 6}
+        q = u.question
+        if u.followup and "entities" in u.carried_over and u.resolved:
+            # "what documents are there about this?" has no content words of its own: search for the carried-over entities
+            q = f"{q} " + " ".join(nid.split(":", 1)[-1] for nid in u.resolved[:3])
+        p = {"query": q, "k": 6}
         if entity:
             p["entity"] = entity
         b.add("document_search", p, purpose="find the relevant passages", interpret="documents", section="what_happened")
