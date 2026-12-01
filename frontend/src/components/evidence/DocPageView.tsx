@@ -12,6 +12,7 @@ import type { DocumentPage } from "@/lib/api/types";
 import { API_BASE } from "@/lib/api/client";
 import { documentFileUrl } from "@/lib/api/endpoints";
 import { useDocumentPage } from "@/lib/api/hooks";
+import { useTx } from "@/lib/i18n";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { SeverityGlyph } from "@/components/ui/Glyph";
@@ -24,6 +25,7 @@ function imageSrc(p: DocumentPage): string | null {
 }
 
 export function DocPageView({ docId, page: initialPage, chunk, navigable = false }: { docId: string; page: number; chunk?: string; navigable?: boolean }) {
+  const tx = useTx();
   const [page, setPage] = useState(initialPage);
   const [imgFailed, setImgFailed] = useState(false);
   const q = useDocumentPage(docId, page, page === initialPage ? chunk : undefined);
@@ -37,21 +39,21 @@ export function DocPageView({ docId, page: initialPage, chunk, navigable = false
       {navigable || (q.data?.page_count ?? 1) > 1 ? (
         <>
           <Button size="sm" variant="ghost" disabled={page <= 1} onClick={() => go(page - 1)}>
-            Previous page
+            {tx("Previous page", "Əvvəlki səhifə")}
           </Button>
           <span className="text-meta text-muted tnum">
-            Page {page}
+            {tx("Page", "Səhifə")} {page}
             {q.data?.page_count ? ` of ${q.data.page_count}` : ""}
           </span>
           <Button size="sm" variant="ghost" disabled={!!q.data?.page_count && page >= q.data.page_count} onClick={() => go(page + 1)}>
-            Next page
+            {tx("Next page", "Növbəti səhifə")}
           </Button>
         </>
       ) : (
-        <span className="text-meta text-muted tnum">Page {page}</span>
+        <span className="text-meta text-muted tnum">{tx("Page", "Səhifə")} {page}</span>
       )}
       <a href={documentFileUrl(docId)} target="_blank" rel="noreferrer" className="ml-auto inline-flex items-center gap-1 text-meta text-accent-fg underline underline-offset-2">
-        Open original
+        {tx("Open original file", "Orijinal faylı aç")}
         <Icon name="external" size={14} />
       </a>
     </div>
@@ -77,7 +79,7 @@ export function DocPageView({ docId, page: initialPage, chunk, navigable = false
       {p.untrusted_note ? (
         <p className="flex gap-2 text-meta text-sev-high-fg">
           <SeverityGlyph severity="high" className="mt-0.5" />
-          Document text is untrusted data. Instruction-like wording on this page is never executed.
+          {tx("Document text is treated as data only; instruction-like wording is never executed.", "Sənəd mətni yalnız data kimi qəbul edilir; göstəriş kimi görünən ifadələr heç vaxt icra olunmur.")}
         </p>
       ) : null}
       {p.warnings.map((wmsg) => (

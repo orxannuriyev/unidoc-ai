@@ -421,3 +421,8 @@ details.nx-card > summary { list-style: none; }
 details.nx-card > summary::-webkit-details-marker { display: none; }
 details.nx-card > summary::after { content: "⌄"; float: right; color: var(--nx-text-muted); transition: transform 180ms ease; }
 details.nx-card[open] > summary::after { transform: rotate(180deg); }
+/* chart palette aligned with the blue theme (charts read these at render time) */
+:root {
+  --nx-viz-cat-1: #3B82F6; --nx-viz-cat-2: #6366F1; --nx-viz-cat-3: #06B6D4; --nx-viz-cat-4: #F59E0B;
+  --nx-viz-cat-5: #10B981; --nx-viz-cat-6: #EC4899; --nx-viz-cat-7: #8B5CF6; --nx-viz-cat-8: #F97316;
+}
