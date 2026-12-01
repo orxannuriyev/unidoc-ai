@@ -72,14 +72,14 @@ export function TopNav() {
     <header
       data-print="hide"
       className={cn(
-        "relative z-20 shrink-0 border-b bg-surface/80 backdrop-blur-xl transition-shadow duration-300",
-        scrolled ? "border-line-subtle shadow-[0_6px_24px_rgba(15,29,49,0.07)]" : "border-transparent",
+        "nx-topbar relative z-20 shrink-0 backdrop-blur-xl transition-shadow duration-300",
+        scrolled && "nx-topbar-scrolled",
       )}
     >
       <div className="relative mx-auto flex h-[72px] max-w-[1480px] items-center gap-6 px-4 md:px-8">
         <Link href="/" className="group flex items-center gap-2" aria-label="UniDocAI">
-          <LogoMark size={36} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105" />
-          <Wordmark className="hidden text-[20px] font-semibold tracking-[-0.02em] text-primary sm:inline" />
+          <LogoMark size={38} animated className="drop-shadow-[0_6px_14px_rgba(79,70,229,0.28)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105" />
+          <Wordmark className="hidden text-[21px] font-semibold tracking-[-0.03em] text-primary sm:inline" />
         </Link>
 
         <nav aria-label="Main" className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">

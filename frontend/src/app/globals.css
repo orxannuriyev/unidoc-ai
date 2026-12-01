@@ -475,3 +475,10 @@ details.nx-card[open] > summary::after { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) {
   .nx-logo-live *, .nx-shimmer-text, .nx-ring-flow, .nx-blob, .nx-net line, .nx-net circle, .nx-net-drift, .nx-caret { animation: none !important; }
 }
+
+/* top bar blends into the page: same colour as the canvas, soft fade below, shadow only after scrolling */
+.nx-topbar { background: color-mix(in srgb, var(--nx-bg-canvas) 82%, transparent); }
+.nx-topbar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--nx-bg-canvas) 82%, transparent), transparent); opacity: 1; transition: opacity 300ms ease; }
+.nx-topbar-scrolled { box-shadow: 0 8px 28px rgb(15 29 49 / 0.06); }
+.nx-topbar-scrolled::after { opacity: 0; }
