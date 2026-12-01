@@ -339,8 +339,8 @@ main#main { padding-bottom: 24px; }
 /* ---------------------------------------------------------------- search-first layout (2026-12-02) */
 .nx-search-ring { background: linear-gradient(90deg, #14B8A6, #22D3EE, #6366F1, #14B8A6); background-size: 300% 100%; box-shadow: 0 8px 30px rgb(20 184 166 / 0.16); }
 .nx-search-busy { animation: nx-shimmer 2.4s linear infinite; }
-.nx-chip { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 10px; background: var(--nx-bg-surface);
-  border: 1px solid var(--nx-border-subtle); box-shadow: 0 2px 8px rgb(15 29 49 / 0.06); color: var(--nx-text-primary); font-size: 14px;
+.nx-chip { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 10px; background: var(--nx-bg-surface);
+  border: 1px solid var(--nx-border-subtle); box-shadow: 0 2px 8px rgb(15 29 49 / 0.06); color: var(--nx-text-primary); font-size: 15px;
   transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease; }
 .nx-chip:hover { transform: translateY(-2px); border-color: var(--nx-accent-fill); box-shadow: 0 8px 20px rgb(15 29 49 / 0.10); }
 .nx-home-glow { position: absolute; inset: 0; pointer-events: none;
@@ -375,7 +375,7 @@ main#main { padding-bottom: 24px; }
 .nx-search-ring { background: linear-gradient(90deg, #3B82F6, #06B6D4, #6366F1, #3B82F6) !important; background-size: 300% 100% !important; box-shadow: 0 10px 34px rgb(37 99 235 / 0.18) !important; }
 .nx-ai-card { background: linear-gradient(120deg, #3B82F6, #06B6D4 35%, #6366F1 70%, #A855F7) !important; }
 .nx-result-box { border-color: color-mix(in srgb, #3B82F6 28%, transparent) !important; background: color-mix(in srgb, var(--nx-bg-surface) 96%, #3B82F6) !important; }
-.nx-home-glow { background: radial-gradient(640px 320px at 50% 35%, rgb(59 130 246 / 0.13), transparent 70%), radial-gradient(420px 260px at 75% 60%, rgb(99 102 241 / 0.08), transparent 70%) !important; }
+.nx-home-glow { background: radial-gradient(640px 320px at 50% 35%, rgb(59 130 246 / 0.13), transparent 70%), radial-gradient(520px 300px at 50% 70%, rgb(99 102 241 / 0.07), transparent 70%) !important; }
 .nx-chip:hover { border-color: #3B82F6 !important; color: #1D4ED8; }
 .nx-live-dot { background: #22C55E; }
 @keyframes nx-pulse-green { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); } 70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }

@@ -34,31 +34,31 @@ export function TopNav() {
   const active = (href: string) => (href === "/" ? path === "/" || path.startsWith("/copilot") : path.startsWith(href));
   return (
     <header data-print="hide" className="relative z-20 shrink-0 border-b border-line bg-surface/85 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-3 px-4 md:px-6">
+      <div className="mx-auto flex h-[76px] max-w-[1480px] items-center gap-4 px-4 md:px-8">
         <Link href="/" className="flex items-center gap-2.5" aria-label="NexusFactory AI">
-          <LogoMark size={36} className="drop-shadow-[0_4px_10px_rgba(37,99,235,0.30)]" />
-          <Wordmark className="hidden text-[18px] font-semibold tracking-tight text-primary sm:inline" />
+          <LogoMark size={42} className="drop-shadow-[0_4px_10px_rgba(37,99,235,0.30)]" />
+          <Wordmark className="hidden text-[21px] font-semibold tracking-tight text-primary sm:inline" />
         </Link>
-        <nav aria-label="Main" className="ml-4 hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="ml-8 hidden items-center gap-2 md:flex">
           {main.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               aria-current={active(l.href) ? "page" : undefined}
-              className={cn("rounded-lg px-3 py-1.5 text-label transition-colors", active(l.href) ? "bg-accent-subtle font-semibold text-accent-fg" : "text-secondary hover:bg-hover hover:text-primary")}
+              className={cn("whitespace-nowrap rounded-xl px-4 py-2 text-[16px] transition-colors", active(l.href) ? "bg-accent-subtle font-semibold text-accent-fg" : "text-secondary hover:bg-hover hover:text-primary")}
             >
               {tx(l.en, l.az)}
             </Link>
           ))}
           <div className="relative">
-            <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-label text-secondary hover:bg-hover hover:text-primary">
+            <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-4 py-2 text-[16px] text-secondary hover:bg-hover hover:text-primary">
               {tx("More", "Daha çox")} <Icon name="chevronDown" size={14} />
             </button>
             {more && (
               <ul className="nx-card absolute left-0 top-full mt-2 w-56 overflow-hidden py-1" onMouseLeave={() => setMore(false)}>
                 {extra.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} onClick={() => setMore(false)} className="block px-4 py-2 text-body text-primary hover:bg-hover">{tx(l.en, l.az)}</Link>
+                    <Link href={l.href} onClick={() => setMore(false)} className="block px-4 py-2.5 text-[16px] text-primary hover:bg-hover">{tx(l.en, l.az)}</Link>
                   </li>
                 ))}
               </ul>
@@ -72,9 +72,9 @@ export function TopNav() {
             type="button"
             aria-label={`Theme: ${theme}`}
             onClick={() => set({ theme: THEME_NEXT[theme] })}
-            className="inline-flex size-8 items-center justify-center rounded-full text-secondary hover:bg-hover"
+            className="inline-flex size-10 items-center justify-center rounded-full text-secondary hover:bg-hover"
           >
-            <Icon name={theme === "dark" ? "moon" : theme === "light" ? "sun" : "monitor"} size={16} />
+            <Icon name={theme === "dark" ? "moon" : theme === "light" ? "sun" : "monitor"} size={20} />
           </button>
         </div>
       </div>

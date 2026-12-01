@@ -62,7 +62,7 @@ function ProvenanceView({ wh, building, graphDown, message, className }: {
   const { t } = useT();
   return (
     <div className={cn("flex items-center gap-2 min-w-0", className)} aria-label="Data provenance">
-      <span className="inline-flex items-center gap-2 text-meta text-secondary whitespace-nowrap" title={`${t("bar.dataVersion")} ${wh?.version ?? "—"}${wh?.as_of_source ? ` · ${wh.as_of_source}` : ""}`}>
+      <span className="inline-flex items-center gap-2 text-[14px] text-secondary whitespace-nowrap" title={`${t("bar.dataVersion")} ${wh?.version ?? "—"}${wh?.as_of_source ? ` · ${wh.as_of_source}` : ""}`}>
         <span className="nx-live-dot" aria-hidden />
         {t("bar.asOf")} <span className="tnum font-semibold text-primary">{wh?.as_of ? formatTs(wh.as_of) : "—"}</span>
       </span>
@@ -94,7 +94,7 @@ export function LangSwitch() {
           role="radio"
           aria-checked={lang === l}
           onClick={() => set({ lang: l })}
-          className={cn("h-6 rounded-full px-2.5 text-label font-semibold uppercase transition-colors", lang === l ? "bg-accent-fill text-accent-on" : "text-secondary hover:text-primary")}
+          className={cn("h-8 rounded-full px-3.5 text-[14px] font-semibold uppercase transition-colors", lang === l ? "bg-accent-fill text-accent-on" : "text-secondary hover:text-primary")}
         >
           {l}
         </button>
