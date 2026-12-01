@@ -11,7 +11,6 @@ from datetime import datetime, timedelta
 import pytest
 
 from nexus.analytics.impact import business_impact
-from nexus.analytics.prioritize import maintenance_prioritize
 from nexus.analytics.rca import root_cause_analysis
 from nexus.core.context import AppContext
 
@@ -120,10 +119,3 @@ def test_h5_contradiction_ru_document(env):
     ok.append(_check("H5", "no limit exceedance (truth: none)", h5["precursor"]["first_exceedance_utc"],
                      pre.get("first_exceedance"), pre.get("first_exceedance") is None))
     assert all(ok), [a for a in AGREEMENT if not a[4]]
-
-
-def test_h4_bottleneck_priority(env):
-    h4 = env["sc"]["H4"]
-    pr = maintenance_prioritize(env["ctx"], {})
-    top = [r["equipment_id"] for r in pr.data["ranking"][:3]]
-    assert _check("H4", "bottleneck in top-3", h4["entities"]["equipment"], top, h4["entities"]["equipment"] in top)

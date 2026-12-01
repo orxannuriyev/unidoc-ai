@@ -474,17 +474,7 @@ export type CopilotStreamEventName = CopilotStreamEvent["event"];
 
 /* ------------------------------------------------------------------ analytics / simulator / reports */
 
-export type AnalyticsToolName =
-  | "kpi_calculate"
-  | "anomaly_detect"
-  | "failure_risk"
-  | "production_forecast"
-  | "quality_risk"
-  | "order_delay_risk"
-  | "root_cause_analysis"
-  | "business_impact"
-  | "statistics_summary"
-  | "maintenance_prioritize";
+export type AnalyticsToolName = "kpi_calculate" | "root_cause_analysis" | "business_impact";
 
 export interface ToolDescriptor {
   name: string;

@@ -1,4 +1,4 @@
-"""Health, status, tool catalog, evaluation results and the audit log."""
+"""Health, status, tool catalog and the audit log."""
 from __future__ import annotations
 
 import json
@@ -10,11 +10,10 @@ from nexus.core.audit import get_audit_log
 from nexus.core.config import REPO_ROOT
 from nexus.core.tooling import registry
 
-from ..deps import ANALYTICS_TOOLS, SIMULATION_TOOL, AppState, get_state
+from ..deps import ANALYTICS_TOOLS, AppState, get_state
 from ..services import build_info, try_fetch
 
 router = APIRouter(tags=["system"])
-EVAL_RESULTS_DIR = REPO_ROOT / "eval" / "results"
 MAX_EVAL_FILE_BYTES = 5 * 1024 * 1024
 
 
@@ -78,7 +77,7 @@ def tools(state: AppState = Depends(get_state)) -> dict[str, Any]:
     for name, spec in sorted(reg.items()):
         sch = spec.json_schema()
         items.append({**sch, "category": spec.category, "read_only": spec.read_only,
-                      "api": ("analytics" if name in ANALYTICS_TOOLS else "simulate" if name == SIMULATION_TOOL else None)})
+                      "api": ("analytics" if name in ANALYTICS_TOOLS else None)})
     if "kpi_calculate" not in reg:  # always runnable through the KPI engine
         from nexus.analytics.kpi import KpiParams
 
@@ -88,27 +87,6 @@ def tools(state: AppState = Depends(get_state)) -> dict[str, Any]:
     return {"tools": items, "analytics_runnable": list(ANALYTICS_TOOLS),
             "unavailable": sorted(set(ANALYTICS_TOOLS) - set(reg) - {"kpi_calculate"}),
             "load_errors": state.tool_load_errors}
-
-
-@router.get("/eval/results")
-def eval_results(include_content: bool = Query(True)) -> dict[str, Any]:
-    """Evaluation runs stored as ``eval/results/*.json`` (empty list when none exist yet)."""
-    out: list[dict[str, Any]] = []
-    d = EVAL_RESULTS_DIR
-    if d.is_dir():
-        for p in sorted(d.glob("*.json"), key=lambda x: x.stat().st_mtime, reverse=True)[:100]:
-            item: dict[str, Any] = {"name": p.name, "size_bytes": p.stat().st_size,
-                                    "modified": p.stat().st_mtime}
-            if include_content:
-                if p.stat().st_size > MAX_EVAL_FILE_BYTES:
-                    item["error"] = "file too large to inline"
-                else:
-                    try:
-                        item["content"] = json.loads(p.read_text(encoding="utf-8"))
-                    except (OSError, json.JSONDecodeError) as e:
-                        item["error"] = f"unreadable: {type(e).__name__}"
-            out.append(item)
-    return {"results": out, "directory": "eval/results"}
 
 
 @router.get("/audit")

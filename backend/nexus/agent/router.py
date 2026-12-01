@@ -29,6 +29,7 @@ __all__ = ["INTENTS", "EntityMention", "Understanding", "detect_language", "rout
 INTENTS = (
     "kpi_query", "lookup", "root_cause", "impact", "timeline", "relationship", "document_question",
     "anomaly", "risk_forecast", "what_if", "comparison", "data_quality", "clarify", "out_of_scope",
+    "unsupported",  # risk_forecast / what_if questions are recognised, then answered with a scoped refusal
 )
 
 # ----------------------------------------------------------------------------- lexicon
@@ -373,8 +374,11 @@ def route(ctx: Any, question: str, *, history: list[dict[str, Any]] | None = Non
     u.intent_scores = scores
     u.secondary_intents = [k for k, v in sorted(scores.items(), key=lambda kv: -kv[1]) if k != intent and v >= 2][:3]
 
-    if u.intent == "what_if":
-        u.scenario = parse_scenario(question)
+    if u.intent in ("what_if", "risk_forecast"):
+        # forecasting / simulation are deliberately out of the product scope: the platform explains what happened,
+        # why, and what it affected. Answer with a scoped refusal instead of a guessed forecast.
+        u.intent_scores = scores
+        u.intent = "unsupported"
     # glossary value terms ("late", "unplanned", "corrective") -> SQL predicates for list / ranking queries
     as_of_date = str(u.as_of)[:10] if u.as_of else None
     for h in hits:
@@ -462,29 +466,6 @@ _SCEN_PATTERNS: list[tuple[str, str, str]] = [
     ("mtbf_improvement", r"mtbf[^.%]{0,40}?" + _NUM_W + r"\s*%", "improvement_pct"),
     ("pm_interval", r"(?:pm|preventive|profilaktik)\w*[^.%]{0,40}?" + _NUM_W + r"\s*%", "pm_interval_change_pct"),
 ]
-
-
-def parse_scenario(question: str) -> dict[str, Any] | None:
-    """Generic what-if scenario cues (EN/AZ): outage length, demand / rate / MTBF / PM-interval changes,
-    a backup asset, repeated failures. Only stated numbers are used; nothing is assumed."""
-    n = _norm(question)
-    if re.search(r"\b(?:backup|redundan\w*|standby|ehtiyat|rezerv)\b", n):
-        return {"kind": "redundancy", "name": "redundancy"}
-    if re.search(r"\b(?:fails? again|fail again|another failure|yeniden siradan|tekrar siradan|yeniden nasaz)\w*", n):
-        m = re.search(r"(\d+)\s*(?:more|additional|elave)\b", n)
-        return {"kind": "failure_recurrence", "name": "failure_recurrence", "occurrences": int(m.group(1)) if m else 1}
-    for kind, rx, fld in _SCEN_PATTERNS:
-        m = re.search(rx, n)
-        if not m:
-            continue
-        val = float(m.group(1).replace(",", "."))
-        if fld == "days":
-            return {"kind": kind, "name": f"downtime {val:g} d", "hours": val * 24}
-        if kind in ("demand", "line_rate") and re.search(r"\b(?:decrease|drop|reduce|fall|azal)\w*", n):
-            val = -val
-        sc: dict[str, Any] = {"kind": kind, "name": f"{kind} {val:g}", fld: val}
-        return sc
-    return None
 
 
 def _dim_of(nid: str) -> str | None:

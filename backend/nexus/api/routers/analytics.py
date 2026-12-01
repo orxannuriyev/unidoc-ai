@@ -1,4 +1,4 @@
-"""Risk & predictive analytics runner and the what-if simulator.
+"""Direct runner for the investigation tools (KPI, root cause, business impact).
 
 ``POST /api/analytics/{tool_name}`` runs one allow-listed, registered, read-only analytics /
 investigation tool with validated parameters and returns its ``ToolResult``. ``kpi_calculate``
@@ -15,9 +15,8 @@ from pydantic import ValidationError
 
 from nexus.core.tooling import registry, run_tool
 
-from ..deps import ANALYTICS_TOOLS, SIMULATION_TOOL, AppState, get_state, to_jsonable
+from ..deps import ANALYTICS_TOOLS, AppState, get_state
 from ..errors import ApiError
-from ..schemas import SimulateCompareRequest
 
 router = APIRouter(tags=["analytics"])
 log = logging.getLogger("nexus.api.analytics")
@@ -62,39 +61,3 @@ def run_analytics(tool_name: str = Path(pattern=r"^[a-z_]{1,64}$"),
         raise ApiError(404, "unknown_tool", f"{tool_name!r} is not an analytics tool runnable through the API",
                        detail={"allowed": list(ANALYTICS_TOOLS)})
     return run_registered(state, tool_name, params)
-
-
-@router.post("/simulate")
-def simulate(params: dict[str, Any] = Body(default_factory=dict), state: AppState = Depends(get_state)) -> dict[str, Any]:
-    """What-if scenario (``scenario_simulate``): deterministic, advisory, with stated assumptions."""
-    return run_registered(state, SIMULATION_TOOL, params)
-
-
-def _numeric_leaves(d: Any, prefix: str = "", depth: int = 0, out: dict[str, float] | None = None) -> dict[str, float]:
-    out = {} if out is None else out
-    if depth > 2 or len(out) > 60:
-        return out
-    if isinstance(d, dict):
-        for k, v in d.items():
-            key = f"{prefix}.{k}" if prefix else str(k)
-            if isinstance(v, bool):
-                continue
-            if isinstance(v, (int, float)):
-                out[key] = v
-            elif isinstance(v, dict):
-                _numeric_leaves(v, key, depth + 1, out)
-    return out
-
-
-@router.post("/simulate/compare")
-def simulate_compare(req: SimulateCompareRequest, state: AppState = Depends(get_state)) -> dict[str, Any]:
-    """Run up to 6 scenarios and line up their numeric outputs side by side (no numbers are derived here)."""
-    results = []
-    for i, sc in enumerate(req.scenarios):
-        r = run_registered(state, SIMULATION_TOOL, sc.params)
-        results.append({"label": sc.label or f"Scenario {i + 1}", "params": to_jsonable(sc.params), "result": r})
-    leaves = [_numeric_leaves(r["result"].get("data")) for r in results]
-    keys = list(dict.fromkeys(k for lv in leaves for k in lv))
-    table = [{"metric": k, **{r["label"]: lv.get(k) for r, lv in zip(results, leaves)}} for k in keys]
-    return {"scenarios": results, "comparison": {"columns": ["metric", *[r["label"] for r in results]], "rows": table,
-                                                 "note": "numeric fields of each scenario's result data, unchanged"}}

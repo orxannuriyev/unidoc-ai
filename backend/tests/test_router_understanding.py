@@ -23,13 +23,13 @@ def test_language_detection(text, lang):
     ("Dünən istehsal niyə dayandı?", "root_cause"),
     ("What was the OEE last week?", "kpi_query"),
     ("Ötən həftə OEE nə qədər olub?", "kpi_query"),
-    ("What would happen if the filler is down for 8 hours?", "what_if"),
-    ("Əgər kompressor 8 saat dayansa nə olar?", "what_if"),
+    ("What would happen if the filler is down for 8 hours?", "unsupported"),
+    ("Əgər kompressor 8 saat dayansa nə olar?", "unsupported"),
     ("Which equipment is upstream of the filler?", "relationship"),
     ("What does the SOP say about lockout?", "document_question"),
     ("Show me the timeline of events on the compressor", "timeline"),
     ("Were there any anomalies in vibration?", "anomaly"),
-    ("Which orders are at risk of delay next week?", "risk_forecast"),
+    ("Which orders are at risk of delay next week?", "unsupported"),
     ("What is the business impact of the stop?", "impact"),
     ("Rank lines by downtime", "comparison"),
     ("How good is the data quality of the downtime log?", "data_quality"),
@@ -96,22 +96,6 @@ def test_followup_without_entities_carries_previous(fixture_ctx):
 def test_out_of_scope_has_no_domain_signal(fixture_ctx):
     u = route(fixture_ctx, "Tell me a joke")
     assert u.intent == "out_of_scope" and not u.resolved and not u.metrics
-
-
-@pytest.mark.parametrize("q,kind,field,value", [
-    ("What if Compressor A is down for 8 hours?", "downtime", "hours", 8.0),
-    ("Əgər kompressor 2 gün dayansa nə olar?", "downtime", "hours", 48.0),
-    ("What if demand increases by 15%?", "demand", "demand_change_pct", 15.0),
-    ("What if demand drops by 10%?", "demand", "demand_change_pct", -10.0),
-    ("What if we add a backup compressor?", "redundancy", None, None),
-])
-def test_what_if_scenario_parsing(q, kind, field, value):
-    from nexus.agent.router import parse_scenario
-
-    sc = parse_scenario(q)
-    assert sc and sc["kind"] == kind
-    if field:
-        assert sc[field] == pytest.approx(value)
 
 
 def test_glossary_value_terms_become_sql_filters(fixture_ctx):

@@ -1,7 +1,7 @@
 """Rule-level tests for analytics/impact.py on a tiny hand-built canonical warehouse.
 
 The fixture (``make_warehouse``) is generic synthetic data (invented ids, not the demo dataset) and is
-reused by the RCA / simulation / prioritization rule tests.
+reused by the RCA rule tests.
 """
 from __future__ import annotations
 
@@ -198,12 +198,10 @@ def bucket(res, name):
 
 
 def test_tools_registered():
-    import nexus.analytics.prioritize  # noqa: F401
     import nexus.analytics.rca  # noqa: F401
-    import nexus.analytics.simulate  # noqa: F401
 
     reg = registry()
-    for name in ("root_cause_analysis", "business_impact", "scenario_simulate", "maintenance_prioritize"):
+    for name in ("root_cause_analysis", "business_impact"):
         assert name in reg and reg[name].read_only
         assert reg[name].json_schema()["parameters"]["type"] == "object"
 

@@ -37,8 +37,6 @@ export const getHealth = (o: Sig = {}) => api<HealthResponse>("/api/health", { .
 export const getStatus = (o: Sig = {}) => api<StatusResponse>("/api/status", { ...o, timeoutMs: 20_000 });
 export const listTools = (o: Sig = {}) =>
   api<{ tools: ToolDescriptor[]; analytics_runnable: string[]; unavailable: string[]; load_errors?: Json }>("/api/tools", o);
-export const getEvalResults = (o: Sig = {}) =>
-  api<{ results: { name: string; size_bytes: number; modified: number; content?: unknown; error?: string }[]; directory: string }>("/api/eval/results", o);
 export const getAudit = (limit = 100, o: Sig = {}) =>
   api<{ entries: Json[]; chain_ok: boolean; chain_message: string }>("/api/audit", { query: { limit }, ...o });
 
@@ -171,14 +169,6 @@ export const rerunEvidenceSql = (body: SqlRunRequest, o: Sig = {}) =>
 export type AnalyticsResult<D = unknown> = ToolResult<D> & { warehouse_version?: string };
 export const runAnalytics = <D = unknown>(tool: AnalyticsToolName, params: Json, o: Sig = {}) =>
   api<AnalyticsResult<D>>(`/api/analytics/${tool}`, { method: "POST", body: params, timeoutMs: 120_000, ...o });
-export const simulate = (params: Json, o: Sig = {}) => api<AnalyticsResult>("/api/simulate", { method: "POST", body: params, timeoutMs: 120_000, ...o });
-export const simulateCompare = (body: { scenarios: { label?: string; params: Json }[] }, o: Sig = {}) =>
-  api<Json & { results?: { label: string; params: Json; result: AnalyticsResult }[] }>("/api/simulate/compare", {
-    method: "POST",
-    body,
-    timeoutMs: 180_000,
-    ...o,
-  });
 
 /* ---------------------------------------------------------------- reports */
 /** Returns the generated file; save it with saveBlob(blob, filename ?? fallback). */

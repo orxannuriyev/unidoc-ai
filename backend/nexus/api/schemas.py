@@ -63,16 +63,6 @@ class EvidenceSqlRequest(Strict):
     use_current_version: bool = Field(default=False, description="re-run on CURRENT instead of the answer's version")
 
 
-# ------------------------------------------------------------------ simulator
-class ScenarioItem(Strict):
-    label: str | None = Field(default=None, max_length=120)
-    params: dict[str, Any] = Field(default_factory=dict)
-
-
-class SimulateCompareRequest(Strict):
-    scenarios: list[ScenarioItem] = Field(min_length=1, max_length=6)
-
-
 # ------------------------------------------------------------------ reports
 class ReportRequest(Strict):
     kind: Literal["investigation", "kpi", "data_quality"]

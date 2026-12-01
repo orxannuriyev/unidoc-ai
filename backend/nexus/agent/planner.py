@@ -222,9 +222,6 @@ def exceedance_sql(sem: Any, equipment_ids: list[str], start: Any, end: Any, lim
 #: glossary tables that describe events an investigation starts from (in preference order)
 _EVENT_TABLES = ("downtime_event", "failure", "maintenance_work_order", "quality_inspection", "sales_order",
                  "production_run", "sensor_reading")
-_RISK_TOOLS = {"failure": "failure_risk", "maintenance_work_order": "maintenance_prioritize",
-               "production_run": "production_forecast", "quality_inspection": "quality_risk", "defect": "quality_risk",
-               "sales_order": "order_delay_risk"}
 
 
 class _Builder:
@@ -332,8 +329,6 @@ def make_plan(u: Understanding, sem: Any, available: set[str]) -> Plan:
             _impact_kpis(b, group=1)
         b.add("document_search", {"query": "$doc_query", "entity": "$focus_entity", "k": 4},
               group=1, purpose="incident reports / manuals / logs about the focus entity", interpret="documents", section="why")
-        b.add("maintenance_prioritize", {}, bind=True, group=2, purpose="advisory maintenance priorities",
-              interpret="generic", section="actions")
         return b.plan()
 
     if intent == "impact":
@@ -396,22 +391,6 @@ def make_plan(u: Understanding, sem: Any, available: set[str]) -> Plan:
             elif eq:
                 b.add("sql_query", {"sql": "$exceedance_window_sql", "purpose": "readings outside the documented normal band"},
                       purpose="band exceedances (fallback)", interpret="exceedances")
-        return b.plan()
-
-    if intent == "risk_forecast":
-        wanted = [_RISK_TOOLS[t] for t in u.tables if t in _RISK_TOOLS]
-        if not wanted:
-            wanted = ["failure_risk"]
-        for name in dict.fromkeys(wanted):
-            b.add(name, {}, bind=True, purpose=f"{name.replace('_', ' ')}", interpret="generic", section="what_next")
-        return b.plan()
-
-    if intent == "what_if":
-        params: dict[str, Any] = {"scenarios": [u.scenario]} if u.scenario else {}
-        if not u.scenario:
-            b.notes.append("no scenario parameters recognised in the question: baseline only")
-        b.add("scenario_simulate", params, bind=True, purpose="what-if simulation", interpret="generic",
-              section="what_next")
         return b.plan()
 
     if intent == "comparison":

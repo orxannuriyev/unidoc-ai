@@ -43,11 +43,9 @@ CONV_ID = re.compile(r"^[A-Za-z0-9_\-]{1,64}$")
 ANSWER_ID = re.compile(r"^ans_[0-9a-f]{16}$")
 ACTOR_RE = re.compile(r"[^A-Za-z0-9_.@\-]")
 
-ANALYTICS_TOOLS: tuple[str, ...] = (
-    "kpi_calculate", "anomaly_detect", "failure_risk", "production_forecast", "quality_risk", "order_delay_risk",
-    "root_cause_analysis", "business_impact", "statistics_summary", "maintenance_prioritize",
-)
-SIMULATION_TOOL = "scenario_simulate"
+# Investigation tools runnable directly through the API (forecasting / simulation / maintenance optimisation were
+# removed from the product scope; anomaly detection stays an internal tool of the AI investigation).
+ANALYTICS_TOOLS: tuple[str, ...] = ("kpi_calculate", "root_cause_analysis", "business_impact")
 
 
 class _Unset:

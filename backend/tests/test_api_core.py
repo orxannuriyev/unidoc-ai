@@ -109,11 +109,6 @@ def test_audit_endpoint_verifies_chain(env):
     assert any(e["action"] == "warehouse.build" for e in r["entries"])
 
 
-def test_eval_results_empty_or_listed(env):
-    r = env["client"].get("/api/eval/results")
-    assert r.status_code == 200 and isinstance(r.json()["results"], list)
-
-
 def test_openapi_lists_all_route_groups(env):
     paths = env["client"].get("/api/openapi.json").json()["paths"]
     for p in ("/api/health", "/api/status", "/api/sources", "/api/sources/upload", "/api/build", "/api/jobs/{job_id}",
@@ -122,8 +117,7 @@ def test_openapi_lists_all_route_groups(env):
               "/api/graph/search", "/api/graph/neighborhood", "/api/graph/path", "/api/graph/dependencies",
               "/api/graph/propagation", "/api/graph/timeline", "/api/graph/overview", "/api/evidence/records",
               "/api/evidence/document/{doc_id}/page/{n}", "/api/evidence/document/{doc_id}/file", "/api/evidence/sql",
-              "/api/analytics/{tool_name}", "/api/tools", "/api/simulate", "/api/simulate/compare", "/api/reports",
-              "/api/eval/results"):
+              "/api/analytics/{tool_name}", "/api/tools", "/api/reports"):
         assert p in paths, p
 
 

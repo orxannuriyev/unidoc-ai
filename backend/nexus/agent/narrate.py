@@ -30,7 +30,7 @@ from nexus.core.evidence import (
 )
 
 __all__ = ["Collector", "INTERPRETERS", "fmt_num", "render_markdown", "t", "SECTIONS", "abstain_text",
-           "clarify_markdown", "out_of_scope_text"]
+           "clarify_markdown", "out_of_scope_text", "unsupported_text"]
 
 SECTIONS = ("what_happened", "why", "affected", "impact", "what_next", "actions")
 
@@ -736,6 +736,16 @@ def abstain_text(lang: str, reason: str | None = None) -> str:
     if reason:
         txt += "\n\n" + t(lang, "abstain_reason", reason=reason)
     return txt
+
+
+def unsupported_text(lang: str) -> str:
+    if lang == "az":
+        return ("Bu platforma gələcəyi proqnozlaşdırmır və ssenari simulyasiyası aparmır. O, **nə baş verdiyini, niyə baş "
+                "verdiyini və nəyə təsir etdiyini** sübutlarla izah edir.\n\nMəsələn soruşun: “Dünən istehsal niyə dayandı?” "
+                "və ya “Kompressorun dayanması hansı sifarişlərə təsir etdi?”")
+    return ("This platform does not forecast the future or run what-if simulations. It explains **what happened, why it "
+            "happened and what it affected**, with evidence.\n\nTry for example: “Why did production stop yesterday?” or "
+            "“Which orders were affected by the compressor stop?”")
 
 
 def out_of_scope_text(lang: str) -> str:

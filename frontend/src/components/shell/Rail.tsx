@@ -1,6 +1,6 @@
 "use client";
 /**
- * Navigation (theme v2): dark navy sidebar, five primary modules up front, the rest under "More tools".
+ * Navigation (theme v2): dark navy sidebar, four primary modules up front, the rest under "More tools".
  * Labels and one-line purposes come from i18n (AZ / EN). Collapsible to icons.
  */
 import Link from "next/link";
@@ -13,8 +13,8 @@ import { CountBadge } from "@/components/ui/Badge";
 import { MODULES, moduleForPath } from "./nav";
 import { usePreferences } from "./Preferences";
 
-const PRIMARY = ["command", "copilot", "risk", "simulate", "data"];
-const MORE = ["investigations", "graph", "evidence", "reports"];
+const PRIMARY = ["command", "copilot", "investigations", "data"];
+const MORE = ["graph", "evidence", "reports"];
 
 export function NavList({ onNavigate, expanded = true }: { onNavigate?: () => void; expanded?: boolean }) {
   const pathname = usePathname();

@@ -47,7 +47,6 @@ export const qk = {
   evidenceRecords: (ids: string[]) => ["evidence", "records", [...ids].sort().join(",")] as const,
   documentPage: (doc: string, page: number) => ["evidence", "doc", doc, page] as const,
   tools: ["tools"] as const,
-  evalResults: ["eval"] as const,
 };
 
 type Opts<T> = Omit<UseQueryOptions<T, ApiError>, "queryKey" | "queryFn">;
@@ -291,7 +290,4 @@ export const useRerunSql = () => useMutation({ mutationFn: (b: SqlRunRequest) =>
 export const useTools = () => useQuery({ queryKey: qk.tools, queryFn: ({ signal }) => ep.listTools({ signal }), staleTime: Infinity });
 export const useAnalytics = <D = unknown>(tool: AnalyticsToolName) =>
   useMutation({ mutationFn: (params: Record<string, unknown>) => ep.runAnalytics<D>(tool, params) });
-export const useSimulate = () => useMutation({ mutationFn: (b: Record<string, unknown>) => ep.simulate(b) });
-export const useSimulateCompare = () => useMutation({ mutationFn: (b: Parameters<typeof ep.simulateCompare>[0]) => ep.simulateCompare(b) });
 export const useCreateReport = () => useMutation({ mutationFn: (b: ReportRequest) => ep.createReport(b) });
-export const useEvalResults = () => useQuery({ queryKey: qk.evalResults, queryFn: ({ signal }) => ep.getEvalResults({ signal }) });

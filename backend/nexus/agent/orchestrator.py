@@ -140,6 +140,11 @@ class Orchestrator:
             return self._finish(run, self._abstain(run, None, f"could not analyse the question ({type(e).__name__})"),
                                 None, conversation_id)
         run.emit({"type": "understanding", "understanding": u.model_dump(mode="json")})
+        if u.intent == "unsupported":
+            run.step("abstain", "unsupported", output_summary="forecasting / simulation is outside the product scope")
+            ans = Answer(question=question, answer_markdown=narrate.unsupported_text(u.language), abstained=True,
+                         intent="unsupported", uncertainty=["forecasting and what-if simulation are not part of this platform"])
+            return self._finish(run, ans, u, conversation_id)
         if u.intent == "out_of_scope":
             run.step("abstain", "out_of_scope", output_summary="question outside the industrial data scope")
             ans = Answer(question=question, answer_markdown=narrate.out_of_scope_text(u.language), abstained=True,
@@ -740,10 +745,7 @@ class Orchestrator:
             uncertainty.append(f"contradiction — {c.get('quantity')}" + (f" for {c['entity']}" if c.get("entity") else "") + f": {vals}")
         if plan is not None and plan.unavailable:
             uncertainty.append("tools not available in this deployment: " + ", ".join(plan.unavailable))
-        # simulations / forecasts are inferred by nature: they answer the question when their evidence holds
-        modelled = [f for f in findings if f.status == FindingStatus.inferred and f.evidence_ids
-                    and u.intent in ("what_if", "risk_forecast")]
-        abstained = not verified and not modelled
+        abstained = not verified
         reason = None
         documented = any(f.basis == CauseBasis.documented and f.status == FindingStatus.verified for f in findings)
         if (mode == "offline" and u.intent == "root_cause" and not col.focus.get("focus_event") and not documented

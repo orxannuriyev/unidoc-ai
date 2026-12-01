@@ -59,10 +59,7 @@ Liveness only. `{"status": "ok", "api_version": "1.0"}`
 Without a warehouse: `warehouse.ready=false`, `version=null`, plus a `message` with the next steps.
 
 ### `GET /api/tools`
-Catalog of registered agent tools: `{"tools": [{name, description, parameters (JSON schema), category, read_only, api}], "analytics_runnable": [...], "unavailable": [...], "load_errors": {...}}`. `api` is `"analytics"` (runnable via `/api/analytics/{name}`), `"simulate"` or `null` (agent-only).
-
-### `GET /api/eval/results?include_content=true`
-Reads `eval/results/*.json` (newest first, ≤ 100 files, each ≤ 5 MB inlined): `{"results": [{"name", "size_bytes", "modified", "content"}], "directory": "eval/results"}`. Empty list until the evaluation runner writes results.
+Catalog of registered agent tools: `{"tools": [{name, description, parameters (JSON schema), category, read_only, api}], "analytics_runnable": [...], "unavailable": [...], "load_errors": {...}}`. `api` is `"analytics"` (runnable via `/api/analytics/{name}`) or `null` (agent-only).
 
 ### `GET /api/audit?limit=100&action=alias.`
 Most recent audit entries (prefix filter on `action`) and `{"chain_ok": true, "chain_message": "ok"}` from verifying the hash chain.
@@ -308,7 +305,7 @@ Re-runs the SQL stored on an evidence item of a stored answer, read-only, **thro
 
 ---
 
-## Analytics & simulator
+## Investigation tools
 
 ### `POST /api/analytics/{tool_name}` — body: the tool's parameters (JSON object)
 Allow-list: `kpi_calculate, anomaly_detect, failure_risk, production_forecast, quality_risk, order_delay_risk, root_cause_analysis, business_impact, statistics_summary, maintenance_prioritize` (others → `404 unknown_tool`; agent-internal tools such as `sql_query` are not exposed). Parameters are validated against the tool's pydantic model (`422 invalid_params`, schema in `GET /api/tools`); a tool not registered in this build → `503 tool_unavailable` (`kpi_calculate` always works through the KPI engine). Returns the `ToolResult` contract plus `warehouse_version` (HTTP 200 also when `status` is `insufficient|error` — read `status`):
@@ -322,18 +319,7 @@ Allow-list: `kpi_calculate, anomaly_detect, failure_risk, production_forecast, q
  "warnings": [], "coverage": {}, "elapsed_ms": 41.2}
 ```
 
-### `POST /api/simulate` — body: `scenario_simulate` parameters
-Deterministic what-if (advisory). Same `ToolResult` shape.
-
-### `POST /api/simulate/compare` — `{"scenarios": [{"label": "A", "params": {...}}, {"label": "B", "params": {...}}]}` (1–6)
-Runs each scenario and lines up the numeric fields of each result's `data` (≤ 2 levels deep, booleans excluded) without deriving anything new:
-```json
-{"scenarios": [{"label": "A", "params": {...}, "result": {"tool": "scenario_simulate", "...": "..."}}],
- "comparison": {"columns": ["metric", "A", "B"], "rows": [{"metric": "scenario.downtime_min", "A": 90.0, "B": 50.0}],
-                "note": "numeric fields of each scenario's result data, unchanged"}}
-```
-
----
+Runnable tools: `kpi_calculate`, `root_cause_analysis`, `business_impact`. Forecasting, what-if simulation, maintenance optimisation and the benchmark endpoint were removed from the product scope (2026-12-02); anomaly detection runs only inside AI investigations.
 
 ## Reports
 

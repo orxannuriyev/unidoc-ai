@@ -13,9 +13,7 @@ from datetime import datetime, timedelta
 import pytest
 
 from nexus.analytics.impact import business_impact
-from nexus.analytics.prioritize import maintenance_prioritize
 from nexus.analytics.rca import root_cause_analysis
-from nexus.analytics.simulate import scenario_simulate
 from nexus.core.context import AppContext
 
 from .e2e_support import DATA_ROOT, build_dataset
@@ -244,26 +242,3 @@ def test_missing_downtime_cost_parameter_line(env):
     ok = _check("missing-input", f"downtime cost {missing[0]}", "unavailable", b["downtime_cost"]["status"],
                 b["downtime_cost"]["status"] == "unavailable" and any(missing[0] in m for m in b["downtime_cost"]["missing_inputs"]))
     assert ok
-
-
-def test_simulation_and_prioritization_smoke(env):
-    s1, s4 = env["sc"]["S1"], env["sc"]["S4"]
-    start = _utc(s1["date_range_utc"][0])
-    sim = scenario_simulate(env["ctx"], {"equipment": s1["entities"]["equipment"], "n_runs": 200,
-                                         "start": (start - timedelta(hours=6, minutes=40)).isoformat(),
-                                         "scenarios": [{"kind": "downtime", "hours": s1["duration_min"] / 60},
-                                                       {"kind": "redundancy", "switchover_min": 5}]})
-    assert sim.status == "ok" and sim.data["simulated"]
-    dt = next(x for x in sim.data["scenarios"] if x["scenario"] == "downtime")
-    delayed = len(s1["expected_impact"]["delayed_orders"])
-    _check("S1-sim", "forced outage late orders (det.)", delayed, dt["deterministic"]["late_orders"],
-           dt["deterministic"]["late_orders"] is not None)
-    lost_truth = s1["expected_impact"]["lost_good_units_simulation"]
-    _check("S1-sim", "forced outage lost good (det.)", lost_truth, round(dt["deterministic"]["lost_good_units"]),
-           abs(dt["deterministic"]["lost_good_units"] - lost_truth) / lost_truth < 0.15)
-    pr = maintenance_prioritize(env["ctx"], {"technician_hours_capacity": 24})
-    assert pr.status == "ok"
-    top = [r["equipment_id"] for r in pr.data["ranking"][:3]]
-    s4_eq = s4["entities"]["equipment"]
-    _check("S4", "bottleneck asset in top-3 priority", s4_eq, top, s4_eq in top)
-    assert pr.data["allocation"]["total_hours"] <= 24
