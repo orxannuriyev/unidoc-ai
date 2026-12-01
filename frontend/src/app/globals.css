@@ -482,3 +482,7 @@ details.nx-card[open] > summary::after { transform: rotate(180deg); }
   background: linear-gradient(to bottom, color-mix(in srgb, var(--nx-bg-canvas) 82%, transparent), transparent); opacity: 1; transition: opacity 300ms ease; }
 .nx-topbar-scrolled { box-shadow: 0 8px 28px rgb(15 29 49 / 0.06); }
 .nx-topbar-scrolled::after { opacity: 0; }
+
+.nx-hero-net { position: absolute; inset: 0; opacity: .55; pointer-events: none; }
+.nx-hero-net .nx-net line { stroke: #93C5FD; stroke-opacity: .22; }
+.nx-hero-net .nx-net circle { fill: #60A5FA; }

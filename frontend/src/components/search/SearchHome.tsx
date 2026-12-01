@@ -13,7 +13,7 @@ import { LogoMark, Wordmark } from "@/components/brand/Logo";
 import { useTopics } from "./topics";
 
 /** Slowly drifting network of nodes behind the hero — "connected intelligence". Decorative only. */
-function NetworkBackdrop() {
+export function NetworkBackdrop() {
   const nodes: [number, number][] = [
     [80, 120], [220, 60], [330, 190], [160, 300], [60, 420], [270, 470], [1130, 90], [1260, 210], [1060, 260], [1340, 380], [1180, 470], [1010, 420],
   ];
