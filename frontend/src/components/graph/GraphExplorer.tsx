@@ -164,8 +164,8 @@ export function GraphExplorer() {
         title={t("page.graph.title")}
         description={t("page.graph.desc")}
       />
-      <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[18rem_minmax(0,1fr)_22rem]">
-        <aside className="space-y-3 border-r border-line p-3">
+      <div className="mx-4 mt-5 grid min-h-0 flex-1 grid-cols-1 gap-4 md:mx-6 lg:grid-cols-[19rem_minmax(0,1fr)_22rem]">
+        <aside className="nx-card nx-anim space-y-4 self-start p-5">
           <Segmented<Mode>
             label={tx("View", "Görünüş")}
             value={mode}
@@ -211,7 +211,7 @@ export function GraphExplorer() {
             </>
           )}
         </aside>
-        <section className="relative min-h-[32rem]" aria-label="Graph canvas">
+        <section className="nx-card nx-anim relative min-h-[36rem] overflow-hidden" aria-label="Graph canvas">
           {summary && <p className="absolute left-2 top-2 z-10 max-w-[70%] bg-surface/90 px-2 py-1 text-meta text-secondary">{summary}</p>}
           {active.isError ? (
             <ErrorState error={active.error} onRetry={() => void active.refetch()} />
@@ -237,7 +237,7 @@ export function GraphExplorer() {
           )}
           {flow.capped && <p className="absolute bottom-2 left-2 bg-surface px-2 text-meta text-sev-medium-fg">{tx("Showing the first 220 items; narrow the period or distance.", "İlk 220 element göstərilir; dövrü və ya məsafəni daraldın.")}</p>}
         </section>
-        <aside className="border-l border-line">
+        <aside className="self-start [&>section]:!m-0">
           <Pane title={tx("Details", "Təfərrüatlar")}>
             {selected ? <NodeInspector nodeId={selected} from={from || undefined} to={to || undefined} onFocus={focus} /> : <EmptyState title={tx("Click an item", "Elementə klikləyin")}>{tx("Its properties, source records and timeline appear here.", "Xüsusiyyətləri, mənbə qeydləri və zaman xətti burada görünür.")}</EmptyState>}
           </Pane>

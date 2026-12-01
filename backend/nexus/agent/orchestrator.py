@@ -654,6 +654,10 @@ class Orchestrator:
             r = oc.result
             ids = ", ".join(ev.id for ev in r.evidence[:12])
             lines.append(f"- {r.tool} [{r.status}]: {(r.summary or '')[:500]} (evidence: {ids or 'none'})")
+            for ev in r.evidence[:3]:  # the rows themselves, so the model can list / describe them
+                if ev.preview:
+                    rows = [{k: v for k, v in row.items() if not str(k).startswith("_")} for row in ev.preview[:10]]
+                    lines.append(f"    rows of {ev.id}: " + json.dumps(rows, ensure_ascii=False, default=str)[:2500])
         for f in col.findings[:40]:
             basis = f" basis={f.basis.value}" if f.basis else ""
             lines.append(f"  * finding ({f.status.value}{basis}): {f.claim[:300]} {' '.join('[' + i + ']' for i in f.evidence_ids[:6])}")
@@ -753,7 +757,8 @@ class Orchestrator:
             abstained = True
             reason = ("Pəncərədə izah ediləcək dayanma və ya nasazlıq hadisəsi tapılmadı" if u.language == "az"
                       else "no stop or failure event was found in the investigated window")
-        if llm_abstain and llm_abstain[0]:
+        if llm_abstain and llm_abstain[0] and not verified:
+            # the model's own abstention only counts when nothing was verified; verified facts are always shown
             abstained = True
             reason = llm_abstain[1]
         if abstained:

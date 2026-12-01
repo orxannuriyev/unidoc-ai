@@ -3,7 +3,7 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Selec
 import { cn } from "@/lib/cn";
 
 const control =
-  "w-full rounded-xs border border-line-strong bg-sunken text-primary placeholder:text-muted px-2 " +
+  "w-full rounded-lg border border-line bg-surface text-primary placeholder:text-muted px-2 " +
   "disabled:opacity-55 disabled:cursor-not-allowed read-only:bg-surface " +
   "aria-[invalid=true]:border-sev-critical-fg";
 
@@ -92,7 +92,7 @@ export function Segmented<T extends string>({
 }) {
   const name = useId();
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex border border-line-strong rounded-xs overflow-hidden bg-surface">
+    <div role="radiogroup" aria-label={label} className="inline-flex border border-line rounded-lg overflow-hidden bg-surface">
       {options.map((o, i) => {
         const checked = o.value === value;
         return (

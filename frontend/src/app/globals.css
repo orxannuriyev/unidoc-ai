@@ -409,3 +409,15 @@ input:focus, textarea:focus, select:focus { box-shadow: 0 0 0 4px rgb(59 130 246
 .nx-search-input, .nx-search-input:focus, .nx-search-input:focus-visible { outline: none !important; box-shadow: none !important; border: 0 !important; }
 .nx-search-ring:focus-within { box-shadow: 0 0 0 5px rgb(59 130 246 / 0.14), 0 12px 36px rgb(37 99 235 / 0.22) !important; }
 .nx-hero input:focus, .nx-hero input:focus-visible { outline: none !important; box-shadow: 0 0 0 3px rgb(96 165 250 / 0.35) !important; }
+
+/* ---------------------------------------------------------------- content pages: centered container */
+.nx-container { max-width: 1400px; margin-left: auto; margin-right: auto; padding-bottom: 48px; }
+.nx-pane { border-radius: 18px !important; }
+.nx-pane > header { padding: 18px 22px 14px !important; }
+.nx-pane > header h2 { font-size: 18px; line-height: 26px; }
+tbody tr { transition: background-color 140ms ease; }
+tbody tr:hover { background: var(--nx-bg-hover); }
+details.nx-card > summary { list-style: none; }
+details.nx-card > summary::-webkit-details-marker { display: none; }
+details.nx-card > summary::after { content: "⌄"; float: right; color: var(--nx-text-muted); transition: transform 180ms ease; }
+details.nx-card[open] > summary::after { transform: rotate(180deg); }

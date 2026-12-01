@@ -134,7 +134,7 @@ export function DataTable<R>({
       <div className="overflow-auto min-h-0" style={{ maxHeight }} tabIndex={-1}>
         <table className="w-full border-collapse type-dense">
           {caption ? <caption className={cn("text-left text-label text-secondary px-cell py-1", hideCaption && "sr-only")}>{caption}</caption> : null}
-          <thead className="sticky top-0 z-[1] bg-surface">
+          <thead className="sticky top-0 z-[1] bg-sunken">
             <tr>
               {columns.map((c) => {
                 const active = sort?.key === c.key;
@@ -145,7 +145,7 @@ export function DataTable<R>({
                     key={c.key}
                     scope="col"
                     aria-sort={active ? (sort!.dir === "asc" ? "ascending" : "descending") : sortable ? "none" : undefined}
-                    className={cn("h-row px-cell text-label text-secondary font-medium border-b border-line whitespace-nowrap", right ? "text-right" : "text-left")}
+                    className={cn("h-row px-cell text-[13px] font-semibold uppercase tracking-wide text-muted border-b border-line-subtle whitespace-nowrap", right ? "text-right" : "text-left")}
                     style={{ width: c.width }}
                   >
                     {sortable ? (

@@ -158,4 +158,5 @@ def resolve_source_file(registry: Any, con: duckdb.DuckDBPyConnection, source_id
 def document_chunks(con: duckdb.DuckDBPyConnection, doc_id: str) -> list[dict[str, Any]]:
     return try_fetch(con, "SELECT chunk_id, doc_id, source_id, source_file, page, section, lang, text, doc_title, "
                           "doc_type, ordinal, kind, suspicious, injection_score FROM meta.document_chunks "
-                          "WHERE doc_id = ? ORDER BY ordinal", [doc_id])
+                          "WHERE doc_id = ? OR (source_id = ? AND NOT EXISTS (SELECT 1 FROM meta.document_chunks "
+                          "WHERE doc_id = ?)) ORDER BY ordinal", [doc_id, doc_id, doc_id])  # evidence carries source_id

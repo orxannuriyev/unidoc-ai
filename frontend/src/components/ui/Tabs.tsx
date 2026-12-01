@@ -47,7 +47,7 @@ export function Tabs<T extends string>({
   };
 
   return (
-    <div role="tablist" aria-label={label} onKeyDown={onKey} className={cn("flex items-end gap-4 border-b border-line overflow-x-auto", className)}>
+    <div role="tablist" aria-label={label} onKeyDown={onKey} className={cn("inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border border-line-subtle bg-surface p-1.5 shadow-[0_1px_3px_rgba(15,29,49,0.05)]", className)}>
       {items.map((t, i) => {
         const selected = t.id === value;
         return (
@@ -65,13 +65,13 @@ export function Tabs<T extends string>({
             disabled={t.disabled}
             onClick={() => onChange(t.id)}
             className={cn(
-              "relative h-9 shrink-0 text-body inline-flex items-center gap-1.5 -mb-px border-b-2",
-              selected ? "border-accent-fill text-primary font-semibold" : "border-transparent text-secondary hover:text-primary",
+              "relative h-10 shrink-0 rounded-xl px-4 text-[15px] inline-flex items-center gap-1.5 whitespace-nowrap",
+              selected ? "bg-accent-fill text-accent-on font-semibold shadow-[0_4px_12px_rgba(37,99,235,0.25)]" : "text-secondary hover:bg-hover hover:text-primary",
               "disabled:opacity-55",
             )}
           >
             {t.label}
-            {t.count !== undefined && <span className="text-meta text-muted tnum">{t.count}</span>}
+            {t.count !== undefined && <span className={cn("rounded-full px-1.5 text-meta tnum", selected ? "bg-white/25 text-accent-on" : "bg-sunken text-muted")}>{t.count}</span>}
           </button>
         );
       })}

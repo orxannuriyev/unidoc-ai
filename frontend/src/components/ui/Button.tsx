@@ -17,7 +17,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT: Record<ButtonVariant, string> = {
   primary: "bg-accent-fill text-accent-on border border-accent-fill hover:bg-accent-hover hover:border-accent-hover",
-  secondary: "bg-surface text-primary border border-line-strong hover:bg-hover active:bg-active",
+  secondary: "bg-surface text-primary border border-line hover:bg-hover hover:border-line-strong active:bg-active",
   ghost: "bg-transparent text-primary border border-transparent hover:bg-hover active:bg-active",
   danger: "bg-surface text-sev-critical-fg border border-sev-critical-fg hover:bg-sev-critical-subtle",
 };
@@ -37,7 +37,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 rounded-xs font-medium whitespace-nowrap select-none",
+        "inline-flex items-center justify-center gap-1.5 rounded-lg font-medium whitespace-nowrap select-none",
         "transition-colors duration-[var(--nx-dur-instant)] ease-standard",
         "disabled:opacity-55 disabled:cursor-not-allowed",
         size === "sm" ? "h-7 px-2 text-label" : "h-control px-3 text-body min-h-6",
@@ -62,7 +62,7 @@ export const IconButton = forwardRef<HTMLButtonElement, Omit<ButtonProps, "child
         aria-label={label}
         title={label}
         className={cn(
-          "inline-flex items-center justify-center rounded-xs text-secondary hover:text-primary",
+          "inline-flex items-center justify-center rounded-lg text-secondary hover:text-primary",
           "transition-colors duration-[var(--nx-dur-instant)]",
           "disabled:opacity-55 disabled:cursor-not-allowed",
           size === "sm" ? "size-7" : "size-8",

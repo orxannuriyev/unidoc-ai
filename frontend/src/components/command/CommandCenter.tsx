@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useMemo, type CSSProperties, type ReactNode } from "react";
 import { useOverview } from "@/lib/api/hooks";
 import { useEvidence } from "@/components/evidence/EvidenceContext";
 import { useTimeWindow } from "@/components/shell/TimeWindow";
@@ -59,8 +58,6 @@ export function CommandCenter() {
 
 function Hero({ d }: { d: Ov }) {
   const { t } = useT();
-  const router = useRouter();
-  const [q, setQ] = useState("");
   const downtimeH = d.kpis.downtime?.value != null ? d.kpis.downtime.value / 60 : null;
   const stats: { label: string; node: ReactNode; tone: Tone }[] = [
     { label: t("home.kpi.oee"), node: <CountNumber value={d.kpis.oee?.value != null ? d.kpis.oee.value * 100 : null} digits={1} suffix="%" />, tone: oeeTone(d.kpis.oee?.value) },
@@ -78,24 +75,6 @@ function Hero({ d }: { d: Ov }) {
           </p>
           <h1 className="mt-2 text-[34px] font-semibold leading-[42px] tracking-tight text-white">{t("home.hello")}</h1>
           <p className="mt-2 text-body-long text-[var(--nx-navy-text)]">{t("home.sub")}</p>
-          <form
-            className="mt-5 flex max-w-xl gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (q.trim()) router.push(`/copilot?q=${encodeURIComponent(q.trim())}&run=1`);
-            }}
-          >
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder={t("ask.placeholder")}
-              aria-label={t("ask.title")}
-              className="h-11 min-w-0 flex-1 rounded-xl border border-[var(--nx-navy-line)] bg-white/10 px-4 text-body text-white placeholder:text-[var(--nx-navy-muted)] focus:bg-white/15 focus:outline-none"
-            />
-            <button type="submit" className="h-11 rounded-xl bg-[var(--nx-teal)] px-5 text-label font-semibold text-white transition hover:bg-[var(--nx-teal-bright)] hover:text-[var(--nx-navy-900)]">
-              {t("ask.button")} →
-            </button>
-          </form>
         </div>
       </div>
       <div className="relative mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">

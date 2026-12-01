@@ -5,6 +5,7 @@
  */
 import { useCallback, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { cn } from "@/lib/cn";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { isApiError } from "@/lib/api/client";
 import { ToastProvider } from "@/components/ui/Toast";
@@ -65,7 +66,7 @@ function Frame({ children }: { children: ReactNode }) {
         <TopNav />
         <main id="main" tabIndex={-1} className="flex-1 min-h-0 overflow-auto outline-none">
           {/* keyed by route: every page change replays a short fade/slide-in */}
-          <div key={pathname} className="nx-page min-h-full">{children}</div>
+          <div key={pathname} className={cn("nx-page min-h-full", pathname !== "/" && !pathname.startsWith("/copilot") && "nx-container")}>{children}</div>
         </main>
       </div>
       <EvidenceDrawer />
