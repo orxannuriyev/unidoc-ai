@@ -3,6 +3,7 @@
  * Data states (DESIGN §9): loading = static placeholder rows (no shimmer), empty = instruction + next action,
  * error = what failed + how to retry, stale = version mismatch, abstention lives in the copilot module.
  */
+import { IconTile } from "./Icon";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useTx } from "@/lib/i18n";
@@ -49,7 +50,7 @@ export function InlineLoading({ label }: { label?: string }) {
 export function EmptyState({ title, children, action, className }: { title: ReactNode; children?: ReactNode; action?: ReactNode; className?: string }) {
   return (
     <div className={cn("flex flex-col items-center gap-2 px-6 py-10 text-center", className)}>
-      <span aria-hidden className="mb-1 flex size-12 items-center justify-center rounded-2xl bg-accent-subtle text-[22px]">🗂️</span>
+      <IconTile name="folder" size={52} className="mb-1" />
       <p className="text-[17px] font-semibold text-primary">{title}</p>
       {children ? <div className="max-w-md text-[15px] text-secondary">{children}</div> : null}
       {action ? <div className="pt-2">{action}</div> : null}

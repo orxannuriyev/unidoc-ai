@@ -2,6 +2,7 @@
 /**
  * Badges: soft pills (theme v3), bilingual labels. Every status badge pairs hue with a glyph and words.
  */
+import { Icon } from "./Icon";
 import type { ReactNode } from "react";
 import { useTx } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
@@ -76,7 +77,7 @@ export function CauseBasisBadge({ basis, className }: { basis: CauseBasis; class
       title={b.hint}
     >
       <span aria-hidden>
-        {basis === "documented" ? "📄" : basis === "statistical" ? "≈" : basis === "temporal" ? "⏱" : "?"}
+        <Icon name={basis === "documented" ? "fileText" : basis === "statistical" ? "activity" : basis === "temporal" ? "clock" : "help"} size={12} />
       </span>
       {b.label}
       <span className="sr-only">: {b.hint}</span>

@@ -17,6 +17,7 @@ import { SeverityBadge, SyntheticBadge } from "@/components/ui/Badge";
 import { FormulaBlock } from "@/components/ui/CodeBlock";
 import { formatNumber, formatTs } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { Icon, IconTile, type IconName, type IconTone } from "@/components/ui/Icon";
 import type { Severity } from "@/lib/api/types";
 
 type TabId = "sources" | "mapping" | "quality" | "entities" | "tables" | "relationships";
@@ -35,30 +36,35 @@ const ISSUE_LABEL: Record<string, [string, string]> = {
 };
 
 /** Plain names for the standard (canonical) tables; unknown tables fall back to a prettified name. */
-const TABLE_LABEL: Record<string, [string, string, string]> = {
-  site: ["Sites", "Zavodlar", "🏭"],
-  line: ["Production lines", "İstehsal xətləri", "🛤️"],
-  equipment: ["Equipment", "Avadanlıqlar", "⚙️"],
-  equipment_dependency: ["Equipment links", "Avadanlıq əlaqələri", "🔗"],
-  component: ["Components", "Komponentlər", "🔩"],
-  sensor: ["Sensors", "Sensorlar", "📡"],
-  sensor_reading: ["Sensor readings", "Sensor ölçmələri", "📈"],
-  downtime_event: ["Downtime events", "Dayanma hadisələri", "⏸️"],
-  failure: ["Failures", "Nasazlıqlar", "⚠️"],
-  maintenance_work_order: ["Maintenance work orders", "Təmir sifarişləri", "🛠️"],
-  production_run: ["Production runs", "İstehsal partiyaları", "🏗️"],
-  product_batch: ["Product batches", "Məhsul partiyaları", "📦"],
-  quality_inspection: ["Quality inspections", "Keyfiyyət yoxlamaları", "🔬"],
-  defect: ["Defects", "Qüsurlar", "❌"],
-  product: ["Products", "Məhsullar", "🧴"],
-  inventory_snapshot: ["Stock levels", "Anbar qalıqları", "🏬"],
-  sales_order: ["Sales orders", "Satış sifarişləri", "🧾"],
-  customer: ["Customers", "Müştərilər", "🤝"],
-  operator: ["Operators", "Operatorlar", "👷"],
-  financial_parameter: ["Finance parameters", "Maliyyə parametrləri", "💰"],
+const TABLE_LABEL: Record<string, [string, string, IconName]> = {
+  site: ["Sites", "Zavodlar", "factory"],
+  line: ["Production lines", "İstehsal xətləri", "route"],
+  equipment: ["Equipment", "Avadanlıqlar", "cog"],
+  equipment_dependency: ["Equipment links", "Avadanlıq əlaqələri", "link"],
+  component: ["Components", "Komponentlər", "cpu"],
+  sensor: ["Sensors", "Sensorlar", "sensor"],
+  sensor_reading: ["Sensor readings", "Sensor ölçmələri", "activity"],
+  downtime_event: ["Downtime events", "Dayanma hadisələri", "pause"],
+  failure: ["Failures", "Nasazlıqlar", "alertCircle"],
+  maintenance_work_order: ["Maintenance work orders", "Təmir sifarişləri", "wrench"],
+  production_run: ["Production runs", "İstehsal partiyaları", "layers"],
+  product_batch: ["Product batches", "Məhsul partiyaları", "box"],
+  quality_inspection: ["Quality inspections", "Keyfiyyət yoxlamaları", "flask"],
+  defect: ["Defects", "Qüsurlar", "xCircle"],
+  product: ["Products", "Məhsullar", "bottle"],
+  inventory_snapshot: ["Stock levels", "Anbar qalıqları", "warehouse"],
+  sales_order: ["Sales orders", "Satış sifarişləri", "receipt"],
+  customer: ["Customers", "Müştərilər", "users"],
+  operator: ["Operators", "Operatorlar", "user"],
+  financial_parameter: ["Finance parameters", "Maliyyə parametrləri", "coins"],
 };
 const tableName = (t: string, tx: Tx) => (TABLE_LABEL[t] ? tx(TABLE_LABEL[t][0], TABLE_LABEL[t][1]) : t.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase()));
-const tableIcon = (t: string) => TABLE_LABEL[t]?.[2] ?? "🗃️";
+const tableIcon = (t: string): IconName => TABLE_LABEL[t]?.[2] ?? "table";
+const TABLE_TONE: Record<string, IconTone> = { site: "indigo", line: "indigo", equipment: "blue", equipment_dependency: "blue", component: "blue", sensor: "cyan", sensor_reading: "cyan", downtime_event: "amber", failure: "red", defect: "red", maintenance_work_order: "cyan", production_run: "violet", product_batch: "violet", quality_inspection: "green", product: "green", inventory_snapshot: "green", sales_order: "violet", customer: "violet", operator: "slate", financial_parameter: "amber" };
+const tableTone = (t: string): IconTone => TABLE_TONE[t] ?? "slate";
+function TableIcon({ t, size = 32 }: { t: string; size?: number }) {
+  return <IconTile name={tableIcon(t)} tone={tableTone(t)} size={size} />;
+}
 
 const STATUS: Record<string, [string, string, string]> = {
   auto: ["Matched automatically", "Avtomatik uyğunlaşıb", "bg-[#DCFCE7] text-[#15803D]"],
@@ -69,13 +75,10 @@ const STATUS: Record<string, [string, string, string]> = {
   rejected: ["Rejected", "Rədd edilib", "bg-[#FEE2E2] text-[#B91C1C]"],
 };
 
-function fileIcon(name: string): string {
+function FileIcon({ name, size = 40 }: { name: string; size?: number }) {
   const n = name.toLowerCase();
-  if (/\.(pdf|md|txt|docx)$/.test(n)) return "📄";
-  if (/\.(xlsx|xls)$/.test(n)) return "📊";
-  if (/\.(json|jsonl)$/.test(n)) return "🗂️";
-  if (/\.parquet$/.test(n)) return "🧱";
-  return "📑";
+  const [ic, tone]: [IconName, IconTone] = /\.(pdf|docx)$/.test(n) ? ["fileText", "red"] : /\.(md|txt)$/.test(n) ? ["fileText", "slate"] : /\.(xlsx|xls)$/.test(n) ? ["fileSheet", "green"] : /\.(json|jsonl)$/.test(n) ? ["fileCode", "amber"] : /\.parquet$/.test(n) ? ["layers", "violet"] : ["fileSheet", "blue"];
+  return <IconTile name={ic} tone={tone} size={size} />;
 }
 
 /* ------------------------------------------------------------------ small building blocks */
@@ -97,10 +100,10 @@ function Card({ title, sub, actions, children, flush, className, i = 0 }: { titl
   );
 }
 
-function Stat({ icon, label, value, i }: { icon: string; label: string; value: ReactNode; i: number }) {
+function Stat({ icon, tone, label, value, i }: { icon: IconName; tone: IconTone; label: string; value: ReactNode; i: number }) {
   return (
     <div className="nx-card nx-anim flex items-center gap-4 px-5 py-4" style={{ "--i": i } as CSSProperties}>
-      <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-accent-subtle text-[20px]">{icon}</span>
+      <IconTile name={icon} tone={tone} size={46} />
       <div className="min-w-0">
         <p className="text-[13px] font-medium text-secondary">{label}</p>
         <p className="text-[22px] font-semibold leading-7 text-primary tnum">{value}</p>
@@ -182,7 +185,8 @@ function BuildJob({ jobId, onDone }: { jobId: string; onDone: () => void }) {
   const bad = st === "failed";
   return (
     <div role="status" className={cn("mt-4 flex flex-wrap items-center gap-2 rounded-xl px-4 py-3 text-[14px]", ok ? "bg-[#DCFCE7] text-[#166534]" : bad ? "bg-[#FEE2E2] text-[#991B1B]" : "bg-accent-subtle text-accent-fg")}>
-      <strong>{ok ? `✓ ${tx("Data updated", "Data yeniləndi")}` : bad ? tx("Update failed", "Yenilənmə alınmadı") : tx("Updating data…", "Data yenilənir…")}</strong>
+      <Icon name={ok ? "checkCircle" : bad ? "alertCircle" : "refresh"} size={18} className={ok || bad ? "" : "animate-spin"} />
+      <strong>{ok ? tx("Data updated", "Data yeniləndi") : bad ? tx("Update failed", "Yenilənmə alınmadı") : tx("Updating data…", "Data yenilənir…")}</strong>
       {job.data.duration_ms ? <span>· {formatNumber(job.data.duration_ms / 1000, { digits: 1 })} s</span> : null}
       {r.version ? <span>· {tx("version", "versiya")} {String(r.version)} · {String(r.pending_aliases ?? 0)} {tx("names need a decision", "ad qərar gözləyir")}</span> : null}
       {job.data.error ? <span>· {String(job.data.error)}</span> : null}
@@ -213,14 +217,15 @@ function SourcesTab() {
           const tabular = src.filter((s) => s.kind !== "document");
           const scores = tabular.map((s) => w(s).quality_score as number).filter((x) => typeof x === "number");
           const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
+          const allSynthetic = src.length > 0 && src.every((x) => x.synthetic);
           const rows = tabular.reduce((a, s) => a + (Number(w(s).rows) || 0), 0);
           return (
             <>
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <Stat i={0} icon="📁" label={tx("Files", "Fayllar")} value={formatNumber(src.length)} />
-                <Stat i={1} icon="📊" label={tx("Tables / documents", "Cədvəl / sənəd")} value={`${tabular.length} / ${src.length - tabular.length}`} />
-                <Stat i={2} icon="🧮" label={tx("Rows read", "Oxunan sətir")} value={formatNumber(rows)} />
-                <Stat i={3} icon="✅" label={tx("Average data quality", "Orta data keyfiyyəti")} value={avg == null ? "—" : `${formatNumber(avg, { digits: 1 })} / 100`} />
+                <Stat i={0} icon="folder" tone="blue" label={tx("Files", "Fayllar")} value={formatNumber(src.length)} />
+                <Stat i={1} icon="layers" tone="indigo" label={tx("Tables / documents", "Cədvəl / sənəd")} value={`${tabular.length} / ${src.length - tabular.length}`} />
+                <Stat i={2} icon="rows" tone="violet" label={tx("Rows read", "Oxunan sətir")} value={formatNumber(rows)} />
+                <Stat i={3} icon="shield" tone="green" label={tx("Average data quality", "Orta data keyfiyyəti")} value={avg == null ? "—" : `${formatNumber(avg, { digits: 1 })} / 100`} />
               </div>
 
               <Card i={4} title={tx("Add data", "Data əlavə et")} sub={tx("Add files, then press “Update data” — the system reads and organises them by itself.", "Faylları əlavə edin, sonra “Datanı yenilə” düyməsini basın — sistem onları özü oxuyub təşkil edir.")}>
@@ -230,7 +235,7 @@ function SourcesTab() {
                   onDrop={(e) => { e.preventDefault(); setDrag(false); upload(e.dataTransfer.files); }}
                   className={cn("flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed px-6 py-8 text-center transition-colors", drag ? "border-accent-fill bg-accent-subtle" : "border-line bg-sunken/50")}
                 >
-                  <span aria-hidden className="flex size-14 items-center justify-center rounded-2xl bg-surface text-[26px] shadow-[0_2px_8px_rgba(15,29,49,0.08)]">⬆️</span>
+                  <span aria-hidden className="flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3B82F6] to-[#4F46E5] text-white shadow-[0_8px_20px_rgba(37,99,235,0.3)]"><Icon name="upload" size={26} strokeWidth={1.8} /></span>
                   <div>
                     <p className="text-[16px] font-semibold text-primary">{tx("Drag files here", "Faylları bura sürükləyin")}</p>
                     <p className="mt-0.5 text-[13.5px] text-muted">Excel · CSV · JSON · Parquet · PDF · Word · Markdown · TXT</p>
@@ -238,7 +243,7 @@ function SourcesTab() {
                   <input ref={fileRef} type="file" multiple className="sr-only" onChange={(e) => upload(e.target.files)} aria-label={tx("Upload files", "Fayl yüklə")} />
                   <div className="mt-1 flex flex-wrap justify-center gap-2">
                     <Button onClick={() => fileRef.current?.click()} loading={m.upload.isPending}>{tx("Choose files", "Fayl seç")}</Button>
-                    <Button variant="primary" onClick={build} loading={m.build.isPending}>↻ {tx("Update data", "Datanı yenilə")}</Button>
+                    <Button variant="primary" onClick={build} loading={m.build.isPending}><span className="inline-flex items-center gap-2"><Icon name="refresh" size={16} />{tx("Update data", "Datanı yenilə")}</span></Button>
                   </div>
                   <button type="button" onClick={() => m.loadDemo.mutate({ build: false })} disabled={m.loadDemo.isPending} className="text-[13px] text-muted underline-offset-2 hover:text-accent-fg hover:underline">
                     {m.loadDemo.isPending ? tx("Loading sample files…", "Nümunə fayllar yüklənir…") : tx("or load the sample factory files", "və ya nümunə zavod fayllarını yükləyin")}
@@ -253,24 +258,24 @@ function SourcesTab() {
               {!src.length ? (
                 <EmptyState title={tx("No files yet", "Hələ fayl yoxdur")}>{tx("Add files or load the sample files, then update.", "Fayl əlavə edin və ya nümunə faylları yükləyin, sonra yeniləyin.")}</EmptyState>
               ) : (
-                <Card i={5} title={tx("Your files", "Fayllarınız")} sub={`${tx("Data version", "Data versiyası")}: ${d.warehouse_version ?? "—"}`} flush>
+                <Card i={5} title={tx("Your files", "Fayllarınız")} sub={`${tx("Data version", "Data versiyası")}: ${d.warehouse_version ?? "—"}`} actions={allSynthetic ? <SyntheticBadge /> : undefined} flush>
                   <ul className="divide-y divide-line-subtle">
                     {src.map((r) => {
                       const doc = r.kind === "document";
                       const wh = w(r);
                       return (
                         <li key={String(r.source_id)} className="group flex flex-wrap items-center gap-x-5 gap-y-2 px-6 py-3.5 transition-colors hover:bg-hover/60">
-                          <span aria-hidden className="text-[22px]">{fileIcon(String(r.file_name))}</span>
+                          <FileIcon name={String(r.file_name)} />
                           <div className="min-w-0 flex-1 basis-60">
                             <p className="truncate text-[15.5px] font-semibold text-primary">{String(r.file_name)}</p>
                             <p className="text-[13px] text-muted">
                               {doc ? tx("Document", "Sənəd") : `${formatNumber(Number(wh.rows) || 0)} ${tx("rows", "sətir")} · ${wh.mapped_tables ?? 0} ${tx("data types", "data növü")}`} · {formatTs(String(r.registered_at ?? ""))}
                             </p>
                           </div>
-                          <span className="w-24 text-right">{r.synthetic ? <SyntheticBadge /> : null}</span>
+                          {!allSynthetic && <span className="w-24 text-right">{r.synthetic ? <SyntheticBadge /> : null}</span>}
                           <span className="flex w-32 items-center justify-end gap-2 text-[13px] text-secondary">{!doc && <>{tx("Quality", "Keyfiyyət")} <ScorePill score={wh.quality_score as number | null} /></>}</span>
                           <button type="button" onClick={() => remove(r)} aria-label={`${tx("Remove", "Sil")} ${String(r.file_name)}`} title={tx("Remove", "Sil")} className="inline-flex size-9 items-center justify-center rounded-full text-muted opacity-60 transition hover:bg-[#FEE2E2] hover:text-[#B91C1C] group-hover:opacity-100">
-                            ✕
+                            <Icon name="trash" size={16} />
                           </button>
                         </li>
                       );
@@ -317,7 +322,7 @@ function MappingTab() {
                         </div>
                         <span aria-hidden className="text-muted">→</span>
                         <span className="flex min-w-0 flex-1 basis-48 items-center gap-2 text-[15px] font-semibold text-primary">
-                          <span aria-hidden>{tableIcon(t)}</span>
+                          <TableIcon t={t} />
                           {t ? tableName(t, tx) : tx("Not recognised", "Tanınmayıb")}
                         </span>
                         <span className="text-[13px] text-secondary">{tx("Certainty", "Əminlik")}</span>
@@ -370,7 +375,7 @@ function MappingTab() {
                                 variant={s === "confirmed" ? "secondary" : "ghost"}
                                 onClick={() => m.overrideMapping.mutate({ kind: "column", source_id: String(r.source_id), sheet: String(r.sheet ?? ""), source_column: String(r.source_column), canonical_table: String(r.canonical_table), canonical_column: String(r.canonical_column), status: s })}
                               >
-                                {s === "confirmed" ? `✓ ${tx("Confirm", "Təsdiqlə")}` : tx("Reject", "Rədd et")}
+                                {s === "confirmed" ? tx("Confirm", "Təsdiqlə") : tx("Reject", "Rədd et")}
                               </Button>
                             ))}
                           </span>
@@ -378,7 +383,7 @@ function MappingTab() {
                     },
                   ]}
                 />
-                {m.overrideMapping.isSuccess && <p className="border-t border-line-subtle px-6 py-3 text-[14px] text-[#15803D]">✓ {tx("Decision saved. Update the data to apply it.", "Qərar yadda saxlanıldı. Tətbiq etmək üçün datanı yeniləyin.")}</p>}
+                {m.overrideMapping.isSuccess && <p className="border-t border-line-subtle px-6 py-3 text-[14px] text-[#15803D]">{tx("Decision saved. Update the data to apply it.", "Qərar yadda saxlanıldı. Tətbiq etmək üçün datanı yeniləyin.")}</p>}
               </Card>
             </>
           );
@@ -442,7 +447,7 @@ function QualityTab() {
                   <ul className="divide-y divide-line-subtle">
                     {scored.map((s) => (
                       <li key={String(s.source_id)} className="flex items-center gap-3 px-6 py-3">
-                        <span aria-hidden className="text-[18px]">{fileIcon(String(s.file_name))}</span>
+                        <FileIcon name={String(s.file_name)} size={32} />
                         <span className="min-w-0 flex-1 truncate text-[14.5px] text-primary">{String(s.file_name)}</span>
                         {Number(s.issues) > 0 && <span className="text-[12.5px] text-muted">{formatNumber(Number(s.issues))} {tx("issues", "problem")}</span>}
                         <ScorePill score={s.quality_score as number} />
@@ -461,7 +466,7 @@ function QualityTab() {
                   i={2}
                   title={type ? issueName(type) : tx("All problems", "Bütün problemlər")}
                   sub={`${formatNumber(d.total)} ${tx("found", "tapılıb")}`}
-                  actions={type ? <Button size="sm" variant="ghost" onClick={() => setType("")}>✕ {tx("Clear filter", "Filtri sil")}</Button> : undefined}
+                  actions={type ? <Button size="sm" variant="ghost" onClick={() => setType("")}><span className="inline-flex items-center gap-1.5"><Icon name="close" size={14} />{tx("Clear filter", "Filtri sil")}</span></Button> : undefined}
                   flush
                 >
                   <DataTable<Row>
@@ -511,10 +516,10 @@ function EntitiesTab() {
           return (
             <>
               <div className="nx-anim flex items-start gap-3 rounded-2xl bg-accent-subtle px-5 py-4 text-[14.5px] leading-6 text-primary">
-                <span aria-hidden className="text-[20px]">💡</span>
+                <IconTile name="bulb" tone="blue" size={36} />
                 <p>{tx("Some names in the files could mean more than one machine or product. They are never merged automatically — pick the right one (or reject), then update the data.", "Fayllardakı bəzi adlar birdən çox avadanlıq və ya məhsul mənasını verə bilər. Onlar heç vaxt avtomatik birləşdirilmir — düzgün olanı seçin (və ya rədd edin), sonra datanı yeniləyin.")}</p>
               </div>
-              {m.decideEntity.isSuccess && <p className="rounded-xl bg-[#DCFCE7] px-4 py-3 text-[14px] text-[#166534]">✓ {tx("Decision saved. Update the data to apply it.", "Qərar yadda saxlanıldı. Tətbiq etmək üçün datanı yeniləyin.")}</p>}
+              {m.decideEntity.isSuccess && <p className="rounded-xl bg-[#DCFCE7] px-4 py-3 text-[14px] text-[#166534]">{tx("Decision saved. Update the data to apply it.", "Qərar yadda saxlanıldı. Tətbiq etmək üçün datanı yeniləyin.")}</p>}
               {m.decideEntity.isError && <ErrorState error={m.decideEntity.error} />}
               <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 {items.map((it, i) => {
@@ -526,7 +531,7 @@ function EntitiesTab() {
                     <li key={String(it.review_id)} className="nx-card nx-anim p-5" style={{ "--i": Math.min(i, 10) } as CSSProperties}>
                       <div className="flex flex-wrap items-center gap-2">
                         <Pill className="bg-sunken text-secondary">{tableName(String(it.entity_type), tx)}</Pill>
-                        {dec.length ? <Pill className="bg-[#DCFCE7] text-[#15803D]">✓ {tx("Decided", "Qərar verilib")}</Pill> : real.length ? <Pill className="bg-[#FEF3C7] text-[#B45309]">{tx("Waiting for you", "Sizi gözləyir")}</Pill> : <Pill className="bg-sunken text-secondary">{tx("No match", "Uyğun yoxdur")}</Pill>}
+                        {dec.length ? <Pill className="bg-[#DCFCE7] text-[#15803D]"><Icon name="check" size={12} strokeWidth={2.2} />{tx("Decided", "Qərar verilib")}</Pill> : real.length ? <Pill className="bg-[#FEF3C7] text-[#B45309]">{tx("Waiting for you", "Sizi gözləyir")}</Pill> : <Pill className="bg-sunken text-secondary">{tx("No match", "Uyğun yoxdur")}</Pill>}
                       </div>
                       <p className="mt-3 text-[13px] text-secondary">{tx("Name in the file", "Fayldakı ad")}</p>
                       <p className="text-[20px] font-semibold text-primary">“{String(it.alias)}”</p>
@@ -552,7 +557,7 @@ function EntitiesTab() {
                                     <StatusPill status={st} />
                                   ) : (
                                     <>
-                                      <Button size="sm" variant="primary" onClick={() => m.decideEntity.mutate({ reviewId: String(it.review_id), action: "confirm", canonical_id: String(c.canonical_id) })}>✓ {tx("This one", "Budur")}</Button>
+                                      <Button size="sm" variant="primary" onClick={() => m.decideEntity.mutate({ reviewId: String(it.review_id), action: "confirm", canonical_id: String(c.canonical_id) })}>{tx("This one", "Budur")}</Button>
                                       <Button size="sm" variant="ghost" onClick={() => m.decideEntity.mutate({ reviewId: String(it.review_id), action: "reject", canonical_id: String(c.canonical_id) })}>{tx("No", "Xeyr")}</Button>
                                     </>
                                   )}
@@ -599,7 +604,7 @@ function TablesTab() {
                   onClick={() => { setName(t.name); setPage(0); }}
                   className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors", name === t.name ? "bg-accent-fill text-accent-on shadow-[0_4px_12px_rgba(37,99,235,0.25)]" : "hover:bg-hover")}
                 >
-                  <span aria-hidden className="text-[18px]">{tableIcon(t.name)}</span>
+                  <IconTile name={tableIcon(t.name)} tone={name === t.name ? "blue" : tableTone(t.name)} size={30} />
                   <span className={cn("min-w-0 flex-1 truncate text-[14.5px] font-medium", name === t.name ? "" : "text-primary")}>{tableName(t.name, tx)}</span>
                   <span className={cn("text-[12.5px] tnum", name === t.name ? "text-white/80" : "text-muted")}>{formatNumber(t.rows)}</span>
                 </button>
@@ -609,13 +614,13 @@ function TablesTab() {
         </Card>
         <Card
           i={1}
-          title={name ? <span className="flex items-center gap-2"><span aria-hidden>{tableIcon(name)}</span>{tableName(name, tx)}</span> : tx("Choose a data type", "Data növü seçin")}
+          title={name ? <span className="flex items-center gap-2"><TableIcon t={name} size={30} />{tableName(name, tx)}</span> : tx("Choose a data type", "Data növü seçin")}
           sub={name ? tx("Every row remembers its original file, sheet and row — click a record to see the original.", "Hər sətir orijinal fayl, vərəq və sətri yadda saxlayır — orijinalı görmək üçün qeydə klikləyin.") : undefined}
           flush
         >
           {!name ? (
             <div className="flex flex-col items-center gap-2 px-6 py-16 text-center">
-              <span aria-hidden className="text-[34px]">👈</span>
+              <IconTile name="table" tone="blue" size={56} />
               <p className="text-[16px] font-semibold text-primary">{tx("Pick a data type on the left", "Soldan data növü seçin")}</p>
               <p className="text-[14px] text-secondary">{tx("Its rows will appear here.", "Onun sətirləri burada görünəcək.")}</p>
             </div>
@@ -658,11 +663,11 @@ function RelationshipsTab() {
                   const to = String(r.to_table);
                   return (
                     <li key={i} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3">
-                      <span className="flex min-w-0 flex-1 basis-48 items-center gap-2 text-[15px] font-semibold text-primary"><span aria-hidden>{tableIcon(from)}</span>{tableName(from, tx)}</span>
+                      <span className="flex min-w-0 flex-1 basis-48 items-center gap-2 text-[15px] font-semibold text-primary"><TableIcon t={from} />{tableName(from, tx)}</span>
                       <span className="flex items-center gap-2 text-[13px] text-muted">
                         <span className="rounded-full bg-sunken px-2.5 py-0.5 font-mono">{String(r.from_column)}</span>→
                       </span>
-                      <span className="flex min-w-0 flex-1 basis-48 items-center gap-2 text-[15px] font-semibold text-primary"><span aria-hidden>{tableIcon(to)}</span>{tableName(to, tx)}</span>
+                      <span className="flex min-w-0 flex-1 basis-48 items-center gap-2 text-[15px] font-semibold text-primary"><TableIcon t={to} />{tableName(to, tx)}</span>
                       {r.method === "declared" ? <Pill className="bg-[#DBEAFE] text-[#1D4ED8]">{tx("Known link", "Məlum əlaqə")}</Pill> : <Pill className="bg-[#EDE9FE] text-[#6D28D9]">{tx("Discovered", "Aşkarlanıb")}</Pill>}
                       <Meter value={Number(r.coverage) || 0} />
                     </li>
@@ -675,6 +680,10 @@ function RelationshipsTab() {
       </QueryState>
     </Body>
   );
+}
+
+function TabLabel({ icon, text }: { icon: IconName; text: string }) {
+  return <span className="inline-flex items-center gap-2"><Icon name={icon} size={16} strokeWidth={1.8} />{text}</span>;
 }
 
 export function DataHub() {
@@ -692,12 +701,12 @@ export function DataHub() {
           value={tab}
           onChange={setTab}
           items={[
-            { id: "sources", label: `📁 ${tx("Files", "Fayllar")}` },
-            { id: "mapping", label: `🧭 ${tx("How files were read", "Faylların oxunması")}` },
-            { id: "quality", label: `✅ ${tx("Data quality", "Data keyfiyyəti")}` },
-            { id: "entities", label: `❓ ${tx("Needs decision", "Qərar gözləyir")}`, count: pending || undefined },
-            { id: "tables", label: `🗃️ ${tx("Data types", "Data növləri")}` },
-            { id: "relationships", label: `🔗 ${tx("Links", "Əlaqələr")}` },
+            { id: "sources", label: <TabLabel icon="folder" text={tx("Files", "Fayllar")} /> },
+            { id: "mapping", label: <TabLabel icon="compass" text={tx("How files were read", "Faylların oxunması")} /> },
+            { id: "quality", label: <TabLabel icon="shield" text={tx("Data quality", "Data keyfiyyəti")} /> },
+            { id: "entities", label: <TabLabel icon="help" text={tx("Needs decision", "Qərar gözləyir")} />, count: pending || undefined },
+            { id: "tables", label: <TabLabel icon="table" text={tx("Data types", "Data növləri")} /> },
+            { id: "relationships", label: <TabLabel icon="link" text={tx("Links", "Əlaqələr")} /> },
           ]}
         />
       </div>

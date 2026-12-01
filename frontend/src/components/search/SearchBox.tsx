@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/ui/Icon";
 import { useRef, useState, type FormEvent } from "react";
 import { cn } from "@/lib/cn";
 import { useTx } from "@/lib/i18n";
@@ -70,7 +71,7 @@ export function SearchBox({
                 mode === m ? "bg-surface text-accent-fg shadow-[0_2px_8px_rgba(15,29,49,0.12)]" : "text-secondary hover:text-primary",
               )}
             >
-              {m === "offline" ? tx("Standard", "Standart") : "✦ AI"}
+              {m === "offline" ? tx("Standard", "Standart") : <span className="inline-flex items-center gap-1"><Icon name="sparkle" size={14} /> AI</span>}
             </button>
           ))}
         </div>

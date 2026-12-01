@@ -5,6 +5,7 @@
  * a statement — plain title, file › sheet › row, the row as the source file had it, the PDF page with the cited part
  * outlined. SQL, lineage and calculation details stay available under "Technical details".
  */
+import { Icon, IconTile, type IconName, type IconTone } from "@/components/ui/Icon";
 import { useEffect, useRef } from "react";
 import { useTx } from "@/lib/i18n";
 import { useEvidenceRecords } from "@/lib/api/hooks";
@@ -15,12 +16,12 @@ import { useEvidence, type EvidenceTarget } from "./EvidenceContext";
 import { EvidenceInspector } from "./EvidenceInspector";
 import { DocPageView } from "./DocPageView";
 
-function fileIcon(name: string | null | undefined): string {
+function fileIcon(name: string | null | undefined): [IconName, IconTone] {
   const n = (name ?? "").toLowerCase();
-  if (n.endsWith(".pdf") || n.endsWith(".md") || n.endsWith(".txt") || n.endsWith(".docx")) return "📄";
-  if (n.endsWith(".xlsx") || n.endsWith(".xls")) return "📊";
-  if (n.endsWith(".json") || n.endsWith(".jsonl")) return "🗂️";
-  return "📑";
+  if (n.endsWith(".pdf") || n.endsWith(".md") || n.endsWith(".txt") || n.endsWith(".docx")) return ["fileText", "red"];
+  if (n.endsWith(".xlsx") || n.endsWith(".xls")) return ["fileSheet", "green"];
+  if (n.endsWith(".json") || n.endsWith(".jsonl")) return ["fileCode", "amber"];
+  return ["fileSheet", "blue"];
 }
 
 function where(rec: EvidenceRecord, tx: (en: string, az: string) => string): string {
@@ -41,7 +42,7 @@ function RecordCardFriendly({ rec }: { rec: EvidenceRecord }) {
   return (
     <article className="overflow-hidden rounded-2xl border border-line-subtle bg-surface">
       <header className="flex flex-wrap items-center gap-2 border-b border-line-subtle bg-sunken px-5 py-3">
-        <span aria-hidden className="text-[20px]">{fileIcon(file)}</span>
+        <IconTile name={fileIcon(file)[0]} tone={fileIcon(file)[1]} size={34} />
         <span className="text-[16px] font-semibold text-primary">{file}</span>
         <span className="rounded-full bg-accent-subtle px-2.5 py-0.5 text-meta font-semibold text-accent-fg">{where(rec, tx)}</span>
         {rec.is_duplicate && <span className="rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-meta font-semibold text-[#B45309]">{tx("duplicate row", "təkrarlanan sətir")}</span>}
@@ -139,14 +140,14 @@ export function EvidenceDrawer() {
       >
         <header className="flex items-start gap-3 border-b border-line-subtle bg-surface px-6 py-5">
           {history.length > 0 && (
-            <button type="button" onClick={back} aria-label={tx("Back", "Geri")} className="mt-1 rounded-full px-2 text-[18px] text-secondary hover:bg-hover">←</button>
+            <button type="button" onClick={back} aria-label={tx("Back", "Geri")} className="mt-1 rounded-full px-2 text-[18px] text-secondary hover:bg-hover"><Icon name="arrowLeft" size={18} /></button>
           )}
           <div className="min-w-0 flex-1">
             <p className="text-label font-semibold uppercase tracking-wide text-accent-fg">{tx("Source", "Mənbə")}</p>
             <h2 className="mt-0.5 break-words text-[22px] font-semibold leading-8 text-primary">{h.title}</h2>
             {h.sub && h.sub !== h.title && <p className="mt-1 text-[15px] text-secondary">{tx("What it shows", "Nəyi göstərir")}: {h.sub}</p>}
           </div>
-          <button type="button" onClick={close} aria-label={tx("Close", "Bağla")} className="inline-flex size-10 items-center justify-center rounded-full text-[18px] text-secondary hover:bg-hover">✕</button>
+          <button type="button" onClick={close} aria-label={tx("Close", "Bağla")} className="inline-flex size-10 items-center justify-center rounded-full text-secondary hover:bg-hover"><Icon name="close" size={18} /></button>
         </header>
 
         <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-6 py-5">

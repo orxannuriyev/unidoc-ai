@@ -5,6 +5,7 @@
  * (first 3, rest on demand), evidence chips are collapsed into one "N sources" toggle per point,
  * basis prefixes ("Documented:", "Temporal precedence…") become small tags, long quotes are shortened.
  */
+import { Icon, IconTile, type IconName, type IconTone } from "@/components/ui/Icon";
 import { useState } from "react";
 import { CitationList } from "@/components/evidence/CitationChip";
 import { useTx } from "@/lib/i18n";
@@ -16,14 +17,14 @@ type Section = { title: string; points: Point[] };
 
 const SKIP = /recommend|tövsiyə|uncertain|qeyri-müəyyən|data gaps|məlumat boşluq/i;
 
-function icon(title: string): string {
+function icon(title: string): [IconName, IconTone] {
   const t = title.toLowerCase();
-  if (/happen|baş verdi/.test(t)) return "🔎";
-  if (/^why|niyə/.test(t)) return "❓";
-  if (/affect|təsirlən/.test(t)) return "🔗";
-  if (/impact|təsir/.test(t)) return "💰";
-  if (/next|sonra/.test(t)) return "🔮";
-  return "•";
+  if (/happen|baş verdi/.test(t)) return ["search", "blue"];
+  if (/^why|niyə/.test(t)) return ["target", "amber"];
+  if (/affect|təsirlən/.test(t)) return ["link", "violet"];
+  if (/impact|təsir/.test(t)) return ["coins", "green"];
+  if (/next|sonra/.test(t)) return ["arrowRight", "cyan"];
+  return ["info", "slate"];
 }
 
 function parsePoint(raw: string): Point {
@@ -80,11 +81,11 @@ function BasisTag({ basis }: { basis: Basis }) {
   const tx = useTx();
   if (!basis) return null;
   const m = {
-    documented: { t: tx("Documented", "Sənədləşdirilib"), c: "bg-[#DCFCE7] text-[#15803D]", i: "📄" },
-    temporal: { t: tx("Preceded in time", "Zamanca əvvəl"), c: "bg-[#FEF3C7] text-[#B45309]", i: "⏱" },
-    statistical: { t: tx("Association", "Statistik əlaqə"), c: "bg-[#EDE9FE] text-[#6D28D9]", i: "≈" },
+    documented: { t: tx("Documented", "Sənədləşdirilib"), c: "bg-[#DCFCE7] text-[#15803D]", i: "fileText" as IconName },
+    temporal: { t: tx("Preceded in time", "Zamanca əvvəl"), c: "bg-[#FEF3C7] text-[#B45309]", i: "clock" as IconName },
+    statistical: { t: tx("Association", "Statistik əlaqə"), c: "bg-[#EDE9FE] text-[#6D28D9]", i: "activity" as IconName },
   }[basis];
-  return <span className={cn("mr-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 align-middle text-[12px] font-semibold", m.c)}>{m.i} {m.t}</span>;
+  return <span className={cn("mr-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 align-middle text-[12px] font-semibold", m.c)}><Icon name={m.i} size={12} strokeWidth={2} /> {m.t}</span>;
 }
 
 function PointLine({ p }: { p: Point }) {
@@ -102,7 +103,7 @@ function PointLine({ p }: { p: Point }) {
             aria-expanded={open}
             className="ml-2 inline-flex items-center gap-1 rounded-full bg-accent-subtle px-2 py-0.5 align-middle text-[12px] font-semibold text-accent-fg hover:bg-[var(--nx-accent-fill)] hover:text-white"
           >
-            📎 {p.cites.length} {tx(p.cites.length === 1 ? "source" : "sources", "mənbə")}
+            <Icon name="paperclip" size={12} strokeWidth={2} /> {p.cites.length} {tx(p.cites.length === 1 ? "source" : "sources", "mənbə")}
           </button>
         )}
       </p>
@@ -117,7 +118,7 @@ function SectionBlock({ s }: { s: Section }) {
   const shown = all ? s.points : s.points.slice(0, 3);
   return (
     <section className="flex gap-4">
-      <span aria-hidden className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface text-[17px] shadow-[0_1px_4px_rgba(15,29,49,0.08)]">{icon(s.title)}</span>
+      <IconTile name={icon(s.title)[0]} tone={icon(s.title)[1]} size={38} className="mt-0.5" />
       <div className="min-w-0 flex-1">
         {s.title && <h4 className="text-[15px] font-semibold uppercase tracking-wide text-secondary">{s.title}</h4>}
         <ul className="mt-1">{shown.map((p, i) => <PointLine key={i} p={p} />)}</ul>
@@ -153,7 +154,7 @@ function PointLineHeadline({ p }: { p: Point }) {
       <p className="text-[19px] font-semibold leading-8 text-primary">{p.text}</p>
       {p.cites.length > 0 && (
         <button type="button" onClick={() => setOpen((o) => !o)} className="mt-2 inline-flex items-center gap-1 rounded-full bg-accent-subtle px-2.5 py-0.5 text-[12px] font-semibold text-accent-fg">
-          📎 {p.cites.length} {tx(p.cites.length === 1 ? "source" : "sources", "mənbə")}
+          <Icon name="paperclip" size={12} strokeWidth={2} /> {p.cites.length} {tx(p.cites.length === 1 ? "source" : "sources", "mənbə")}
         </button>
       )}
       {open && <CitationList ids={p.cites} className="mt-1.5" />}

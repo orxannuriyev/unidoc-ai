@@ -1,6 +1,7 @@
 "use client";
 
 
+import { Icon } from "@/components/ui/Icon";
 import { useMemo, useState } from "react";
 import { Tabs } from "@/components/ui/Tabs";
 import { useT, useTx } from "@/lib/i18n";
@@ -238,7 +239,7 @@ function RunLog({ trace, verification, usage }: { trace: TraceStep[]; verificati
 type TabId = "timeline" | "impact" | "proof" | "charts" | "log";
 
 
-type SourceItem = { key: string; ref: EvidenceRef; icon: string; title: string; where: string };
+type SourceItem = { key: string; ref: EvidenceRef; title: string; where: string };
 
 function collectSources(answer: Answer, tx: (en: string, az: string) => string): SourceItem[] {
   const seen = new Set<string>();
@@ -254,7 +255,7 @@ function collectSources(answer: Answer, tx: (en: string, az: string) => string):
     const key = `${file}|${where}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    items.push({ key, ref, icon: isDoc ? "📄" : file.endsWith(".xlsx") ? "📊" : file.endsWith(".json") ? "🗂️" : "📑", title: file, where });
+    items.push({ key, ref, title: file, where });
     if (items.length >= 6) break;
   }
   return items;
@@ -310,8 +311,8 @@ function AnalysisCard({ answer, detailsOpen, onToggleDetails }: {
             </div>
           )}
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-meta text-secondary">
-            <span>✓ {t("ans.checked", { a: v.supported ?? "–", b: v.claims_total ?? "–" })}</span>
-            <span>✓ {t("ans.numbers", { a: v.numbers_matched ?? "–", b: v.numbers_checked ?? "–" })}</span>
+            <span className="inline-flex items-center gap-1.5"><Icon name="checkCircle" size={14} className="text-[#16A34A]" /> {t("ans.checked", { a: v.supported ?? "–", b: v.claims_total ?? "–" })}</span>
+            <span className="inline-flex items-center gap-1.5"><Icon name="checkCircle" size={14} className="text-[#16A34A]" /> {t("ans.numbers", { a: v.numbers_matched ?? "–", b: v.numbers_checked ?? "–" })}</span>
             {typeof usage.elapsed_ms === "number" && <span>{formatDuration(usage.elapsed_ms)}</span>}
           </p>
         </div>
@@ -361,7 +362,7 @@ function AnalysisCard({ answer, detailsOpen, onToggleDetails }: {
                       onClick={() => void navigator.clipboard?.writeText(`${it.title} — ${it.where} (${it.ref.id})`)}
                       className="absolute -right-2 -top-2 hidden size-7 items-center justify-center rounded-full border border-line-subtle bg-surface text-[12px] shadow-sm group-hover:inline-flex"
                     >
-                      🔗
+                      <Icon name="link" size={13} />
                     </button>
                   </li>
                 );
@@ -384,7 +385,7 @@ function Notice() {
   if (!open) return null;
   return (
     <div role="note" className="nx-anim mx-4 mt-4 flex items-start gap-3 rounded-xl bg-[#FEF3C7] px-4 py-3 text-[#78350F] md:mx-6">
-      <span aria-hidden>ⓘ</span>
+      <Icon name="info" size={18} className="mt-0.5 shrink-0" />
       <p className="flex-1 text-meta">
         <strong className="block uppercase tracking-wide">{tx("Important", "Vacib qeyd")}</strong>
         {tx(
@@ -392,7 +393,7 @@ function Notice() {
           "Cavablar yüklənmiş datadan hesablanır (burada: sintetik demo data). Tövsiyələr məsləhət xarakterlidir; sistem avadanlığı və ya biznes sistemlərini dəyişmir.",
         )}
       </p>
-      <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="text-meta">✕</button>
+      <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="rounded-full p-1 hover:bg-black/5"><Icon name="close" size={14} /></button>
     </div>
   );
 }

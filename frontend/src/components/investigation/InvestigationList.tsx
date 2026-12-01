@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
 import { useMemo, useState, type CSSProperties } from "react";
 import { useAnswers } from "@/lib/api/hooks";
@@ -92,7 +93,7 @@ function Cards({ answers, filter }: { answers: import("@/lib/api/endpoints").Ans
                 </span>
                 {ok ? (
                   <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 font-semibold text-[#15803D]">
-                    ✓ {a.claims_supported}/{a.claims_total} {tx("verified", "təsdiqlənib")}
+                    <Icon name="check" size={12} strokeWidth={2.2} className="mr-1 inline" />{a.claims_supported}/{a.claims_total} {tx("verified", "təsdiqlənib")}
                   </span>
                 ) : (
                   <span className="rounded-full bg-[#FEF3C7] px-2.5 py-0.5 font-semibold text-[#B45309]">{tx("no answer", "cavab yoxdur")}</span>

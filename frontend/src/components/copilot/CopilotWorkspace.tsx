@@ -4,6 +4,7 @@
  * Search results page: compact search box on top, live investigation progress, then the answer
  * (short answer → sources → details). Follow-up searches on this page keep the conversation context.
  */
+import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -42,7 +43,7 @@ function Progress({ s }: { s: ReturnType<typeof useCopilotStream> }) {
       <ol className="mt-3 space-y-1.5">
         {names.slice(-8).map((n, i) => (
           <li key={n} className="nx-anim flex items-center gap-2 text-body text-secondary" style={{ "--i": i } as CSSProperties}>
-            <span className="text-accent-fg">✓</span> {dict[n] ?? n.replace(/_/g, " ")}
+            <Icon name="check" size={14} strokeWidth={2.2} className="text-accent-fg" /> {dict[n] ?? n.replace(/_/g, " ")}
           </li>
         ))}
       </ol>

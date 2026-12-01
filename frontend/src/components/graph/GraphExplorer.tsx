@@ -12,6 +12,7 @@ import { PageHeader } from "@/components/shell/PageHeader";
 import { Input, Select } from "@/components/ui/Field";
 import { EmptyState, ErrorState, InlineLoading } from "@/components/ui/States";
 import { Tag } from "@/components/ui/Badge";
+import { Icon, IconTile, type IconName } from "@/components/ui/Icon";
 import { formatTs } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
@@ -28,15 +29,15 @@ const CLASS_COLOR: Record<string, string> = {
 };
 
 /** Generic icon by equipment type / class keywords (no dataset-specific ids). */
-function iconFor(data: UiNode["data"]): string {
+function iconFor(data: UiNode["data"]): IconName {
   const t = `${String(data.props?.equipment_type ?? "")} ${data.label}`.toLowerCase();
-  const rules: [RegExp, string][] = [
-    [/compress|air/, "💨"], [/chill|cool|refrig|bath/, "❄️"], [/fill/, "🧴"], [/blow|mould|mold/, "🫙"], [/cap/, "🔩"],
-    [/label/, "🏷️"], [/pallet|pack/, "📦"], [/extrud/, "⚙️"], [/dry|heat|oven|boil/, "🔥"], [/cut|saw/, "✂️"],
-    [/pump/, "🛢️"], [/conveyor/, "➡️"], [/sensor/, "📡"],
+  const rules: [RegExp, IconName][] = [
+    [/compress|air/, "wind"], [/chill|cool|refrig|bath/, "snowflake"], [/fill/, "bottle"], [/blow|mould|mold/, "flask"], [/cap/, "cpu"],
+    [/label/, "tag"], [/pallet|pack/, "box"], [/extrud/, "cog"], [/dry|heat|oven|boil/, "flame"], [/cut|saw/, "scissors"],
+    [/pump/, "droplet"], [/conveyor/, "arrowRight"], [/sensor/, "sensor"],
   ];
   for (const [re, ic] of rules) if (re.test(t)) return ic;
-  return ({ Failure: "⚠️", DowntimeEvent: "⏸️", MaintenanceWorkOrder: "🛠️", Product: "🧃", SalesOrder: "🧾", Customer: "👤", InventoryPosition: "🏬", ProductionLine: "🏭", Site: "🏭", Document: "📄", DocumentChunk: "📄" } as Record<string, string>)[data.cls] ?? "⚙️";
+  return ({ Failure: "alertCircle", DowntimeEvent: "pause", MaintenanceWorkOrder: "wrench", Product: "bottle", SalesOrder: "receipt", Customer: "user", InventoryPosition: "warehouse", ProductionLine: "route", Site: "factory", Document: "fileText", DocumentChunk: "fileText", Sensor: "sensor", Component: "cpu" } as Record<string, IconName>)[data.cls] ?? "cog";
 }
 
 type NodeData = UiNode["data"] & { accent?: string; dim?: boolean };
@@ -56,7 +57,7 @@ function EntityNode({ data, selected }: NodeProps<Node<NodeData>>) {
     >
       <Handle type="target" position={Position.Left} className="!h-2 !w-2 !border-0 !bg-transparent" />
       <div className="flex items-start gap-2.5">
-        <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-xl text-[18px]" style={{ background: `${accent}14` }}>{iconFor(data)}</span>
+        <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `${accent}14`, color: accent }}><Icon name={iconFor(data)} size={18} strokeWidth={1.7} /></span>
         <div className="min-w-0">
           <p className="truncate text-[14px] font-semibold leading-5 text-primary" title={data.label}>{data.label}</p>
           <p className="flex items-center gap-1.5 truncate text-[11px] text-muted">
@@ -172,7 +173,7 @@ function NodeInspector({ nodeId, from, to, onFocus }: { nodeId: string; from?: s
   return (
     <div className="space-y-5 pr-6">
       <div className="flex items-start gap-3">
-        <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-accent-subtle text-[24px]">{iconFor(data)}</span>
+        <IconTile name={iconFor(data)} size={48} />
         <div className="min-w-0">
           <h3 className="text-[19px] font-semibold leading-6 text-primary">{label}</h3>
           <p className="mt-0.5 font-mono text-[12px] text-muted">{String(info.id ?? nodeId.replace(/^[A-Za-z]+:/, ""))}</p>
@@ -192,7 +193,7 @@ function NodeInspector({ nodeId, from, to, onFocus }: { nodeId: string; from?: s
       )}
       <div className="grid grid-cols-1 gap-2">
         <button type="button" onClick={() => onFocus("propagation", nodeId)} className="h-10 rounded-xl bg-accent-fill text-[14px] font-semibold text-accent-on hover:bg-accent-hover">
-          ⚡ {tx("What would a stop affect?", "Dayansa nəyə təsir edər?")}
+          <span className="inline-flex items-center justify-center gap-2"><Icon name="zap" size={16} /> {tx("What would a stop affect?", "Dayansa nəyə təsir edər?")}</span>
         </button>
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={() => onFocus("neighborhood", nodeId)} className="h-10 rounded-xl border border-line text-[14px] font-medium text-primary hover:bg-hover">{tx("Neighbours", "Qonşular")}</button>
@@ -311,7 +312,7 @@ export function GraphExplorer() {
             {sites.map((h) => (
               <button key={h.site.id} type="button" role="radio" aria-checked={siteId === h.site.id} onClick={() => setSite(h.site.id)}
                 className={cn("rounded-lg px-4 py-2 text-[15px] transition-all", siteId === h.site.id ? "bg-accent-fill font-semibold text-accent-on shadow-sm" : "text-secondary hover:text-primary")}>
-                🏭 {h.site.label}
+                <span className="inline-flex items-center gap-2"><Icon name="factory" size={16} />{h.site.label}</span>
               </button>
             ))}
           </div>
@@ -398,7 +399,7 @@ export function GraphExplorer() {
           {flow.capped && <p className="absolute bottom-4 left-16 rounded-lg bg-surface px-2 text-meta text-sev-medium-fg">{tx("Showing the first 220 items; narrow the period or distance.", "İlk 220 element göstərilir; dövrü və ya məsafəni daraldın.")}</p>}
           {selected && (
             <aside className="nx-anim absolute bottom-4 right-4 top-4 z-20 w-[min(380px,90%)] overflow-y-auto rounded-2xl border border-line-subtle bg-surface p-5 shadow-[0_20px_50px_rgba(15,29,49,0.18)]">
-              <button type="button" onClick={() => setSelected(null)} aria-label={tx("Close", "Bağla")} className="absolute right-3 top-3 inline-flex size-8 items-center justify-center rounded-full text-secondary hover:bg-hover">✕</button>
+              <button type="button" onClick={() => setSelected(null)} aria-label={tx("Close", "Bağla")} className="absolute right-3 top-3 inline-flex size-8 items-center justify-center rounded-full text-secondary hover:bg-hover"><Icon name="close" size={16} /></button>
               <NodeInspector nodeId={selected} from={from || undefined} to={to || undefined} onFocus={focus} />
             </aside>
           )}
