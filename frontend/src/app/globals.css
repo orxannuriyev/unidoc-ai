@@ -428,3 +428,50 @@ details.nx-card[open] > summary::after { transform: rotate(180deg); }
 }
 .nx-mode-btn:focus, .nx-mode-btn:focus-visible { outline: none !important; box-shadow: 0 0 0 3px rgb(59 130 246 / 0.25) !important; }
 .nx-mode-btn:focus:not(:focus-visible) { box-shadow: none !important; }
+
+
+/* ---------------------------------------------------------------- home motion (2026-12-02) */
+.nx-logo-live .nx-logo-drop { transform-box: fill-box; transform-origin: center; animation: nx-drop 2.8s cubic-bezier(.45,0,.55,1) infinite; }
+.nx-logo-live .nx-d2 { animation-delay: .9s; }
+.nx-logo-live .nx-d3 { animation-delay: 1.8s; }
+@keyframes nx-drop { 0% { transform: translateY(-7px) scale(.6); opacity: 0; } 25% { opacity: .9; } 70% { transform: translateY(6px) scale(1); opacity: .9; } 100% { transform: translateY(9px) scale(.3); opacity: 0; } }
+.nx-logo-live .nx-logo-core { transform-box: fill-box; transform-origin: center; animation: nx-core 2.8s ease-in-out infinite; }
+@keyframes nx-core { 0%, 100% { transform: scale(1); } 75% { transform: scale(1.18); } }
+.nx-logo-live .nx-logo-glow { transform-box: fill-box; transform-origin: center; animation: nx-glow 2.8s ease-in-out infinite; }
+@keyframes nx-glow { 0%, 100% { opacity: .6; transform: scale(.9); } 75% { opacity: 1; transform: scale(1.35); } }
+
+.nx-shimmer-text { background: linear-gradient(90deg, #2563EB, #6366F1, #06B6D4, #6366F1, #2563EB); background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: nx-text-flow 6s linear infinite; }
+@keyframes nx-text-flow { to { background-position: 250% 0; } }
+
+.nx-ring-flow { animation: nx-ring-flow 8s linear infinite; }
+@keyframes nx-ring-flow { to { background-position: 300% 0; } }
+
+.nx-blob { position: absolute; border-radius: 9999px; filter: blur(60px); pointer-events: none; opacity: .55; }
+.nx-blob-a { width: 420px; height: 420px; left: 8%; top: 10%; background: rgb(59 130 246 / .22); animation: nx-blob-a 18s ease-in-out infinite alternate; }
+.nx-blob-b { width: 380px; height: 380px; right: 6%; top: 30%; background: rgb(139 92 246 / .18); animation: nx-blob-b 22s ease-in-out infinite alternate; }
+.nx-blob-c { width: 320px; height: 320px; left: 38%; bottom: 0; background: rgb(6 182 212 / .14); animation: nx-blob-a 20s ease-in-out infinite alternate-reverse; }
+@keyframes nx-blob-a { to { transform: translate(60px, 40px) scale(1.1); } }
+@keyframes nx-blob-b { to { transform: translate(-70px, -30px) scale(.92); } }
+
+.nx-net line { stroke: #6366F1; stroke-opacity: .16; stroke-width: 1; stroke-dasharray: 4 6; animation: nx-dash 12s linear infinite; }
+.nx-net circle { fill: #3B82F6; opacity: .35; transform-box: fill-box; transform-origin: center; animation: nx-node 4s ease-in-out infinite; }
+.nx-net circle:nth-child(3n) { animation-delay: -1.3s; fill: #8B5CF6; }
+.nx-net circle:nth-child(3n+1) { animation-delay: -2.6s; fill: #06B6D4; }
+@keyframes nx-dash { to { stroke-dashoffset: -200; } }
+@keyframes nx-node { 0%, 100% { transform: scale(1); opacity: .25; } 50% { transform: scale(1.6); opacity: .55; } }
+.nx-net-drift { animation: nx-net-drift 30s ease-in-out infinite alternate; }
+@keyframes nx-net-drift { to { transform: translate(-24px, 12px); } }
+
+.nx-chip-go { position: relative; overflow: hidden; }
+.nx-chip-go .nx-chip-arrow { display: inline-flex; width: 0; opacity: 0; transform: translateX(-6px); transition: width 220ms ease, opacity 220ms ease, transform 220ms ease, margin 220ms ease; }
+.nx-chip-go:hover .nx-chip-arrow { width: 16px; margin-left: 6px; opacity: 1; transform: none; }
+.nx-chip-go::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .7) 50%, transparent 70%); transform: translateX(-120%); transition: transform 600ms ease; pointer-events: none; }
+.nx-chip-go:hover::after { transform: translateX(120%); }
+
+.nx-caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; background: #3B82F6; vertical-align: -0.15em; animation: nx-caret 1s steps(1) infinite; }
+@keyframes nx-caret { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-logo-live *, .nx-shimmer-text, .nx-ring-flow, .nx-blob, .nx-net line, .nx-net circle, .nx-net-drift, .nx-caret { animation: none !important; }
+}
