@@ -41,15 +41,21 @@ export function TopNav() {
   // sliding indicator under the active link
   useLayoutEffect(() => {
     const g = group.current;
-    const el = g?.querySelector<HTMLElement>("[data-active='true']");
-    if (!g || !el) {
-      setPill(null);
-      return;
-    }
-    const gr = g.getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    const next = { left: r.left - gr.left, width: r.width };
-    setPill((p) => (p && p.left === next.left && p.width === next.width ? p : next));
+    if (!g) return;
+    const measure = () => {
+      const el = g.querySelector<HTMLElement>("[data-active='true']");
+      if (!el || !el.offsetWidth) {
+        setPill(null);
+        return;
+      }
+      const next = { left: el.offsetLeft, width: el.offsetWidth };
+      setPill((p) => (p && p.left === next.left && p.width === next.width ? p : next));
+    };
+    measure();
+    // re-measure when the group appears/resizes (window resize, fonts loading, language change)
+    const ro = new ResizeObserver(measure);
+    ro.observe(g);
+    return () => ro.disconnect();
   }, [path, lang]);
 
   // soft shadow once the main area scrolls
@@ -70,18 +76,18 @@ export function TopNav() {
         scrolled ? "border-line-subtle shadow-[0_6px_24px_rgba(15,29,49,0.07)]" : "border-transparent",
       )}
     >
-      <div className="mx-auto flex h-[68px] max-w-[1480px] items-center gap-6 px-4 md:px-8">
+      <div className="relative mx-auto flex h-[72px] max-w-[1480px] items-center gap-6 px-4 md:px-8">
         <Link href="/" className="group flex items-center gap-2" aria-label="UniDocAI">
           <LogoMark size={36} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105" />
           <Wordmark className="hidden text-[20px] font-semibold tracking-[-0.02em] text-primary sm:inline" />
         </Link>
 
-        <nav aria-label="Main" className="hidden md:block">
-          <div ref={group} className="relative flex items-center gap-0.5 rounded-full border border-line-subtle bg-sunken/70 p-1">
+        <nav aria-label="Main" className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
+          <div ref={group} className="relative flex items-center gap-0.5 rounded-full border border-line-subtle bg-sunken/70 p-[5px]">
             {pill && (
               <span
                 aria-hidden
-                className="absolute top-1 bottom-1 rounded-full bg-surface shadow-[0_1px_2px_rgba(15,29,49,0.06),0_4px_12px_rgba(15,29,49,0.08)] transition-[left,width] duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)]"
+                className="absolute top-[5px] bottom-[5px] rounded-full bg-surface shadow-[0_1px_2px_rgba(15,29,49,0.06),0_4px_12px_rgba(15,29,49,0.08)] transition-[left,width] duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)]"
                 style={{ left: pill.left, width: pill.width }}
               />
             )}
@@ -92,7 +98,7 @@ export function TopNav() {
                 data-active={active(l.href)}
                 aria-current={active(l.href) ? "page" : undefined}
                 className={cn(
-                  "relative z-[1] whitespace-nowrap rounded-full px-4 py-1.5 text-[15px] transition-colors duration-200",
+                  "relative z-[1] whitespace-nowrap rounded-full px-[18px] py-2 text-[16px] transition-colors duration-200",
                   active(l.href) ? "font-semibold text-accent-fg" : "font-medium text-secondary hover:text-primary",
                 )}
               >
@@ -107,7 +113,7 @@ export function TopNav() {
                 onMouseEnter={() => setMore(true)}
                 aria-expanded={more}
                 className={cn(
-                  "relative z-[1] inline-flex items-center gap-1 whitespace-nowrap rounded-full px-4 py-1.5 text-[15px] transition-colors",
+                  "relative z-[1] inline-flex items-center gap-1 whitespace-nowrap rounded-full px-[18px] py-2 text-[16px] transition-colors",
                   extraActive ? "font-semibold text-accent-fg" : "font-medium text-secondary hover:text-primary",
                 )}
               >
@@ -136,7 +142,7 @@ export function TopNav() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2.5">
-          <ProvenanceStrip className="hidden rounded-full border border-line-subtle bg-sunken/70 px-3.5 py-1.5 lg:flex" />
+          <ProvenanceStrip className="hidden rounded-full border border-line-subtle bg-sunken/70 px-3.5 py-1.5 min-[1540px]:flex" />
           <LangSwitch />
           <button
             type="button"
