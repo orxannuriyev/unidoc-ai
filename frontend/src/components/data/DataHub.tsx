@@ -17,6 +17,7 @@ import { SeverityBadge, SyntheticBadge } from "@/components/ui/Badge";
 import { FormulaBlock } from "@/components/ui/CodeBlock";
 import { formatNumber, formatTs } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { api } from "@/lib/api/client";
 import { MemoryTab } from "./MemoryTab";
 import { Icon, IconTile, type IconName, type IconTone } from "@/components/ui/Icon";
 import type { Severity } from "@/lib/api/types";
@@ -207,7 +208,11 @@ function SourcesTab() {
   };
   const build = () => m.build.mutate({}, { onSuccess: (j) => setJobId((j as { job_id: string }).job_id) });
   const remove = (r: Row) => {
-    if (window.confirm(tx(`Remove “${String(r.file_name)}” from the data? It stays out after the next update.`, `“${String(r.file_name)}” datadan çıxarılsın? Növbəti yenilənmədən sonra istifadə olunmayacaq.`))) m.remove.mutate(String(r.source_id));
+    if (window.confirm(tx(`Delete “${String(r.file_name)}” permanently? An uploaded copy is deleted from the server. To only leave it out of the data, use “Exclude” instead.`, `“${String(r.file_name)}” birdəfəlik silinsin? Yüklənmiş nüsxə serverdən silinəcək. Yalnız datadan çıxarmaq üçün “Datadan çıxar” düyməsindən istifadə edin.`))) m.remove.mutate(String(r.source_id));
+  };
+  const toggleExclude = async (r: Row) => {
+    await api(`/api/sources/${encodeURIComponent(String(r.source_id))}/${r.excluded ? "include" : "exclude"}`, { method: "POST" });
+    m.refreshAll();
   };
   return (
     <Body>
@@ -265,7 +270,7 @@ function SourcesTab() {
                       const doc = r.kind === "document";
                       const wh = w(r);
                       return (
-                        <li key={String(r.source_id)} className="group flex flex-wrap items-center gap-x-5 gap-y-2 px-6 py-3.5 transition-colors hover:bg-hover/60">
+                        <li key={String(r.source_id)} className={cn("group flex flex-wrap items-center gap-x-5 gap-y-2 px-6 py-3.5 transition-colors hover:bg-hover/60", Boolean(r.excluded) && "bg-sunken/50 [&>*:not(:last-child):not(:nth-last-child(2))]:opacity-50")}>
                           <FileIcon name={String(r.file_name)} />
                           <div className="min-w-0 flex-1 basis-60">
                             <p className="truncate text-[15.5px] font-semibold text-primary">{String(r.file_name)}</p>
@@ -275,7 +280,11 @@ function SourcesTab() {
                           </div>
                           {!allSynthetic && <span className="w-24 text-right">{r.synthetic ? <SyntheticBadge /> : null}</span>}
                           <span className="flex w-32 items-center justify-end gap-2 text-[13px] text-secondary">{!doc && <>{tx("Quality", "Keyfiyyət")} <ScorePill score={wh.quality_score as number | null} /></>}</span>
-                          <button type="button" onClick={() => remove(r)} aria-label={`${tx("Remove", "Sil")} ${String(r.file_name)}`} title={tx("Remove", "Sil")} className="inline-flex size-9 items-center justify-center rounded-full text-muted opacity-60 transition hover:bg-[#FEE2E2] hover:text-[#B91C1C] group-hover:opacity-100">
+                          <button type="button" onClick={() => void toggleExclude(r)} title={r.excluded ? tx("Bring back into the data", "Dataya qaytar") : tx("Exclude from the data (keeps the file)", "Datadan çıxar (fayl saxlanılır)")}
+                            className={cn("inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold transition", r.excluded ? "bg-[#FEF3C7] text-[#B45309]" : "text-muted opacity-60 hover:bg-hover hover:text-primary group-hover:opacity-100")}>
+                            <Icon name={r.excluded ? "eye" : "eyeOff"} size={15} />{r.excluded ? tx("Excluded · bring back", "Çıxarılıb · qaytar") : tx("Exclude", "Datadan çıxar")}
+                          </button>
+                          <button type="button" onClick={() => remove(r)} aria-label={`${tx("Delete", "Sil")} ${String(r.file_name)}`} title={tx("Delete permanently", "Birdəfəlik sil")} className="inline-flex size-9 items-center justify-center rounded-full text-muted opacity-60 transition hover:bg-[#FEE2E2] hover:text-[#B91C1C] group-hover:opacity-100">
                             <Icon name="trash" size={16} />
                           </button>
                         </li>

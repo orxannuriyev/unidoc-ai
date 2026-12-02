@@ -269,6 +269,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--no-reviewed", action="store_true", help="skip the oracle-reviewed-mapping condition")
+    ap.add_argument("--ai", action="store_true", help="automatic condition with AI-assisted, data-validated schema mapping "
+                                                       "(needs OPENAI_API_KEY; proposals are cached in var/)")
     ap.add_argument("--keep", type=Path, default=None,
                     help="build into this (new, empty) data dir and keep it for inspection instead of a temp dir")
     a = ap.parse_args(argv)
@@ -278,7 +280,14 @@ def main(argv: list[str] | None = None) -> int:
         a.keep.mkdir(parents=True, exist_ok=False)
     with (contextlib.nullcontext(str(a.keep)) if a.keep else tempfile.TemporaryDirectory(prefix="blind_measure_")) as tmp:
         t0 = time.time()
-        s, report = build_dataset(VARIANT, Path(tmp))
+        table_ai = None
+        if a.ai:
+            from nexus.agent.llm.factory import get_llm  # noqa: PLC0415
+            from nexus.core.config import get_settings  # noqa: PLC0415
+            from nexus.ingest.llm_schema import make_table_ai  # noqa: PLC0415
+
+            table_ai = make_table_ai(get_llm(get_settings()), Path(get_settings().data_dir) / "llm_schema_cache.json")
+        s, report = build_dataset(VARIANT, Path(tmp), table_ai=table_ai)
         out["build"] = dict(seconds=round(time.time() - t0, 1), published=report.published,
                             sources={x.file_name: x.status for x in report.sources},
                             warnings={x.file_name: x.warnings for x in report.sources if x.warnings},

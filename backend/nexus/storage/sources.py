@@ -81,6 +81,8 @@ class SourceRecord(BaseModel):
     registered_at: str = Field(default_factory=utcnow_iso)
     registered_by: str = "system"
     note: str | None = None
+    excluded: bool = Field(default=False, description="kept on disk and listed, but not built into the warehouse")
+    excluded_reason: str | None = None
 
     @property
     def file_path(self) -> Path:
@@ -268,6 +270,17 @@ class SourceRegistry:
                 continue
             out.append(self.register_file(p, origin=origin, actor=actor, allowed_ext=allowed_ext, manifest_root=d))
         return out
+
+    def set_excluded(self, source_id: str, excluded: bool, reason: str | None = None) -> SourceRecord | None:
+        """Leave a file out of (or bring it back into) the industrial dataset without deleting anything."""
+        with self._locked():
+            items = self._load()
+            rec = items.get(source_id)
+            if rec is None:
+                return None
+            rec.excluded, rec.excluded_reason = excluded, (reason if excluded else None)
+            self._save(items)
+            return rec
 
     def unregister(self, source_id: str, *, delete_file: bool = False, uploads_dir: Path | None = None) -> bool:
         """Remove a source. Files are deleted only for uploads living inside ``uploads_dir``."""

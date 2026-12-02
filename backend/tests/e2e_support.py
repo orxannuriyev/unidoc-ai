@@ -36,11 +36,12 @@ def make_settings(data_dir: Path) -> Settings:
     return s
 
 
-def build_dataset(variant: str, data_dir: Path, *, hooks: dict[str, Any] | None = None) -> tuple[Settings, BuildReport]:
+def build_dataset(variant: str, data_dir: Path, *, hooks: dict[str, Any] | None = None,
+                  table_ai: Any = None) -> tuple[Settings, BuildReport]:
     s = make_settings(data_dir)
     reg = SourceRegistry(Path(s.data_dir) / "sources.json")
     reg.register_directory(DATA_ROOT / variant / "raw", origin="demo" if variant == "demo" else "local")
-    report = build_warehouse(settings=s, actor="e2e-test", hooks=hooks)
+    report = build_warehouse(settings=s, actor="e2e-test", hooks=hooks, table_ai=table_ai)
     return s, report
 
 

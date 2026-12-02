@@ -6,6 +6,7 @@ import hashlib
 import json
 import logging
 import threading
+from pathlib import Path as FsPath
 from typing import Any
 
 from fastapi import APIRouter, Depends, File, Form, Path, Query, UploadFile
@@ -119,6 +120,19 @@ def upload_sources(files: list[UploadFile] = File(..., description="one or more 
             "rebuild_required": True, "next": "POST /api/build to ingest the new sources"}
 
 
+@router.post("/sources/{source_id}/{action}")
+def exclude_source(source_id: str = Path(pattern=SAFE_ID.pattern), action: str = Path(pattern="^(exclude|include)$"),
+                   reason: str | None = Query(None, max_length=200), state: AppState = Depends(get_state),
+                   actor: str = Depends(get_actor)) -> dict[str, Any]:
+    """Leave a file out of the industrial dataset (or bring it back) without deleting it; takes effect on rebuild."""
+    rec = get_registry(state.settings).set_excluded(source_id, action == "exclude", reason)
+    if rec is None:
+        raise not_found("source", source_id)
+    audit_event(f"source.{action}", actor=actor, target=source_id, details={"file_name": rec.file_name, "reason": reason},
+                settings=state.settings)
+    return {"source_id": source_id, "excluded": rec.excluded, "rebuild_required": True}
+
+
 @router.delete("/sources/{source_id}")
 def delete_source(source_id: str = Path(pattern=SAFE_ID.pattern), state: AppState = Depends(get_state),
                   actor: str = Depends(get_actor)) -> dict[str, Any]:
@@ -190,8 +204,14 @@ def _start_build(state: AppState, actor: str, req: BuildRequest) -> tuple[Job, b
     def run(job: Job) -> dict[str, Any]:
         from nexus.ingest.pipeline import build_warehouse
 
+        table_ai = None
+        llm = state.llm()
+        if llm is not None and getattr(state.settings, "llm_schema_mapping", True):
+            from nexus.ingest.llm_schema import make_table_ai  # noqa: PLC0415
+
+            table_ai = make_table_ai(llm, FsPath(state.settings.data_dir) / "llm_schema_cache.json")
         report = build_warehouse(settings=state.settings, actor=actor, as_of=req.as_of,
-                                 naive_timezone=req.naive_timezone)
+                                 naive_timezone=req.naive_timezone, table_ai=table_ai)
         state.on_new_version()
         if report.published:
             threading.Thread(target=_warm_caches, args=(state,), name="nexus-warm", daemon=True).start()

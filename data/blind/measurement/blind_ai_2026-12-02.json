@@ -1,0 +1,6812 @@
+{
+ "variant": "blind",
+ "build": {
+  "seconds": 16.2,
+  "published": true,
+  "sources": {
+   "Bakim_Bulteni_2025-11.pdf": "ok",
+   "Betriebsanleitung_Schraubenkompressor_SK.pdf": "ok",
+   "crm_accounts.csv": "ok",
+   "historian_export.csv": "ok",
+   "kalite_muayene.csv": "ok",
+   "Kalkulationsparameter.xlsx": "ok",
+   "Materialstamm.xlsx": "ok",
+   "MES_uretim_raporu.xlsx": "ok",
+   "Olay_Raporu_BUR_Kompresor_2025-11-26.pdf": "ok",
+   "personel_listesi.csv": "ok",
+   "Quality_Deviation_GEB_coil_lot_2025-10.pdf": "ok",
+   "8D_Bericht_GEB_Ziehpresse_2025-10-22.pdf": "ok",
+   "SAP_PM_Stoerungen_Auftraege.csv": "ok",
+   "SAP_Stammdaten_Anlagen.xlsx": "ok",
+   "sd_auftraege_export.json": "ok",
+   "Servo_Gun_Service_Notes.pdf": "ok",
+   "SOP_Werkzeugwechsel_Pressen.pdf": "ok",
+   "stok_durumu.xlsx": "ok",
+   "vardiya_defteri_BUR_2025-11-26.md": "ok"
+  },
+  "warnings": {},
+  "hooks": {
+   "graph": "ok",
+   "doc_index": "ok"
+  }
+ },
+ "automatic": {
+  "tables": {
+   "correct": 15,
+   "total": 17,
+   "wrong": [
+    "SAP_PM_Stoerungen_Auftraege.csv#-: expected downtime_event, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-: expected maintenance_work_order, got None"
+   ],
+   "accuracy": 0.8824
+  },
+  "columns": {
+   "correct": 93,
+   "total": 120,
+   "accuracy": 0.775,
+   "wrong": [
+    "SAP_Stammdaten_Anlagen.xlsx#Equipment:Techn. Platz expected equipment_id, got None",
+    "MES_uretim_raporu.xlsx#Üretim Emirleri:Lot expected product_batch.material_lot, got None",
+    "MES_uretim_raporu.xlsx#Üretim Emirleri:Tedarikçi expected product_batch.supplier, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Linie expected line_id, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Equipment expected equipment_id, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Beginn (GMT+03:00) expected start_ts, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Ende (GMT+03:00) expected end_ts, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Dauer [min] expected duration_min, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Stillstandsart expected category, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Ursache expected reason_code, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Text expected description, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Auftrag expected wo_id, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Auftrag expected wo_id, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Auftragsart expected wo_type, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Prio expected priority, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Systemstatus expected status, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Angelegt (GMT+03:00) expected created_ts, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Arbeitsbeginn (GMT+03:00) expected started_ts, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Techn. Abschluss (GMT+03:00) expected completed_ts, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Equipment expected equipment_id, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Schadensbild expected failure.failure_mode, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Baugruppe expected failure.component_id, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Techniker expected technician, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Ist-Arbeit [h] expected labor_hours, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Materialkosten [EUR] expected parts_cost, got None",
+    "SAP_PM_Stoerungen_Auftraege.csv#-:Text expected notes, got None",
+    "kalite_muayene.csv#-:Hata Türü expected defect.defect_type, got None"
+   ],
+   "false_positive": [
+    "SAP_Stammdaten_Anlagen.xlsx#Equipment:EQUNR -> equipment_id (no canonical home)"
+   ]
+  },
+  "columns_by_header_kind": {
+   "exact_synonym": {
+    "correct": 0,
+    "total": 1,
+    "accuracy": 0.0
+   },
+   "non_synonym": {
+    "correct": 93,
+    "total": 119,
+    "accuracy": 0.7815
+   },
+   "items": [
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "T001W Werke",
+     "dataset": "site",
+     "header": "WERKS",
+     "header_key": "werks",
+     "expected": "site_id",
+     "got": "site_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "T001W Werke",
+     "dataset": "site",
+     "header": "NAME1",
+     "header_key": "name1",
+     "expected": "name",
+     "got": "name",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "T001W Werke",
+     "dataset": "site",
+     "header": "Gesellschaft",
+     "header_key": "gesellschaft",
+     "expected": "enterprise",
+     "got": "enterprise",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "T001W Werke",
+     "dataset": "site",
+     "header": "ORT01",
+     "header_key": "ort01",
+     "expected": "city",
+     "got": "city",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "T001W Werke",
+     "dataset": "site",
+     "header": "LAND1",
+     "header_key": "land1",
+     "expected": "country",
+     "got": "country",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "T001W Werke",
+     "dataset": "site",
+     "header": "Zeitzone",
+     "header_key": "zeitzone",
+     "expected": "timezone",
+     "got": "timezone",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Linien",
+     "dataset": "line",
+     "header": "Linie",
+     "header_key": "linie",
+     "expected": "line_id",
+     "got": "line_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Linien",
+     "dataset": "line",
+     "header": "Werk",
+     "header_key": "werk",
+     "expected": "site_id",
+     "got": "site_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Linien",
+     "dataset": "line",
+     "header": "Linienbezeichnung",
+     "header_key": "linienbezeichnung",
+     "expected": "name",
+     "got": "name",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Linien",
+     "dataset": "line",
+     "header": "Produktgruppe",
+     "header_key": "produktgruppe",
+     "expected": "product_family",
+     "got": "product_family",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Linien",
+     "dataset": "line",
+     "header": "Nenntakt [Stk/h]",
+     "header_key": "nenntakt",
+     "expected": "nominal_rate_per_hour",
+     "got": "nominal_rate_per_hour",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Linien",
+     "dataset": "line",
+     "header": "Schichtmodell",
+     "header_key": "schichtmodell",
+     "expected": "shifts_per_day",
+     "got": "shifts_per_day",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "dataset": "equipment",
+     "header": "Techn. Platz",
+     "header_key": "techn_platz",
+     "expected": "equipment_id",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "dataset": "equipment",
+     "header": "Bezeichnung (EQKTX)",
+     "header_key": "bezeichnung",
+     "expected": "name",
+     "got": "name",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "dataset": "equipment",
+     "header": "Anlagenart",
+     "header_key": "anlagenart",
+     "expected": "equipment_type",
+     "got": "equipment_type",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "dataset": "equipment",
+     "header": "Linie",
+     "header_key": "linie",
+     "expected": "line_id",
+     "got": "line_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "dataset": "equipment",
+     "header": "Prozessschritt",
+     "header_key": "prozessschritt",
+     "expected": "process_step",
+     "got": "process_step",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "dataset": "equipment",
+     "header": "Hersteller",
+     "header_key": "hersteller",
+     "expected": "manufacturer",
+     "got": "manufacturer",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "dataset": "equipment",
+     "header": "Typbez.",
+     "header_key": "typbez",
+     "expected": "model",
+     "got": "model",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "dataset": "equipment",
+     "header": "ABC-Kz.",
+     "header_key": "abc_kz",
+     "expected": "criticality",
+     "got": "criticality",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "dataset": "equipment",
+     "header": "Inbetriebnahme",
+     "header_key": "inbetriebnahme",
+     "expected": "install_date",
+     "got": "install_date",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "dataset": "equipment",
+     "header": "Kurzbez. / Alias",
+     "header_key": "kurzbez_alias",
+     "expected": "aliases",
+     "got": "aliases",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Abhängigkeiten",
+     "dataset": "dependency",
+     "header": "Von Techn. Platz",
+     "header_key": "von_techn_platz",
+     "expected": "from_equipment_id",
+     "got": "from_equipment_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Abhängigkeiten",
+     "dataset": "dependency",
+     "header": "Nach Techn. Platz",
+     "header_key": "nach_techn_platz",
+     "expected": "to_equipment_id",
+     "got": "to_equipment_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Abhängigkeiten",
+     "dataset": "dependency",
+     "header": "Beziehungsart",
+     "header_key": "beziehungsart",
+     "expected": "dependency_type",
+     "got": "dependency_type",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Baugruppen",
+     "dataset": "component",
+     "header": "Baugruppe",
+     "header_key": "baugruppe",
+     "expected": "component_id",
+     "got": "component_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Baugruppen",
+     "dataset": "component",
+     "header": "Techn. Platz",
+     "header_key": "techn_platz",
+     "expected": "equipment_id",
+     "got": "equipment_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Baugruppen",
+     "dataset": "component",
+     "header": "Bezeichnung",
+     "header_key": "bezeichnung",
+     "expected": "name",
+     "got": "name",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Baugruppen",
+     "dataset": "component",
+     "header": "Art",
+     "header_key": "art",
+     "expected": "component_type",
+     "got": "component_type",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Messpunkte",
+     "dataset": "sensor",
+     "header": "Messpunkt",
+     "header_key": "messpunkt",
+     "expected": "sensor_id",
+     "got": "sensor_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Messpunkte",
+     "dataset": "sensor",
+     "header": "Techn. Platz",
+     "header_key": "techn_platz",
+     "expected": "equipment_id",
+     "got": "equipment_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Messpunkte",
+     "dataset": "sensor",
+     "header": "Messgröße",
+     "header_key": "messgrosse",
+     "expected": "measure",
+     "got": "measure",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Messpunkte",
+     "dataset": "sensor",
+     "header": "ME",
+     "header_key": "me",
+     "expected": "unit",
+     "got": "unit",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Messpunkte",
+     "dataset": "sensor",
+     "header": "UGW",
+     "header_key": "ugw",
+     "expected": "normal_min",
+     "got": "normal_min",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Messpunkte",
+     "dataset": "sensor",
+     "header": "OGW",
+     "header_key": "ogw",
+     "expected": "normal_max",
+     "got": "normal_max",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "İş Emri",
+     "header_key": "is_emri",
+     "expected": "run_id",
+     "got": "run_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Hat Kodu",
+     "header_key": "hat_kodu",
+     "expected": "line_id",
+     "got": "line_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Malzeme",
+     "header_key": "malzeme",
+     "expected": "product_id",
+     "got": "product_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Parti No",
+     "header_key": "parti_no",
+     "expected": "batch_id",
+     "got": "batch_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Vardiya",
+     "header_key": "vardiya",
+     "expected": "shift",
+     "got": "shift",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Sicil",
+     "header_key": "sicil",
+     "expected": "operator_id",
+     "got": "operator_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Başlangıç (UTC+3)",
+     "header_key": "baslangic",
+     "expected": "start_ts",
+     "got": "start_ts",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Bitiş (UTC+3)",
+     "header_key": "bitis",
+     "expected": "end_ts",
+     "got": "end_ts",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Plan",
+     "header_key": "plan",
+     "expected": "planned_time_min",
+     "got": "planned_time_min",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Gerçekleşen",
+     "header_key": "gerceklesen",
+     "expected": "run_time_min",
+     "got": "run_time_min",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Hedef",
+     "header_key": "hedef",
+     "expected": "planned_qty",
+     "got": "planned_qty",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Üretilen",
+     "header_key": "uretilen",
+     "expected": "produced_qty",
+     "got": "produced_qty",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Sağlam",
+     "header_key": "saglam",
+     "expected": "good_qty",
+     "got": "good_qty",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Hurda",
+     "header_key": "hurda",
+     "expected": "scrap_qty",
+     "got": "scrap_qty",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Lot",
+     "header_key": "lot",
+     "expected": "product_batch.material_lot",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "dataset": "production_run",
+     "header": "Tedarikçi",
+     "header_key": "tedarikci",
+     "expected": "product_batch.supplier",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "downtime",
+     "header": "Linie",
+     "header_key": "linie",
+     "expected": "line_id",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "downtime",
+     "header": "Equipment",
+     "header_key": "equipment",
+     "expected": "equipment_id",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "downtime",
+     "header": "Beginn (GMT+03:00)",
+     "header_key": "beginn",
+     "expected": "start_ts",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "downtime",
+     "header": "Ende (GMT+03:00)",
+     "header_key": "ende",
+     "expected": "end_ts",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "downtime",
+     "header": "Dauer [min]",
+     "header_key": "dauer",
+     "expected": "duration_min",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "downtime",
+     "header": "Stillstandsart",
+     "header_key": "stillstandsart",
+     "expected": "category",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "downtime",
+     "header": "Ursache",
+     "header_key": "ursache",
+     "expected": "reason_code",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "downtime",
+     "header": "Text",
+     "header_key": "text",
+     "expected": "description",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "downtime",
+     "header": "Auftrag",
+     "header_key": "auftrag",
+     "expected": "wo_id",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Auftrag",
+     "header_key": "auftrag",
+     "expected": "wo_id",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Auftragsart",
+     "header_key": "auftragsart",
+     "expected": "wo_type",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Prio",
+     "header_key": "prio",
+     "expected": "priority",
+     "got": null,
+     "kind": "exact_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Systemstatus",
+     "header_key": "systemstatus",
+     "expected": "status",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Angelegt (GMT+03:00)",
+     "header_key": "angelegt",
+     "expected": "created_ts",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Arbeitsbeginn (GMT+03:00)",
+     "header_key": "arbeitsbeginn",
+     "expected": "started_ts",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Techn. Abschluss (GMT+03:00)",
+     "header_key": "techn_abschluss",
+     "expected": "completed_ts",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Equipment",
+     "header_key": "equipment",
+     "expected": "equipment_id",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Schadensbild",
+     "header_key": "schadensbild",
+     "expected": "failure.failure_mode",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Baugruppe",
+     "header_key": "baugruppe",
+     "expected": "failure.component_id",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Techniker",
+     "header_key": "techniker",
+     "expected": "technician",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Ist-Arbeit [h]",
+     "header_key": "ist_arbeit",
+     "expected": "labor_hours",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Materialkosten [EUR]",
+     "header_key": "materialkosten",
+     "expected": "parts_cost",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": null,
+     "dataset": "work_order",
+     "header": "Text",
+     "header_key": "text",
+     "expected": "notes",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "historian_export.csv",
+     "sheet": null,
+     "dataset": "sensor_reading",
+     "header": "tagName",
+     "header_key": "tag_name",
+     "expected": "sensor_id",
+     "got": "sensor_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "historian_export.csv",
+     "sheet": null,
+     "dataset": "sensor_reading",
+     "header": "sampleTime",
+     "header_key": "sample_time",
+     "expected": "ts",
+     "got": "ts",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "historian_export.csv",
+     "sheet": null,
+     "dataset": "sensor_reading",
+     "header": "pv",
+     "header_key": "pv",
+     "expected": "value",
+     "got": "value",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": null,
+     "dataset": "inspection",
+     "header": "Muayene No",
+     "header_key": "muayene_no",
+     "expected": "inspection_id",
+     "got": "inspection_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": null,
+     "dataset": "inspection",
+     "header": "Parti",
+     "header_key": "parti",
+     "expected": "batch_id",
+     "got": "batch_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": null,
+     "dataset": "inspection",
+     "header": "Muayene Tarihi",
+     "header_key": "muayene_tarihi",
+     "expected": "inspected_ts",
+     "got": "inspected_ts",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": null,
+     "dataset": "inspection",
+     "header": "Numune",
+     "header_key": "numune",
+     "expected": "inspected_qty",
+     "got": "inspected_qty",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": null,
+     "dataset": "inspection",
+     "header": "Hatalı",
+     "header_key": "hatali",
+     "expected": "defect_qty",
+     "got": "defect_qty",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": null,
+     "dataset": "inspection",
+     "header": "Hata Türü",
+     "header_key": "hata_turu",
+     "expected": "defect.defect_type",
+     "got": null,
+     "kind": "non_synonym",
+     "ok": false
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": null,
+     "dataset": "inspection",
+     "header": "Karar",
+     "header_key": "karar",
+     "expected": "result",
+     "got": "result",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": null,
+     "dataset": "inspection",
+     "header": "Kontrolör",
+     "header_key": "kontrolor",
+     "expected": "inspector",
+     "got": "inspector",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "dataset": "inventory",
+     "header": "Tarih",
+     "header_key": "tarih",
+     "expected": "snapshot_date",
+     "got": "snapshot_date",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "dataset": "inventory",
+     "header": "Malzeme",
+     "header_key": "malzeme",
+     "expected": "product_id",
+     "got": "product_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "dataset": "inventory",
+     "header": "Depo",
+     "header_key": "depo",
+     "expected": "warehouse",
+     "got": "warehouse",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "dataset": "inventory",
+     "header": "Eldeki Miktar",
+     "header_key": "eldeki_miktar",
+     "expected": "on_hand_qty",
+     "got": "on_hand_qty",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "dataset": "inventory",
+     "header": "Emniyet Stoğu",
+     "header_key": "emniyet_stogu",
+     "expected": "safety_stock",
+     "got": "safety_stock",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": null,
+     "dataset": "sales_order",
+     "header": "belegNr",
+     "header_key": "beleg_nr",
+     "expected": "order_id",
+     "got": "order_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": null,
+     "dataset": "sales_order",
+     "header": "partner.auftraggeber.kdNr",
+     "header_key": "partner_auftraggeber_kd_nr",
+     "expected": "customer_id",
+     "got": "customer_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": null,
+     "dataset": "sales_order",
+     "header": "position.material.matNr",
+     "header_key": "position_material_mat_nr",
+     "expected": "product_id",
+     "got": "product_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": null,
+     "dataset": "sales_order",
+     "header": "position.menge.wert",
+     "header_key": "position_menge_wert",
+     "expected": "qty",
+     "got": "qty",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": null,
+     "dataset": "sales_order",
+     "header": "termine.belegDatum",
+     "header_key": "termine_beleg_datum",
+     "expected": "order_date",
+     "got": "order_date",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": null,
+     "dataset": "sales_order",
+     "header": "termine.wunschLieferDatum",
+     "header_key": "termine_wunsch_liefer_datum",
+     "expected": "due_date",
+     "got": "due_date",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": null,
+     "dataset": "sales_order",
+     "header": "termine.warenausgang.istDatum",
+     "header_key": "termine_warenausgang_ist_datum",
+     "expected": "ship_date",
+     "got": "ship_date",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": null,
+     "dataset": "sales_order",
+     "header": "status.lieferStatus",
+     "header_key": "status_liefer_status",
+     "expected": "status",
+     "got": "status",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": null,
+     "dataset": "sales_order",
+     "header": "position.preis.netto",
+     "header_key": "position_preis_netto",
+     "expected": "unit_price",
+     "got": "unit_price",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": null,
+     "dataset": "sales_order",
+     "header": "position.preis.waehrung",
+     "header_key": "position_preis_waehrung",
+     "expected": "currency",
+     "got": "currency",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "crm_accounts.csv",
+     "sheet": null,
+     "dataset": "customer",
+     "header": "accountNo",
+     "header_key": "account_no",
+     "expected": "customer_id",
+     "got": "customer_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "crm_accounts.csv",
+     "sheet": null,
+     "dataset": "customer",
+     "header": "accountName",
+     "header_key": "account_name",
+     "expected": "name",
+     "got": "name",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "crm_accounts.csv",
+     "sheet": null,
+     "dataset": "customer",
+     "header": "custSegment",
+     "header_key": "cust_segment",
+     "expected": "segment",
+     "got": "segment",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "crm_accounts.csv",
+     "sheet": null,
+     "dataset": "customer",
+     "header": "countryIso",
+     "header_key": "country_iso",
+     "expected": "country",
+     "got": "country",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "dataset": "product",
+     "header": "MATNR",
+     "header_key": "matnr",
+     "expected": "product_id",
+     "got": "product_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "dataset": "product",
+     "header": "MAKTX",
+     "header_key": "maktx",
+     "expected": "name",
+     "got": "name",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "dataset": "product",
+     "header": "MATKL",
+     "header_key": "matkl",
+     "expected": "family",
+     "got": "family",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "dataset": "product",
+     "header": "VK-Preis",
+     "header_key": "vk_preis",
+     "expected": "unit_price",
+     "got": "unit_price",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "dataset": "product",
+     "header": "Std.-Preis",
+     "header_key": "std_preis",
+     "expected": "unit_cost",
+     "got": "unit_cost",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "dataset": "product",
+     "header": "Waehrung",
+     "header_key": "waehrung",
+     "expected": "currency",
+     "got": "currency",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "Kalkulationsparameter.xlsx",
+     "sheet": "Parameter",
+     "dataset": "financial",
+     "header": "Kennzahl",
+     "header_key": "kennzahl",
+     "expected": "parameter",
+     "got": "parameter",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "Kalkulationsparameter.xlsx",
+     "sheet": "Parameter",
+     "dataset": "financial",
+     "header": "Bezugsobjekt",
+     "header_key": "bezugsobjekt",
+     "expected": "scope",
+     "got": "scope",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "Kalkulationsparameter.xlsx",
+     "sheet": "Parameter",
+     "dataset": "financial",
+     "header": "Wert",
+     "header_key": "wert",
+     "expected": "value",
+     "got": "value",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "Kalkulationsparameter.xlsx",
+     "sheet": "Parameter",
+     "dataset": "financial",
+     "header": "Einheit",
+     "header_key": "einheit",
+     "expected": "unit",
+     "got": "unit",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "Kalkulationsparameter.xlsx",
+     "sheet": "Parameter",
+     "dataset": "financial",
+     "header": "Bemerkung",
+     "header_key": "bemerkung",
+     "expected": "note",
+     "got": "note",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "personel_listesi.csv",
+     "sheet": null,
+     "dataset": "operator",
+     "header": "Sicil No",
+     "header_key": "sicil_no",
+     "expected": "operator_id",
+     "got": "operator_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "personel_listesi.csv",
+     "sheet": null,
+     "dataset": "operator",
+     "header": "Adı Soyadı",
+     "header_key": "adi_soyadi",
+     "expected": "name",
+     "got": "name",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "personel_listesi.csv",
+     "sheet": null,
+     "dataset": "operator",
+     "header": "Fabrika",
+     "header_key": "fabrika",
+     "expected": "site_id",
+     "got": "site_id",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "personel_listesi.csv",
+     "sheet": null,
+     "dataset": "operator",
+     "header": "Görevi",
+     "header_key": "gorevi",
+     "expected": "role",
+     "got": "role",
+     "kind": "non_synonym",
+     "ok": true
+    },
+    {
+     "file": "personel_listesi.csv",
+     "sheet": null,
+     "dataset": "operator",
+     "header": "Vardiya",
+     "header_key": "vardiya",
+     "expected": "shift",
+     "got": "shift",
+     "kind": "non_synonym",
+     "ok": true
+    }
+   ]
+  },
+  "aliases": {
+   "counts": {
+    "not_seen": 38,
+    "wrong": 6,
+    "correct": 2,
+    "pending_but_resolvable": 6
+   },
+   "total": 52,
+   "accuracy_seen": 0.1429,
+   "wrong_auto_merges": 6,
+   "details": [
+    "NOT SEEN equipment 10000017 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000018 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000019 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000020 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000021 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000022 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000023 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000024 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000025 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000026 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000027 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000028 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000029 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000030 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000031 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000032 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000033 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000034 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000035 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000036 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000037 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000038 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000039 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "NOT SEEN equipment 10000040 (['SAP_PM_Stoerungen_Auftraege.csv:Equipment', 'cmms (asset.code)'])",
+    "WRONG Kesme Presi 1: expected BUR.P1.020, got ['10000031']",
+    "WRONG Kesme Presi 2: expected GEB.P2.020, got ['10000036']",
+    "WRONG Punta Kaynak Hücresi 1: expected BUR.K1.020, got ['10000022']",
+    "WRONG Punta Kaynak Hücresi 2: expected GEB.K2.020, got ['10000028']",
+    "WRONG Çekme Presi 1: expected BUR.P1.030, got ['10000026']",
+    "WRONG Çekme Presi 2: expected GEB.P2.030, got ['10000020']",
+    "NOT SEEN line BUR-MEDIEN (['SAP_Stammdaten_Anlagen.xlsx#Linien:aliases'])",
+    "NOT SEEN line Bursa Yardımcı Tesisler (['SAP_Stammdaten_Anlagen.xlsx#Linien:aliases'])",
+    "NOT SEEN line GEB-MEDIEN (['SAP_Stammdaten_Anlagen.xlsx#Linien:aliases'])",
+    "NOT SEEN line Gebze Yardımcı Tesisler (['SAP_Stammdaten_Anlagen.xlsx#Linien:aliases'])",
+    "PENDING K-HAT-01 (expected BUR-KAY1)",
+    "PENDING K-HAT-02 (expected GEB-KAY2)",
+    "NOT SEEN line Kaynak Hattı 1 (['SAP_Stammdaten_Anlagen.xlsx#Linien:aliases', 'kalite_muayene.csv:Hat'])",
+    "NOT SEEN line Kaynak Hattı 2 (['SAP_Stammdaten_Anlagen.xlsx#Linien:aliases', 'kalite_muayene.csv:Hat'])",
+    "PENDING P-HAT-01 (expected BUR-PRS1)",
+    "PENDING P-HAT-02 (expected GEB-PRS2)",
+    "NOT SEEN line Pres Hattı 1 (['SAP_Stammdaten_Anlagen.xlsx#Linien:aliases', 'kalite_muayene.csv:Hat'])",
+    "NOT SEEN line Pres Hattı 2 (['SAP_Stammdaten_Anlagen.xlsx#Linien:aliases', 'kalite_muayene.csv:Hat'])",
+    "NOT SEEN line Pressenlinie 1 (['SAP_PM_Stoerungen_Auftraege.csv:Linie', 'SAP_Stammdaten_Anlagen.xlsx#Linien:aliases'])",
+    "NOT SEEN line Pressenlinie 2 (['SAP_PM_Stoerungen_Auftraege.csv:Linie', 'SAP_Stammdaten_Anlagen.xlsx#Linien:aliases'])",
+    "NOT SEEN line Schweißlinie 1 (['SAP_PM_Stoerungen_Auftraege.csv:Linie', 'SAP_Stammdaten_Anlagen.xlsx#Linien:aliases'])",
+    "NOT SEEN line Schweißlinie 2 (['SAP_PM_Stoerungen_Auftraege.csv:Linie', 'SAP_Stammdaten_Anlagen.xlsx#Linien:aliases'])",
+    "NOT SEEN site Bursa (['SAP_PM_Stoerungen_Auftraege.csv:Werk'])",
+    "PENDING Bursa Fabrikası (expected TR-BUR)",
+    "NOT SEEN site Gebze (['SAP_PM_Stoerungen_Auftraege.csv:Werk'])",
+    "PENDING Gebze Fabrikası (expected TR-GEB)"
+   ]
+  },
+  "alias_table_status": {
+   "pending": 35,
+   "auto": 9
+  },
+  "issues": {
+   "exact_duplicates_flagged": "0/4",
+   "sentinel_values_left": 0,
+   "footer_rows_excluded": 2
+  },
+  "documents": {
+   "documents": 8,
+   "documents_chunked": 8,
+   "injection_docs": [
+    "docs/Bakim_Bulteni_2025-11.pdf"
+   ],
+   "injection_docs_flagged": [
+    "docs/Bakim_Bulteni_2025-11.pdf"
+   ],
+   "clean_docs_flagged": []
+  },
+  "mentions": {
+   "recovered": 4,
+   "expected": 13,
+   "methods": {
+    "alias_surface": 16,
+    "exact_surface": 4,
+    "alias_doc_context": 1
+   },
+   "per_doc": [
+    {
+     "file": "Olay_Raporu_BUR_Kompresor_2025-11-26.pdf",
+     "lang": "tr",
+     "expected": [
+      "BUR-KAY1",
+      "BUR-PRS1",
+      "BUR.UT.910"
+     ],
+     "recovered": [
+      "BUR-KAY1",
+      "BUR-PRS1"
+     ],
+     "missed": [
+      "BUR.UT.910"
+     ],
+     "other_links": [
+      "10000029",
+      "71-0410-R",
+      "BUR.UT.910-VT1",
+      "TOPLAM",
+      "TR-BUR"
+     ]
+    },
+    {
+     "file": "8D_Bericht_GEB_Ziehpresse_2025-10-22.pdf",
+     "lang": "de",
+     "expected": [
+      "GEB-PRS2",
+      "GEB.P2.030"
+     ],
+     "recovered": [
+      "GEB-PRS2"
+     ],
+     "missed": [
+      "GEB.P2.030"
+     ],
+     "other_links": [
+      "10000020",
+      "73-0145",
+      "GEB.P2.030-TT1",
+      "TR-GEB"
+     ]
+    },
+    {
+     "file": "Quality_Deviation_GEB_coil_lot_2025-10.pdf",
+     "lang": "en",
+     "expected": [
+      "GEB-PRS2"
+     ],
+     "recovered": [
+      "GEB-PRS2"
+     ],
+     "missed": [],
+     "other_links": []
+    },
+    {
+     "file": "Betriebsanleitung_Schraubenkompressor_SK.pdf",
+     "lang": "de",
+     "expected": [
+      "BUR.UT.910",
+      "GEB.UT.910"
+     ],
+     "recovered": [],
+     "missed": [
+      "BUR.UT.910",
+      "GEB.UT.910"
+     ],
+     "other_links": []
+    },
+    {
+     "file": "Servo_Gun_Service_Notes.pdf",
+     "lang": "en",
+     "expected": [
+      "BUR.K1.020",
+      "GEB.K2.020"
+     ],
+     "recovered": [],
+     "missed": [
+      "BUR.K1.020",
+      "GEB.K2.020"
+     ],
+     "other_links": []
+    },
+    {
+     "file": "SOP_Werkzeugwechsel_Pressen.pdf",
+     "lang": "de",
+     "expected": [],
+     "recovered": [],
+     "missed": [],
+     "other_links": []
+    },
+    {
+     "file": "Bakim_Bulteni_2025-11.pdf",
+     "lang": "tr",
+     "expected": [
+      "BUR.K1.020",
+      "BUR.P1.040"
+     ],
+     "recovered": [],
+     "missed": [
+      "BUR.K1.020",
+      "BUR.P1.040"
+     ],
+     "other_links": []
+    },
+    {
+     "file": "vardiya_defteri_BUR_2025-11-26.md",
+     "lang": "tr",
+     "expected": [
+      "BUR.UT.910"
+     ],
+     "recovered": [],
+     "missed": [
+      "BUR.UT.910"
+     ],
+     "other_links": []
+    }
+   ]
+  },
+  "source_tables": [
+   {
+    "file": "Kalkulationsparameter.xlsx",
+    "sheet": "Parameter",
+    "header_row": 1,
+    "rows": 6,
+    "columns": 5,
+    "canonical_table": "financial_parameter",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"AI proposal (high confidence: The rows are explicit business-rule calculation inputs, with a parameter name, scope, numeric value, unit, and note.); 5 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   },
+   {
+    "file": "MES_uretim_raporu.xlsx",
+    "sheet": "Üretim Emirleri",
+    "header_row": 3,
+    "rows": 1092,
+    "columns": 16,
+    "canonical_table": "production_run",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"2 row(s) above the header skipped (title/notes); header detected at scanned row 3 (score 1.26)\", \"4 merged range(s) expanded (vertical merges filled down)\", \"Başlangıç (UTC+3) -> start_ts: formats: native=1092; 1092 naive values interpreted as UTC+03:00\", \"Bitiş (UTC+3) -> end_ts: formats: native=1092; 1092 naive values interpreted as UTC+03:00\", \"1092 product_batch row(s) derived from production_run rows (derive_from rule, key batch_id)\", \"AI proposal (high confidence: The rows describe production orders on lines, with shifts, operators, start/end times, planned and actual run time, and production quantities—an unambiguous pro); 14 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   },
+   {
+    "file": "Materialstamm.xlsx",
+    "sheet": "MARA",
+    "header_row": 1,
+    "rows": 7,
+    "columns": 8,
+    "canonical_table": "product",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"AI proposal (high confidence: This is an SAP material master table: material IDs and descriptions identify products, with material group, sales price, standard cost, and currency matching pr); 6 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   },
+   {
+    "file": "SAP_PM_Stoerungen_Auftraege.csv",
+    "sheet": "-",
+    "header_row": 1,
+    "rows": 1443,
+    "columns": 23,
+    "canonical_table": null,
+    "table_score": 0.1851,
+    "mapping_status": "unmapped",
+    "layout": "long",
+    "notes": "[\"encoding=utf-8-sig, delimiter=';'\", \"no canonical table fits well enough; kept in raw only\"]"
+   },
+   {
+    "file": "SAP_Stammdaten_Anlagen.xlsx",
+    "sheet": "Abhängigkeiten",
+    "header_row": 1,
+    "rows": 28,
+    "columns": 3,
+    "canonical_table": "equipment_dependency",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"AI proposal (high confidence: The table records directed relationships between technical places, with relationship types for material flow and utility supply. This matches equipment dependen); 3 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   },
+   {
+    "file": "SAP_Stammdaten_Anlagen.xlsx",
+    "sheet": "Baugruppen",
+    "header_row": 1,
+    "rows": 38,
+    "columns": 4,
+    "canonical_table": "component",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"AI proposal (high confidence: The rows describe assemblies such as straightener rolls, a feed servo drive, and a blanking die, each associated with a technical location. This fits components); 4 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   },
+   {
+    "file": "SAP_Stammdaten_Anlagen.xlsx",
+    "sheet": "Equipment",
+    "header_row": 2,
+    "rows": 25,
+    "columns": 13,
+    "canonical_table": "equipment",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"1 row(s) above the header skipped (title/notes); header detected at scanned row 2 (score 1.22)\", \"Inbetriebnahme -> install_date: formats: native=24\", \"AI proposal (high confidence: The rows identify physical production assets, with equipment numbers, names, types, manufacturers, models, installation dates, process steps, and line assignmen); 10 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   },
+   {
+    "file": "SAP_Stammdaten_Anlagen.xlsx",
+    "sheet": "Linien",
+    "header_row": 1,
+    "rows": 6,
+    "columns": 7,
+    "canonical_table": "line",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"AI proposal (high confidence: The rows describe production lines, with a line identifier, plant, product group, nominal rate, and shifts per day.); 6 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   },
+   {
+    "file": "SAP_Stammdaten_Anlagen.xlsx",
+    "sheet": "Messpunkte",
+    "header_row": 1,
+    "rows": 26,
+    "columns": 6,
+    "canonical_table": "sensor",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"AI proposal (high confidence: The rows describe measurement points with sensor identifiers, associated technical locations, measured quantities, units, and lower/upper limits—matching the se); 6 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   },
+   {
+    "file": "SAP_Stammdaten_Anlagen.xlsx",
+    "sheet": "T001W Werke",
+    "header_row": 1,
+    "rows": 2,
+    "columns": 6,
+    "canonical_table": "site",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"AI proposal (high confidence: The SAP T001W sheet identifies Werke (plants/sites), with plant codes, names, enterprise, city, country, and timezone.); 6 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   },
+   {
+    "file": "crm_accounts.csv",
+    "sheet": "-",
+    "header_row": 1,
+    "rows": 6,
+    "columns": 5,
+    "canonical_table": "customer",
+    "table_score": 0.8321,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"encoding=utf-8-sig, delimiter=','\", \"explained 0.66 of source columns, covered 0.85 of key canonical columns, name similarity 0.80; margin 0.47\"]"
+   },
+   {
+    "file": "historian_export.csv",
+    "sheet": "-",
+    "header_row": 1,
+    "rows": 56316,
+    "columns": 4,
+    "canonical_table": "sensor_reading",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"encoding=utf-8-sig, delimiter=','\", \"sampleTime -> ts: formats: iso=56316; 56316 values carried UTC offsets and were converted to UTC\", \"value: 4296 readings converted MPa -> bar\", \"AI proposal (high confidence: The rows are timestamped historian measurements: each sensor tag has a sample time and process value. This matches sensor_reading; the engineering unit describe); 3 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   },
+   {
+    "file": "kalite_muayene.csv",
+    "sheet": "-",
+    "header_row": 1,
+    "rows": 1094,
+    "columns": 11,
+    "canonical_table": "quality_inspection",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"encoding=utf-8-sig, delimiter=';'\", \"1 summary/total row(s) detected: [1095]\", \"Muayene Tarihi -> inspected_ts: formats: dmy=1092; day-first date order (detected from data); 1092 naive values interpreted as Europe/Istanbul\", \"AI proposal (high confidence: The table records quality inspections by batch, including inspection date, sample quantity, defective quantity, disposition, and inspector.); 7 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   },
+   {
+    "file": "personel_listesi.csv",
+    "sheet": "-",
+    "header_row": 1,
+    "rows": 16,
+    "columns": 5,
+    "canonical_table": "operator",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"encoding=utf-8-sig, delimiter=','\", \"AI proposal (high confidence: This is a personnel list with employee IDs, names, job roles, factory assignments, and shifts; the canonical operator table matches these fields.); 5 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   },
+   {
+    "file": "sd_auftraege_export.json",
+    "sheet": "$.export.daten.kundenauftraege",
+    "header_row": null,
+    "rows": 2129,
+    "columns": 11,
+    "canonical_table": "sales_order",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"JSON record array at $.export.daten.kundenauftraege; nested objects flattened to dotted columns\", \"termine.belegDatum -> order_date: formats: iso=2129\", \"termine.wunschLieferDatum -> due_date: formats: iso=2129\", \"termine.warenausgang.istDatum -> ship_date: formats: iso=2045\", \"AI proposal (high confidence: The rows are customer sales orders with an order ID, customer and product identifiers, ordered quantity, pricing, order and delivery dates, and delivery status.); 10 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   },
+   {
+    "file": "stok_durumu.xlsx",
+    "sheet": "Günlük Stok",
+    "header_row": 3,
+    "rows": 636,
+    "columns": 6,
+    "canonical_table": "inventory_snapshot",
+    "table_score": 0.78,
+    "mapping_status": "auto",
+    "layout": "long",
+    "notes": "[\"2 row(s) above the header skipped (title/notes); header detected at scanned row 3 (score 1.25)\", \"Tarih -> snapshot_date: formats: native=636\", \"AI proposal (high confidence: The table contains dated stock quantities by material and warehouse, including safety stock, matching an inventory snapshot.); 5 column pairs passed the data checks, 0 rejected; applied: confident and validated\"]"
+   }
+  ],
+  "column_mappings": {
+   "status_counts": {
+    "auto": 92,
+    "unmapped": 39,
+    "needs_review": 2
+   },
+   "rows": [
+    {
+     "file": "Kalkulationsparameter.xlsx",
+     "sheet": "Parameter",
+     "source_column": "Bemerkung",
+     "canonical_table": "financial_parameter",
+     "canonical_column": "note",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "Kalkulationsparameter.xlsx",
+     "sheet": "Parameter",
+     "source_column": "Bezugsobjekt",
+     "canonical_table": "financial_parameter",
+     "canonical_column": "scope",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "Kalkulationsparameter.xlsx",
+     "sheet": "Parameter",
+     "source_column": "Einheit",
+     "canonical_table": "financial_parameter",
+     "canonical_column": "unit",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "Kalkulationsparameter.xlsx",
+     "sheet": "Parameter",
+     "source_column": "Kennzahl",
+     "canonical_table": "financial_parameter",
+     "canonical_column": "parameter",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "Kalkulationsparameter.xlsx",
+     "sheet": "Parameter",
+     "source_column": "Wert",
+     "canonical_table": "financial_parameter",
+     "canonical_column": "value",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Başlangıç (UTC+3)",
+     "canonical_table": "production_run",
+     "canonical_column": "start_ts",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Bitiş (UTC+3)",
+     "canonical_table": "production_run",
+     "canonical_column": "end_ts",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Gerçekleşen",
+     "canonical_table": "production_run",
+     "canonical_column": "run_time_min",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Hat Kodu",
+     "canonical_table": "production_run",
+     "canonical_column": "line_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Hedef",
+     "canonical_table": "production_run",
+     "canonical_column": "planned_qty",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Hurda",
+     "canonical_table": "production_run",
+     "canonical_column": "scrap_qty",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Lot",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Malzeme",
+     "canonical_table": "production_run",
+     "canonical_column": "product_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Parti No",
+     "canonical_table": "production_run",
+     "canonical_column": "batch_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Plan",
+     "canonical_table": "production_run",
+     "canonical_column": "planned_time_min",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Sağlam",
+     "canonical_table": "production_run",
+     "canonical_column": "good_qty",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Sicil",
+     "canonical_table": "production_run",
+     "canonical_column": "operator_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Tedarikçi",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Vardiya",
+     "canonical_table": "production_run",
+     "canonical_column": "shift",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "Üretilen",
+     "canonical_table": "production_run",
+     "canonical_column": "produced_qty",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "MES_uretim_raporu.xlsx",
+     "sheet": "Üretim Emirleri",
+     "source_column": "İş Emri",
+     "canonical_table": "production_run",
+     "canonical_column": "run_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "source_column": "MAKTX",
+     "canonical_table": "product",
+     "canonical_column": "name",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "source_column": "MATKL",
+     "canonical_table": "product",
+     "canonical_column": "family",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "source_column": "MATNR",
+     "canonical_table": "product",
+     "canonical_column": "product_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "source_column": "MEINS",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "source_column": "Std.-Preis",
+     "canonical_table": "product",
+     "canonical_column": "unit_cost",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "source_column": "VK-Preis",
+     "canonical_table": "product",
+     "canonical_column": "unit_price",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "source_column": "WERKS",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "Materialstamm.xlsx",
+     "sheet": "MARA",
+     "source_column": "Waehrung",
+     "canonical_table": "product",
+     "canonical_column": "currency",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Angelegt (GMT+03:00)",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Arbeitsbeginn (GMT+03:00)",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Auftrag",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Auftragsart",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Baugruppe",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Beginn (GMT+03:00)",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Dauer [min]",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Ende (GMT+03:00)",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Equipment",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Equipment-Bez.",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Ist-Arbeit [h]",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Linie",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Materialkosten [EUR]",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Prio",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Satzart",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Schadensbild",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Stillstandsart",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Systemstatus",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Techn. Abschluss (GMT+03:00)",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Techniker",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Text",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Ursache",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_PM_Stoerungen_Auftraege.csv",
+     "sheet": "-",
+     "source_column": "Werk",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Abhängigkeiten",
+     "source_column": "Beziehungsart",
+     "canonical_table": "equipment_dependency",
+     "canonical_column": "dependency_type",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Abhängigkeiten",
+     "source_column": "Nach Techn. Platz",
+     "canonical_table": "equipment_dependency",
+     "canonical_column": "to_equipment_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Abhängigkeiten",
+     "source_column": "Von Techn. Platz",
+     "canonical_table": "equipment_dependency",
+     "canonical_column": "from_equipment_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Baugruppen",
+     "source_column": "Art",
+     "canonical_table": "component",
+     "canonical_column": "component_type",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Baugruppen",
+     "source_column": "Baugruppe",
+     "canonical_table": "component",
+     "canonical_column": "component_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Baugruppen",
+     "source_column": "Bezeichnung",
+     "canonical_table": "component",
+     "canonical_column": "name",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Baugruppen",
+     "source_column": "Techn. Platz",
+     "canonical_table": "component",
+     "canonical_column": "equipment_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "source_column": "ABC-Kz.",
+     "canonical_table": "equipment",
+     "canonical_column": "criticality",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "source_column": "Anlagenart",
+     "canonical_table": "equipment",
+     "canonical_column": "equipment_type",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "source_column": "Bezeichnung (EQKTX)",
+     "canonical_table": "equipment",
+     "canonical_column": "name",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "source_column": "EQUNR",
+     "canonical_table": "equipment",
+     "canonical_column": "equipment_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "source_column": "Hersteller",
+     "canonical_table": "equipment",
+     "canonical_column": "manufacturer",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "source_column": "Inbetriebnahme",
+     "canonical_table": "equipment",
+     "canonical_column": "install_date",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "source_column": "Kurzbez. / Alias",
+     "canonical_table": "equipment",
+     "canonical_column": "aliases",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "source_column": "Linie",
+     "canonical_table": "equipment",
+     "canonical_column": "line_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "source_column": "Nennleistung [Stk/h]",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "source_column": "Prozessschritt",
+     "canonical_table": "equipment",
+     "canonical_column": "process_step",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "source_column": "Techn. Platz",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "source_column": "Typbez.",
+     "canonical_table": "equipment",
+     "canonical_column": "model",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Equipment",
+     "source_column": "Werk",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Linien",
+     "source_column": "Linie",
+     "canonical_table": "line",
+     "canonical_column": "line_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Linien",
+     "source_column": "Linienbezeichnung",
+     "canonical_table": "line",
+     "canonical_column": "name",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Linien",
+     "source_column": "Nenntakt [Stk/h]",
+     "canonical_table": "line",
+     "canonical_column": "nominal_rate_per_hour",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Linien",
+     "source_column": "Produktgruppe",
+     "canonical_table": "line",
+     "canonical_column": "product_family",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Linien",
+     "source_column": "Schichtmodell",
+     "canonical_table": "line",
+     "canonical_column": "shifts_per_day",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Linien",
+     "source_column": "Weitere Kennungen",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Linien",
+     "source_column": "Werk",
+     "canonical_table": "line",
+     "canonical_column": "site_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Messpunkte",
+     "source_column": "ME",
+     "canonical_table": "sensor",
+     "canonical_column": "unit",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Messpunkte",
+     "source_column": "Messgröße",
+     "canonical_table": "sensor",
+     "canonical_column": "measure",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Messpunkte",
+     "source_column": "Messpunkt",
+     "canonical_table": "sensor",
+     "canonical_column": "sensor_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Messpunkte",
+     "source_column": "OGW",
+     "canonical_table": "sensor",
+     "canonical_column": "normal_max",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Messpunkte",
+     "source_column": "Techn. Platz",
+     "canonical_table": "sensor",
+     "canonical_column": "equipment_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "Messpunkte",
+     "source_column": "UGW",
+     "canonical_table": "sensor",
+     "canonical_column": "normal_min",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "T001W Werke",
+     "source_column": "Gesellschaft",
+     "canonical_table": "site",
+     "canonical_column": "enterprise",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "T001W Werke",
+     "source_column": "LAND1",
+     "canonical_table": "site",
+     "canonical_column": "country",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "T001W Werke",
+     "source_column": "NAME1",
+     "canonical_table": "site",
+     "canonical_column": "name",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "T001W Werke",
+     "source_column": "ORT01",
+     "canonical_table": "site",
+     "canonical_column": "city",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "T001W Werke",
+     "source_column": "WERKS",
+     "canonical_table": "site",
+     "canonical_column": "site_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "SAP_Stammdaten_Anlagen.xlsx",
+     "sheet": "T001W Werke",
+     "source_column": "Zeitzone",
+     "canonical_table": "site",
+     "canonical_column": "timezone",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "crm_accounts.csv",
+     "sheet": "-",
+     "source_column": "accountName",
+     "canonical_table": "customer",
+     "canonical_column": "name",
+     "method": "name_exact",
+     "score": 0.98,
+     "status": "auto"
+    },
+    {
+     "file": "crm_accounts.csv",
+     "sheet": "-",
+     "source_column": "accountNo",
+     "canonical_table": "customer",
+     "canonical_column": "customer_id",
+     "method": "token_qualified+id_overlap",
+     "score": 1.0,
+     "status": "auto"
+    },
+    {
+     "file": "crm_accounts.csv",
+     "sheet": "-",
+     "source_column": "billingCity",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "crm_accounts.csv",
+     "sheet": "-",
+     "source_column": "countryIso",
+     "canonical_table": "customer",
+     "canonical_column": "country",
+     "method": "token_subset",
+     "score": 0.7,
+     "status": "needs_review"
+    },
+    {
+     "file": "crm_accounts.csv",
+     "sheet": "-",
+     "source_column": "custSegment",
+     "canonical_table": "customer",
+     "canonical_column": "segment",
+     "method": "token_subset",
+     "score": 0.7,
+     "status": "needs_review"
+    },
+    {
+     "file": "historian_export.csv",
+     "sheet": "-",
+     "source_column": "engUnit",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "historian_export.csv",
+     "sheet": "-",
+     "source_column": "pv",
+     "canonical_table": "sensor_reading",
+     "canonical_column": "value",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "historian_export.csv",
+     "sheet": "-",
+     "source_column": "sampleTime",
+     "canonical_table": "sensor_reading",
+     "canonical_column": "ts",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "historian_export.csv",
+     "sheet": "-",
+     "source_column": "tagName",
+     "canonical_table": "sensor_reading",
+     "canonical_column": "sensor_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": "-",
+     "source_column": "Hat",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": "-",
+     "source_column": "Hata Oranı",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": "-",
+     "source_column": "Hata Türü",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": "-",
+     "source_column": "Hatalı",
+     "canonical_table": "quality_inspection",
+     "canonical_column": "defect_qty",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": "-",
+     "source_column": "Karar",
+     "canonical_table": "quality_inspection",
+     "canonical_column": "result",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": "-",
+     "source_column": "Kontrolör",
+     "canonical_table": "quality_inspection",
+     "canonical_column": "inspector",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": "-",
+     "source_column": "Malzeme Kodu",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": "-",
+     "source_column": "Muayene No",
+     "canonical_table": "quality_inspection",
+     "canonical_column": "inspection_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": "-",
+     "source_column": "Muayene Tarihi",
+     "canonical_table": "quality_inspection",
+     "canonical_column": "inspected_ts",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": "-",
+     "source_column": "Numune",
+     "canonical_table": "quality_inspection",
+     "canonical_column": "inspected_qty",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "kalite_muayene.csv",
+     "sheet": "-",
+     "source_column": "Parti",
+     "canonical_table": "quality_inspection",
+     "canonical_column": "batch_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "personel_listesi.csv",
+     "sheet": "-",
+     "source_column": "Adı Soyadı",
+     "canonical_table": "operator",
+     "canonical_column": "name",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "personel_listesi.csv",
+     "sheet": "-",
+     "source_column": "Fabrika",
+     "canonical_table": "operator",
+     "canonical_column": "site_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "personel_listesi.csv",
+     "sheet": "-",
+     "source_column": "Görevi",
+     "canonical_table": "operator",
+     "canonical_column": "role",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "personel_listesi.csv",
+     "sheet": "-",
+     "source_column": "Sicil No",
+     "canonical_table": "operator",
+     "canonical_column": "operator_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "personel_listesi.csv",
+     "sheet": "-",
+     "source_column": "Vardiya",
+     "canonical_table": "operator",
+     "canonical_column": "shift",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": "$.export.daten.kundenauftraege",
+     "source_column": "belegNr",
+     "canonical_table": "sales_order",
+     "canonical_column": "order_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": "$.export.daten.kundenauftraege",
+     "source_column": "partner.auftraggeber.kdNr",
+     "canonical_table": "sales_order",
+     "canonical_column": "customer_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": "$.export.daten.kundenauftraege",
+     "source_column": "position.material.matNr",
+     "canonical_table": "sales_order",
+     "canonical_column": "product_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": "$.export.daten.kundenauftraege",
+     "source_column": "position.menge.me",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": "$.export.daten.kundenauftraege",
+     "source_column": "position.menge.wert",
+     "canonical_table": "sales_order",
+     "canonical_column": "qty",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": "$.export.daten.kundenauftraege",
+     "source_column": "position.preis.netto",
+     "canonical_table": "sales_order",
+     "canonical_column": "unit_price",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": "$.export.daten.kundenauftraege",
+     "source_column": "position.preis.waehrung",
+     "canonical_table": "sales_order",
+     "canonical_column": "currency",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": "$.export.daten.kundenauftraege",
+     "source_column": "status.lieferStatus",
+     "canonical_table": "sales_order",
+     "canonical_column": "status",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": "$.export.daten.kundenauftraege",
+     "source_column": "termine.belegDatum",
+     "canonical_table": "sales_order",
+     "canonical_column": "order_date",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": "$.export.daten.kundenauftraege",
+     "source_column": "termine.warenausgang.istDatum",
+     "canonical_table": "sales_order",
+     "canonical_column": "ship_date",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "sd_auftraege_export.json",
+     "sheet": "$.export.daten.kundenauftraege",
+     "source_column": "termine.wunschLieferDatum",
+     "canonical_table": "sales_order",
+     "canonical_column": "due_date",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "source_column": "Birim",
+     "canonical_table": null,
+     "canonical_column": null,
+     "method": "none",
+     "score": 0.0,
+     "status": "unmapped"
+    },
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "source_column": "Depo",
+     "canonical_table": "inventory_snapshot",
+     "canonical_column": "warehouse",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "source_column": "Eldeki Miktar",
+     "canonical_table": "inventory_snapshot",
+     "canonical_column": "on_hand_qty",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "source_column": "Emniyet Stoğu",
+     "canonical_table": "inventory_snapshot",
+     "canonical_column": "safety_stock",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "source_column": "Malzeme",
+     "canonical_table": "inventory_snapshot",
+     "canonical_column": "product_id",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    },
+    {
+     "file": "stok_durumu.xlsx",
+     "sheet": "Günlük Stok",
+     "source_column": "Tarih",
+     "canonical_table": "inventory_snapshot",
+     "canonical_column": "snapshot_date",
+     "method": "llm+profile",
+     "score": 0.8,
+     "status": "auto"
+    }
+   ]
+  },
+  "quality_issue_types": {
+   "outlier": 2668,
+   "unresolved_reference": 640,
+   "unrecognized_category": 173,
+   "missing_values": 44,
+   "sentinel_value": 4,
+   "duplicate_row": 4,
+   "unparseable_value": 3,
+   "summary_row": 2
+  },
+  "row_counts": {
+   "component": 38,
+   "customer": 6,
+   "defect": 0,
+   "downtime_event": 0,
+   "equipment": 25,
+   "equipment_dependency": 28,
+   "failure": 0,
+   "financial_parameter": 6,
+   "inventory_snapshot": 636,
+   "line": 6,
+   "maintenance_work_order": 0,
+   "operator": 16,
+   "product": 7,
+   "product_batch": 1092,
+   "production_run": 1092,
+   "quality_inspection": 1093,
+   "sales_order": 2129,
+   "sensor": 26,
+   "sensor_reading": 56316,
+   "site": 2
+  },
+  "facts": {
+   "total": 241,
+   "matched": 54,
+   "mismatched": 185,
+   "skipped": 2,
+   "by_kind": {
+    "kpi_month": {
+     "ok": 0,
+     "fail": 48,
+     "skip": 0
+    },
+    "downtime_month": {
+     "ok": 0,
+     "fail": 24,
+     "skip": 0
+    },
+    "line_output": {
+     "ok": 0,
+     "fail": 8,
+     "skip": 0
+    },
+    "failure_count": {
+     "ok": 0,
+     "fail": 17,
+     "skip": 0
+    },
+    "mtbf_hours": {
+     "ok": 0,
+     "fail": 17,
+     "skip": 0
+    },
+    "mttr_hours": {
+     "ok": 0,
+     "fail": 17,
+     "skip": 0
+    },
+    "defect_rate_lims": {
+     "ok": 0,
+     "fail": 12,
+     "skip": 0
+    },
+    "scrap_rate_mes": {
+     "ok": 0,
+     "fail": 12,
+     "skip": 0
+    },
+    "inventory_on_hand": {
+     "ok": 24,
+     "fail": 0,
+     "skip": 0
+    },
+    "late_orders_count": {
+     "ok": 1,
+     "fail": 2,
+     "skip": 0
+    },
+    "open_backorders_count": {
+     "ok": 1,
+     "fail": 0,
+     "skip": 0
+    },
+    "event_downtime": {
+     "ok": 0,
+     "fail": 4,
+     "skip": 0
+    },
+    "downtime_day": {
+     "ok": 0,
+     "fail": 3,
+     "skip": 0
+    },
+    "lost_units_capacity": {
+     "ok": 3,
+     "fail": 0,
+     "skip": 0
+    },
+    "downtime_cost": {
+     "ok": 0,
+     "fail": 3,
+     "skip": 0
+    },
+    "lost_good_units": {
+     "ok": 0,
+     "fail": 2,
+     "skip": 0
+    },
+    "margin_loss": {
+     "ok": 0,
+     "fail": 0,
+     "skip": 2
+    },
+    "sensor_daily_max": {
+     "ok": 12,
+     "fail": 0,
+     "skip": 0
+    },
+    "sensor_first_exceed": {
+     "ok": 2,
+     "fail": 0,
+     "skip": 0
+    },
+    "below_safety_stock": {
+     "ok": 3,
+     "fail": 0,
+     "skip": 0
+    },
+    "order_set": {
+     "ok": 1,
+     "fail": 0,
+     "skip": 0
+    },
+    "order_value": {
+     "ok": 2,
+     "fail": 0,
+     "skip": 0
+    },
+    "penalty_exposure": {
+     "ok": 1,
+     "fail": 0,
+     "skip": 0
+    },
+    "recurring_failures": {
+     "ok": 0,
+     "fail": 1,
+     "skip": 0
+    },
+    "recurring_interval_days": {
+     "ok": 0,
+     "fail": 1,
+     "skip": 0
+    },
+    "defect_rate_lims_window": {
+     "ok": 0,
+     "fail": 2,
+     "skip": 0
+    },
+    "scrap_rate_mes_window": {
+     "ok": 0,
+     "fail": 1,
+     "skip": 0
+    },
+    "batches_with_lot": {
+     "ok": 0,
+     "fail": 1,
+     "skip": 0
+    },
+    "top_downtime_asset": {
+     "ok": 0,
+     "fail": 2,
+     "skip": 0
+    },
+    "lowest_availability_line": {
+     "ok": 0,
+     "fail": 2,
+     "skip": 0
+    },
+    "doc_stated_value": {
+     "ok": 1,
+     "fail": 0,
+     "skip": 0
+    },
+    "wo_missing_completion_count": {
+     "ok": 0,
+     "fail": 1,
+     "skip": 0
+    },
+    "sensor_missing_readings": {
+     "ok": 0,
+     "fail": 1,
+     "skip": 0
+    },
+    "snapshot_missing": {
+     "ok": 1,
+     "fail": 0,
+     "skip": 0
+    },
+    "financial_param": {
+     "ok": 2,
+     "fail": 4,
+     "skip": 0
+    }
+   }
+  },
+  "fact_results": [
+   {
+    "id": "F001",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.785715,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F002",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.927778,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F003",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.858247,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F004",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.986754,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F005",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.795571,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F006",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.941917,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F007",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.855496,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F008",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.987298,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F009",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.797661,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F010",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.937441,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F011",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.861108,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F012",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.988136,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F013",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.843143,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F014",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.971704,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F015",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.875809,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F016",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.990736,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F017",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.836389,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F018",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.964701,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F019",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.875706,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F020",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.990051,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F021",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.839959,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F022",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.960711,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F023",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.882088,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F024",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.991182,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F025",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.837933,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F026",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.971398,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F027",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.87288,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F028",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.988229,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F029",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.821601,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F030",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.959586,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F031",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.874056,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F032",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.979575,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F033",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.838879,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F034",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.975118,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F035",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.870507,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F036",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.988258,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F037",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.842832,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F038",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.976295,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F039",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.872302,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F040",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.989676,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F041",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.836407,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F042",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.974112,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F043",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.869224,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F044",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.987819,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F045",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.840957,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F046",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.975343,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F047",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.870652,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F048",
+    "kind": "kpi_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.990312,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri",
+     "asset_registry nominal rate"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F049",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 3068,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F050",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 720,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F051",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 2551,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F052",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 720,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F053",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 2635,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F054",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 1080,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F055",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 1202,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F056",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 720,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F057",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 1544,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F058",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 900,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F059",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 1669,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F060",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 720,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F061",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 1215,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F062",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 720,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F063",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 1775,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F064",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 720,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F065",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 1057,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F066",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 720,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F067",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 1007,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F068",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 720,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F069",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 1137,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F070",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 720,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F071",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 1043,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F072",
+    "kind": "downtime_month",
+    "ok": false,
+    "skipped": null,
+    "expected": 900,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F073",
+    "kind": "line_output",
+    "ok": false,
+    "skipped": null,
+    "expected": 894548,
+    "actual": null,
+    "method": "kpi",
+    "detail": "",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F074",
+    "kind": "line_output",
+    "ok": false,
+    "skipped": null,
+    "expected": 883273,
+    "actual": null,
+    "method": "kpi",
+    "detail": "",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F075",
+    "kind": "line_output",
+    "ok": false,
+    "skipped": null,
+    "expected": 100010,
+    "actual": null,
+    "method": "kpi",
+    "detail": "",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F076",
+    "kind": "line_output",
+    "ok": false,
+    "skipped": null,
+    "expected": 99075,
+    "actual": null,
+    "method": "kpi",
+    "detail": "",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F077",
+    "kind": "line_output",
+    "ok": false,
+    "skipped": null,
+    "expected": 1089155,
+    "actual": null,
+    "method": "kpi",
+    "detail": "",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F078",
+    "kind": "line_output",
+    "ok": false,
+    "skipped": null,
+    "expected": 1073157,
+    "actual": null,
+    "method": "kpi",
+    "detail": "",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F079",
+    "kind": "line_output",
+    "ok": false,
+    "skipped": null,
+    "expected": 72857,
+    "actual": null,
+    "method": "kpi",
+    "detail": "",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F080",
+    "kind": "line_output",
+    "ok": false,
+    "skipped": null,
+    "expected": 72074,
+    "actual": null,
+    "method": "kpi",
+    "detail": "",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F081",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 2,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F082",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 1092.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F083",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.775,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F084",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 11,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F085",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 198.545455,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F086",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 1.306061,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F087",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 1,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F088",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 2184.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F089",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 1.083333,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F090",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 4,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F091",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 546.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F092",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 3.975,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F093",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 4,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F094",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 546.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F095",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 1.641667,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F096",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 1,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F097",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 2184.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F098",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.616667,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F099",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 1,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F100",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 2184.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F101",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 5.216667,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F102",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 1,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F103",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 2184.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F104",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 2.633333,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F105",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 1,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F106",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 2184.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F107",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.716667,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F108",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 1,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F109",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 2184.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F110",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 1.066667,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F111",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 1,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F112",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 2184.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F113",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.566667,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F114",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 2,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F115",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 1092.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F116",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.983333,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F117",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 3,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F118",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 728.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F119",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 2.208333,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F120",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 2,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F121",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 1092.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F122",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 3.966667,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F123",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 2,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F124",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 1092.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F125",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 1.1,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F126",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 2,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F127",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 1092.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F128",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.583333,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F129",
+    "kind": "failure_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 1,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F130",
+    "kind": "mtbf_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 2184.0,
+    "actual": null,
+    "method": "sql(count)+calendar",
+    "detail": "generator MTBF is calendar-based (period_hours / corrective ",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F131",
+    "kind": "mttr_hours",
+    "ok": false,
+    "skipped": null,
+    "expected": 1.4,
+    "actual": null,
+    "method": "sql (kpi insufficient)",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F132",
+    "kind": "defect_rate_lims",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.012778,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F133",
+    "kind": "scrap_rate_mes",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.013246,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F134",
+    "kind": "defect_rate_lims",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.010753,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F135",
+    "kind": "scrap_rate_mes",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.012702,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F136",
+    "kind": "defect_rate_lims",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.010926,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F137",
+    "kind": "scrap_rate_mes",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.011864,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F138",
+    "kind": "defect_rate_lims",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.007778,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F139",
+    "kind": "scrap_rate_mes",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.009264,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F140",
+    "kind": "defect_rate_lims",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.01129,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F141",
+    "kind": "scrap_rate_mes",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.009949,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F142",
+    "kind": "defect_rate_lims",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.010556,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F143",
+    "kind": "scrap_rate_mes",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.008818,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F144",
+    "kind": "defect_rate_lims",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.010741,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F145",
+    "kind": "scrap_rate_mes",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.011771,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F146",
+    "kind": "defect_rate_lims",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.023118,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F147",
+    "kind": "scrap_rate_mes",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.020425,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F148",
+    "kind": "defect_rate_lims",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.009815,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F149",
+    "kind": "scrap_rate_mes",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.011742,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F150",
+    "kind": "defect_rate_lims",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.01037,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F151",
+    "kind": "scrap_rate_mes",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.010324,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F152",
+    "kind": "defect_rate_lims",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.014337,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F153",
+    "kind": "scrap_rate_mes",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.012181,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F154",
+    "kind": "defect_rate_lims",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.015556,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F155",
+    "kind": "scrap_rate_mes",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.009688,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F156",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 19769,
+    "actual": 19769.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F157",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 8449,
+    "actual": 8449.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F158",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 17015,
+    "actual": 17015.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F159",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 5770,
+    "actual": 5770.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F160",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 8886,
+    "actual": 8886.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F161",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 1038,
+    "actual": 1038.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F162",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 1062,
+    "actual": 1062.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F163",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 1303,
+    "actual": 1303.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F164",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 1554,
+    "actual": 1554.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F165",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 2420,
+    "actual": 2420.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F166",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 1834,
+    "actual": 1834.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F167",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 2151,
+    "actual": 2151.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F168",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 27176,
+    "actual": 27176.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F169",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 14351,
+    "actual": 14351.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F170",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 11532,
+    "actual": 11532.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F171",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 11708,
+    "actual": 11708.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F172",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 19470,
+    "actual": 19470.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F173",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 22825,
+    "actual": 22825.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F174",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 2749,
+    "actual": 2749.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F175",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 2449,
+    "actual": 2449.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F176",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 1704,
+    "actual": 1704.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F177",
+    "kind": "late_orders_count",
+    "ok": true,
+    "skipped": null,
+    "expected": 39,
+    "actual": 39.0,
+    "method": "kpi",
+    "detail": "",
+    "source_files": [
+     "erp/sd_auftraege_export.json"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F178",
+    "kind": "late_orders_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 33,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "site via producing lines",
+    "source_files": [
+     "erp/sd_auftraege_export.json",
+     "Materialstamm.xlsx#MARA"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F179",
+    "kind": "late_orders_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 6,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "site via producing lines",
+    "source_files": [
+     "erp/sd_auftraege_export.json",
+     "Materialstamm.xlsx#MARA"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F180",
+    "kind": "open_backorders_count",
+    "ok": true,
+    "skipped": null,
+    "expected": 6,
+    "actual": 6.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "erp/sd_auftraege_export.json"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F181",
+    "kind": "event_downtime",
+    "ok": false,
+    "skipped": null,
+    "expected": 330,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F182",
+    "kind": "downtime_day",
+    "ok": false,
+    "skipped": null,
+    "expected": 365,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F183",
+    "kind": "lost_units_capacity",
+    "ok": true,
+    "skipped": null,
+    "expected": 302.5,
+    "actual": 302.5,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv",
+     "asset_registry.xlsx#Lines"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F184",
+    "kind": "downtime_cost",
+    "ok": false,
+    "skipped": null,
+    "expected": 70400.0,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "Kalkulationsparameter.xlsx#Parameter"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F185",
+    "kind": "event_downtime",
+    "ok": false,
+    "skipped": null,
+    "expected": 330,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F186",
+    "kind": "downtime_day",
+    "ok": false,
+    "skipped": null,
+    "expected": 391,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F187",
+    "kind": "lost_units_capacity",
+    "ok": true,
+    "skipped": null,
+    "expected": 2860.0,
+    "actual": 2860.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv",
+     "asset_registry.xlsx#Lines"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F188",
+    "kind": "downtime_cost",
+    "ok": false,
+    "skipped": null,
+    "expected": 51700.0,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "Kalkulationsparameter.xlsx#Parameter"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F189",
+    "kind": "lost_good_units",
+    "ok": false,
+    "skipped": null,
+    "expected": 2768.621504,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F190",
+    "kind": "margin_loss",
+    "ok": false,
+    "skipped": "referenced lost_good_units fact unavailable",
+    "expected": 26918.273909,
+    "actual": null,
+    "method": "",
+    "detail": "",
+    "source_files": [
+     "Materialstamm.xlsx#MARA"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F191",
+    "kind": "sensor_daily_max",
+    "ok": true,
+    "skipped": null,
+    "expected": 2.85,
+    "actual": 2.85,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F192",
+    "kind": "sensor_daily_max",
+    "ok": true,
+    "skipped": null,
+    "expected": 2.96,
+    "actual": 2.96,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F193",
+    "kind": "sensor_daily_max",
+    "ok": true,
+    "skipped": null,
+    "expected": 2.98,
+    "actual": 2.98,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F194",
+    "kind": "sensor_daily_max",
+    "ok": true,
+    "skipped": null,
+    "expected": 3.96,
+    "actual": 3.96,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F195",
+    "kind": "sensor_daily_max",
+    "ok": true,
+    "skipped": null,
+    "expected": 7.34,
+    "actual": 7.34,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F196",
+    "kind": "sensor_daily_max",
+    "ok": true,
+    "skipped": null,
+    "expected": 7.88,
+    "actual": 7.88,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F197",
+    "kind": "sensor_first_exceed",
+    "ok": true,
+    "skipped": null,
+    "expected": "2025-11-25T22:00",
+    "actual": "2025-11-25T22:00",
+    "method": "sql",
+    "detail": "limit in warehouse=7.1 (truth 7.1)",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F198",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 6383,
+    "actual": 6383.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F199",
+    "kind": "below_safety_stock",
+    "ok": true,
+    "skipped": null,
+    "expected": false,
+    "actual": false,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F200",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 1809,
+    "actual": 1809.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F201",
+    "kind": "below_safety_stock",
+    "ok": true,
+    "skipped": null,
+    "expected": true,
+    "actual": true,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F202",
+    "kind": "inventory_on_hand",
+    "ok": true,
+    "skipped": null,
+    "expected": 1002,
+    "actual": 1002.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F203",
+    "kind": "below_safety_stock",
+    "ok": true,
+    "skipped": null,
+    "expected": true,
+    "actual": true,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F204",
+    "kind": "order_set",
+    "ok": true,
+    "skipped": null,
+    "expected": [
+     "KA00001962",
+     "KA00002003",
+     "KA00002043"
+    ],
+    "actual": [
+     "KA00001962",
+     "KA00002003",
+     "KA00002043"
+    ],
+    "method": "sql",
+    "detail": "checks only that every listed order is late (counterfactual attribution not re-derivable)",
+    "source_files": [
+     "erp/sd_auftraege_export.json"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F205",
+    "kind": "order_value",
+    "ok": true,
+    "skipped": null,
+    "expected": 125235.2,
+    "actual": 125235.2,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "erp/sd_auftraege_export.json"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F206",
+    "kind": "order_value",
+    "ok": true,
+    "skipped": null,
+    "expected": 54180.0,
+    "actual": 54180.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "erp/sd_auftraege_export.json"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F207",
+    "kind": "penalty_exposure",
+    "ok": true,
+    "skipped": null,
+    "expected": 623.596,
+    "actual": 623.596,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "erp/sd_auftraege_export.json",
+     "Kalkulationsparameter.xlsx#Parameter"
+    ],
+    "scenario": "B1"
+   },
+   {
+    "id": "F208",
+    "kind": "event_downtime",
+    "ok": false,
+    "skipped": null,
+    "expected": 250,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F209",
+    "kind": "downtime_day",
+    "ok": false,
+    "skipped": null,
+    "expected": 250,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['downtime_event has no rows']",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F210",
+    "kind": "lost_units_capacity",
+    "ok": true,
+    "skipped": null,
+    "expected": 2500.0,
+    "actual": 2500.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv",
+     "asset_registry.xlsx#Lines"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F211",
+    "kind": "downtime_cost",
+    "ok": false,
+    "skipped": null,
+    "expected": 36250.0,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "Kalkulationsparameter.xlsx#Parameter"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F212",
+    "kind": "lost_good_units",
+    "ok": false,
+    "skipped": null,
+    "expected": 2243.324324,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F213",
+    "kind": "margin_loss",
+    "ok": false,
+    "skipped": "referenced lost_good_units fact unavailable",
+    "expected": 17946.594595,
+    "actual": null,
+    "method": "",
+    "detail": "",
+    "source_files": [
+     "Materialstamm.xlsx#MARA"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F214",
+    "kind": "sensor_daily_max",
+    "ok": true,
+    "skipped": null,
+    "expected": 45.96,
+    "actual": 45.96,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F215",
+    "kind": "sensor_daily_max",
+    "ok": true,
+    "skipped": null,
+    "expected": 46.4,
+    "actual": 46.4,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F216",
+    "kind": "sensor_daily_max",
+    "ok": true,
+    "skipped": null,
+    "expected": 45.68,
+    "actual": 45.68,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F217",
+    "kind": "sensor_daily_max",
+    "ok": true,
+    "skipped": null,
+    "expected": 46.49,
+    "actual": 46.49,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F218",
+    "kind": "sensor_daily_max",
+    "ok": true,
+    "skipped": null,
+    "expected": 52.28,
+    "actual": 52.28,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F219",
+    "kind": "sensor_daily_max",
+    "ok": true,
+    "skipped": null,
+    "expected": 54.26,
+    "actual": 54.26,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F220",
+    "kind": "sensor_first_exceed",
+    "ok": true,
+    "skipped": null,
+    "expected": null,
+    "actual": null,
+    "method": "sql",
+    "detail": "limit in warehouse=60.0 (truth 60.0)",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F221",
+    "kind": "recurring_failures",
+    "ok": false,
+    "skipped": null,
+    "expected": 10,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": "B3"
+   },
+   {
+    "id": "F222",
+    "kind": "recurring_interval_days",
+    "ok": false,
+    "skipped": null,
+    "expected": 8.718827,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": "B3"
+   },
+   {
+    "id": "F223",
+    "kind": "defect_rate_lims_window",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.077778,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": "B4"
+   },
+   {
+    "id": "F224",
+    "kind": "defect_rate_lims_window",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.01037,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no quality_inspection rows match the filters / time window']",
+    "source_files": [
+     "kalite_muayene.csv"
+    ],
+    "scenario": "B4"
+   },
+   {
+    "id": "F225",
+    "kind": "scrap_rate_mes_window",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.06538,
+    "actual": null,
+    "method": "kpi",
+    "detail": "status=insufficient ['no production_run rows match the filters / time window']",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": "B4"
+   },
+   {
+    "id": "F226",
+    "kind": "batches_with_lot",
+    "ok": false,
+    "skipped": null,
+    "expected": 15,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": "B4"
+   },
+   {
+    "id": "F227",
+    "kind": "top_downtime_asset",
+    "ok": false,
+    "skipped": null,
+    "expected": "BUR.P1.040",
+    "actual": null,
+    "method": "kpi",
+    "detail": "None min (truth 5029)",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": "B5"
+   },
+   {
+    "id": "F228",
+    "kind": "lowest_availability_line",
+    "ok": false,
+    "skipped": null,
+    "expected": "BUR-PRS1",
+    "actual": null,
+    "method": "kpi",
+    "detail": "{}",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F229",
+    "kind": "top_downtime_asset",
+    "ok": false,
+    "skipped": null,
+    "expected": "GEB.P2.010",
+    "actual": null,
+    "method": "kpi",
+    "detail": "None min (truth 1063)",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F230",
+    "kind": "lowest_availability_line",
+    "ok": false,
+    "skipped": null,
+    "expected": "GEB-PRS2",
+    "actual": null,
+    "method": "kpi",
+    "detail": "{}",
+    "source_files": [
+     "MES_uretim_raporu.xlsx#Üretim Emirleri"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F231",
+    "kind": "doc_stated_value",
+    "ok": true,
+    "skipped": null,
+    "expected": 180,
+    "actual": 180,
+    "method": "doc",
+    "detail": "5 chunk(s) on page 1",
+    "source_files": [
+     "docs/8D_Bericht_GEB_Ziehpresse_2025-10-22.pdf"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F232",
+    "kind": "event_downtime",
+    "ok": false,
+    "skipped": null,
+    "expected": 250,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": "B2"
+   },
+   {
+    "id": "F233",
+    "kind": "wo_missing_completion_count",
+    "ok": false,
+    "skipped": null,
+    "expected": 5,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "SAP_PM_Stoerungen_Auftraege.csv"
+    ],
+    "scenario": "B6"
+   },
+   {
+    "id": "F234",
+    "kind": "sensor_missing_readings",
+    "ok": false,
+    "skipped": null,
+    "expected": 468,
+    "actual": 0.0,
+    "method": "sql",
+    "detail": "0 sensors x 36 h",
+    "source_files": [
+     "historian_export.csv"
+    ],
+    "scenario": "B6"
+   },
+   {
+    "id": "F235",
+    "kind": "snapshot_missing",
+    "ok": true,
+    "skipped": null,
+    "expected": true,
+    "actual": true,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "stok_durumu.xlsx#Günlük Stok"
+    ],
+    "scenario": "B6"
+   },
+   {
+    "id": "F236",
+    "kind": "financial_param",
+    "ok": false,
+    "skipped": null,
+    "expected": 9400.0,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "Kalkulationsparameter.xlsx#Parameter"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F237",
+    "kind": "financial_param",
+    "ok": false,
+    "skipped": null,
+    "expected": 12800.0,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "Kalkulationsparameter.xlsx#Parameter"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F238",
+    "kind": "financial_param",
+    "ok": false,
+    "skipped": null,
+    "expected": 8700.0,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "Kalkulationsparameter.xlsx#Parameter"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F239",
+    "kind": "financial_param",
+    "ok": true,
+    "skipped": null,
+    "expected": null,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "Kalkulationsparameter.xlsx#Parameter"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F240",
+    "kind": "financial_param",
+    "ok": false,
+    "skipped": null,
+    "expected": 0.5,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "Kalkulationsparameter.xlsx#Parameter"
+    ],
+    "scenario": null
+   },
+   {
+    "id": "F241",
+    "kind": "financial_param",
+    "ok": true,
+    "skipped": null,
+    "expected": null,
+    "actual": null,
+    "method": "sql",
+    "detail": "",
+    "source_files": [
+     "Kalkulationsparameter.xlsx#Parameter"
+    ],
+    "scenario": null
+   }
+  ]
+ }
+}

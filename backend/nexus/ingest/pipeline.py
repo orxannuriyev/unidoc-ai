@@ -1035,6 +1035,7 @@ def build_warehouse(
     naive_timezone: str | None = None,
     embed_fn: EmbedFn | None = None,
     llm_mapper: LLMMapper | None = None,
+    table_ai: Any = None,
     hooks: dict[str, BuildHook] | None = None,
     strict_hooks: bool = False,
     publish: bool = True,
@@ -1057,7 +1058,7 @@ def build_warehouse(
     schema = schema or load_schema()
     registry = SourceRegistry(Path(s.data_dir) / "sources.json")
     overrides = OverrideStore(Path(s.data_dir) / "overrides.json").load()
-    srcs = sorted(sources if sources is not None else registry.list(), key=lambda r: r.source_id)
+    srcs = sorted(sources if sources is not None else [r for r in registry.list() if not r.excluded], key=lambda r: r.source_id)
     as_of_dt = (pd.Timestamp(as_of).to_pydatetime() if as_of else
                 (pd.Timestamp(s.as_of).to_pydatetime() if getattr(s, "as_of", None) else _utcnow()))
     if as_of_dt.tzinfo is not None:
@@ -1143,9 +1144,30 @@ def build_warehouse(
             t0 = lap("read_profile", t0)
 
             # ---------------------------------------------------------- pass 1: classify
-            for st in states:
+            # identifier values per table (used to tell which id column other files actually reference)
+            id_values: dict[int, set[str]] = {}
+            if table_ai is not None:
+                for k, st in enumerate(states):
+                    vals: set[str] = set()
+                    for ci, c in enumerate(st.table.columns):
+                        if getattr(st.profiles.get(c), "inferred_type", "") in ("id", "int", "text", "category"):
+                            vals |= {str(r[ci]).strip() for r in st.table.rows[:20000] if ci < len(r) and r[ci] not in (None, "")}
+                    id_values[k] = vals
+            for k_st, st in enumerate(states):
                 st.mapping = map_table(st.table, st.profiles, schema, overrides=overrides,
                                        embed_fn=embed_fn, llm_mapper=llm_mapper)
+                # unrecognised / uncertain tables: AI proposal validated against the data (optional, cached)
+                if (table_ai is not None and st.mapping is not None and st.mapping.method != "override"
+                        and st.mapping.status in ("unmapped", "needs_review") and st.mapping.layout == "long"):
+                    try:
+                        peer = set().union(*(v for k2, v in id_values.items() if k2 != k_st and states[k2].src.source_id != st.src.source_id)) \
+                            if id_values else set()
+                        ai = table_ai(st.table, st.profiles, schema, st.mapping, peer)
+                    except Exception as e:  # noqa: BLE001 — optional evidence never breaks a build
+                        ai = None
+                        report.warnings.append(f"AI schema mapping skipped for {st.src.source_id}: {type(e).__name__}")
+                    if ai is not None and (st.mapping.canonical_table is None or ai.score >= st.mapping.score):
+                        st.mapping = ai
             t0 = lap("schema_mapping", t0)
             rank = schema.dependency_rank()
             # a low-confidence table guess (needs_review below the auto threshold) is a PROPOSAL: it stays raw-only and
@@ -1193,7 +1215,7 @@ def build_warehouse(
                     normalizer.default_tz = tz
                     report.warnings.append(tz_note)
                 # pass 2: re-map columns with ids of already-loaded masters as value evidence
-                if tm.layout == "long" and tm.status not in ("confirmed",) and resolver.indexes and any(
+                if tm.layout == "long" and tm.status not in ("confirmed",) and not tm.method.startswith("llm") and resolver.indexes and any(
                         m.status in ("unmapped", "needs_review") for m in tm.columns):
                     known = {et: known_id_keys(list(idx.records) + [a for r in idx.records.values() for a in r.aliases])
                              for et, idx in resolver.indexes.items() if len(idx)}
@@ -1201,6 +1223,18 @@ def build_warehouse(
                                     embed_fn=embed_fn, llm_mapper=llm_mapper, restrict_to=t.name)
                     tm.columns = tm2.columns
                 df = normalizer.build(st)
+                if tm.alias_columns and "aliases" in t.columns and "_source_row" in df.columns:
+                    # a second identifier used by other files: keep it as an alias so references by either id resolve
+                    for col in tm.alias_columns:
+                        if col not in st.table.columns:
+                            continue
+                        ci = st.table.columns.index(col)
+                        by_row = {rn: (str(r[ci]).strip() if ci < len(r) and r[ci] not in (None, "") else "")
+                                  for rn, r in zip(st.table.row_numbers, st.table.rows)}
+                        extra = df["_source_row"].map(lambda rn: by_row.get(int(rn), "") if rn == rn else "")
+                        base = df["aliases"].fillna("").astype(str) if "aliases" in df.columns else ""
+                        df["aliases"] = [("|".join(x for x in (a, b) if x) or None) for a, b in zip(
+                            base if isinstance(base, pd.Series) else [""] * len(df), extra)]
                 if tm.layout == "wide_sensor":
                     df = _finish_wide(df, st, resolver, issues, derived_sensors, normalizer)
                 else:

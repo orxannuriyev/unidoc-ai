@@ -152,6 +152,7 @@ class TableMapping:
     layout: str = "long"              # long | wide_sensor
     wide: dict[str, Any] = field(default_factory=dict)   # wide layout: {ts, entity, entity_kind, measures:[...]}
     explanation: str = ""
+    alias_columns: list[str] = field(default_factory=list)   # extra identifier columns appended to ``aliases``
 
     def mapped(self) -> dict[str, ColumnMapping]:
         """canonical column -> mapping (only applied mappings)."""
