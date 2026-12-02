@@ -246,10 +246,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return _err(500, "internal_error", "internal server error (see the server log for this request id)",
                     detail={"type": type(e).__name__})
 
-    from .routers import analytics, connectors, copilot, datahub, evidence, graph, memory, overview, reports, system
+    from .routers import analytics, connectors, copilot, datahub, evidence, graph, memory, overview, public_api, reports, system
 
     for r in (system.router, datahub.router, overview.router, copilot.router, graph.router, evidence.router,
-              analytics.router, reports.router, memory.router, connectors.router):
+              analytics.router, reports.router, memory.router, connectors.router, public_api.router):
         app.include_router(r, prefix=API_PREFIX)
 
     # request id + streaming body limit (+1 MB allowance for multipart framing)
@@ -257,7 +257,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # outermost, so every response (including 413s from the limit) carries CORS headers
     app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_credentials=False,
                        allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-                       allow_headers=["Content-Type", "X-Request-ID", "X-User", "Accept", "Last-Event-ID"],
+                       allow_headers=["Content-Type", "X-Request-ID", "X-User", "Accept", "Last-Event-ID", "Authorization", "X-API-Key"],
                        expose_headers=["X-Request-ID", "Content-Disposition", "Location"])
     return app
 

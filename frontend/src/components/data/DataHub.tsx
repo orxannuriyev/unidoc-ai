@@ -19,11 +19,12 @@ import { formatNumber, formatTs } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { api } from "@/lib/api/client";
 import { MemoryTab } from "./MemoryTab";
+import { ApiTab } from "./ApiTab";
 import { ConnectorsCard } from "./ConnectorsCard";
 import { Icon, IconTile, type IconName, type IconTone } from "@/components/ui/Icon";
 import type { Severity } from "@/lib/api/types";
 
-type TabId = "sources" | "mapping" | "quality" | "entities" | "tables" | "relationships" | "memory";
+type TabId = "sources" | "mapping" | "quality" | "entities" | "tables" | "relationships" | "memory" | "api";
 type Row = Record<string, unknown>;
 type Tx = (en: string, az: string) => string;
 
@@ -720,6 +721,7 @@ export function DataHub() {
             // technical tabs (data types, links) are kept in code but not shown — the product stays simple
             { id: "entities", label: <TabLabel icon="help" text={tx("Needs decision", "Qərar gözləyir")} />, count: pending || undefined },
             { id: "memory", label: <TabLabel icon="bulb" text={tx("Memory", "Yaddaş")} /> },
+            { id: "api", label: <TabLabel icon="link" text="API" /> },
           ]}
         />
       </div>
@@ -731,6 +733,7 @@ export function DataHub() {
         {tab === "tables" && <TablesTab />}
         {tab === "relationships" && <RelationshipsTab />}
         {tab === "memory" && <MemoryTab />}
+        {tab === "api" && <ApiTab />}
       </div>
     </div>
   );
