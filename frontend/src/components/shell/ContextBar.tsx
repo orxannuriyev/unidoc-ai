@@ -8,7 +8,6 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { useStatus } from "@/lib/api/hooks";
-import { API_BASE, describeError } from "@/lib/api/client";
 import { formatTs } from "@/lib/format";
 import { WINDOW_PRESETS, parseWindow, presetLabel } from "@/lib/time-window";
 import { useT } from "@/lib/i18n";
@@ -25,29 +24,9 @@ export function ProvenanceStrip({ className }: { className?: string }) {
   const status = useStatus();
   const s = status.data;
 
-  if (status.isPending) {
-    return (
-      <div className={cn("flex items-center gap-2 text-meta text-muted", className)} role="status">
-        Connecting to backend…
-      </div>
-    );
-  }
-
-  if (status.isError) {
-    const d = describeError(status.error);
-    return (
-      <div className={cn("flex items-center gap-2 min-w-0", className)} role="status" aria-live="polite">
-        <span className="inline-flex items-center gap-1.5 h-6 px-1.5 rounded-xs bg-sev-medium-subtle text-sev-medium-fg text-label whitespace-nowrap" title={d.hint ?? d.title}>
-          <SeverityGlyph severity="medium" size={10} />
-          {d.title}
-        </span>
-        <span className="text-meta text-muted whitespace-nowrap hidden lg:inline">{API_BASE}</span>
-        <button type="button" className="text-meta text-accent-fg underline underline-offset-2 whitespace-nowrap" onClick={() => void status.refetch()}>
-          Retry now
-        </button>
-      </div>
-    );
-  }
+  // Connection problems are not shown in the bar (technical detail); the check keeps retrying quietly.
+  // Last known data date stays visible while a check is failing.
+  if (!s) return null;
 
   const wh = s?.warehouse;
   const llm = s?.llm;

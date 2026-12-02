@@ -60,8 +60,10 @@ export const useStatus = () =>
   useQuery<Awaited<ReturnType<typeof ep.getStatus>>, ApiError>({
     queryKey: qk.status,
     queryFn: ({ signal }) => ep.getStatus({ signal }),
-    refetchInterval: (q) => (q.state.status === "error" ? 30_000 : 15_000),
-    retry: 0,
+    // a busy backend can miss one check: retry quietly and come back fast after an error
+    refetchInterval: (q) => (q.state.status === "error" ? 5_000 : 15_000),
+    retry: 2,
+    retryDelay: 1_500,
     staleTime: 10_000,
   });
 
