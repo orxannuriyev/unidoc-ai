@@ -40,7 +40,7 @@ function Progress({ s }: { s: ReturnType<typeof useCopilotStream> }) {
   return (
     <div aria-live="polite" className="nx-card nx-anim mx-auto mt-6 w-full max-w-3xl p-6">
       <div className="nx-thinking h-1 w-full rounded-full" aria-hidden />
-      <p className="mt-4 text-title-pane text-primary">{tx("Investigating your data…", "Datanız araşdırılır…")}</p>
+      <p className="mt-4 text-title-pane text-primary">{tx("Investigating your data…", "Cavab hazırlanır…")}</p>
       <ol className="mt-3 space-y-1.5">
         {names.slice(-8).map((n, i) => (
           <li key={n} className="nx-anim flex items-center gap-2 text-body text-secondary" style={{ "--i": i } as CSSProperties}>

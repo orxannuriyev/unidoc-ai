@@ -63,7 +63,7 @@ export const BASIS_LABEL: Record<CauseBasis, { label: string; hint: string }> = 
 const BASIS_AZ: Record<CauseBasis, { label: string; hint: string }> = {
   documented: { label: "Sənədləşdirilib", hint: "Qeyd və ya sənəd bu səbəbi açıq şəkildə göstərir." },
   statistical: { label: "Statistik əlaqə", hint: "Analizlə tapılan əlaqə — sübut olunmuş səbəb deyil." },
-  temporal: { label: "Zamanca əvvəl", hint: "Hadisədən əvvəl baş verib — zaman ardıcıllığıdır, sübut olunmuş səbəb deyil." },
+  temporal: { label: "Əvvəl baş verib", hint: "Hadisədən əvvəl baş verib — zaman ardıcıllığıdır, sübut olunmuş səbəb deyil." },
   hypothesis: { label: "Fərziyyə", hint: "Qeydlərlə hələ təsdiqlənməmiş ehtimal olunan izah." },
 };
 
@@ -130,7 +130,7 @@ export function ModeBadge({ mode, available, className }: { mode: "llm" | "offli
       className={cn(base, offline ? "bg-sunken text-secondary" : "bg-[#EEF2FF] text-[#4F46E5] font-semibold", className)}
       title={offline ? "No language model in use: answers come from the rule-based planner and deterministic tools." : "Answers are planned and written by a language model, grounded in tool results."}
     >
-      {offline ? (available === false ? tx("AI unavailable — rule-based", "AI yoxdur — qayda əsaslı") : tx("Rule-based", "Qayda əsaslı")) : "AI"}
+      {offline ? (available === false ? tx("AI unavailable — rule-based", "AI yoxdur — Standart rejim") : tx("Rule-based", "Standart")) : "AI"}
     </span>
   );
 }

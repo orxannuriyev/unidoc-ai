@@ -293,14 +293,14 @@ function AnalysisCard({ answer, detailsOpen, onToggleDetails }: {
     ...(answer.entities ?? []).slice(0, 4).map((e) => ({ k: e, label: e.replace(/^[A-Za-z]+:/, "") })),
   ].filter(Boolean) as { k: string; label: string }[];
   return (
-    <section className="nx-ai-card nx-anim mx-4 mt-5 md:mx-6" aria-label={tx("AI analysis", "Süni intellekt əsaslı təhlil")}>
+    <section className="nx-ai-card nx-anim mx-4 mt-5 md:mx-6" aria-label={tx("AI analysis", "AI analizi")}>
       <div className="rounded-[18px] bg-surface p-6 md:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="flex items-center gap-2 text-label font-semibold text-primary">
             <LogoMark size={28} />
-            {tx("AI analysis", "Süni intellekt əsaslı təhlil")}
+            {tx("AI analysis", "AI analizi")}
             <span className={cn("nx-tone-chip", answer.mode === "llm" ? "nx-tone-good" : "nx-tone-neutral")}>
-              {answer.mode === "llm" ? "AI" : tx("rule-based", "qayda əsaslı")}
+              {answer.mode === "llm" ? "AI" : tx("rule-based", "standart")}
             </span>
           </p>
           <ReportButtons answer={answer} />
@@ -466,7 +466,7 @@ export function CaseBoard({ answer }: { answer: Answer }) {
               </Pane>
             )}
             {tab === "proof" && (
-              <Pane title={tx("Proof for each statement", "Hər iddianın sübutu")} meta={tx("Verified = directly supported by records. Inferred = a pattern, timing or hypothesis — not a proven cause.", "Təsdiqlənib = birbaşa qeydlərlə dəstəklənir. Ehtimal = meyl, zaman ardıcıllığı və ya fərziyyə — sübut olunmuş səbəb deyil.")}>
+              <Pane title={tx("Proof for each statement", "Hər iddianın mənbəyi")} meta={tx("Verified = directly supported by records. Inferred = a pattern, timing or hypothesis — not a proven cause.", "Təsdiqlənib = birbaşa qeydlərlə dəstəklənir. Ehtimal = meyl, zaman ardıcıllığı və ya fərziyyə — sübut olunmuş səbəb deyil.")}>
                 <FindingsByStatus findings={answer.findings} />
               </Pane>
             )}

@@ -74,7 +74,7 @@ function RecordsFriendly({ ids }: { ids: string[] }) {
   const tx = useTx();
   const shown = ids.slice(0, 6);
   const q = useEvidenceRecords(shown);
-  if (q.isPending) return <div className="py-6"><InlineLoading label={tx("Loading the original records…", "Orijinal qeydlər yüklənir…")} /></div>;
+  if (q.isPending) return <div className="py-6"><InlineLoading label={tx("Loading the original records…", "Mənbə qeydləri yüklənir…")} /></div>;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
   return (
     <div className="space-y-4">
@@ -98,7 +98,7 @@ function headline(target: EvidenceTarget, tx: (en: string, az: string) => string
     const pos = l?.page != null ? `${tx("page", "səhifə")} ${l.page}` : l?.row != null ? `${tx("row", "sətir")} ${l.row}` : "";
     return { title: file ? `${file}${pos ? ` — ${pos}` : ""}` : target.ref.title, sub: target.ref.title };
   }
-  if (target.type === "records") return { title: target.title ?? tx("Original records", "Orijinal qeydlər"), sub: "" };
+  if (target.type === "records") return { title: target.title ?? tx("Original records", "Mənbə qeydləri"), sub: "" };
   return { title: target.title ?? target.docId, sub: `${tx("page", "səhifə")} ${target.page}` };
 }
 
@@ -173,7 +173,7 @@ export function EvidenceDrawer() {
             </section>
           ) : recIds.length > 0 ? (
             <section>
-              <h3 className="mb-3 text-[17px] font-semibold text-primary">{tx("Original record(s)", "Orijinal qeyd(lər)")}</h3>
+              <h3 className="mb-3 text-[17px] font-semibold text-primary">{tx("Original record(s)", "Mənbə qeydləri")}</h3>
               <RecordsFriendly ids={recIds} />
             </section>
           ) : null}

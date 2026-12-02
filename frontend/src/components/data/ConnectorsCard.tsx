@@ -76,7 +76,7 @@ export function ConnectorsCard() {
             {(["database", "rest"] as const).map((k) => (
               <button key={k} type="button" onClick={() => { setKind(k); test.reset(); }} aria-pressed={kind === k}
                 className={cn("h-9 rounded-lg px-4 text-[14px] font-medium", kind === k ? "bg-accent-fill text-accent-on shadow-sm" : "text-secondary hover:text-primary")}>
-                {k === "database" ? tx("Database", "Verilənlər bazası") : "REST API"}
+                {k === "database" ? tx("Database", "Database") : "REST API"}
               </button>
             ))}
           </div>
@@ -99,13 +99,13 @@ export function ConnectorsCard() {
           <p className="text-[12.5px] text-muted">{tx("Passwords and tokens: write ${ENV:NAME}; the value is read from the server environment, never stored.", "Parol və tokenlər: ${ENV:AD} yazın; dəyər server mühitindən oxunur, heç vaxt saxlanılmır.")}</p>
           <div className="flex flex-wrap gap-2">
             <button type="button" disabled={form.name.trim().length < 2 || test.isPending} onClick={() => test.mutate()} className="inline-flex h-10 items-center gap-2 rounded-xl border border-line px-4 text-[14px] font-semibold text-secondary hover:text-primary disabled:opacity-50">
-              <Icon name="search" size={15} />{tx("Test (preview)", "Yoxla (önbaxış)")}
+              <Icon name="search" size={15} />{tx("Test (preview)", "Test (preview)")}
             </button>
             <button type="button" disabled={!test.data || save.isPending} onClick={() => save.mutate()} className="inline-flex h-10 items-center gap-2 rounded-xl bg-accent-fill px-4 text-[14px] font-semibold text-accent-on hover:bg-accent-hover disabled:opacity-50">
-              <Icon name="download" size={15} />{tx("Save and take snapshot", "Saxla və snapshot götür")}
+              <Icon name="download" size={15} />{tx("Save and take snapshot", "Saxla və datanı çək")}
             </button>
           </div>
-          {(test.isPending || save.isPending) && <InlineLoading label={tx("Reading (read-only)…", "Oxunur (yalnız oxuma)…")} />}
+          {(test.isPending || save.isPending) && <InlineLoading label={tx("Reading (read-only)…", "Oxunur (read-only)…")} />}
           {test.isError && <ErrorState error={test.error} />}
           {save.isError && <ErrorState error={save.error} />}
           {test.data && (
@@ -131,7 +131,7 @@ export function ConnectorsCard() {
               </span>
               <span className="text-[12.5px] text-secondary">{c.last_sync ? `${formatTs(c.last_sync.at)} · ${c.last_sync.rows} ${tx("rows", "sətir")}` : tx("not synced", "yüklənməyib")}</span>
               <button type="button" disabled={sync.isPending} onClick={() => sync.mutate(c.id)} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line-subtle px-3 text-[13px] text-secondary hover:text-primary disabled:opacity-50">
-                <Icon name="refresh" size={13} className={sync.isPending && sync.variables === c.id ? "animate-spin" : ""} />{tx("Take a new snapshot", "Yeni snapshot")}
+                <Icon name="refresh" size={13} className={sync.isPending && sync.variables === c.id ? "animate-spin" : ""} />{tx("Take a new snapshot", "Yenidən çək")}
               </button>
             </li>
           ))}

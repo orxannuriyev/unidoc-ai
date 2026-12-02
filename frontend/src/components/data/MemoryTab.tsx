@@ -65,7 +65,7 @@ export function MemoryTab() {
             <Icon name="sparkle" size={15} />{tx("Suggest meaning", "Mənasını təklif et")}
           </button>
         </div>
-        {sug.isPending && <div className="mt-3"><InlineLoading label={tx("Looking for a matching metric…", "Uyğun göstərici axtarılır…")} /></div>}
+        {sug.isPending && <div className="mt-3"><InlineLoading label={tx("Looking for a matching metric…", "Uyğun KPI axtarılır…")} /></div>}
         {sug.data && (
           <div className="mt-4">
             {sug.data.suggestions.length === 0 ? (

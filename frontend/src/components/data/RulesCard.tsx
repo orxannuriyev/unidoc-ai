@@ -69,7 +69,7 @@ export function RulesCard({ metrics }: { metrics: Metric[] }) {
       <header className="flex flex-wrap items-center gap-3 px-6 pb-4 pt-5">
         <IconTile name="shield" tone="violet" size={38} />
         <div className="min-w-0 flex-1">
-          <h2 className="text-[19px] font-semibold text-primary">{tx("Organisation rules", "Təşkilat qaydaları")}</h2>
+          <h2 className="text-[19px] font-semibold text-primary">{tx("Organisation rules", "Biznes qaydaları")}</h2>
           <p className="mt-0.5 text-[14px] text-secondary">{tx(
             "Your own targets and policies. Answers cite them as a business rule; every change is recorded in the audit log.",
             "Sizin öz hədəf və siyasətləriniz. Cavablar onlara biznes qaydası kimi istinad edir; hər dəyişiklik audit jurnalına yazılır.",
@@ -125,7 +125,7 @@ export function RulesCard({ metrics }: { metrics: Metric[] }) {
 
           {/* Freshness */}
           <div className="bg-surface px-6 py-5">
-            <h3 className="flex items-center gap-2 text-[15px] font-semibold text-primary"><Icon name="clock" size={16} className="text-accent-fg" />{tx("Data freshness", "Data təzəliyi")}</h3>
+            <h3 className="flex items-center gap-2 text-[15px] font-semibold text-primary"><Icon name="clock" size={16} className="text-accent-fg" />{tx("Data freshness", "Data aktuallığı")}</h3>
             <p className="mt-2 text-[13.5px] leading-5 text-secondary">{tx(
               "Warn in an answer when the data behind it ends this many days before the asked period ends.",
               "Cavabın arxasındakı data soruşulan dövrün sonundan bu qədər gün əvvəl bitirsə, cavabda xəbərdarlıq et.",

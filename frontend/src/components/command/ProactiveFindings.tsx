@@ -53,7 +53,7 @@ export function ProactiveFindings() {
         </div>
       </div>
       {q.isPending ? (
-        <div className="mx-4 mt-4 md:mx-6"><InlineLoading label={tx("Cross-checking sources…", "Mənbələr qarşılaşdırılır…")} /></div>
+        <div className="mx-4 mt-4 md:mx-6"><InlineLoading label={tx("Cross-checking sources…", "Mənbələr müqayisə olunur…")} /></div>
       ) : (
         <div className="mx-4 mt-4 grid grid-cols-1 gap-4 md:mx-6 lg:grid-cols-3">
           {list.map((f, i) => {

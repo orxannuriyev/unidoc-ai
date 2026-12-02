@@ -94,7 +94,7 @@ export function EvidenceExplorer() {
           <Field label={tx("Equals", "Bərabərdir")} htmlFor="ev-v">
             <Input id="ev-v" value={value} onChange={(e) => setValue(e.target.value)} placeholder={tx("e.g. downtime_log.xlsx", "məs. downtime_log.xlsx")} disabled={!table} />
           </Field>
-          <Button type="submit" disabled={!table}>{tx("Filter", "Süz")}</Button>
+          <Button type="submit" disabled={!table}>{tx("Filter", "Filtrlə")}</Button>
         </form>
       </Pane>
       {table && (

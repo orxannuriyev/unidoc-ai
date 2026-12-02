@@ -82,7 +82,7 @@ function BasisTag({ basis }: { basis: Basis }) {
   if (!basis) return null;
   const m = {
     documented: { t: tx("Documented", "Sənədləşdirilib"), c: "bg-[#DCFCE7] text-[#15803D]", i: "fileText" as IconName },
-    temporal: { t: tx("Preceded in time", "Zamanca əvvəl"), c: "bg-[#FEF3C7] text-[#B45309]", i: "clock" as IconName },
+    temporal: { t: tx("Preceded in time", "Əvvəl baş verib"), c: "bg-[#FEF3C7] text-[#B45309]", i: "clock" as IconName },
     statistical: { t: tx("Association", "Statistik əlaqə"), c: "bg-[#EDE9FE] text-[#6D28D9]", i: "activity" as IconName },
   }[basis];
   return <span className={cn("mr-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 align-middle text-[12px] font-semibold", m.c)}><Icon name={m.i} size={12} strokeWidth={2} /> {m.t}</span>;

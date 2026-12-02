@@ -350,7 +350,7 @@ function MappingTab() {
 
               <Card
                 i={1}
-                title={tx("Column matching", "Sütunların uyğunlaşdırılması")}
+                title={tx("Column matching", "Sütun mapping")}
                 sub={tx("Which file column became which standard field. Uncertain matches wait for your confirmation.", "Hansı fayl sütununun hansı standart sahəyə çevrildiyi. Əmin olunmayan uyğunluqlar təsdiqinizi gözləyir.")}
                 actions={
                   <Segmented
@@ -373,7 +373,7 @@ function MappingTab() {
                   pageSize={15}
                   columns={[
                     { key: "source_column", header: tx("File column", "Fayl sütunu"), cell: (r) => <span><span className="font-semibold text-primary">{String(r.source_column)}</span><span className="block text-[12.5px] text-muted">{String(r.source_id)}{r.sheet && r.sheet !== "-" ? ` › ${String(r.sheet)}` : ""}</span></span> },
-                    { key: "target", header: tx("Standard field", "Standart sahə"), cell: (r) => (r.canonical_column ? <span><span className="text-primary">{String(r.canonical_column).replace(/_/g, " ")}</span><span className="block text-[12.5px] text-muted">{tableName(String(r.canonical_table), tx)}</span></span> : <span className="text-muted">—</span>) },
+                    { key: "target", header: tx("Standard field", "Data model sahəsi"), cell: (r) => (r.canonical_column ? <span><span className="text-primary">{String(r.canonical_column).replace(/_/g, " ")}</span><span className="block text-[12.5px] text-muted">{tableName(String(r.canonical_table), tx)}</span></span> : <span className="text-muted">—</span>) },
                     { key: "score", header: tx("Certainty", "Əminlik"), cell: (r) => (r.canonical_column ? <Meter value={Number(r.score) || 0} /> : <span className="text-muted">—</span>) },
                     { key: "status", header: tx("Status", "Status"), cell: (r) => <StatusPill status={String(r.status)} /> },
                     {
@@ -470,7 +470,7 @@ function QualityTab() {
                   </ul>
                   {d.score_formula && (
                     <details className="border-t border-line-subtle px-6 py-3 text-[13px]">
-                      <summary className="cursor-pointer text-secondary hover:text-primary">{tx("How the score is calculated", "Bal necə hesablanır")}</summary>
+                      <summary className="cursor-pointer text-secondary hover:text-primary">{tx("How the score is calculated", "Skor necə hesablanır")}</summary>
                       <div className="mt-2"><FormulaBlock formula={d.score_formula} /></div>
                     </details>
                   )}
@@ -609,7 +609,7 @@ function TablesTab() {
   return (
     <Body>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[18rem_minmax(0,1fr)]">
-        <Card i={0} title={tx("Data types", "Data növləri")} sub={tx("Everything the files were organised into.", "Faylların təşkil olunduğu bütün növlər.")} flush>
+        <Card i={0} title={tx("Data types", "Data növləri")} sub={tx("Everything the files were organised into.", "Data modelindəki bütün cədvəllər.")} flush>
           <ul className="max-h-[38rem] overflow-y-auto p-2">
             {list.map((t) => (
               <li key={t.name}>
@@ -716,7 +716,7 @@ export function DataHub() {
           onChange={setTab}
           items={[
             { id: "sources", label: <TabLabel icon="folder" text={tx("Files", "Fayllar")} /> },
-            { id: "mapping", label: <TabLabel icon="compass" text={tx("How files were read", "Faylların oxunması")} /> },
+            { id: "mapping", label: <TabLabel icon="compass" text={tx("How files were read", "Data mapping")} /> },
             { id: "quality", label: <TabLabel icon="shield" text={tx("Data quality", "Data keyfiyyəti")} /> },
             // technical tabs (data types, links) are kept in code but not shown — the product stays simple
             { id: "entities", label: <TabLabel icon="help" text={tx("Needs decision", "Qərar gözləyir")} />, count: pending || undefined },

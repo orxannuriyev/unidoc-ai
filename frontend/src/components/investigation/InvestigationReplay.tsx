@@ -167,7 +167,7 @@ export function InvestigationReplay({ answer }: { answer: Answer }) {
   const progress = shown === 0 ? 0 : (steps[Math.min(shown, steps.length) - 1]?.at_ms ?? 0) / total;
 
   return (
-    <section className="mt-5 overflow-hidden rounded-2xl border border-line-subtle bg-surface" aria-label={tx("Investigation replay", "Araşdırmanın təkrarı")}>
+    <section className="mt-5 overflow-hidden rounded-2xl border border-line-subtle bg-surface" aria-label={tx("Investigation replay", "Replay")}>
       <div className="flex flex-wrap items-center gap-3 px-5 py-4">
         <IconTile name="play" tone="indigo" size={36} />
         <div className="min-w-0 flex-1">

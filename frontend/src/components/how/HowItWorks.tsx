@@ -56,15 +56,15 @@ function traceOf(a: Answer, tx: (en: string, az: string) => string): Record<stri
     ],
     compute: [
       ...(m?.formula ? [{ label: tx("Formula", "Düstur"), value: m.formula }] : []),
-      { label: tx("Read-only queries", "Yalnız oxuyan sorğular"), value: String(sql || a.trace?.filter((t) => (t as { kind?: string }).kind === "tool_call").length || 0) },
+      { label: tx("Read-only queries", "Read-only sorğular"), value: String(sql || a.trace?.filter((t) => (t as { kind?: string }).kind === "tool_call").length || 0) },
       ...(tables.length ? [{ label: tx("Data used", "İstifadə olunan data"), value: tables.slice(0, 4).join(", ") }] : []),
-      ...(m?.coverage?.rows != null ? [{ label: tx("Records in the calculation", "Hesablamadakı qeydlər"), value: fmt(m.coverage.rows) }] : []),
+      ...(m?.coverage?.rows != null ? [{ label: tx("Records in the calculation", "Hesablanan qeydlər"), value: fmt(m.coverage.rows) }] : []),
     ],
     verify: [
       { label: tx("Claims confirmed", "Təsdiqlənən iddialar"), value: `${v.supported ?? "—"} / ${v.claims_total ?? "—"}` },
-      { label: tx("Numbers matched to evidence", "Sübutla üst-üstə düşən rəqəmlər"), value: `${v.numbers_matched ?? "—"} / ${v.numbers_checked ?? "—"}` },
-      { label: tx("Evidence items", "Sübut elementləri"), value: String(ev.length) },
-      ...(recs ? [{ label: tx("Source rows linked", "Bağlı mənbə sətirləri"), value: fmt(recs) }] : []),
+      { label: tx("Numbers matched to evidence", "Sübutla uyğun rəqəmlər"), value: `${v.numbers_matched ?? "—"} / ${v.numbers_checked ?? "—"}` },
+      { label: tx("Evidence items", "Sübutlar"), value: String(ev.length) },
+      ...(recs ? [{ label: tx("Source rows linked", "Mənbə sətirləri"), value: fmt(recs) }] : []),
     ],
     answer: [
       { label: tx("Result", "Nəticə"), value: a.abstained ? tx("The data does not support an answer — said openly", "Data cavab üçün kifayət etmir — açıq deyilir") : clean(a.answer_markdown) },

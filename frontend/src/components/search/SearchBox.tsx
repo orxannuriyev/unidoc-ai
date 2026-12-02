@@ -77,7 +77,7 @@ export function SearchBox({
               role="radio"
               aria-checked={mode === m}
               onClick={() => onModeChange(m)}
-              title={m === "offline" ? tx("Rule-based engine with the same checks", "Eyni yoxlamalarla qayda əsaslı mühərrik") : tx("AI writes the answer from verified results", "AI cavabı yoxlanılmış nəticələrdən yazır")}
+              title={m === "offline" ? tx("Rule-based engine with the same checks", "AI-sız, eyni yoxlamalarla") : tx("AI writes the answer from verified results", "AI cavabı yoxlanılmış nəticələrdən yazır")}
               className={cn(
                 "nx-mode-btn rounded-full px-4 py-1.5 text-[14px] font-medium transition-all",
                 mode === m ? "bg-surface text-accent-fg shadow-[0_2px_8px_rgba(15,29,49,0.12)]" : "text-secondary hover:text-primary",

@@ -132,11 +132,11 @@ export function GapsBlock({ answer }: { answer: Answer }) {
   const list = answer.gaps ?? [];
   if (!list.length) return null;
   return (
-    <section className="mt-5 rounded-2xl bg-sunken/70 p-4 ring-1 ring-line-subtle" aria-label={tx("What we could not establish", "Nəyi müəyyən edə bilmədik")}>
+    <section className="mt-5 rounded-2xl bg-sunken/70 p-4 ring-1 ring-line-subtle" aria-label={tx("What we could not establish", "Nəyi tapa bilmədik")}>
       <div className="mb-3 flex items-center gap-3">
         <IconTile name="help" tone="blue" size={36} />
         <div>
-          <p className="text-[16px] font-semibold text-primary">{tx("What we could not establish", "Nəyi müəyyən edə bilmədik")}</p>
+          <p className="text-[16px] font-semibold text-primary">{tx("What we could not establish", "Nəyi tapa bilmədik")}</p>
           <p className="text-[13px] text-secondary">{tx("Exactly what is missing, where it could come from and what it would make possible.", "Dəqiq nə çatışmır, haradan gələ bilər və nəyi mümkün edər.")}</p>
         </div>
       </div>

@@ -62,7 +62,7 @@ export function MethodologyPanel({ items }: { items: Methodology[] }) {
               <Row label={tx("Metric", "Göstərici")}>
                 {m.metric}{" "}
                 <span className="rounded-md bg-accent-subtle px-1.5 py-0.5 text-[11.5px] font-semibold text-accent-fg">
-                  {m.kind === "governed" ? tx("governed KPI", "təsdiqlənmiş KPI") : m.kind === "derived" ? tx("derived from the data", "datadan çıxarılıb") : tx("record query", "qeyd sorğusu")}
+                  {m.kind === "governed" ? tx("governed KPI", "standart KPI") : m.kind === "derived" ? tx("derived from the data", "datadan hesablanıb") : tx("record query", "data sorğusu")}
                 </span>
               </Row>
               {m.formula && <Row label={tx("Calculation", "Hesablama")}><code className="break-words font-mono text-[12.5px]">{m.formula}</code>{m.basis ? <span className="text-secondary"> · {m.basis}</span> : null}</Row>}
@@ -89,10 +89,10 @@ export function MethodologyPanel({ items }: { items: Methodology[] }) {
                 </Row>
               ) : null}
               {m.coverage && (m.coverage.rows != null || m.coverage.data_extent) ? (
-                <Row label={tx("Source coverage", "Mənbə əhatəsi")}>
+                <Row label={tx("Source coverage", "Data coverage")}>
                   {m.coverage.rows != null && <span>{m.coverage.rows.toLocaleString()} {tx("records", "qeyd")}</span>}
                   {m.coverage.rows_previous != null && <span className="text-secondary"> · {tx("comparison", "müqayisə")}: {m.coverage.rows_previous.toLocaleString()}</span>}
-                  {m.coverage.missing_inputs ? <span className="text-secondary"> · {m.coverage.missing_inputs} {tx("without values, excluded", "dəyərsiz, çıxarılıb")}</span> : null}
+                  {m.coverage.missing_inputs ? <span className="text-secondary"> · {m.coverage.missing_inputs} {tx("without values, excluded", "boş, çıxarılıb")}</span> : null}
                   {m.coverage.data_extent?.[1] ? <span className="text-secondary"> · {tx("data", "data")}: {day(m.coverage.data_extent[0])} – {day(m.coverage.data_extent[1])}</span> : null}
                   {m.table ? <span className="text-secondary"> · main.{m.table}</span> : null}
                 </Row>
@@ -100,7 +100,7 @@ export function MethodologyPanel({ items }: { items: Methodology[] }) {
               {m.sql?.length ? (
                 <Row label="SQL">
                   <button type="button" onClick={() => setShowSql((x) => !x)} className="text-[13px] font-semibold text-accent-fg hover:underline">
-                    {showSql ? tx("Hide", "Gizlət") : tx("Show the executed SQL (read-only)", "İcra olunan SQL-i göstər (yalnız oxuma)")}
+                    {showSql ? tx("Hide", "Gizlət") : tx("Show the executed SQL (read-only)", "SQL-i göstər (read-only)")}
                   </button>
                   {showSql && m.sql.map((q, j) => <pre key={j} className="mt-2 max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-surface p-2 font-mono text-[11.5px] text-secondary ring-1 ring-line-subtle">{q}</pre>)}
                 </Row>

@@ -89,7 +89,7 @@ function Cards({ answers, filter }: { answers: import("@/lib/api/endpoints").Ans
                 <span className="text-muted">{formatTs(a.saved_at ?? null)}</span>
                 {intent && <span className="rounded-full bg-accent-subtle px-2.5 py-0.5 font-semibold text-accent-fg">{tx(intent[0], intent[1])}</span>}
                 <span className={cn("rounded-full px-2.5 py-0.5 font-semibold", a.mode === "llm" ? "bg-[#EEF2FF] text-[#4F46E5]" : "bg-sunken text-secondary")}>
-                  {a.mode === "llm" ? "AI" : tx("Rule-based", "Qayda əsaslı")}
+                  {a.mode === "llm" ? "AI" : tx("Rule-based", "Standart")}
                 </span>
                 {ok ? (
                   <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 font-semibold text-[#15803D]">

@@ -212,7 +212,7 @@ function NodeInspector({ nodeId, from, to, onFocus }: { nodeId: string; from?: s
           <span className="inline-flex items-center justify-center gap-2"><Icon name="zap" size={16} /> {tx("What would a stop affect?", "Dayansa nəyə təsir edər?")}</span>
         </button>
         <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={() => onFocus("neighborhood", nodeId)} className="h-10 rounded-xl border border-line text-[14px] font-medium text-primary hover:bg-hover">{tx("Neighbours", "Qonşular")}</button>
+          <button type="button" onClick={() => onFocus("neighborhood", nodeId)} className="h-10 rounded-xl border border-line text-[14px] font-medium text-primary hover:bg-hover">{tx("Neighbours", "Bağlı obyektlər")}</button>
           <Link href={`/copilot?q=${encodeURIComponent(askQ)}&run=1`} className="inline-flex h-10 items-center justify-center rounded-xl border border-line text-[14px] font-medium text-primary hover:bg-hover">{tx("Ask AI", "AI-dan soruş")}</Link>
         </div>
         {recs.length > 0 && (
@@ -222,7 +222,7 @@ function NodeInspector({ nodeId, from, to, onFocus }: { nodeId: string; from?: s
         )}
       </div>
       <section>
-        <h4 className="flex items-center gap-2 text-[15px] font-semibold text-primary">{tx("Recent events", "Son hadisələr")} {from || to ? <Tag>{tx("filtered", "süzülüb")}</Tag> : null}</h4>
+        <h4 className="flex items-center gap-2 text-[15px] font-semibold text-primary">{tx("Recent events", "Son hadisələr")} {from || to ? <Tag>{tx("filtered", "filtrlənib")}</Tag> : null}</h4>
         {tl.isPending ? (
           <InlineLoading />
         ) : events.length ? (
@@ -293,7 +293,7 @@ export function GraphExplorer() {
     for (const r of ((eqRows.data as { rows?: Record<string, unknown>[] } | undefined)?.rows ?? [])) eqLine.set(String(r.equipment_id), String(r.line_id ?? ""));
     const lines = new Map<string, LineInfo>();
     for (const h of sites) for (const l of h.lines ?? []) lines.set(l.id, l);
-    const laid = layoutFlow(ui, eqLine, lines, tx("Utilities (air, cooling)", "Kommunal xidmətlər (hava, soyutma)"));
+    const laid = layoutFlow(ui, eqLine, lines, tx("Utilities (air, cooling)", "Utilities (hava, soyutma)"));
     // live layer: stop minutes / count of the last 30 days on every machine (real downtime records)
     const ids = laid.nodes.filter((x) => x.type === "entity").map((x) => String((x.data as NodeData).entity_id ?? ""));
     const maxMin = Math.max(1, ...ids.map((id) => heat[id]?.minutes ?? 0));
@@ -328,7 +328,7 @@ export function GraphExplorer() {
 
   const modes: { value: Mode; en: string; az: string; hintEn: string; hintAz: string }[] = [
     { value: "flow", en: "Production flow", az: "İstehsal axını", hintEn: "How machines feed each other", hintAz: "Avadanlıqlar bir-birini necə qidalandırır" },
-    { value: "neighborhood", en: "Neighbours", az: "Qonşular", hintEn: "Everything directly linked to one item", hintAz: "Bir elementə birbaşa bağlı hər şey" },
+    { value: "neighborhood", en: "Neighbours", az: "Bağlı obyektlər", hintEn: "Everything directly linked to one item", hintAz: "Bir elementə birbaşa bağlı hər şey" },
     { value: "propagation", en: "Failure impact", az: "Nasazlıq təsiri", hintEn: "What a stop of a machine affects", hintAz: "Avadanlığın dayanması nəyə təsir edir" },
   ];
   return (
@@ -429,7 +429,7 @@ export function GraphExplorer() {
           </div>
           <div className={cn("absolute bottom-4 right-4 z-10 rounded-xl border border-line-subtle bg-surface/95 px-4 py-3 text-[13px] shadow-sm", mode === "propagation" && "hidden")}>
             <p className="flex items-center gap-2 text-secondary"><span className="inline-block h-0.5 w-7 bg-[#2563EB]" />{tx("Product flow", "Məhsul axını")}</p>
-            <p className="mt-1.5 flex items-center gap-2 text-secondary"><span className="inline-block w-7 border-t-2 border-dashed border-[#F59E0B]" />{tx("Utility supply", "Kommunal təchizat")}</p>
+            <p className="mt-1.5 flex items-center gap-2 text-secondary"><span className="inline-block w-7 border-t-2 border-dashed border-[#F59E0B]" />{tx("Utility supply", "Utilities")}</p>
             {mode === "flow" && (
               <p className="mt-1.5 flex items-center gap-2 text-secondary">
                 <span className="inline-flex h-1.5 w-7 overflow-hidden rounded-full"><span className="w-1/3 bg-[#22C55E]" /><span className="w-1/3 bg-[#F59E0B]" /><span className="w-1/3 bg-[#EF4444]" /></span>

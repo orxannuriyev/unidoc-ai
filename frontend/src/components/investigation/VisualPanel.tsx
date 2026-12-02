@@ -217,7 +217,7 @@ function ImpactFlow({ answer }: { answer: Answer }) {
       )}
       {reach.length > 0 && (
         <div className="rounded-2xl bg-sunken px-4 py-3">
-          <p className="text-[13px] font-semibold text-secondary">{tx("Reach through the plant structure", "Zavod strukturu üzrə təsir dairəsi")}</p>
+          <p className="text-[13px] font-semibold text-secondary">{tx("Reach through the plant structure", "Təsir zonası")}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {reach.map((s) => {
               const m = STAGE[s.stage] ?? { en: s.stage, az: s.stage, icon: "link" as IconName };
@@ -375,7 +375,7 @@ function RecordTable({ v }: { v: Visual }) {
       {rows.length > 6 && (
         <div className="mb-2 flex items-center gap-2 rounded-xl border border-line-subtle bg-surface px-3">
           <Icon name="search" size={15} className="text-muted" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Filter rows…", "Sətirləri süz…")} aria-label={tx("Filter rows", "Sətirləri süz")} className="h-9 flex-1 bg-transparent text-[14px] text-primary outline-none placeholder:text-muted" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Filter rows…", "Sətirləri filtrlə…")} aria-label={tx("Filter rows", "Sətirləri filtrlə")} className="h-9 flex-1 bg-transparent text-[14px] text-primary outline-none placeholder:text-muted" />
         </div>
       )}
       <div className="max-h-[420px] overflow-auto rounded-2xl border border-line-subtle">
