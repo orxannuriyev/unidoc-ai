@@ -258,7 +258,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     import os as _os
 
     if _os.environ.get("NEXUS_PUBLIC_DEMO") == "1":
-        _ALLOWED_POST = ("/api/copilot/ask", "/api/copilot/ask/stream")
+        _ALLOWED_POST = ("/api/copilot/ask", "/api/copilot/ask/stream", "/api/copilot/stream")
 
         @app.middleware("http")
         async def _public_guard(request: Request, call_next):  # type: ignore[no-untyped-def]
