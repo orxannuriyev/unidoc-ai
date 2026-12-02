@@ -142,3 +142,27 @@ def test_engine_says_no_data_after_the_data_ends(tmp_path, sem):
     w = M.make_window(datetime(2026, 12, 1), datetime(2027, 1, 1), None, grain="month")
     res = M.measure_tool(ctx, M.MeasureParams(table="sales_order", measure="sales_order.count", agg="count", window=w))
     assert res.status == "insufficient" and "no data" in res.summary
+
+
+def test_iso_month_is_a_period():
+    from nexus.semantic.timeparse import parse_time_expressions as p
+    r = p("BKU-L1 xəttinin 2026-10 ayında OEE-si", datetime(2026, 11, 30, 20))
+    assert r and r[0].label == "October 2026"
+    assert [x.label for x in p("2026-10-14 tarixində", datetime(2026, 11, 30))] == ["2026-10-14"]
+    assert p("version 3.2026-1", datetime(2026, 11, 30)) == []
+
+
+def test_overrides_remove_condition_and_change_period(sem):
+    from nexus.agent.router import Understanding, apply_overrides
+    u = Understanding(question="q", language="az", resolved=["ProductionLine:L1"],
+                      value_terms={"late": {"sales_order": ["t.x > 1"]}}, value_filters={"sales_order": ["t.x > 1"]},
+                      glossary_terms=["late"])
+    u.time_window = M.make_window(datetime(2026, 10, 1), datetime(2026, 11, 1), None, grain="month")
+    u.compare = M.comparison_window(u.time_window)
+    apply_overrides(None, u, {"remove_terms": ["late"], "remove_entities": ["ProductionLine:L1"],
+                              "period": {"start": "2026-08-01", "end": "2026-08-31"}})
+    assert u.value_filters == {} and u.resolved == []
+    assert u.time_window["local_start"].startswith("2026-08-01") and u.time_window["local_end"].startswith("2026-09-01")
+    assert u.compare["local_start"].startswith("2026-07-01")      # comparison follows the new period
+    apply_overrides(None, u, {"compare": False})
+    assert u.compare is None

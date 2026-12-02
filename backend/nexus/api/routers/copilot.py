@@ -56,7 +56,8 @@ def ask(req: AskRequest, state: AppState = Depends(get_state), actor: str = Depe
     ctx, orch, conv = _prepare(state, req)
     t0 = time.perf_counter()
     try:
-        answer = orch.ask(req.question, conversation_id=conv, mode=req.mode)
+        answer = orch.ask(req.question, conversation_id=conv, mode=req.mode,
+                          overrides=req.overrides.model_dump() if req.overrides else None)
     except ApiError:
         raise
     except Exception as e:  # noqa: BLE001
@@ -92,7 +93,8 @@ def stream(req: AskRequest, state: AppState = Depends(get_state), actor: str = D
     def worker() -> None:
         t0 = time.perf_counter()
         try:
-            answer = orch.ask(req.question, conversation_id=conv, mode=req.mode, on_event=on_event)
+            answer = orch.ask(req.question, conversation_id=conv, mode=req.mode, on_event=on_event,
+                              overrides=req.overrides.model_dump() if req.overrides else None)
             q.put(("answer", _finish(state, req, answer, conv, actor, (time.perf_counter() - t0) * 1000)))
         except Exception as e:  # noqa: BLE001
             log.exception("copilot stream failed")

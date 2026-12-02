@@ -191,6 +191,7 @@ class GlossaryTerm(BaseModel):
     maps_to: list[GlossaryTarget] = Field(default_factory=list)
     metric: str | None = None
     note: str | None = None
+    description: dict[str, str] = Field(default_factory=dict, description="plain-language meaning per language")
 
     @property
     def forms(self) -> list[str]:

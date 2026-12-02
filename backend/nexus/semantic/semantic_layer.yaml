@@ -188,6 +188,8 @@ glossary:
     maps_to: [{table: downtime_event, column: category, op: "=", value: unplanned}]
   - id: late
     kind: value
+    metric: late_orders
+    description: {en: "due date has passed and the order was not shipped, or was shipped after the due date", az: "təhvil tarixi keçib və sifariş göndərilməyib, ya da gec göndərilib"}
     en: [late, delayed, overdue, delay, delays]
     az: [gecikmə, gecikən, gecikmiş, gecik, vaxtı keçmiş]
     maps_to:
@@ -196,6 +198,7 @@ glossary:
         sql: "({alias}.due_date <= DATE '{as_of_date}' AND ({alias}.ship_date IS NULL OR {alias}.ship_date > {alias}.due_date))"
   - id: on_time
     kind: value
+    description: {en: "shipped on or before the due date", az: "təhvil tarixində və ya ondan əvvəl göndərilib"}
     en: [on time, on-time, punctual]
     az: [vaxtında, vaxtlı-vaxtında]
     maps_to:
@@ -264,6 +267,7 @@ glossary:
     maps_to: [{table: sensor, column: measure, op: "=", value: humidity}]
   - id: below_safety_stock
     kind: value
+    description: {en: "latest stock below the safety stock", az: "son qalıq təhlükəsizlik ehtiyatından azdır"}
     en: [shortage, stockout, below safety stock, out of stock, below minimum stock, under safety stock, low stock]
     az: [çatışmazlıq, kəsir, ehtiyat çatışmazlığı, təhlükəsizlik ehtiyatından aşağı, minimumdan aşağı, minimum ehtiyatdan aşağı, az ehtiyat]
     maps_to:

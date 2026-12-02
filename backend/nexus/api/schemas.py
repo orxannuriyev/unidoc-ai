@@ -50,10 +50,24 @@ class AliasDecisionRequest(Strict):
 
 
 # ------------------------------------------------------------------ copilot
+class FilterPeriod(Strict):
+    start: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    end: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$", description="inclusive last day")
+
+
+class FilterOverrides(Strict):
+    """Filters the user changed on an answer: the question is re-run with them (never adds conditions)."""
+    period: FilterPeriod | None = None
+    compare: bool | None = None
+    remove_terms: list[str] = Field(default_factory=list, max_length=20)
+    remove_entities: list[str] = Field(default_factory=list, max_length=20)
+
+
 class AskRequest(Strict):
     question: str = Field(min_length=1, max_length=4000)
     conversation_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_\-]{1,64}$")
     mode: Literal["auto", "llm", "offline"] = "auto"
+    overrides: FilterOverrides | None = None
 
 
 # ------------------------------------------------------------------ evidence

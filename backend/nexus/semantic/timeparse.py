@@ -246,6 +246,13 @@ def _month_year(m: re.Match[str], now: datetime, text: str) -> Result:
     return (*_month(y, mon), f"{_MONTH_NAMES_EN[mon]} {y}", "month")
 
 
+@_pat(r"(?<![\d.])\b(?P<y>20\d{2}|19\d{2})[-/.](?P<m>0[1-9]|1[0-2])\b(?![-/.]\d)")
+def _iso_month(m: re.Match[str], now: datetime, text: str) -> Result:
+    """ISO month: "2026-10", "2026/10" (a full date 2026-10-14 is matched by the day patterns)."""
+    mon, y = int(m["m"]), int(m["y"])
+    return (*_month(y, mon), f"{_MONTH_NAMES_EN[mon]} {y}", "month")
+
+
 @_pat(rf"\b(?P<y>\d{{4}})(?:-?(?:ci|cu)\s+il(?:in)?)?\s+{_MON_ANY}{_AZ_SUF}{_AY}\b")
 def _year_month(m: re.Match[str], now: datetime, text: str) -> Result:
     mon, y = _month_num(m["mon"]), int(m["y"])

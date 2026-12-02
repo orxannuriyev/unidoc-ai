@@ -195,6 +195,8 @@ export interface Answer {
   conflicts?: Conflict[];
   gaps?: KnowledgeGap[];
   methodology?: Methodology[];
+  filters?: AnswerFilter[];
+  overrides?: FilterOverrides | null;
   entities: string[];
   time_window?: { start?: string; end?: string } | null;
   recommendations: Record<string, unknown>[];
@@ -447,6 +449,25 @@ export interface AskRequest {
   question: string;
   conversation_id?: string;
   mode?: CopilotMode;
+  overrides?: FilterOverrides;
+}
+export interface FilterOverrides {
+  period?: { start: string; end: string } | null;
+  compare?: boolean | null;
+  remove_terms?: string[];
+  remove_entities?: string[];
+}
+export interface AnswerFilter {
+  kind: "period" | "compare" | "entity" | "condition" | "quality";
+  id: string;
+  label: string;
+  detail?: string | null;
+  sql?: string[];
+  start?: string;
+  end?: string;
+  editable?: boolean;
+  removable?: boolean;
+  can_compare?: boolean;
 }
 
 export interface GraphSearchItem {

@@ -177,6 +177,9 @@ def _fmt_kpi(value: Any, unit: str, lang: str) -> str:
         return fmt_num(float(value) * 100, lang, 1) + "%"
     if unit == "min":
         return f"{fmt_num(value, lang, 1)} min"
+    counts = {"orders": ("orders", "sifariş"), "events": ("events", "hadisə"), "records": ("records", "qeyd")}
+    if unit in counts and abs(float(value) - round(float(value))) < 1e-9:
+        return f"{fmt_num(round(float(value)), lang, 0)} {counts[unit][1 if lang == 'az' else 0]}"
     return f"{fmt_num(value, lang, 2)} {unit}"
 
 

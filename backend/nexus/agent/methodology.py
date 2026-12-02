@@ -92,3 +92,94 @@ def build(u: Any, collected: list[dict[str, Any]], outcomes: list[Any]) -> list[
             seen.add(k)
             uniq.append(m)
     return uniq[:6]
+
+
+def _az_col(sem: Any, table: str, col: str) -> str:
+    try:
+        from nexus.analytics.measures import _az_word
+
+        return _az_word(sem, table, col)
+    except Exception:  # noqa: BLE001
+        return col
+
+
+def build_filters(u: Any, methodology: list[dict[str, Any]], ctx: Any = None) -> list[dict[str, Any]]:
+    """The filters the investigation applied, in plain language. ``editable`` / ``removable`` items can be changed
+    on the answer and the question re-run (``AskRequest.overrides``)."""
+    from datetime import datetime, timedelta
+
+    from nexus.semantic.timeparse import display_label
+
+    az = getattr(u, "language", "en") == "az"
+    sem = getattr(ctx, "semantic", None)
+    if sem is None:
+        try:
+            from nexus.semantic.layer import load_semantic_layer
+
+            sem = load_semantic_layer()
+        except Exception:  # noqa: BLE001
+            sem = None
+    out: list[dict[str, Any]] = []
+    can_compare = bool(getattr(u, "measure", None) or getattr(u, "metrics", None))
+
+    def span(w: dict[str, Any]) -> tuple[str, str]:
+        s = str(w.get("local_start") or w.get("start") or "")[:19]
+        e = str(w.get("local_end") or w.get("end") or "")[:19]
+        try:
+            ed = datetime.fromisoformat(e)
+            last = (ed - timedelta(days=1)) if ed.time() == datetime.min.time() else ed
+            return s[:10], last.date().isoformat()
+        except ValueError:
+            return s[:10], e[:10]
+
+    tw = getattr(u, "time_window", None)
+    if tw:
+        a, b = span(tw)
+        tz = tw.get("timezone")
+        out.append({"kind": "period", "id": "period", "label": display_label(tw.get("label"), u.language) or f"{a} – {b}",
+                    "detail": f"{a} – {b}" + (f" ({tz})" if tz and tz != "UTC" else ""), "start": a, "end": b,
+                    "editable": True, "removable": False, "can_compare": can_compare})
+    cmp = getattr(u, "compare", None)
+    if cmp:
+        a, b = span(cmp)
+        out.append({"kind": "compare", "id": "compare",
+                    "label": ("müqayisə: " if az else "vs ") + (display_label(cmp.get("label"), u.language) or f"{a} – {b}"),
+                    "detail": f"{a} – {b}", "editable": False, "removable": True})
+    names = {m.node_id: m.text for m in getattr(u, "entities", []) if getattr(m, "node_id", None)}
+    cls_az = {"Site": "Zavod", "ProductionLine": "Xətt", "Equipment": "Avadanlıq", "Product": "Məhsul", "Customer": "Müştəri"}
+    for nid in getattr(u, "resolved", []):
+        cls, _, raw = nid.partition(":")
+        kind = cls_az.get(cls, cls) if az else cls
+        txt = names.get(nid)
+        out.append({"kind": "entity", "id": nid, "label": f"{kind}: {raw}",
+                    "detail": (f"sualda: “{txt}”" if az else f"in the question: “{txt}”") if txt and txt != raw else None,
+                    "editable": False, "removable": True})
+    for tid, tables in (getattr(u, "value_terms", None) or {}).items():
+        term = next((g for g in getattr(sem, "glossary", []) if g.id == tid), None) if sem is not None else None
+        words = ((term.az if az else term.en) or term.en or [tid]) if term is not None else [tid]
+        detail = (term.description.get("az" if az else "en") if term is not None and term.description else None)
+        if not detail and term is not None:
+            parts = []
+            for tg in term.maps_to:
+                if tg.column and tg.op in ("=", "in"):
+                    col = _az_col(sem, tg.table, tg.column) if az else tg.column.replace("_", " ")
+                    vals = tg.value if isinstance(tg.value, list) else [tg.value]
+                    parts.append(f"{col} = {', '.join(map(str, vals))}")
+            detail = "; ".join(parts) or None
+        defines_metric = term is not None and term.metric and term.metric in (getattr(u, "metrics", None) or [])
+        out.append({"kind": "condition", "id": tid, "label": words[0], "detail": detail,
+                    "sql": [p for ps in tables.values() for p in ps], "editable": False, "removable": not defines_metric})
+    # data-quality rules applied by the calculation itself (not removable)
+    quality = ["Təkrarlanan qeydlər çıxarılıb" if az else "Duplicate records excluded"] if methodology else []
+    for m in methodology:
+        for f in m.get("filters") or []:
+            fl = str(f)
+            if "ləğv" in fl or "cancelled" in fl.lower() or "doldurulub" in fl or " is set" in fl:
+                quality.append(fl)
+        cov = m.get("coverage") or {}
+        if cov.get("missing_inputs"):
+            quality.append(f"{cov['missing_inputs']} qeyd lazımi dəyər olmadığı üçün çıxarılıb" if az
+                           else f"{cov['missing_inputs']} records without the needed values excluded")
+    for q in dict.fromkeys(quality):
+        out.append({"kind": "quality", "id": f"q:{q[:40]}", "label": q, "detail": None, "editable": False, "removable": False})
+    return out

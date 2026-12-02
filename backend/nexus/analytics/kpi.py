@@ -1268,7 +1268,9 @@ class KpiEngine:
         if nodue.any():
             cov.setdefault("nulls_excluded", {})["due_date"] = int(nodue.sum())
         df = df[~nodue]
-        as_of_d = ctx.as_of.date()
+        # as-of is an exclusive end: at local midnight the last covered day is the day before
+        a = ctx.as_of
+        as_of_d = (a - timedelta(microseconds=1)).date() if a.time() == datetime.min.time() else a.date()
         due = df["due_date"].map(lambda v: _to_dt(v).date())  # type: ignore[union-attr]
         not_due = due > as_of_d
         cov["not_yet_due_excluded"] = int(not_due.sum())

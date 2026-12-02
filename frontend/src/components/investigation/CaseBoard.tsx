@@ -2,6 +2,7 @@
 
 
 import { MethodologyPanel } from "./MethodologyPanel";
+import { FilterBar } from "./FilterBar";
 import { Icon } from "@/components/ui/Icon";
 import { useMemo, useState } from "react";
 import { Tabs } from "@/components/ui/Tabs";
@@ -307,7 +308,12 @@ function AnalysisCard({ answer, detailsOpen, onToggleDetails }: {
 
         <h3 className="mt-5 text-title-section text-primary">{tx("Question", "Sual")}:</h3>
         <p className="mt-1 text-body-long text-primary">{answer.question}</p>
-        {chips.length > 0 && (
+{answer.filters?.length ? (
+          <div className="mt-2 flex flex-wrap items-start gap-1.5">
+            {answer.intent && <span className="rounded-md bg-[var(--nx-teal)] px-2 py-0.5 text-meta font-semibold text-white">{chips[0]?.label}</span>}
+            <div className="min-w-0 flex-1"><FilterBar answer={answer} /></div>
+          </div>
+        ) : chips.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1.5">
             {chips.map((c, i) => (
               <span key={c.k} className={cn("rounded-md px-2 py-0.5 text-meta font-semibold text-white", i % 3 === 0 ? "bg-[var(--nx-teal)]" : i % 3 === 1 ? "bg-[#6366F1]" : "bg-[#F97316]")}>{c.label}</span>

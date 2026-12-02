@@ -100,7 +100,7 @@ def truth_hit(f: dict[str, Any], text: str) -> bool:
     nums = numbers(text)
     if f.get("unit") == "ratio":
         cands = [v * 100, v]
-        tol = max(0.15, (f.get("tolerance") or 0) * 100)
+        tol = max(0.051, (f.get("tolerance") or 0) * 100)   # one displayed decimal: rounding only
     else:
         cands = [v]
         tol = max(0.6, abs(v) * 0.005, f.get("tolerance") or 0)

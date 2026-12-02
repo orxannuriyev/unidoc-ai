@@ -195,6 +195,7 @@ class Understanding(BaseModel):
     measure: dict[str, Any] | None = Field(default=None, description="dynamic measure (analytics/measures.py) when no "
                                                                       "governed KPI answers the question")
     compare: dict[str, Any] | None = Field(default=None, description="comparison period (window dict) for change questions")
+    value_terms: dict[str, dict[str, list[str]]] = Field(default_factory=dict, description="glossary value term -> table -> predicates")
 
     def dims(self) -> dict[str, list[str]]:
         """Resolved entities as KPI filter dimensions (raw ids)."""
@@ -452,6 +453,7 @@ def route(ctx: Any, question: str, *, history: list[dict[str, Any]] | None = Non
                 pred = None
             if pred and "{" not in pred:
                 u.value_filters.setdefault(tgt.table, []).append(pred)
+                u.value_terms.setdefault(h.term_id, {}).setdefault(tgt.table, []).append(pred)
     # comparison dimension
     if u.intent in ("comparison", "kpi_query") and (u.intent == "comparison" or "comparison" in scores):
         for dim, words in _DIM_WORDS.items():
@@ -529,6 +531,15 @@ def _dynamic_measure(ctx: Any, sem: Any, question: str, u: Understanding, hits: 
     pre, _ = classify_intent(question, glossary_hits=len(hits), has_metric=bool(u.metrics), has_entities=bool(u.entities))
     dyn = mq.get("params")
     use = False
+    if dyn and not u.metrics and dyn.get("agg") in ("count", "sum"):
+        # a condition that defines a governed KPI ("late" -> late_orders) uses that KPI's own definition
+        for h in hits:
+            term = next((g for g in sem.glossary if g.id == h.term_id), None)
+            md = sem.metrics.get(term.metric) if term is not None and term.metric else None
+            if md is not None and md.fact_table == dyn["table"]:
+                u.metrics = [term.metric]
+                dyn = None
+                break
     if dyn and mq.get("quantitative") and pre not in _NON_MEASURE_INTENTS:
         if pre == "root_cause" and (dyn["table"] in _RCA_TABLES or u.resolved):
             use = False          # stops / failures keep the root-cause investigation
@@ -758,3 +769,50 @@ def _siblings(ctx: Any, nid: str) -> list[str]:
             if v != nid and v.startswith(cls + ":") and v not in out:
                 out.append(v)
     return sorted(out)
+
+
+# ----------------------------------------------------------------------------- user-edited filters
+def apply_overrides(ctx: Any, u: Understanding, ov: dict[str, Any] | None) -> None:
+    """Re-scope an understood question with filters the user changed on the answer (period, comparison,
+    conditions, entities). Only removes or narrows what the question said; never invents a filter."""
+    if not ov:
+        return
+    from datetime import datetime, timedelta
+
+    from nexus.analytics import measures as M
+
+    changed: list[str] = []
+    per = ov.get("period")
+    if per and per.get("start") and per.get("end"):
+        s = datetime.fromisoformat(str(per["start"])[:10])
+        e = datetime.fromisoformat(str(per["end"])[:10]) + timedelta(days=1)
+        if e > s:
+            tz = (u.time_window or {}).get("timezone") or _scope_tz(ctx, u)
+            u.time_window = M.make_window(s, e, tz)
+            u.time_explicit = True
+            changed.append(f"period {u.time_window['label']}")
+            if u.compare is not None:
+                u.compare = M.comparison_window(u.time_window)
+    if ov.get("compare") is False and u.compare is not None:
+        u.compare = None
+        changed.append("comparison removed")
+    elif ov.get("compare") is True and u.compare is None and (u.measure or u.metrics) and u.time_window:
+        u.compare = M.comparison_window(u.time_window)
+        changed.append("comparison added")
+    for tid in ov.get("remove_terms") or []:
+        if tid in u.value_terms:
+            u.value_terms.pop(tid)
+            u.glossary_terms = [g for g in u.glossary_terms if g != tid]
+            changed.append(f"condition {tid} removed")
+    if ov.get("remove_terms"):
+        u.value_filters = {}
+        for tables in u.value_terms.values():
+            for t, preds in tables.items():
+                u.value_filters.setdefault(t, []).extend(preds)
+    rm = set(ov.get("remove_entities") or [])
+    if rm & set(u.resolved):
+        u.resolved = [n for n in u.resolved if n not in rm]
+        changed.append("entity filter removed: " + ", ".join(sorted(rm)))
+    if changed:
+        u.notes.append(("Filtrlər istifadəçi tərəfindən dəyişdirildi: " if u.language == "az" else "Filters changed by the user: ")
+                       + "; ".join(changed))

@@ -133,13 +133,19 @@ class Orchestrator:
         return self._store
 
     def ask(self, question: str, *, conversation_id: str | None = None,
-            mode: Literal["auto", "llm", "offline"] = "auto", on_event: EventFn | None = None) -> Answer:
+            mode: Literal["auto", "llm", "offline"] = "auto", on_event: EventFn | None = None,
+            overrides: dict[str, Any] | None = None) -> Answer:
         run = _Run(question, on_event, self.settings)
         run.emit({"type": "status", "message": "understanding the question"})
         history = self._history(conversation_id)
         llm = self._resolve_llm(mode, run)
         try:
             u = self._understand(question, history, run)
+            if overrides:
+                from .router import apply_overrides
+
+                apply_overrides(self.ctx, u, overrides)
+                object.__setattr__(u, "_overrides", overrides)
         except Exception as e:  # noqa: BLE001
             run.emit({"type": "error", "message": f"understanding failed: {e}"})
             return self._finish(run, self._abstain(run, None, f"could not analyse the question ({type(e).__name__})"),
@@ -833,6 +839,10 @@ class Orchestrator:
             from nexus.agent.methodology import build as build_methodology
 
             ans.methodology = build_methodology(u, col.methodology, run.outcomes)
+            from nexus.agent.methodology import build_filters
+
+            ans.filters = build_filters(u, ans.methodology, self.ctx)
+            ans.overrides = getattr(u, "_overrides", None)
         except Exception as e:  # noqa: BLE001
             run.warnings.append(f"methodology skipped: {e}")
         try:
