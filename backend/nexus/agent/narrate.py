@@ -761,6 +761,12 @@ def unsupported_text(lang: str) -> str:
             "“Which orders were affected by the compressor stop?”")
 
 
+def gap_text(lang: str, title: str) -> str:
+    if lang == "az":
+        return f"**{title}** — başqa cədvəllərdən təxmini cavab qurulmadı.\n\nAşağıda nəyin lazım olduğu və nəyi mümkün edəcəyi göstərilib."
+    return f"**{title}** — no answer was built from unrelated tables.\n\nBelow: what is needed and what it would make possible."
+
+
 def out_of_scope_text(lang: str) -> str:
     return t(lang, "oos")
 

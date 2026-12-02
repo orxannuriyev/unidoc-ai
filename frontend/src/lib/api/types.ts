@@ -163,6 +163,21 @@ export interface Visual {
   evidence_ids: string[];
 }
 
+export interface ConflictSide { label: string; value: string; evidence_id?: string | null; kind?: string | null; quote?: string | null }
+/** Two sources disagree; both sides shown (nexus/agent/integrity.py). */
+export interface Conflict { id: string; topic: string; entity?: string | null; kind: "value_mismatch" | "duplicate_record" | "definition_mismatch"; sides: ConflictSide[]; status: string; note?: string | null }
+/** What the answer could not establish, what is needed and what it unlocks. */
+export interface KnowledgeGap {
+  id: string;
+  kind: "not_loaded" | "missing_field" | "data_gap" | "no_match" | "unresolved_reference";
+  title: string;
+  detail?: string | null;
+  required: string[];
+  sources: string[];
+  unlocks: string[];
+  evidence_ids: string[];
+}
+
 export interface Answer {
   question: string;
   /** cites evidence as [E1], [E2] ... */
@@ -173,6 +188,8 @@ export interface Answer {
   timeline: TimelineEvent[];
   impact_chain: ImpactStep[];
   visuals?: Visual[];
+  conflicts?: Conflict[];
+  gaps?: KnowledgeGap[];
   entities: string[];
   time_window?: { start?: string; end?: string } | null;
   recommendations: Record<string, unknown>[];

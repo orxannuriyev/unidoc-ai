@@ -157,6 +157,37 @@ class Visual(BaseModel):
     evidence_ids: list[str] = Field(default_factory=list)
 
 
+class ConflictSide(BaseModel):
+    label: str = Field(description="where this value comes from: file › sheet/page/row")
+    value: str
+    evidence_id: str | None = None
+    kind: str | None = Field(default=None, description="document | record | computation")
+    quote: str | None = None
+
+
+class Conflict(BaseModel):
+    """Two sources disagree about the same thing. Both sides are shown; none is silently chosen."""
+    id: str
+    topic: str = Field(description="what is disputed, e.g. 'downtime duration'")
+    entity: str | None = None
+    kind: Literal["value_mismatch", "duplicate_record", "definition_mismatch"] = "value_mismatch"
+    sides: list[ConflictSide] = Field(default_factory=list)
+    status: str = "unresolved"
+    note: str | None = Field(default=None, description="how the investigation handled it (stated, not hidden)")
+
+
+class KnowledgeGap(BaseModel):
+    """Something the answer could not establish, with what would be needed and what it would unlock."""
+    id: str
+    kind: Literal["not_loaded", "missing_field", "data_gap", "no_match", "unresolved_reference"]
+    title: str
+    detail: str | None = None
+    required: list[str] = Field(default_factory=list, description="table.column / record types needed")
+    sources: list[str] = Field(default_factory=list, description="loaded files that could carry it (or none)")
+    unlocks: list[str] = Field(default_factory=list, description="analyses that become possible with it")
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
 class Answer(BaseModel):
     question: str
     answer_markdown: str = Field(description="cites evidence as [E1], [E2] ...")
@@ -166,6 +197,8 @@ class Answer(BaseModel):
     timeline: list[TimelineEvent] = Field(default_factory=list)
     impact_chain: list[ImpactStep] = Field(default_factory=list)
     visuals: list[Visual] = Field(default_factory=list, description="adaptive presentation: at most one primary")
+    conflicts: list[Conflict] = Field(default_factory=list, description="cross-source disagreements found in the evidence")
+    gaps: list[KnowledgeGap] = Field(default_factory=list, description="what is missing and what it would unlock")
     entities: list[str] = Field(default_factory=list, description="resolved graph node ids the answer is about")
     time_window: dict[str, str] | None = Field(default=None, description="{start, end} ISO (UTC) of the investigation")
     recommendations: list[dict[str, Any]] = Field(default_factory=list)

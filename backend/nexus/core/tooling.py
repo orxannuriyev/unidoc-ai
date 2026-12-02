@@ -84,6 +84,8 @@ class EvidenceLedger:
         """Renumber a tool result's evidence; returns old->new id mapping and rewrites findings."""
         mapping = {ev.id: self.add(ev) for ev in res.evidence}
         res.evidence = [self.items[mapping[ev.id]] for ev in res.evidence]
+        for ev in res.evidence:   # cross-links between a tool's own evidence must follow the renumbering
+            ev.conflicts_with = list(dict.fromkeys(mapping.get(i, i) for i in ev.conflicts_with))
         for f in res.findings:
             f.evidence_ids = [mapping.get(i, i) for i in f.evidence_ids]
         for c in res.charts:

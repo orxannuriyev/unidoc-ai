@@ -24,6 +24,7 @@ import time
 from datetime import datetime, timedelta
 from typing import Any, Callable, Literal
 
+from nexus.agent.integrity import collect_conflicts, collect_gaps
 from nexus.agent.visuals import select_visuals
 from nexus.core.evidence import (
     Answer,
@@ -141,6 +142,14 @@ class Orchestrator:
             return self._finish(run, self._abstain(run, None, f"could not analyse the question ({type(e).__name__})"),
                                 None, conversation_id)
         run.emit({"type": "understanding", "understanding": u.model_dump(mode="json")})
+        if u.intent == "data_gap" and u.missing_concept:
+            from nexus.agent.integrity import concept_gap
+
+            run.step("abstain", "knowledge_gap", output_summary=f"no loaded source carries '{u.missing_concept}' data")
+            gap = concept_gap(u.missing_concept, u.language)
+            ans = Answer(question=question, answer_markdown=narrate.gap_text(u.language, gap.title), abstained=True,
+                         intent="data_gap", gaps=[gap], uncertainty=[gap.title], trace=run.trace)
+            return self._finish(run, ans, u, conversation_id)
         if u.intent == "unsupported":
             run.step("abstain", "unsupported", output_summary="forecasting / simulation is outside the product scope")
             ans = Answer(question=question, answer_markdown=narrate.unsupported_text(u.language), abstained=True,
@@ -810,6 +819,13 @@ class Orchestrator:
             ans.visuals = select_visuals(u, ans, self.ctx)
         except Exception as e:  # noqa: BLE001 — presentation must never break an answer
             run.warnings.append(f"visual selection skipped: {e}")
+        try:
+            ans.conflicts = collect_conflicts(ans, run.outcomes, u.language)
+            ans.gaps = collect_gaps(u, ans, run.outcomes, self.ctx, getattr(self.ctx, "semantic", None), u.language)
+            if ans.conflicts or ans.gaps:
+                run.step("verify", "integrity", output_summary=f"{len(ans.conflicts)} cross-source conflict(s), {len(ans.gaps)} knowledge gap(s)")
+        except Exception as e:  # noqa: BLE001
+            run.warnings.append(f"integrity check skipped: {e}")
         return ans
 
     def _abstain(self, run: _Run, u: Understanding | None, reason: str) -> Answer:

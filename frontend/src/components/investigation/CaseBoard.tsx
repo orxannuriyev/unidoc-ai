@@ -21,6 +21,7 @@ import { formatDuration, formatNumber, formatTs } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { ResultSummary } from "./ResultSummary";
 import { PrimaryVisual, SecondaryVisuals } from "./VisualPanel";
+import { ConflictsBlock, GapsBlock } from "./IntegrityPanel";
 import { LogoMark } from "@/components/brand/Logo";
 
 const STATUS_ORDER: FindingStatus[] = ["verified", "inferred", "insufficient_evidence"];
@@ -304,21 +305,25 @@ function AnalysisCard({ answer, detailsOpen, onToggleDetails }: {
 
         <div className="nx-result-box mt-5 rounded-2xl p-5">
           <h3 className="text-title-section text-primary">{tx("Result", "Nəticə")}:</h3>
-          {answer.abstained ? (
+          {answer.abstained && answer.intent !== "data_gap" ? (
             <p className="mt-2 text-body-long text-primary">{t("ans.abstain")}</p>
           ) : (
             <div className="mt-4">
               <ResultSummary markdown={answer.answer_markdown ?? ""} />
             </div>
           )}
+          {v.claims_total != null && (
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-meta text-secondary">
             <span className="inline-flex items-center gap-1.5"><Icon name="checkCircle" size={14} className="text-[#16A34A]" /> {t("ans.checked", { a: v.supported ?? "–", b: v.claims_total ?? "–" })}</span>
             <span className="inline-flex items-center gap-1.5"><Icon name="checkCircle" size={14} className="text-[#16A34A]" /> {t("ans.numbers", { a: v.numbers_matched ?? "–", b: v.numbers_checked ?? "–" })}</span>
             {typeof usage.elapsed_ms === "number" && <span>{formatDuration(usage.elapsed_ms)}</span>}
           </p>
+          )}
         </div>
 
+        <ConflictsBlock answer={answer} />
         <PrimaryVisual answer={answer} />
+        <GapsBlock answer={answer} />
         <SecondaryVisuals answer={answer} />
 
         {recs.length > 0 && (

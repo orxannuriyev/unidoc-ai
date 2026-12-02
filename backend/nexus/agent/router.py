@@ -29,7 +29,7 @@ __all__ = ["INTENTS", "EntityMention", "Understanding", "detect_language", "rout
 INTENTS = (
     "kpi_query", "lookup", "root_cause", "impact", "timeline", "relationship", "document_question",
     "anomaly", "risk_forecast", "what_if", "comparison", "data_quality", "clarify", "out_of_scope",
-    "unsupported",  # risk_forecast / what_if questions are recognised, then answered with a scoped refusal
+    "unsupported", "data_gap",  # data_gap: asked about data no source carries; risk_forecast / what_if questions are recognised, then answered with a scoped refusal
 )
 
 # ----------------------------------------------------------------------------- lexicon
@@ -187,6 +187,7 @@ class Understanding(BaseModel):
     clarification: dict[str, Any] | None = None
     notes: list[str] = Field(default_factory=list)
     scenario: dict[str, Any] | None = Field(default=None, description="what-if scenario parsed from the question")
+    missing_concept: str | None = Field(default=None, description="asked-about data the canonical model does not carry")
     value_filters: dict[str, list[str]] = Field(default_factory=dict,
                                                 description="table -> SQL predicates from glossary value terms (alias t)")
 
@@ -387,6 +388,15 @@ def route(ctx: Any, question: str, *, history: list[dict[str, Any]] | None = Non
     # question carries real anomaly cues (the bare word "trend" scores 1)
     if intent == "anomaly" and u.time_grain and u.metrics and scores.get("anomaly", 0) <= 1.0:
         intent = "kpi_query"
+    # data the platform does not hold (energy, emissions, ...): say so instead of answering from unrelated tables
+    if not u.metrics and intent not in ("what_if", "risk_forecast"):
+        from nexus.agent.integrity import detect_missing_concept
+
+        concept = detect_missing_concept(norm, [])
+        if concept:
+            u.missing_concept = concept
+            intent = "data_gap"
+            u.notes.append(f"asked about '{concept}' data, which no loaded source carries")
     # a bare follow-up ("and the other line?") asks the same kind of question about a new subject
     if u.followup and prev and prev.get("intent") not in (None, "clarify", "out_of_scope", "unsupported"):
         own_scores = {k: v for k, v in classify_intent(question)[1].items() if k not in ("lookup", "kpi_query")}
