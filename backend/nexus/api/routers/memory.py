@@ -98,3 +98,46 @@ def suggest(req: SuggestRequest, state: AppState = Depends(get_state)) -> dict[s
 
     llm = state.llm() if req.use_ai else None
     return {"term": req.term, "ai_available": llm is not None, "suggestions": suggest_metric(req.term, _base_layer(), llm, req.lang)}
+
+
+# ------------------------------------------------------------------------------------------- business rules
+class RulesRequest(BaseModel):
+    kpi_targets: dict[str, dict[str, Any]] | None = None
+    freshness: dict[str, Any] | None = None
+    privacy: dict[str, Any] | None = None
+
+
+@router.get("/rules")
+def get_rules(state: AppState = Depends(get_state)) -> dict[str, Any]:
+    from nexus.core.rules import load_rules  # noqa: PLC0415
+
+    return load_rules(state.settings)
+
+
+@router.put("/rules")
+def put_rules(req: RulesRequest, state: AppState = Depends(get_state), actor: str = Depends(get_actor)) -> dict[str, Any]:
+    from nexus.core.rules import load_rules, save_rules  # noqa: PLC0415
+
+    cur = load_rules(state.settings)
+    base = _base_layer()
+    for name, spec in (req.kpi_targets or {}).items():
+        if name not in base.metrics:
+            raise ApiError(422, "unknown_metric", f"unknown metric {name!r}")
+        t = spec.get("target")
+        if not isinstance(t, (int, float)) or t < 0:
+            raise ApiError(422, "bad_target", f"target of {name} must be a non-negative number")
+        cur["kpi_targets"][name] = {**cur["kpi_targets"].get(name, {}), **spec}
+    if req.freshness:
+        d = req.freshness.get("warn_after_days")
+        if d is not None and (not isinstance(d, int) or not 0 <= d <= 365):
+            raise ApiError(422, "bad_freshness", "warn_after_days must be 0..365")
+        cur["freshness"].update(req.freshness)
+    if req.privacy:
+        cols = req.privacy.get("sensitive_columns")
+        if cols is not None and (not isinstance(cols, list) or any(not isinstance(c, str) or "." not in c for c in cols)):
+            raise ApiError(422, "bad_privacy", "sensitive_columns must be a list of 'table.column'")
+        cur["privacy"].update(req.privacy)
+    out = save_rules(cur, state.settings)
+    audit_event("rules.update", actor=actor, target="business_rules", settings=state.settings,
+                details=req.model_dump(exclude_none=True))
+    return out

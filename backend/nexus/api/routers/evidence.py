@@ -52,7 +52,31 @@ def _records(state: AppState, ids: list[str], version: str | None) -> dict[str, 
     if "source_records" in registry():
         res = run_tool(ctx, "source_records", {"record_ids": ids[:50]})
         tool = res.model_dump(mode="json")
+    _redact_records(out)
     return {"warehouse_version": ctx.version, **out, "tool_result": tool}
+
+
+def _redact_records(out: dict[str, Any]) -> None:
+    """Mask personal data in the original-record viewer (same policy as evidence)."""
+    from nexus.core.rules import load_rules, mask_text, redact_row  # noqa: PLC0415
+
+    r = load_rules()
+    for rec in out.get("records") or []:
+        if not isinstance(rec, dict):
+            continue
+        table = rec.get("table")
+        canon = rec.get("canonical")
+        if isinstance(canon, dict):
+            masked = redact_row(canon, table, r)
+            originals = {v for k, v in canon.items() if isinstance(v, str) and masked.get(k) != v}
+            rec["canonical"] = masked
+            raw = rec.get("raw")
+            if isinstance(raw, dict) and isinstance(raw.get("row"), dict):
+                row = {k: (masked_name if (isinstance(v, str) and v in originals and (masked_name := " ".join(w[0] + "***" for w in v.split()))) else v)
+                       for k, v in raw["row"].items()}
+                raw["row"] = redact_row(row, None, r)
+        if isinstance(rec.get("text"), str):
+            rec["text"] = mask_text(rec["text"], r)
 
 
 @router.get("/records")

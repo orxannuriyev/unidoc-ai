@@ -77,7 +77,20 @@ class EvidenceLedger:
 
     def add(self, ev: EvidenceRef) -> str:
         new_id = f"E{len(self.items) + 1}"
-        self.items[new_id] = ev.model_copy(update={"id": new_id})
+        upd: dict[str, Any] = {"id": new_id}
+        # data protection: personal data is masked the moment it becomes evidence, so it never reaches the
+        # AI model, the API or the UI in clear text (numbers and ids are untouched; verification is unaffected)
+        try:
+            from nexus.core.rules import load_rules, mask_text, redact_row  # noqa: PLC0415
+
+            r = load_rules()
+            if ev.preview:
+                upd["preview"] = [redact_row(x, ev.table, r) if isinstance(x, dict) else x for x in ev.preview]
+            if ev.excerpt:
+                upd["excerpt"] = mask_text(ev.excerpt, r)
+        except Exception:  # noqa: BLE001 — never lose evidence because of the privacy layer
+            pass
+        self.items[new_id] = ev.model_copy(update=upd)
         return new_id
 
     def absorb(self, res: ToolResult) -> dict[str, str]:

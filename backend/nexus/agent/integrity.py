@@ -14,7 +14,7 @@ verification report, router understanding) — nothing is inferred by a model an
 from __future__ import annotations
 
 import re
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 
 from nexus.core.evidence import Answer, Conflict, ConflictSide, EvidenceRef, KnowledgeGap
 
@@ -288,6 +288,12 @@ def collect_gaps(u: Any, ans: Answer, outcomes: list[Any], ctx: Any, sem: Any, l
                              title=(f"{tname[1]}: uyğun hadisə tapılmadı" if az else f"{tname[0]}: nothing matched"),
                              detail=_no_match_detail(res.tool, res.summary, az), required=[], sources=[], unlocks=[]))
 
+    # freshness: the data a table holds ends well before the asked period ends
+    try:
+        _freshness_gaps(u, ans, ctx, sem, lang, add)
+    except Exception:  # noqa: BLE001
+        pass
+
     for st in ans.impact_chain:
         for mi in st.missing_inputs:
             cols = [f"{a}.{b}" for a, b in _COL.findall(mi)]
@@ -296,3 +302,38 @@ def collect_gaps(u: Any, ans: Answer, outcomes: list[Any], ctx: Any, sem: Any, l
                              required=cols or [mi], sources=_sources_for(sorted({c.split('.')[0] for c in cols}), ctx),
                              unlocks=_unlocks(cols, sem, lang), evidence_ids=list(st.evidence_ids[:2])))
     return out[:8]
+
+
+def _freshness_gaps(u: Any, ans: Answer, ctx: Any, sem: Any, lang: str, add: Callable[[KnowledgeGap], None]) -> None:
+    from datetime import datetime, timedelta  # noqa: PLC0415
+
+    from nexus.core.rules import load_rules  # noqa: PLC0415
+
+    tw = getattr(u, "time_window", None) or {}
+    end = tw.get("end")
+    if not end or ctx is None or sem is None:
+        return
+    warn = int((load_rules().get("freshness") or {}).get("warn_after_days", 2))
+    end_dt = datetime.fromisoformat(str(end)[:19])
+    tables = {str(e.table).split(".")[-1] for e in ans.evidence if e.table}
+    con = ctx.connect()
+    try:
+        for t in sorted(tables):
+            tmp = getattr(sem, "temporal", {}).get(t)
+            col = getattr(tmp, "start", None) if tmp else None
+            if not col:
+                continue
+            mx = con.execute(f'SELECT max("{col}") FROM main."{t}"').fetchone()[0]
+            if mx is None:
+                continue
+            mx_dt = mx if isinstance(mx, datetime) else datetime.fromisoformat(str(mx)[:19])
+            if end_dt - mx_dt > timedelta(days=warn + 1):
+                day = str(mx_dt)[:10]
+                add(KnowledgeGap(id="", kind="data_gap",
+                                 title=(f"{t} datası {day} tarixində bitir — soruşulan dövr {str(end)[:10]}-ə qədərdir" if lang == "az"
+                                        else f"{t} data ends on {day} — the asked period runs to {str(end)[:10]}"),
+                                 detail=("Bu tarixdən sonrakı hadisələr cavaba daxil ola bilməz; mənbə faylının yenilənməsi lazımdır." if lang == "az"
+                                         else "Anything after this date cannot be in the answer; the source needs a newer extract."),
+                                 required=[f"{t}.{col}"], sources=_sources_for([t], ctx), unlocks=[]))
+    finally:
+        con.close()

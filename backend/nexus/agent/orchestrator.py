@@ -776,8 +776,15 @@ class Orchestrator:
             abstained = True
             reason = llm_abstain[1]
         if abstained:
-            reason = reason or ("no finding could be verified against the evidence" if run.ledger.items
-                                else "no tool returned evidence for this question")
+            # a stated data limit (e.g. the period lies after the data ends) is the real reason — say it plainly
+            limit = next((f.claim for f in findings if f.status == FindingStatus.insufficient and f.claim), None)
+            az = u.language == "az"
+            reason = reason or limit or (
+                ("heç bir nəticə sübutla təsdiqlənmədi" if az else "no finding could be verified against the evidence")
+                if run.ledger.items else
+                ("heç bir alət bu sual üçün sübut qaytarmadı" if az else "no tool returned evidence for this question"))
+            if limit and reason == limit:
+                uncertainty = [x for x in uncertainty if x != limit]
             run.step("abstain", "abstain", output_summary=reason)
             body = narrate.abstain_text(u.language, reason)
             tried = [o.step.purpose or o.result.tool for o in run.outcomes][:8]

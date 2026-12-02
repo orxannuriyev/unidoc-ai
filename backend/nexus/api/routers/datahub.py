@@ -558,5 +558,9 @@ def table_rows(name: str = Path(pattern=r"^[A-Za-z0-9_]{1,128}$"),
                                 "LIMIT ? OFFSET ?", [*a, limit, offset])
     finally:
         con.close()
+    from nexus.core.rules import load_rules, redact_row  # noqa: PLC0415
+
+    rules = load_rules()
+    rows = [redact_row(r, name if schema == "main" else None, rules) for r in rows]   # personal data masked
     return {"warehouse_version": ctx.version, "table": name, "schema": schema, "columns": cols, "total": int(total),
             "offset": offset, "limit": limit, "rows": rows}

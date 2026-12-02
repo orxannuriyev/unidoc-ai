@@ -264,6 +264,35 @@ def _table_of_sql(sql: str | None) -> str | None:
 # ----------------------------------------------------------------------------- interpreters
 
 
+def _vs_target(c: Collector, d: dict[str, Any], label: str, section: str) -> None:
+    """Compare a KPI with the organisation's own target (business_rules.json), cited as a business rule."""
+    try:
+        from nexus.core.rules import load_rules  # noqa: PLC0415
+
+        rule = (load_rules().get("kpi_targets") or {}).get(d.get("metric") or "")
+    except Exception:  # noqa: BLE001
+        rule = None
+    v = d.get("value")
+    if not rule or not isinstance(v, (int, float)) or not isinstance(rule.get("target"), (int, float)):
+        return
+    target = float(rule["target"])
+    lower_better = rule.get("direction") == "lower_is_better"
+    ratio = (d.get("unit") or "") == "ratio"
+    gap = (v - target) * (100 if ratio else 1)
+    ok = (v <= target) if lower_better else (v >= target)
+    ev = c.add_computation(f"Business rule: {label} target", "business_rules.json kpi_targets." + str(d.get("metric")),
+                           {"target": target, "direction": rule.get("direction"), "actual": v},
+                           {"target": target, "actual": v, "difference": round(abs(gap), 4)}, "business_rules")
+    unit = (" faiz bəndi" if c.lang == "az" else " pp") if ratio else ""
+    if c.lang == "az":
+        claim = (f"Biznes qaydası üzrə hədəf: {_fmt_kpi(target, d.get('unit') or '', c.lang)} — "
+                 + ("hədəfə çatılıb" if ok else f"hədəfdən {fmt_num(abs(gap), c.lang, 1)}{unit} {'yuxarı' if lower_better else 'aşağı'}"))
+    else:
+        claim = (f"Business-rule target: {_fmt_kpi(target, d.get('unit') or '', c.lang)} — "
+                 + ("met" if ok else f"{fmt_num(abs(gap), c.lang, 1)}{unit} {'above' if lower_better else 'below'} target"))
+    c.add_finding(claim, FindingStatus.verified, [ev], section)
+
+
 def interpret_kpi(o: Outcome, c: Collector) -> None:
     res = o.result
     d = res.data if isinstance(res.data, dict) else {}
@@ -282,6 +311,15 @@ def interpret_kpi(o: Outcome, c: Collector) -> None:
         scope_parts.append(tr.get("label") or f"{tr.get('start')}..{tr.get('end')}")
     scope = "; ".join(scope_parts) or ("bütün məlumatlar" if c.lang == "az" else "all data")
     section = o.step.section if o.step else "what_happened"
+    # a period that starts after the data ends has NO data — never report it as 0
+    as_of = (res.coverage or {}).get("as_of") if isinstance(res.coverage, dict) else None
+    st_utc = tr.get("start_utc") or tr.get("start")
+    if as_of and st_utc and str(st_utc)[:19] >= str(as_of)[:19]:
+        msg = (f"{label}: bu dövr üçün data yoxdur — yüklənmiş data {str(as_of)[:10]} tarixində bitir ({scope})" if c.lang == "az"
+               else f"{label}: no data for this period — the loaded data ends on {str(as_of)[:10]} ({scope})")
+        c.add_finding(msg, FindingStatus.insufficient, _ev(res), section)
+        c.uncertainty.append(msg)
+        return
     if res.status != "ok" or d.get("value") is None:
         reason = "; ".join((d.get("missing_inputs") or []) + ([d["undefined_reason"]] if d.get("undefined_reason") else [])
                            + (d.get("warnings") or [])) or res.summary
@@ -290,6 +328,7 @@ def interpret_kpi(o: Outcome, c: Collector) -> None:
     claim = t(c.lang, "kpi", label=label, value=_fmt_kpi(d.get("value"), d.get("unit") or "", c.lang), scope=scope)
     notes = "; ".join(d.get("assumptions") or []) or None
     c.add_finding(claim, FindingStatus.verified, _ev(res), section, notes=_clip(notes, 400) if notes else None)
+    _vs_target(c, d, label, section)
     rows = [r for r in d.get("breakdown") or [] if isinstance(r, dict) and r.get("value") is not None]
     if rows and len(rows) > 1:
         keys = [k for k in rows[0] if k not in ("value",) and not isinstance(rows[0][k], (int, float, dict, list))]
