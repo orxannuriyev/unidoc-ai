@@ -20,6 +20,7 @@ import { saveBlob } from "@/lib/api/client";
 import { formatDuration, formatNumber, formatTs } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { ResultSummary } from "./ResultSummary";
+import { PrimaryVisual, SecondaryVisuals } from "./VisualPanel";
 import { LogoMark } from "@/components/brand/Logo";
 
 const STATUS_ORDER: FindingStatus[] = ["verified", "inferred", "insufficient_evidence"];
@@ -316,6 +317,9 @@ function AnalysisCard({ answer, detailsOpen, onToggleDetails }: {
             {typeof usage.elapsed_ms === "number" && <span>{formatDuration(usage.elapsed_ms)}</span>}
           </p>
         </div>
+
+        <PrimaryVisual answer={answer} />
+        <SecondaryVisuals answer={answer} />
 
         {recs.length > 0 && (
           <section className="mt-5 rounded-2xl bg-accent-subtle p-5">

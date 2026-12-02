@@ -150,6 +150,19 @@ export interface TraceStep {
 
 export type AnswerMode = "llm" | "offline";
 
+/** Adaptive presentation chosen by the backend (nexus/agent/visuals.py); data references the answer itself. */
+export interface Visual {
+  id: string;
+  kind: "timeline" | "impact_chain" | "line" | "bar" | "waterfall" | "gantt" | "graph" | "table";
+  role: "primary" | "secondary";
+  title: string;
+  reason: string;
+  score: number;
+  chart_index?: number | null;
+  data: Record<string, unknown>;
+  evidence_ids: string[];
+}
+
 export interface Answer {
   question: string;
   /** cites evidence as [E1], [E2] ... */
@@ -159,6 +172,7 @@ export interface Answer {
   charts: ChartSpec[];
   timeline: TimelineEvent[];
   impact_chain: ImpactStep[];
+  visuals?: Visual[];
   entities: string[];
   time_window?: { start?: string; end?: string } | null;
   recommendations: Record<string, unknown>[];

@@ -486,3 +486,8 @@ details.nx-card[open] > summary::after { transform: rotate(180deg); }
 .nx-hero-net { position: absolute; inset: 0; opacity: .55; pointer-events: none; }
 .nx-hero-net .nx-net line { stroke: #93C5FD; stroke-opacity: .22; }
 .nx-hero-net .nx-net circle { fill: #60A5FA; }
+
+/* impact chain: a dot travelling along each link */
+@keyframes nx-flow-dot { from { left: -12px; } to { left: 100%; } }
+.nx-flow-dot { animation: nx-flow-dot 1.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .nx-flow-dot { animation: none; display: none; } }

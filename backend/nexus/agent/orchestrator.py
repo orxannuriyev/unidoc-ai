@@ -24,6 +24,7 @@ import time
 from datetime import datetime, timedelta
 from typing import Any, Callable, Literal
 
+from nexus.agent.visuals import select_visuals
 from nexus.core.evidence import (
     Answer,
     CauseBasis,
@@ -805,6 +806,10 @@ class Orchestrator:
             verification={**report, "unsupported_claims": unsupported[:20]},
             warehouse_version=getattr(self.ctx, "version", None),
         )
+        try:
+            ans.visuals = select_visuals(u, ans, self.ctx)
+        except Exception as e:  # noqa: BLE001 — presentation must never break an answer
+            run.warnings.append(f"visual selection skipped: {e}")
         return ans
 
     def _abstain(self, run: _Run, u: Understanding | None, reason: str) -> Answer:
@@ -840,6 +845,7 @@ class Orchestrator:
                     "question": run.question, "answer_markdown": ans.answer_markdown[:4000], "intent": ans.intent,
                     "entities": ans.entities, "time_window": (u.time_window if u else None),
                     "metrics": (u.metrics if u else []), "tables": (u.tables if u else []),
+                    "group_by": (u.group_by if u else []), "time_grain": (u.time_grain if u else None),
                     "language": (u.language if u else None), "mode": ans.mode, "abstained": ans.abstained,
                     "clarification": (u.clarification if (u and u.needs_clarification) else None),
                     "evidence_count": len(ans.evidence), "warehouse_version": ans.warehouse_version,

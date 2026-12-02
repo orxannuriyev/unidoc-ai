@@ -140,6 +140,23 @@ class TraceStep(BaseModel):
     elapsed_ms: float | None = None
 
 
+class Visual(BaseModel):
+    """One presentation of analytical results, chosen for the question (shared contract with the frontend).
+
+    Data never originates here: line/bar/waterfall/gantt reference ``Answer.charts[chart_index]``; timeline and
+    impact_chain reference ``Answer.timeline`` / ``Answer.impact_chain``; graph and table carry rows/edges copied
+    from evidence items of this investigation (their ids are in ``evidence_ids``)."""
+    id: str
+    kind: Literal["timeline", "impact_chain", "line", "bar", "waterfall", "gantt", "graph", "table"]
+    role: Literal["primary", "secondary"] = "secondary"
+    title: str
+    reason: str = Field(default="", description="why this presentation fits (data shape + question)")
+    score: float = 0.0
+    chart_index: int | None = None
+    data: dict[str, Any] = Field(default_factory=dict, description="graph: {nodes, edges}; table: {columns, rows}")
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
 class Answer(BaseModel):
     question: str
     answer_markdown: str = Field(description="cites evidence as [E1], [E2] ...")
@@ -148,6 +165,7 @@ class Answer(BaseModel):
     charts: list[ChartSpec] = Field(default_factory=list)
     timeline: list[TimelineEvent] = Field(default_factory=list)
     impact_chain: list[ImpactStep] = Field(default_factory=list)
+    visuals: list[Visual] = Field(default_factory=list, description="adaptive presentation: at most one primary")
     entities: list[str] = Field(default_factory=list, description="resolved graph node ids the answer is about")
     time_window: dict[str, str] | None = Field(default=None, description="{start, end} ISO (UTC) of the investigation")
     recommendations: list[dict[str, Any]] = Field(default_factory=list)

@@ -129,10 +129,14 @@ _OFF_DOMAIN = ["weather", "poem", "joke", "recipe", "movie", "football", "presid
                "pogoda", "anekdot", "stikh"]
 
 _TREND = ["trend", "over time", "daily", "weekly", "monthly", "by day", "by week", "by month", "per day", "per week",
-          "per month", "gundelik", "heftelik", "ayliq", "gunler uzre", "dinamika", "dinamikasi"]
-_GRAIN = {"day": ["daily", "by day", "per day", "gundelik", "gunler uzre"],
-          "week": ["weekly", "by week", "per week", "heftelik", "hefteler uzre"],
-          "month": ["monthly", "by month", "per month", "ayliq", "aylar uzre"]}
+          "per month", "gundelik", "heftelik", "ayliq", "gunler uzre", "dinamika", "dinamikasi",
+          # "how did X change", "X-in dəyişməsi": a question about change over time
+          "change over", "changed over", "how has", "evolve", "evolved", "development of",
+          "nece deyisib", "nece deyisdi", "deyismesi", "deyisme dinamikasi",
+          "day by day", "week by week", "month by month", "gun-gun", "hefte-hefte", "ay-ay"]
+_GRAIN = {"day": ["daily", "by day", "per day", "day by day", "gundelik", "gunler uzre", "gun-gun", "gunbegun"],
+          "week": ["weekly", "by week", "per week", "week by week", "heftelik", "hefteler uzre", "hefte-hefte", "heftebehefte"],
+          "month": ["monthly", "by month", "per month", "month by month", "ayliq", "aylar uzre", "ay-ay", "aybaay"]}
 _DIM_WORDS = {"line": ["line", "lines", "xett", "xetti", "xettler", "xetler", "xet", "liniya"],
               "equipment": ["equipment", "machine", "machines", "asset", "assets", "avadanliq", "avadanliqlar", "masin", "qurgu"],
               "site": ["site", "sites", "plant", "plants", "factory", "zavod", "zavodlar", "muessise"],
@@ -224,6 +228,10 @@ def _translit_ru(text: str) -> str:
         return text
 
 
+_AZ_HYPHEN_SUFFIX = re.compile(
+    r"\b([A-Za-z]{2,8})[-‐–]\s?(sı|si|su|sü|nın|nin|nun|nün|ın|in|un|ün|nı|ni|nu|nü|ya|yə|da|də|dan|dən|la|lə|lar|lər)\b")
+
+
 def _norm(text: str) -> str:
     t = fold(text)
     if any("Ѐ" <= ch <= "ӿ" for ch in t):
@@ -290,6 +298,8 @@ def route(ctx: Any, question: str, *, history: list[dict[str, Any]] | None = Non
     from nexus.semantic.timeparse import parse_time_expressions
 
     lang = detect_language(question)
+    # Azerbaijani case suffixes written after a hyphen ("OEE-si", "MTTR-in") belong to the word before them
+    question = _AZ_HYPHEN_SUFFIX.sub(r"\1 ", question)
     u = Understanding(question=question, language=lang)
     anchor = as_of or data_as_of(ctx)
     u.as_of = str(anchor) if anchor else None
@@ -373,6 +383,16 @@ def route(ctx: Any, question: str, *, history: list[dict[str, Any]] | None = Non
         if prev.get("intent") and prev["intent"] not in ("clarify", "out_of_scope"):
             intent = prev["intent"]
             u.carried_over.append("intent")
+    # "monthly OEE trend": a governed metric over time grains is a KPI series, not anomaly detection, unless the
+    # question carries real anomaly cues (the bare word "trend" scores 1)
+    if intent == "anomaly" and u.time_grain and u.metrics and scores.get("anomaly", 0) <= 1.0:
+        intent = "kpi_query"
+    # a bare follow-up ("and the other line?") asks the same kind of question about a new subject
+    if u.followup and prev and prev.get("intent") not in (None, "clarify", "out_of_scope", "unsupported"):
+        own_scores = {k: v for k, v in classify_intent(question)[1].items() if k not in ("lookup", "kpi_query")}
+        if not own_scores and intent != prev["intent"]:
+            intent = prev["intent"]
+            u.carried_over.append("intent")
     u.intent = intent
     u.intent_scores = scores
     u.secondary_intents = [k for k, v in sorted(scores.items(), key=lambda kv: -kv[1]) if k != intent and v >= 2][:3]
@@ -402,6 +422,16 @@ def route(ctx: Any, question: str, *, history: list[dict[str, Any]] | None = Non
                 if len(ids_of_dim) != 1:
                     u.group_by = [dim]
                 break
+        if not u.group_by:
+            # "compare BKU-L1 and BKU-L2": two or more named entities of one kind are the comparison dimension
+            dims_named: dict[str, int] = {}
+            for nid in u.resolved:
+                d = _dim_of(nid)
+                if d:
+                    dims_named[d] = dims_named.get(d, 0) + 1
+            multi = [d for d, c in dims_named.items() if c >= 2]
+            if multi:
+                u.group_by = [multi[0]]
 
     # --- clarification
     if u.ambiguous and u.intent != "out_of_scope":
@@ -492,8 +522,18 @@ def _apply_followup(ctx: Any, u: Understanding, prev: dict[str, Any], norm: str,
             if any(_phrase_hit(norm, stems, w) for w in words):
                 target_cls = {"line": "ProductionLine", "equipment": "Equipment", "site": "Site", "product": "Product"}[dim]
                 break
-        base = next((e for e in prev_entities if target_cls is None or e.startswith(target_cls + ":")), prev_entities[0])
+        base = next((e for e in prev_entities if target_cls is None or e.startswith(target_cls + ":")), None)
+        if base is None and target_cls:
+            # "the other line?" after an answer about a machine: climb to that machine's line first
+            base = next((a for a in (_ancestor_of_class(ctx, e, target_cls) for e in prev_entities) if a), None)
+        base = base or prev_entities[0]
         siblings = _siblings(ctx, base)
+        if len(siblings) > 1:
+            # prefer siblings described like the base (same attribute set): a production line vs. a utilities "line"
+            comparable = [x for x in siblings if _prop_keys(ctx, base) <= _prop_keys(ctx, x)]
+            if len(comparable) == 1:
+                u.notes.append(f"'other' narrowed to {comparable[0]} (same attributes as {base})")
+                siblings = comparable
         if len(siblings) == 1:
             u.resolved = [siblings[0]] + [n for n in u.resolved if n != siblings[0]]
             u.carried_over.append("entities(other)")
@@ -512,6 +552,12 @@ def _apply_followup(ctx: Any, u: Understanding, prev: dict[str, Any], norm: str,
         u.carried_over.append("metrics")
     if not u.tables and prev.get("tables"):
         u.tables = list(prev["tables"])
+    if not u.group_by and prev.get("group_by"):
+        u.group_by = list(prev["group_by"])      # "per line" carries over to "and the defect rate?"
+        u.carried_over.append("group_by")
+    if not u.time_grain and prev.get("time_grain"):
+        u.time_grain = prev["time_grain"]
+        u.carried_over.append("time_grain")
 
 
 def _label(ctx: Any, nid: str) -> str | None:
@@ -519,6 +565,41 @@ def _label(ctx: Any, nid: str) -> str | None:
         return ctx.graph.node(nid).get("label")
     except Exception:  # noqa: BLE001
         return None
+
+
+def _ancestor_of_class(ctx: Any, nid: str, cls: str, depth: int = 3) -> str | None:
+    """Nearest structural parent of class ``cls`` (equipment -> line -> site) via HAS_* edges."""
+    try:
+        g = ctx.graph
+    except Exception:  # noqa: BLE001
+        return None
+    if g is None or nid not in g:
+        return None
+    frontier = [nid]
+    for _ in range(depth):
+        nxt: list[str] = []
+        for n in frontier:
+            for u, rel, _v, _d in g.in_edges(n):
+                if not str(rel).startswith("HAS_"):
+                    continue
+                if u.startswith(cls + ":"):
+                    return u
+                nxt.append(u)
+        frontier = nxt
+    return None
+
+
+_NODE_META = {"cls", "id", "label", "valid_from", "valid_to", "record_ids", "aliases", "node_id", "source", "props"}
+
+
+def _prop_keys(ctx: Any, nid: str) -> set[str]:
+    """Descriptive attributes a node actually has (non-empty), used to tell comparable siblings apart."""
+    try:
+        a = dict(ctx.graph.node(nid))
+    except Exception:  # noqa: BLE001
+        return set()
+    a.update(a.get("props") or {})
+    return {k for k, v in a.items() if k not in _NODE_META and v not in (None, "", [])}
 
 
 def _siblings(ctx: Any, nid: str) -> list[str]:

@@ -207,7 +207,7 @@ Runs one investigation with `nexus.agent.orchestrator.Orchestrator(ctx, llm)` on
  "question": "Why did line L1 stop last week?", "answer_markdown": "Downtime is concentrated on **BKU-L1-CMP01** [E1][E2] ...",
  "findings": [{"id": "F1", "claim": "...", "status": "verified", "evidence_ids": ["E1"], "basis": null}],
  "evidence": [{"id": "E1", "kind": "sql", "title": "...", "sql": "SELECT ...", "row_count": 3, "locators": [], "tool": "sql_query", "warehouse_version": "v1"}],
- "charts": [], "timeline": [], "impact_chain": [], "entities": ["Equipment:BKU-L1-CMP01"], "time_window": {"start": "...", "end": "..."},
+ "charts": [], "timeline": [], "impact_chain": [], "visuals": [{"id": "V1", "kind": "timeline", "role": "primary", "title": "Timeline", "reason": "12 dated events in sequence", "score": 0.94, "chart_index": null, "data": {}, "evidence_ids": ["E1"]}], "entities": ["Equipment:BKU-L1-CMP01"], "time_window": {"start": "...", "end": "..."},
  "recommendations": [], "uncertainty": [], "abstained": false, "mode": "offline", "intent": "...", "trace": [], "verification": {}, "usage": {},
  "warehouse_version": "v1"}
 ```
