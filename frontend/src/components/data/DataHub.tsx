@@ -19,6 +19,7 @@ import { formatNumber, formatTs } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { api } from "@/lib/api/client";
 import { MemoryTab } from "./MemoryTab";
+import { ConnectorsCard } from "./ConnectorsCard";
 import { Icon, IconTile, type IconName, type IconTone } from "@/components/ui/Icon";
 import type { Severity } from "@/lib/api/types";
 
@@ -260,6 +261,8 @@ function SourcesTab() {
                 {m.build.isError && <ErrorState error={m.build.error} />}
                 {jobId && <BuildJob jobId={jobId} onDone={m.refreshAll} />}
               </Card>
+
+              <ConnectorsCard />
 
               {!src.length ? (
                 <EmptyState title={tx("No files yet", "Hələ fayl yoxdur")}>{tx("Add files or load the sample files, then update.", "Fayl əlavə edin və ya nümunə faylları yükləyin, sonra yeniləyin.")}</EmptyState>

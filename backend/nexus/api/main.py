@@ -246,10 +246,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return _err(500, "internal_error", "internal server error (see the server log for this request id)",
                     detail={"type": type(e).__name__})
 
-    from .routers import analytics, copilot, datahub, evidence, graph, memory, overview, reports, system
+    from .routers import analytics, connectors, copilot, datahub, evidence, graph, memory, overview, reports, system
 
     for r in (system.router, datahub.router, overview.router, copilot.router, graph.router, evidence.router,
-              analytics.router, reports.router, memory.router):
+              analytics.router, reports.router, memory.router, connectors.router):
         app.include_router(r, prefix=API_PREFIX)
 
     # request id + streaming body limit (+1 MB allowance for multipart framing)
