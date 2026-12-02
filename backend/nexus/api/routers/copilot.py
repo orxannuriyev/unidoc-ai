@@ -50,11 +50,38 @@ def _finish(state: AppState, req: AskRequest, answer: Any, conv: str, actor: str
     return {"answer_id": aid, "conversation_id": conv, **ans.model_dump(mode="json")}
 
 
+
+# ---- public demo: AI mode with a budget (daily cap + per-visitor rate); over the limit -> Standard mode
+import os as _os
+import time as _time
+from collections import deque as _deque
+
+_AI_DAY: dict[str, int] = {}
+_AI_IP: dict[str, _deque] = {}
+
+
+def _public_mode(request: Request, req: Any) -> Any:
+    if not (request.scope.get("state") or {}).get("public_demo"):
+        return req
+    daily = int(_os.environ.get("NEXUS_PUBLIC_AI_DAILY", "0") or 0)
+    if req.mode == "offline" or daily <= 0:
+        return req.model_copy(update={"mode": "offline"})
+    day = _time.strftime("%Y-%m-%d")
+    ip = (request.headers.get("x-forwarded-for") or "?").split(",")[0].strip()
+    q = _AI_IP.setdefault(ip, _deque())
+    now = _time.time()
+    while q and now - q[0] > 60:
+        q.popleft()
+    if _AI_DAY.get(day, 0) >= daily or len(q) >= 4:
+        return req.model_copy(update={"mode": "offline"})
+    _AI_DAY[day] = _AI_DAY.get(day, 0) + 1
+    q.append(now)
+    return req
+
 @router.post("/copilot/ask")
 def ask(req: AskRequest, request: Request, state: AppState = Depends(get_state), actor: str = Depends(get_actor)) -> dict[str, Any]:
     """Run one investigation and return the evidence-backed Answer (plus ``answer_id`` / ``conversation_id``)."""
-    if (request.scope.get("state") or {}).get("public_demo"):
-        req = req.model_copy(update={"mode": "offline"})       # public visitors never spend AI credits
+    req = _public_mode(request, req)       # public visitors: AI within a daily budget, else Standard
     ctx, orch, conv = _prepare(state, req)
     t0 = time.perf_counter()
     try:
@@ -80,8 +107,7 @@ def _sse(event: str, data: Any, eid: int | None = None) -> str:
 def stream(req: AskRequest, request: Request, state: AppState = Depends(get_state), actor: str = Depends(get_actor)) -> StreamingResponse:
     """Server-Sent Events: orchestrator events (status, understanding, plan, tool_call, tool_result, evidence,
     finding, answer_delta, error) followed by one final ``answer`` event and a ``done`` event."""
-    if (request.scope.get("state") or {}).get("public_demo"):
-        req = req.model_copy(update={"mode": "offline"})
+    req = _public_mode(request, req)
     ctx, orch, conv = _prepare(state, req)
     q: queue.Queue[tuple[str, Any]] = queue.Queue(maxsize=10_000)
     cancelled = threading.Event()
