@@ -135,14 +135,14 @@ export function HowItWorks() {
     <div className="mx-auto w-full max-w-[1200px] px-4 pb-14 pt-6 md:px-6">
       <header className="nx-anim mb-5">
         <h1 className="text-[28px] font-semibold tracking-tight text-primary md:text-[32px]">{tx("How it works", "Necə işləyir")}</h1>
-        <p className="mt-1 text-[15px] text-secondary">{tx("From scattered files to a verified answer — 9 links.", "Dağınıq fayllardan təsdiqlənmiş cavaba — 9 halqa.")}</p>
+        <p className="mt-1 text-[15px] text-secondary">{tx("From scattered files to a verified answer — 9 steps.", "Dağınıq fayllardan təsdiqlənmiş cavaba — 9 addım.")}</p>
       </header>
 
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat icon="folder" tone="blue" label={tx("Sources", "Mənbə")} value={nFiles || null} />
         <Stat icon="rows" tone="indigo" label={tx("Records", "Qeyd")} value={rows || null} />
         <Stat icon="table" tone="violet" label={tx("Data tables", "Cədvəl")} value={nTables || null} />
-        <Stat icon="graph" tone="green" label={tx("Graph nodes", "Qraf düyünü")} value={nodes || null} />
+        <Stat icon="graph" tone="green" label={tx("Graph nodes", "Graph node")} value={nodes || null} />
       </div>
 
       <div ref={story} className="scroll-mt-24">

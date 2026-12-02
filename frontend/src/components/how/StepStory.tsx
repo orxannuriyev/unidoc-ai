@@ -16,51 +16,51 @@ export type StoryStep = {
 };
 
 export const STORY: StoryStep[] = [
-  { id: "sources", icon: "folder", tone: "blue", group: 0, title: ["Sources", "Mənbələr"],
+  { id: "sources", icon: "folder", tone: "blue", group: 0, title: ["Sources", "Data mənbələri"],
     what: ["Files and systems are taken as they are — Excel, CSV, PDF reports, 1C, SAP, databases, APIs. Read-only: nothing is written back.",
       "Fayllar və sistemlər olduğu kimi qəbul edilir — Excel, CSV, PDF hesabatlar, 1C, SAP, bazalar, API-lər. Yalnız oxuma: geri heç nə yazılmır."],
     why: ["No migration project, no change to existing systems.", "Data köçürmə layihəsi və mövcud sistemlərdə dəyişiklik lazım deyil."],
-    input: ["files and systems of every department", "bütün şöbələrin fayl və sistemləri"], output: ["raw tables", "xam cədvəllər"] },
-  { id: "read", icon: "compass", tone: "indigo", group: 0, title: ["Reading & matching", "Oxuma və uyğunlaşdırma"],
+    input: ["files and systems of every department", "bütün şöbələrin fayl və sistemləri"], output: ["raw data", "raw data"] },
+  { id: "read", icon: "compass", tone: "indigo", group: 0, title: ["Data mapping", "Data mapping"],
     what: ["Every column is recognised — any language, SAP codes, abbreviations — and matched to one common model. AI proposes, the data confirms; unclear cases go to a person.",
       "Hər sütun tanınır — istənilən dil, SAP kodları, qısaltmalar — və vahid modelə uyğunlaşdırılır. AI təklif edir, data təsdiqləyir; aydın olmayan hallar insana göndərilir."],
     why: ["Different departments' files become comparable without re-typing.", "Fərqli şöbələrin faylları əl ilə yenidən yazılmadan müqayisə oluna bilir."],
-    input: ["raw tables", "xam cədvəllər"], output: ["recognised columns", "tanınmış sütunlar"] },
-  { id: "quality", icon: "shield", tone: "amber", group: 0, title: ["Quality check", "Keyfiyyət yoxlaması"],
+    input: ["raw data", "raw data"], output: ["mapped columns", "standart sütunlar"] },
+  { id: "quality", icon: "shield", tone: "amber", group: 0, title: ["Data quality", "Data quality"],
     what: ["Every row is checked: duplicates, empty or impossible values, conflicts, stale data. Problems are listed with file and row; personal data is masked.",
       "Hər sətir yoxlanılır: təkrarlar, boş və ya mümkünsüz dəyərlər, ziddiyyətlər, köhnəlmiş data. Problemlər fayl və sətri ilə göstərilir; şəxsi məlumatlar gizlədilir."],
     why: ["You know how far the data can be trusted.", "Dataya nə qədər güvənmək olacağını bilirsiniz."],
-    input: ["recognised columns", "tanınmış sütunlar"], output: ["clean records + problem list", "təmiz qeydlər + problem siyahısı"] },
-  { id: "model", icon: "graph", tone: "green", group: 0, title: ["One model + knowledge graph", "Vahid model + bilik qrafı"],
+    input: ["mapped columns", "standart sütunlar"], output: ["clean data + issues", "təmiz data + problemlər"] },
+  { id: "model", icon: "graph", tone: "green", group: 0, title: ["Data model + Knowledge Graph", "Data model + Knowledge Graph"],
     what: ["All records land in one model; a knowledge graph links plants, lines, machines, products, orders and documents.",
       "Bütün qeydlər vahid modelə düşür; bilik qrafı zavod, xətt, avadanlıq, məhsul, sifariş və sənədləri bir-birinə bağlayır."],
     why: ["A stop can be followed all the way to the orders it put at risk.", "Bir dayanmanın hansı sifarişləri riskə saldığını sona qədər izləmək olur."],
-    input: ["clean records", "təmiz qeydlər"], output: ["connected company data", "əlaqələndirilmiş şirkət datası"] },
+    input: ["clean data", "təmiz data"], output: ["one connected dataset", "vahid şirkət datası"] },
   { id: "question", icon: "search", tone: "blue", group: 1, title: ["Question", "Sual"],
     what: ["A manager asks in plain language, Azerbaijani or English. No reports to build, no SQL to know.",
       "Rəhbər sadə dildə — Azərbaycan və ya ingilis dilində — soruşur. Hesabat qurmaq və ya SQL bilmək lazım deyil."],
     why: ["Anyone can get an answer in seconds.", "Hər kəs saniyələr ərzində cavab ala bilir."],
     input: ["a question in plain language", "sadə dildə sual"], output: ["question text", "sualın mətni"] },
-  { id: "understand", icon: "compass", tone: "indigo", group: 1, title: ["Understanding", "Anlama"],
+  { id: "understand", icon: "compass", tone: "indigo", group: 1, title: ["Question analysis", "Sualın analizi"],
     what: ["The question becomes a precise request: which measure, which period, compared with what, which line / product / customer, which conditions.",
       "Sual dəqiq sorğuya çevrilir: hansı göstərici, hansı dövr, nə ilə müqayisə, hansı xətt / məhsul / müştəri, hansı şərtlər."],
     why: ["Every filter is shown on the answer and can be changed.", "Hər filtr cavabda göstərilir və dəyişdirilə bilər."],
-    input: ["question text", "sualın mətni"], output: ["precise request", "dəqiq sorğu"] },
-  { id: "compute", icon: "computation", tone: "violet", group: 1, title: ["Calculation", "Hesablama"],
+    input: ["question text", "sualın mətni"], output: ["query", "query"] },
+  { id: "compute", icon: "computation", tone: "violet", group: 1, title: ["Calculation (SQL + KPI)", "Hesablama (SQL + KPI)"],
     what: ["The calculation engine runs checked, read-only SQL. Numbers come from the data — never from the AI. Cancelled records, duplicates and currencies are handled.",
       "Hesablama mühərriki yoxlanılmış, yalnız oxuyan SQL icra edir. Rəqəmlər datadan gəlir — heç vaxt AI-dan yox. Ləğv edilmiş qeydlər, təkrarlar və valyutalar nəzərə alınır."],
     why: ["The same question always gives the same number.", "Eyni sual həmişə eyni rəqəmi verir."],
-    input: ["precise request", "dəqiq sorğu"], output: ["numbers + the records behind them", "rəqəmlər + arxasındakı qeydlər"] },
-  { id: "verify", icon: "checkCircle", tone: "amber", group: 1, title: ["Evidence check", "Sübut yoxlaması"],
+    input: ["query", "query"], output: ["numbers + source records", "rəqəmlər + mənbə qeydləri"] },
+  { id: "verify", icon: "checkCircle", tone: "amber", group: 1, title: ["Verification", "Verification"],
     what: ["Every sentence and number of the answer is checked against its evidence. What cannot be confirmed is removed; if the data has no answer, the system says so.",
       "Cavabın hər cümləsi və rəqəmi sübutu ilə yoxlanılır. Təsdiqlənməyən silinir; datada cavab yoxdursa, sistem bunu açıq deyir."],
     why: ["No invented numbers — the core rule of the product.", "Uydurma rəqəm yoxdur — məhsulun əsas qaydası."],
-    input: ["numbers and claims", "rəqəmlər və iddialar"], output: ["confirmed claims only", "yalnız təsdiqlənmiş iddialar"] },
+    input: ["numbers and claims", "rəqəmlər və iddialar"], output: ["verified facts", "təsdiqlənmiş faktlar"] },
   { id: "answer", icon: "investigation", tone: "green", group: 1, title: ["Answer", "Cavab"],
     what: ["A short result, the right chart, the methodology and a link from every number down to the original file row.",
       "Qısa nəticə, uyğun qrafik, metodologiya və hər rəqəmdən orijinal fayl sətrinə keçid."],
     why: ["Decisions can be defended — the source is one click away.", "Qərarı əsaslandırmaq olur — mənbə bir klik uzaqlıqdadır."],
-    input: ["confirmed claims", "təsdiqlənmiş iddialar"], output: ["answer for the manager", "rəhbər üçün cavab"] },
+    input: ["verified facts", "təsdiqlənmiş faktlar"], output: ["answer", "cavab"] },
 ];
 
 /* ------------------------------------------------------------------ one picture per step */
@@ -85,7 +85,7 @@ function VSources({ l }: { l: 0 | 1 }) {
       <Icon name="arrowRight" size={26} className="nx-how-nudge shrink-0 text-accent-fg" />
       <Pop i={7} className="shrink-0">
         <div className="grid h-24 w-24 place-items-center rounded-3xl bg-gradient-to-br from-[#3b82f6] to-[#1e40af] text-center text-[13px] font-bold text-[#ffffff] shadow-[0_12px_30px_rgba(37,99,235,.4)]">
-          UniDocAI<br /><span className="text-[11px] font-medium opacity-80">{l ? "qəbul edir" : "takes in"}</span>
+          UniDocAI<br /><span className="text-[11px] font-medium opacity-80">Data Hub</span>
         </div>
       </Pop>
     </div>
@@ -97,11 +97,11 @@ function VRead({ l }: { l: 0 | 1 }) {
     ["Tarix", l ? "tarix" : "date", "rule"], ["Avad. kodu", l ? "avadanlıq" : "equipment", "ai"],
     ["Dayanma, dəq", l ? "müddət (dəq)" : "duration (min)", "rule"], ["EQUNR", l ? "avadanlıq" : "equipment", "ai"], ["Kol5", "?", "human"],
   ];
-  const badge = { ai: ["AI", "#4f46e5"], rule: [l ? "qayda" : "rule", "#0d9488"], human: [l ? "insan qərarı" : "person decides", "#d97706"] } as const;
+  const badge = { ai: ["AI", "#4f46e5"], rule: ["rule", "#0d9488"], human: ["manual review", "#d97706"] } as const;
   return (
     <div className="space-y-2">
       <div className="grid grid-cols-[1fr_auto_1fr_auto] gap-x-3 px-1 text-[11.5px] font-semibold uppercase tracking-wide text-muted">
-        <span>{l ? "Fayldakı sütun" : "Column in the file"}</span><span /><span>{l ? "Vahid model" : "Common model"}</span><span />
+        <span>{l ? "Fayl sütunu" : "File column"}</span><span /><span>Data model</span><span />
       </div>
       {rows.map(([a, b, k], i) => (
         <Pop key={a} i={i}>
@@ -122,7 +122,7 @@ function VQuality({ l }: { l: 0 | 1 }) {
     ["BKU-L1 · 2026-10-03 · 45 " + (l ? "dəq" : "min"), "ok"], ["BKU-L1 · 2026-10-03 · 45 " + (l ? "dəq" : "min"), "dup"],
     ["BKU-L2 · 2026-10-04 · 30 " + (l ? "dəq" : "min"), "ok"], ["SMQ-L1 · 2026-10-05 · —", "empty"], ["SMQ-L2 · 2026-10-06 · 120 " + (l ? "dəq" : "min"), "ok"],
   ];
-  const tag = { ok: [l ? "təmiz" : "clean", "#16a34a", "check"], dup: [l ? "təkrar" : "duplicate", "#dc2626", "close"], empty: [l ? "boş dəyər" : "empty value", "#d97706", "alertCircle"] } as const;
+  const tag = { ok: ["OK", "#16a34a", "check"], dup: [l ? "dublikat" : "duplicate", "#dc2626", "close"], empty: [l ? "boş xana" : "empty cell", "#d97706", "alertCircle"] } as const;
   return (
     <div className="relative overflow-hidden rounded-2xl border border-line-subtle bg-surface p-2">
       <div className="nx-how-scanbar pointer-events-none absolute inset-x-0 h-10 bg-gradient-to-b from-transparent via-[#f59e0b]/25 to-transparent" />
@@ -186,10 +186,10 @@ function VQuestion({ l }: { l: 0 | 1 }) {
 
 function VUnderstand({ l }: { l: 0 | 1 }) {
   const chips: [string, string, string][] = [
-    [l ? "Göstərici" : "Measure", l ? "satış dəyəri (miqdar × qiymət)" : "sales value (qty × price)", "#2563eb"],
+    ["KPI", l ? "satış dəyəri (miqdar × qiymət)" : "sales value (qty × price)", "#2563eb"],
     [l ? "Dövr" : "Period", l ? "ötən ay" : "last month", "#4f46e5"],
     [l ? "Müqayisə" : "Compared with", l ? "əvvəlki ay" : "the month before", "#0891b2"],
-    [l ? "Şərt" : "Condition", l ? "ləğv edilmişlər çıxarılır" : "cancelled excluded", "#d97706"],
+    [l ? "Filtr" : "Filter", l ? "ləğv olunmuş sifarişlər xaric" : "cancelled orders excluded", "#d97706"],
   ];
   return (
     <div className="flex h-full flex-col justify-center gap-3">
@@ -221,7 +221,7 @@ function VCompute({ l }: { l: 0 | 1 }) {
         ))}
       </div>
       <div className="grid grid-cols-3 gap-2 text-center">
-        {[[l ? "yalnız oxuma" : "read-only", "shield"], [l ? "SQL qoruyucusu" : "SQL guard", "check"], [l ? "qeyd izi saxlanılır" : "row lineage kept", "link"]].map(([t, ic], i) => (
+        {[["read-only", "shield"], ["SQL guard", "check"], ["data lineage", "link"]].map(([t, ic], i) => (
           <Pop key={t} i={i + 5}>
             <div className="flex items-center justify-center gap-1.5 rounded-xl bg-[#7c3aed]/10 px-2 py-2 text-[12.5px] font-semibold text-[#6d28d9]"><Icon name={ic as IconName} size={13} />{t}</div>
           </Pop>
@@ -233,9 +233,9 @@ function VCompute({ l }: { l: 0 | 1 }) {
 
 function VVerify({ l }: { l: 0 | 1 }) {
   const claims: [string, string, boolean][] = [
-    [l ? "Oktyabrda satış dəyəri artıb" : "Sales value rose in October", "E2 · E3", true],
+    [l ? "Oktyabrda satışlar artıb" : "Sales rose in October", "E2 · E3", true],
     [l ? "Dəyişiklik +1,6%" : "Change +1.6%", "E4", true],
-    [l ? "Artım reklam kampaniyası sayəsində olub" : "The rise was due to an ad campaign", l ? "sübut yoxdur" : "no evidence", false],
+    [l ? "Artımın səbəbi reklam kampaniyasıdır" : "The rise was due to an ad campaign", l ? "sübut yoxdur" : "no evidence", false],
   ];
   return (
     <div className="flex h-full flex-col justify-center gap-2.5">
@@ -250,7 +250,7 @@ function VVerify({ l }: { l: 0 | 1 }) {
           </div>
         </Pop>
       ))}
-      <Pop i={4}><p className="text-[12.5px] text-secondary">{l ? "Təsdiqlənməyən iddia cavabdan silinir." : "A claim without evidence is removed from the answer."}</p></Pop>
+      <Pop i={4}><p className="text-[12.5px] text-secondary">{l ? "Sübutu olmayan iddia cavabdan silinir." : "A claim without evidence is removed from the answer."}</p></Pop>
     </div>
   );
 }
