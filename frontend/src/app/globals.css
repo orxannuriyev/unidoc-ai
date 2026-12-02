@@ -528,3 +528,28 @@ details.nx-card[open] > summary::after { transform: rotate(180deg); }
 }
 @keyframes nx-how-timer { from { width: 0; } to { width: 100%; } }
 .nx-how-timer > div { animation: nx-how-timer 3.2s linear both; }
+
+/* How it works — per-step pictures */
+.nx-how-timer.nx-how-timer-long > div { animation-duration: 6.5s; }
+@keyframes nx-how-fly { 0%, 70% { transform: none; opacity: 1; } 100% { transform: translateX(14px) scale(.94); opacity: .45; } }
+.nx-how-fly { animation: nx-how-fly 1.2s ease-in both; }
+@keyframes nx-how-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+.nx-how-nudge { animation: nx-how-nudge 1.2s ease-in-out infinite; }
+@keyframes nx-how-nudge-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+.nx-how-nudge-y { animation: nx-how-nudge-y 1.2s ease-in-out infinite; }
+@keyframes nx-how-scanbar { from { top: -40px; } to { top: 100%; } }
+.nx-how-scanbar { animation: nx-how-scanbar 2.4s linear infinite; }
+@keyframes nx-how-draw { to { stroke-dashoffset: 0; } }
+.nx-how-draw { animation: nx-how-draw .9s ease-out forwards; }
+@keyframes nx-how-node { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+.nx-how-node { animation: nx-how-node .5s cubic-bezier(.2,.8,.2,1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes nx-how-type { from { max-width: 0; } to { max-width: 100%; } }
+.nx-how-type { max-width: 0; animation: nx-how-type .9s steps(32) forwards; }
+@keyframes nx-how-strike { to { text-decoration-color: #dc2626; opacity: .6; } }
+.nx-how-strike { text-decoration: line-through; text-decoration-color: transparent; text-decoration-thickness: 2px; animation: nx-how-strike .4s ease forwards; }
+@keyframes nx-how-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.nx-how-bar { transform-origin: bottom; animation: nx-how-bar .6s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .nx-how-fly, .nx-how-nudge, .nx-how-nudge-y, .nx-how-scanbar, .nx-how-node, .nx-how-bar { animation: none !important; }
+  .nx-how-type { max-width: 100%; animation: none; } .nx-how-draw { stroke-dashoffset: 0; animation: none; }
+}
