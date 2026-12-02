@@ -192,7 +192,7 @@ glossary:
     maps_to:
       - table: sales_order
         op: sql
-        sql: "({alias}.ship_date > {alias}.due_date OR ({alias}.ship_date IS NULL AND {alias}.due_date < DATE '{as_of_date}'))"
+        sql: "({alias}.due_date <= DATE '{as_of_date}' AND ({alias}.ship_date IS NULL OR {alias}.ship_date > {alias}.due_date))"
   - id: on_time
     kind: value
     en: [on time, on-time, punctual]
@@ -263,12 +263,13 @@ glossary:
     maps_to: [{table: sensor, column: measure, op: "=", value: humidity}]
   - id: below_safety_stock
     kind: value
-    en: [shortage, stockout, below safety stock, out of stock]
-    az: [çatışmazlıq, kəsir, ehtiyat çatışmazlığı]
+    en: [shortage, stockout, below safety stock, out of stock, below minimum stock, under safety stock, low stock]
+    az: [çatışmazlıq, kəsir, ehtiyat çatışmazlığı, təhlükəsizlik ehtiyatından aşağı, minimumdan aşağı, minimum ehtiyatdan aşağı, az ehtiyat]
     maps_to:
       - table: inventory_snapshot
         op: sql
-        sql: "({alias}.on_hand_qty < {alias}.safety_stock)"
+        # the latest snapshot: "is below now", not every day it ever was below
+        sql: "({alias}.on_hand_qty < {alias}.safety_stock AND {alias}.snapshot_date = (SELECT max(s2.snapshot_date) FROM main.inventory_snapshot s2 WHERE s2.snapshot_date <= DATE '{as_of_date}'))"
 
 # ---------------------------------------------------------------------------
 # Entities: business descriptions (complements canonical_schema descriptions)
@@ -358,7 +359,8 @@ financial_parameters:
   downtime_cost_per_hour:
     unit: currency/h
     aliases: [downtime cost per hour, downtime_cost_hour, downtime_cost_per_h, cost_per_downtime_hour, downtime cost rate,
-              dayanma xərci saat, dayanma xərci (saat), saatlıq dayanma xərci,
+              dayanma xərci saat, dayanma xərci (saat), saatlıq dayanma xərci, saatlıq dayanma dəyəri, dayanmanın saatlıq dəyəri,
+              dayanma saatının dəyəri, bir saatlıq dayanmanın dəyəri, hourly downtime cost, cost of an hour of downtime,
               стоимость простоя (час), стоимость простоя в час, стоимость часа простоя, стоимость простоя]
   downtime_cost_per_minute:
     unit: currency/min

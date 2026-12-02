@@ -142,7 +142,8 @@ def events_sql(sem: Any, table: str, window: dict[str, Any] | None, dims: dict[s
         return None
     t = sem.canonical.tables[table]
     cols = [c for c in t.columns]
-    sel = ", ".join(f"t.{c}" for c in cols) + ", t._record_id, t._source_file, t._source_sheet, t._source_row"
+    # _total: the full number of matching rows (the listing itself is capped by LIMIT)
+    sel = ", ".join(f"t.{c}" for c in cols) + ", t._record_id, t._source_file, t._source_sheet, t._source_row, count(*) OVER () AS _total"
     where = ["coalesce(t._is_duplicate, false) = false"] + _time_pred(sem, table, "t", window) \
         + _dim_filter(sem, table, "t", dims) + [f"({p})" for p in extra or []]
     tmp = sem.temporal.get(table)
@@ -429,6 +430,11 @@ def _lookup(b: _Builder, u: Understanding, sem: Any, dims: dict[str, list[str]],
     if event_tables:
         t = event_tables[0]
         b.add("sql_query", {"sql": list_sql(sem, t, win, dims, extra=u.value_filters.get(t)), "purpose": f"{t} records in scope"},
+              purpose=f"list {t}", interpret="events")
+    elif tables and u.value_filters.get(tables[0]):
+        # a specific record set was asked for (e.g. one business parameter): read exactly those rows
+        t = tables[0]
+        b.add("sql_query", {"sql": list_sql(sem, t, None, {}, extra=u.value_filters.get(t)), "purpose": f"{t} records"},
               purpose=f"list {t}", interpret="events")
     elif entity:
         b.add("graph_neighborhood", {"entity": entity, "hops": 1}, purpose="entity details and relations",

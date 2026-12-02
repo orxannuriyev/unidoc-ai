@@ -76,7 +76,7 @@ _NUM_RE = re.compile(
     r"(?<![\w.,])"
     r"(?P<num>[-+]?(?:\d{1,3}(?:[  ]\d{3})+(?:,\d+)?"          # 1 234,5 (nbsp groups)
     r"|\d{1,3}(?: \d{3})+,\d+"                                            # 1 234,5 (space groups, decimal comma)
-    r"|\d{1,3}(?: \d{3})+(?![\d.,])"                                       # 6 846, 10 000 (AZ/RU thousands, integer)
+    r"|\d{1,3}(?: \d{3})+(?!\d|[.,]\d)"                                    # 6 846, 10 000 (AZ/RU thousands, integer; a following ", " is punctuation)
     r"|\d{1,3}(?:,\d{3})+(?:\.\d+)?"                                      # 1,234.5
     r"|\d{1,3}(?:\.\d{3})+,\d+"                                           # 1.234,5
     r"|\d+(?:[.,]\d+)?))"

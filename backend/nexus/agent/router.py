@@ -85,6 +85,8 @@ _CUES: dict[str, list[tuple[str, float]]] = {
         ("risk", 3), ("riski", 3), ("proqnoz", 3), ("ehtimal", 2.5), ("gelen hefte", 2), ("gelen ay", 2),
         ("prioritet", 2.5), ("ustunluk", 2),
         ("prognoz", 3), ("veroyatnost", 2.5),
+        ("tomorrow", 3), ("will fail", 3), ("will break", 3), ("will stop", 3), ("next failure", 3),
+        ("sabah", 3), ("xarab olacaq", 3), ("dayanacaq", 3), ("sinacaq", 3), ("gelecekde", 2.5), ("olacaq", 1.5),
     ],
     "what_if": [
         ("what if", 4), ("what would happen", 4), ("scenario", 3), ("simulate", 3), ("simulation", 3),
@@ -388,6 +390,24 @@ def route(ctx: Any, question: str, *, history: list[dict[str, Any]] | None = Non
     # question carries real anomaly cues (the bare word "trend" scores 1)
     if intent == "anomaly" and u.time_grain and u.metrics and scores.get("anomaly", 0) <= 1.0:
         intent = "kpi_query"
+    # "which orders did the stop put at risk?" is about realised exposure (past tense), not a forecast
+    if intent == "risk_forecast" and _tense(norm) == "past" and not any(
+            _phrase_hit(norm, stems, w) for w in ("proqnoz", "forecast", "predict", "probability", "ehtimal", "likely", "prognoz")):
+        intent = "impact"
+        u.notes.append("risk wording in past tense: treated as realised impact")
+    # an explicit business parameter ("cost of one downtime hour on BKU-L1"): read it, never compute a substitute
+    if sem is not None and intent not in ("what_if", "risk_forecast"):
+        fp = _financial_parameter(sem, norm, stems)
+        if fp:
+            intent = "lookup"
+            u.metrics = []
+            u.tables = ["financial_parameter"]
+            pred = [f"t.parameter = '{fp}'"]
+            scoped = [n.split(":", 1)[1].replace("'", "") for n in u.resolved if n.split(":", 1)[0] in ("ProductionLine", "Site", "Equipment")]
+            if scoped:
+                pred.append("(t.scope IN (" + ", ".join(f"'{x}'" for x in scoped) + ") OR t.scope = '*')")
+            u.value_filters["financial_parameter"] = pred
+            u.notes.append(f"business parameter {fp}")
     # data the platform does not hold (energy, emissions, ...): say so instead of answering from unrelated tables
     if not u.metrics and intent not in ("what_if", "risk_forecast"):
         from nexus.agent.integrity import detect_missing_concept
@@ -597,6 +617,28 @@ def _ancestor_of_class(ctx: Any, nid: str, cls: str, depth: int = 3) -> str | No
                 nxt.append(u)
         frontier = nxt
     return None
+
+
+_PAST = re.compile(r"\b\w+(ib|ıb|ub|üb|di|dı|du|dü|ti|tı|tu|tü)\b|\b(did|was|were|has|have|had|caused|affected|put)\b")
+_FUTURE = re.compile(r"\b\w+(acaq|əcək|ecek|acak)\b|\b(will|going to|tomorrow|next|sabah|gelen|gələn)\b")
+
+
+def _tense(norm: str) -> str | None:
+    f, p = bool(_FUTURE.search(norm)), bool(_PAST.search(norm))
+    return "future" if f else ("past" if p else None)
+
+
+def _financial_parameter(sem: Any, norm: str, stems: set[str]) -> str | None:
+    """Name of the business parameter the question asks for, matched on word stems of its aliases."""
+    best, best_len = None, 0
+    for name, spec in ((sem.raw.get("financial_parameters") or {}).items()):
+        for alias in [name.replace("_", " "), *[str(a) for a in (spec.get("aliases") or [])]]:
+            words = [w for w in _norm(alias).replace("(", " ").replace(")", " ").split() if len(w) > 2]
+            if len(words) < 2:
+                continue
+            if all(_phrase_hit(norm, stems, w) for w in words) and len(words) > best_len:
+                best, best_len = name, len(words)
+    return best
 
 
 _NODE_META = {"cls", "id", "label", "valid_from", "valid_to", "record_ids", "aliases", "node_id", "source", "props"}

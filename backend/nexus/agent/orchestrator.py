@@ -689,9 +689,12 @@ class Orchestrator:
         lines: list[str] = []
         if parsed.get("headline"):
             head = str(parsed["headline"]).strip()
+            # ids the model wrote inside the headline are moved to the citation list (rendered once)
+            inline_head = re.findall(r"E\d+", " ".join(re.findall(r"\[((?:E\d+\s*[,;]?\s*)+)\]", head)))
+            head = re.sub(r"\s*\[(?:E\d+\s*[,;]?\s*)+\]", "", head).strip()
             # the headline summarises claims: cite the claims that state the same numbers
             hn = {round(v, 6) for n in parse_numbers(head) for v in n.values}
-            cites: list[str] = []
+            cites: list[str] = list(inline_head)
             for sec in parsed.get("sections") or []:
                 for cl in sec.get("claims") or []:
                     cn = {round(v, 6) for n in parse_numbers(str(cl.get("text") or "")) for v in n.values}

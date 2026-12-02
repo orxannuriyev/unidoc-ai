@@ -46,6 +46,7 @@ _T: dict[str, dict[str, str]] = {
         "event": "{subject} — {category}stop of {duration} minutes, {start} to {end} UTC{desc}",
         "event_point": "{subject}: {label} at {start} UTC{reason}{desc}",
         "events_count": "{n} {table} records found in this period{more}",
+        "events_count_all": "{n} {table} records found in all loaded data (no period given){more}",
         "more": " (largest listed first)",
         "failure": "Failure {fid} on {equipment}{component}: failure mode '{mode}', detected {ts} UTC{cause}",
         "cause_doc": "; documented cause: '{cause}'",
@@ -86,6 +87,7 @@ _T: dict[str, dict[str, str]] = {
         "event": "{subject} — {category}dayanma: {duration} dəqiqə, {start} – {end} UTC{desc}",
         "event_point": "{subject}: {label}, {start} UTC{reason}{desc}",
         "events_count": "Bu dövrdə {n} {table} qeydi tapıldı{more}",
+        "events_count_all": "Bütün yüklənmiş datada {n} {table} qeydi tapıldı (dövr göstərilməyib){more}",
         "more": " (ən böyükləri əvvəldə)",
         "failure": "{equipment} üzərində {fid} nasazlığı{component}: nasazlıq növü '{mode}', aşkarlanma {ts} UTC{cause}",
         "cause_doc": "; sənədləşdirilmiş səbəb: '{cause}'",
@@ -313,6 +315,9 @@ _TABLE_NOUN = {  # canonical tables -> plain nouns for narration
     "maintenance_work_order": ("maintenance order", "təmir sifarişi"), "quality_inspection": ("quality check", "keyfiyyət yoxlaması"),
     "sales_order": ("customer order", "müştəri sifarişi"), "production_run": ("production run", "istehsal"),
     "sensor_reading": ("sensor reading", "sensor ölçüsü"), "inventory_snapshot": ("stock", "anbar"), "defect": ("defect", "qüsur"),
+    "financial_parameter": ("business parameter", "biznes parametri"), "equipment": ("machine", "avadanlıq"),
+    "product": ("product", "məhsul"), "customer": ("customer", "müştəri"), "line": ("production line", "istehsal xətti"),
+    "operator": ("operator", "operator"), "component": ("component", "komponent"), "sensor": ("sensor", "sensor"),
 }
 
 
@@ -345,9 +350,13 @@ def interpret_events(o: Outcome, c: Collector) -> None:
     _, rows = _rows(res)
     if not rows:
         return
-    n = len(rows)
+    total = rows[0].get("_total") if isinstance(rows[0], dict) else None
+    n = int(total) if isinstance(total, (int, float)) and total >= len(rows) else len(rows)
     more = t(c.lang, "more") if n > 1 else ""
-    c.add_finding(t(c.lang, "events_count", n=n, table=_table_noun(table, c.lang), more=more), FindingStatus.verified, sql_ev,
+    sql = ((res.data or {}).get("sql") or "") if isinstance(res.data, dict) else ""
+    windowed = bool(c.focus.get("window")) or bool(re.search(r"\b(start_ts|end_ts|ts|order_date|snapshot_date|detected_ts|created_ts|inspection_ts|start_time)\s*(>=|<|<=|>)", sql))
+    key = "events_count" if windowed else "events_count_all"
+    c.add_finding(t(c.lang, key, n=n, table=_table_noun(table, c.lang), more=more), FindingStatus.verified, sql_ev,
                   o.step.section if o.step else "what_happened")
     top = rows[0]
     rid_ev = c.add_row_evidence(top, table, sql_ev[0] if sql_ev else None, res.tool)
@@ -359,6 +368,13 @@ def interpret_events(o: Outcome, c: Collector) -> None:
         cat = (f"{cat_az.get(cat_raw.lower(), cat_raw)} " if c.lang == "az" else f"{cat_raw} ") if cat_raw else ""
         claim = t(c.lang, "event", subject=_subject(top, c.lang), category=cat, duration=fmt_num(top["duration_min"], c.lang),
                   start=_fmt_ts(top.get("start_ts")), end=_fmt_ts(top.get("end_ts")), reason=reason, desc=desc)
+    elif "parameter" in top and "value" in top:
+        # business parameters: state the value itself (as recorded), with its scope and unit
+        unit = f" {top.get('unit')}" if top.get("unit") else ""
+        scope = top.get("scope") or "*"
+        scope_txt = ("bütün obyektlər" if c.lang == "az" else "all") if scope == "*" else scope
+        claim = (f"{top['parameter']} ({scope_txt}) = {fmt_num(top['value'], c.lang)}{unit}"
+                 + (f" — \"{_clip(top.get('note'), 120)}\"" if top.get("note") else ""))
     else:
         tcol = next((k for k in top if k.endswith("_ts") or k.endswith("_date")), None)
         label = next((str(top[k]) for k in ("failure_mode", "wo_type", "result", "status", "category") if top.get(k)), table or "")
