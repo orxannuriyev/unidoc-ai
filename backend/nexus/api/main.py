@@ -252,6 +252,28 @@ def create_app(settings: Settings | None = None) -> FastAPI:
               analytics.router, reports.router, memory.router, connectors.router, public_api.router):
         app.include_router(r, prefix=API_PREFIX)
 
+    # Public demo: visitors coming through a tunnel (host is not localhost) may only read and ask questions.
+    # Uploads, deletes, rebuilds, connectors, API keys, rules and memory edits stay local-only; AI mode is
+    # switched to Standard so public traffic never spends LLM credits. Enabled with NEXUS_PUBLIC_DEMO=1.
+    import os as _os
+
+    if _os.environ.get("NEXUS_PUBLIC_DEMO") == "1":
+        _ALLOWED_POST = ("/api/copilot/ask", "/api/copilot/ask/stream")
+
+        @app.middleware("http")
+        async def _public_guard(request: Request, call_next):  # type: ignore[no-untyped-def]
+            host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(":")[0].lower()
+            public = host not in ("localhost", "127.0.0.1", "::1", "")
+            if public:
+                path = request.url.path
+                blocked = (path.startswith(f"{API_PREFIX}/connectors") or path.startswith(f"{API_PREFIX}/integration")
+                           or (request.method in ("POST", "PUT", "DELETE", "PATCH") and path not in _ALLOWED_POST
+                               and not path.startswith(f"{API_PREFIX}/v1/")))
+                if blocked:
+                    return _err(403, "public_demo_read_only", "This public demo is read-only: you can ask questions and explore answers.")
+                request.scope.setdefault("state", {})["public_demo"] = True
+            return await call_next(request)
+
     # request id + streaming body limit (+1 MB allowance for multipart framing)
     app.add_middleware(RequestContextMiddleware, upload_limit=int(s.upload_max_mb) * 1024 * 1024 + 1024 * 1024)
     # outermost, so every response (including 413s from the limit) carries CORS headers

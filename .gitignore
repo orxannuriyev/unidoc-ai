@@ -17,3 +17,4 @@ pitch-video/assets/rec/
 pitch-video/audio/*.wav
 pitch-video/.hyperframes/
 pitch-video/renders/
+share/

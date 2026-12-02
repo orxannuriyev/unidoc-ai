@@ -14,7 +14,7 @@ import threading
 import time
 from typing import Any, Iterator
 
-from fastapi import Query, APIRouter, Depends, Path
+from fastapi import Request, Query, APIRouter, Depends, Path
 from fastapi.responses import StreamingResponse
 
 from nexus.core.audit import audit_event
@@ -51,8 +51,10 @@ def _finish(state: AppState, req: AskRequest, answer: Any, conv: str, actor: str
 
 
 @router.post("/copilot/ask")
-def ask(req: AskRequest, state: AppState = Depends(get_state), actor: str = Depends(get_actor)) -> dict[str, Any]:
+def ask(req: AskRequest, request: Request, state: AppState = Depends(get_state), actor: str = Depends(get_actor)) -> dict[str, Any]:
     """Run one investigation and return the evidence-backed Answer (plus ``answer_id`` / ``conversation_id``)."""
+    if (request.scope.get("state") or {}).get("public_demo"):
+        req = req.model_copy(update={"mode": "offline"})       # public visitors never spend AI credits
     ctx, orch, conv = _prepare(state, req)
     t0 = time.perf_counter()
     try:
@@ -75,9 +77,11 @@ def _sse(event: str, data: Any, eid: int | None = None) -> str:
 
 
 @router.post("/copilot/stream")
-def stream(req: AskRequest, state: AppState = Depends(get_state), actor: str = Depends(get_actor)) -> StreamingResponse:
+def stream(req: AskRequest, request: Request, state: AppState = Depends(get_state), actor: str = Depends(get_actor)) -> StreamingResponse:
     """Server-Sent Events: orchestrator events (status, understanding, plan, tool_call, tool_result, evidence,
     finding, answer_delta, error) followed by one final ``answer`` event and a ``done`` event."""
+    if (request.scope.get("state") or {}).get("public_demo"):
+        req = req.model_copy(update={"mode": "offline"})
     ctx, orch, conv = _prepare(state, req)
     q: queue.Queue[tuple[str, Any]] = queue.Queue(maxsize=10_000)
     cancelled = threading.Event()
