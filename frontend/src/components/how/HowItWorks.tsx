@@ -15,10 +15,11 @@ import { useTx } from "@/lib/i18n";
 import { useCountUp } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 import type { Answer } from "@/lib/api/types";
-import { STORY, StepStory } from "./StepStory";
+import { STORY } from "./StepStory";
+import { ChainFlow } from "./ChainFlow";
 
 type Tone = "blue" | "indigo" | "green" | "amber" | "red" | "violet" | "cyan" | "slate";
-const STEP_MS = 6500;
+const STEP_MS = 5000;
 
 const EXAMPLES: [string, string][] = [
   ["Did our sales fall last month?", "Keçən ay satışlarımız düşdümü?"],
@@ -134,9 +135,7 @@ export function HowItWorks() {
     <div className="mx-auto w-full max-w-[1200px] px-4 pb-14 pt-6 md:px-6">
       <header className="nx-anim mb-5">
         <h1 className="text-[28px] font-semibold tracking-tight text-primary md:text-[32px]">{tx("How it works", "Necə işləyir")}</h1>
-        <p className="mt-1.5 max-w-3xl text-[15.5px] leading-6 text-secondary">{tx(
-          "Nine steps from scattered files to a verified answer — one at a time. Use Next, click a step number, or let it play.",
-          "Dağınıq fayllardan təsdiqlənmiş cavaba 9 addım — bir-bir. «Növbəti» düyməsini basın, addım nömrəsinə klikləyin və ya avtomatik izləyin.")}</p>
+        <p className="mt-1 text-[15px] text-secondary">{tx("From scattered files to a verified answer — 9 links.", "Dağınıq fayllardan təsdiqlənmiş cavaba — 9 halqa.")}</p>
       </header>
 
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -147,15 +146,14 @@ export function HowItWorks() {
       </div>
 
       <div ref={story} className="scroll-mt-24">
-        <StepStory index={index} onIndex={setIndex} playing={playing} onPlaying={setPlaying} lang={lang} real={real} />
+        <ChainFlow index={index} onIndex={setIndex} playing={playing} onPlaying={setPlaying} lang={lang} real={real} />
       </div>
 
       <section className="nx-card nx-anim mt-4 p-5 md:p-6">
         <div className="flex flex-wrap items-start gap-4">
           <div className="min-w-0 flex-1">
             <h3 className="flex items-center gap-2 text-[17px] font-semibold text-primary"><Icon name="play" size={16} className="text-accent-fg" />{tx("Trace a real question", "Real sualı izlə")}</h3>
-            <p className="mt-1 text-[13.5px] leading-5 text-secondary">{tx("Runs a real investigation on the loaded data (Standard mode, no AI cost) and walks through steps 5–9 with the real values.",
-              "Yüklənmiş data üzərində real araşdırma aparır (Standart rejim, AI xərci yoxdur) və 5–9-cu addımları real dəyərlərlə göstərir.")}</p>
+
           </div>
           {run.data && (
             <a href={`/investigations/${run.data.answer_id}`} className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-accent-fg hover:underline">

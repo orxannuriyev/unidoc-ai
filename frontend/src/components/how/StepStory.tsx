@@ -71,8 +71,8 @@ function Pop({ i, children, className }: { i: number; children: React.ReactNode;
 function VSources({ l }: { l: 0 | 1 }) {
   const files: [string, string][] = [["Excel", "#16a34a"], ["CSV", "#0d9488"], ["PDF", "#dc2626"], ["1C", "#f59e0b"], ["SAP", "#2563eb"], ["SQL", "#7c3aed"], ["API", "#0891b2"]];
   return (
-    <div className="flex h-full items-center gap-6">
-      <div className="grid flex-1 grid-cols-2 gap-2.5 sm:grid-cols-3">
+    <div className="flex h-full items-center gap-3">
+      <div className="grid min-w-0 flex-1 grid-cols-2 gap-2">
         {files.map(([n, c], i) => (
           <Pop key={n} i={i}>
             <div className="nx-how-fly flex items-center gap-2 rounded-xl border bg-surface px-3 py-2.5 shadow-sm" style={{ borderColor: c, animationDelay: `${1.8 + i * 0.25}s` }}>
@@ -84,7 +84,7 @@ function VSources({ l }: { l: 0 | 1 }) {
       </div>
       <Icon name="arrowRight" size={26} className="nx-how-nudge shrink-0 text-accent-fg" />
       <Pop i={7} className="shrink-0">
-        <div className="grid h-28 w-28 place-items-center rounded-3xl bg-gradient-to-br from-[#3b82f6] to-[#1e40af] text-center text-[13px] font-bold text-[#ffffff] shadow-[0_12px_30px_rgba(37,99,235,.4)]">
+        <div className="grid h-24 w-24 place-items-center rounded-3xl bg-gradient-to-br from-[#3b82f6] to-[#1e40af] text-center text-[13px] font-bold text-[#ffffff] shadow-[0_12px_30px_rgba(37,99,235,.4)]">
           UniDocAI<br /><span className="text-[11px] font-medium opacity-80">{l ? "qəbul edir" : "takes in"}</span>
         </div>
       </Pop>
@@ -275,7 +275,7 @@ function VAnswer({ l }: { l: 0 | 1 }) {
   );
 }
 
-const PICTURES: Record<string, (p: { l: 0 | 1 }) => React.ReactElement> = {
+export const PICTURES: Record<string, (p: { l: 0 | 1 }) => React.ReactElement> = {
   sources: VSources, read: VRead, quality: VQuality, model: VModel, question: VQuestion,
   understand: VUnderstand, compute: VCompute, verify: VVerify, answer: VAnswer,
 };
