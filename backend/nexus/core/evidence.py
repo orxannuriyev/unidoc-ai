@@ -138,6 +138,8 @@ class TraceStep(BaseModel):
     output_summary: str | None = None
     status: str | None = None
     elapsed_ms: float | None = None
+    at_ms: float | None = Field(default=None, description="time since the investigation started when the step was recorded")
+    evidence_ids: list[str] = Field(default_factory=list, description="evidence this step added to the ledger")
 
 
 class Visual(BaseModel):

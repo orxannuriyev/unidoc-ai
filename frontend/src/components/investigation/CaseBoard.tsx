@@ -22,6 +22,7 @@ import { cn } from "@/lib/cn";
 import { ResultSummary } from "./ResultSummary";
 import { PrimaryVisual, SecondaryVisuals } from "./VisualPanel";
 import { ConflictsBlock, GapsBlock } from "./IntegrityPanel";
+import { InvestigationReplay } from "./InvestigationReplay";
 import { LogoMark } from "@/components/brand/Logo";
 
 const STATUS_ORDER: FindingStatus[] = ["verified", "inferred", "insufficient_evidence"];
@@ -325,6 +326,7 @@ function AnalysisCard({ answer, detailsOpen, onToggleDetails }: {
         <PrimaryVisual answer={answer} />
         <GapsBlock answer={answer} />
         <SecondaryVisuals answer={answer} />
+        <InvestigationReplay answer={answer} />
 
         {recs.length > 0 && (
           <section className="mt-5 rounded-2xl bg-accent-subtle p-5">

@@ -146,6 +146,10 @@ export interface TraceStep {
   output_summary?: string | null;
   status?: string | null;
   elapsed_ms?: number | null;
+  /** ms since the investigation started (real execution timing) */
+  at_ms?: number | null;
+  /** evidence this step added */
+  evidence_ids?: string[];
 }
 
 export type AnswerMode = "llm" | "offline";

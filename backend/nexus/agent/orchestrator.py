@@ -108,9 +108,10 @@ class _Run:
             log.debug("event listener failed: %s", e)
 
     def step(self, kind: str, name: str, *, input: Any = None, output_summary: str | None = None,
-             status: str | None = None, elapsed_ms: float | None = None) -> None:
+             status: str | None = None, elapsed_ms: float | None = None, evidence_ids: list[str] | None = None) -> None:
         self.trace.append(TraceStep(step=len(self.trace) + 1, kind=kind, name=name, input=input,  # type: ignore[arg-type]
-                                    output_summary=output_summary, status=status, elapsed_ms=elapsed_ms))
+                                    output_summary=output_summary, status=status, elapsed_ms=elapsed_ms,
+                                    at_ms=round((time.perf_counter() - self.t0) * 1000, 1), evidence_ids=evidence_ids or []))
 
 
 class Orchestrator:
@@ -291,7 +292,7 @@ class Orchestrator:
         run.ledger.absorb(res)
         new_ids = list(run.ledger.items)[before:]
         run.step("tool_call", name, input=_jsonable(params), output_summary=res.summary[:300], status=res.status,
-                 elapsed_ms=res.elapsed_ms)
+                 elapsed_ms=res.elapsed_ms, evidence_ids=new_ids)
         run.emit({"type": "tool_result", "id": cid, "tool": name, "status": res.status, "summary": res.summary[:500],
                   "evidence_ids": new_ids, "elapsed_ms": res.elapsed_ms, "warnings": res.warnings[:5]})
         for eid in new_ids:
