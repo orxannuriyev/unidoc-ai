@@ -308,7 +308,9 @@ def interpret_kpi(o: Outcome, c: Collector) -> None:
     scope_parts = [f"{k}={','.join(map(str, v))}" for k, v in (d.get("filters") or {}).items() if v]
     tr = d.get("time_range") or {}
     if tr:
-        scope_parts.append(tr.get("label") or f"{tr.get('start')}..{tr.get('end')}")
+        from nexus.semantic.timeparse import display_label  # noqa: PLC0415
+
+        scope_parts.append(display_label(tr.get("label"), c.lang) or f"{tr.get('start')}..{tr.get('end')}")
     scope = "; ".join(scope_parts) or ("bütün məlumatlar" if c.lang == "az" else "all data")
     section = o.step.section if o.step else "what_happened"
     # a period that starts after the data ends has NO data — never report it as 0

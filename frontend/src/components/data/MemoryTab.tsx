@@ -12,6 +12,7 @@ import { ErrorState, InlineLoading } from "@/components/ui/States";
 import { formatTs } from "@/lib/format";
 import { useT, useTx } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
+import { RulesCard } from "./RulesCard";
 
 export function MemoryTab() {
   const tx = useTx();
@@ -46,6 +47,8 @@ export function MemoryTab() {
           "Sistemə zavodunuzun öz sözlərini öyrədin. Termin yalnız siz təsdiqlədikdən sonra istifadə olunur; təkliflər (AI və ya ad oxşarlığı) sadəcə təklifdir, özbaşına tətbiq edilmir. Hər qərar geri alına bilər.",
         )}</p>
       </div>
+
+      <RulesCard metrics={d?.metrics ?? []} />
 
       <section className="nx-card nx-anim p-6">
         <h2 className="text-[19px] font-semibold text-primary">{tx("Teach a term", "Termin öyrət")}</h2>

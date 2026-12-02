@@ -256,7 +256,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(RequestContextMiddleware, upload_limit=int(s.upload_max_mb) * 1024 * 1024 + 1024 * 1024)
     # outermost, so every response (including 413s from the limit) carries CORS headers
     app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_credentials=False,
-                       allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+                       allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
                        allow_headers=["Content-Type", "X-Request-ID", "X-User", "Accept", "Last-Event-ID"],
                        expose_headers=["X-Request-ID", "Content-Disposition", "Location"])
     return app

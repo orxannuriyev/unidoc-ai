@@ -216,7 +216,7 @@ export interface MemoryState {
   column_mappings: Record<string, unknown>[];
   table_mappings: Record<string, unknown>[];
   entity_aliases: { entity_type: string; alias: string; canonical_id: string; status: string; by: string; at: string; note?: string | null }[];
-  metrics: { metric: string; label: Record<string, string>; formula: string }[];
+  metrics: { metric: string; label: Record<string, string>; formula: string; unit?: string; direction?: string }[];
 }
 export interface TermSuggestion { metric: string; label: string; why?: string | null; confidence?: string | null; source: "ai" | "similarity" }
 export const getMemory = (o: Sig = {}) => api<MemoryState>("/api/memory", o);
@@ -225,3 +225,13 @@ export const teachTerm = (body: { term: string; metric: string; lang: string; so
 export const changeTerm = (id: string, action: "revoke" | "restore", o: Sig = {}) => api<TaughtTerm>(`/api/memory/terms/${enc(id)}/${action}`, { method: "POST", ...o });
 export const suggestTerm = (body: { term: string; lang: string; use_ai: boolean }, o: Sig = {}) =>
   api<{ term: string; ai_available: boolean; suggestions: TermSuggestion[] }>("/api/memory/suggest", { method: "POST", body, timeoutMs: 60_000, ...o });
+
+// ------------------------------------------------------------------------------------------ business rules
+export type KpiTarget = { target: number | null; direction?: string; note?: string };
+export type BusinessRules = {
+  kpi_targets: Record<string, KpiTarget>;
+  freshness: { warn_after_days: number };
+  privacy: { sensitive_columns: string[]; mask_emails: boolean; mask_phones: boolean };
+};
+export const getRules = (o?: { signal?: AbortSignal }) => api<BusinessRules>("/api/rules", { signal: o?.signal });
+export const putRules = (body: Partial<BusinessRules>) => api<BusinessRules>("/api/rules", { method: "PUT", body });

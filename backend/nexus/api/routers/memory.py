@@ -52,7 +52,7 @@ def _refresh(state: AppState) -> None:
 def get_memory(state: AppState = Depends(get_state)) -> dict[str, Any]:
     ov = get_override_store(state.settings).load()
     base = _base_layer()
-    catalog = [{"metric": n, "label": m.label, "formula": m.formula} for n, m in base.metrics.items()]
+    catalog = [{"metric": n, "label": m.label, "formula": m.formula, "unit": m.unit, "direction": m.direction} for n, m in base.metrics.items()]
     return {
         "terms": [t.model_dump() for t in reversed(ov.terms)],
         "column_mappings": [o.model_dump() for o in reversed(ov.column_mappings)],
@@ -124,7 +124,10 @@ def put_rules(req: RulesRequest, state: AppState = Depends(get_state), actor: st
         if name not in base.metrics:
             raise ApiError(422, "unknown_metric", f"unknown metric {name!r}")
         t = spec.get("target")
-        if not isinstance(t, (int, float)) or t < 0:
+        if t is None:   # removing a target: stored as null so the default does not come back
+            cur["kpi_targets"][name] = {"target": None}
+            continue
+        if not isinstance(t, (int, float)) or isinstance(t, bool) or t < 0:
             raise ApiError(422, "bad_target", f"target of {name} must be a non-negative number")
         cur["kpi_targets"][name] = {**cur["kpi_targets"].get(name, {}), **spec}
     if req.freshness:

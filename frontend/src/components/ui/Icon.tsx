@@ -49,6 +49,7 @@ const PATHS = {
   edge: "M4.5 4.5h3v3h-3zM12.5 12.5h3v3h-3zM7.5 7.5l5 5",
   // product icons (round caps)
   check: "M4.5 10.5l3.5 3.5 7.5-8",
+  plus: "M10 4v12M4 10h12",
   checkCircle: "M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM7 10.2l2 2 4-4.4",
   alertCircle: "M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM10 6.5v4M10 13.5v.01",
   help: "M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM8 8a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.5M10 14v.01",

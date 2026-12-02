@@ -521,3 +521,34 @@ def resolve_time(text: str, as_of: Any = None) -> TimeRange | None:
     """The first time expression in ``text`` (after range combination), or ``None``."""
     found = parse_time_expressions(text, as_of)
     return found[0] if found else None
+
+
+# ------------------------------------------------------------------------------------------ display (AZ)
+_AZ_MONTHS = ["", "Yanvar", "Fevral", "Mart", "Aprel", "May", "İyun", "İyul", "Avqust", "Sentyabr", "Oktyabr",
+              "Noyabr", "Dekabr"]
+_AZ_PHRASES = [
+    (r"\bday before yesterday\b", "srağagün"), (r"\byesterday\b", "dünən"), (r"\btoday\b", "bu gün"),
+    (r"\bthis week\b", "bu həftə"), (r"\blast week\b", "ötən həftə"), (r"\bpast 7 days\b", "son 7 gün"),
+    (r"\bthis month\b", "bu ay"), (r"\blast month\b", "ötən ay"), (r"\bthis quarter\b", "bu rüb"),
+    (r"\blast quarter\b", "ötən rüb"), (r"\bthis year\b", "bu il"), (r"\blast year\b", "ötən il"),
+    (r"\blast (\d+) hours \(until ([^)]+)\)", r"son \1 saat (\2 tarixinədək)"),
+    (r"\blast (\d+) days?\b", r"son \1 gün"), (r"\blast (\d+) weeks?\b", r"son \1 həftə"),
+    (r"\blast (\d+) months?\b", r"son \1 ay"), (r"\b(\d+) days ago\b", r"\1 gün əvvəl"),
+    (r"\b(\d+) weeks ago\b", r"\1 həftə əvvəl"), (r"\b(\d+) months ago\b", r"\1 ay əvvəl"),
+    (r"\bISO week\b", "ISO həftə"), (r"^since (.+)$", r"\1 tarixindən bəri"),
+    (r"\bMonday\b", "Bazar ertəsi"), (r"\bTuesday\b", "Çərşənbə axşamı"), (r"\bWednesday\b", "Çərşənbə"),
+    (r"\bThursday\b", "Cümə axşamı"), (r"\bFriday\b", "Cümə"), (r"\bSaturday\b", "Şənbə"), (r"\bSunday\b", "Bazar"),
+]
+
+
+def display_label(label: str | None, lang: str = "en") -> str | None:
+    """A window label for people. Labels are built in English (stable for logs/tests); AZ answers show them in AZ.
+    Only words change — dates and numbers are kept exactly."""
+    if not label or lang != "az":
+        return label
+    out = label
+    for pat, rep in _AZ_PHRASES:
+        out = re.sub(pat, rep, out)
+    for i, name in enumerate(_MONTH_NAMES_EN[1:], 1):
+        out = re.sub(rf"\b{name}\b", _AZ_MONTHS[i], out)
+    return out

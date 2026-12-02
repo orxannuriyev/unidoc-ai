@@ -24,6 +24,8 @@ import time
 from datetime import datetime, timedelta
 from typing import Any, Callable, Literal
 
+from nexus.semantic.timeparse import display_label
+from nexus.agent.integrity import tool_label
 from nexus.agent.integrity import collect_conflicts, collect_gaps
 from nexus.agent.visuals import select_visuals
 from nexus.core.evidence import (
@@ -535,9 +537,9 @@ class Orchestrator:
         w = u.time_window
         if w:
             tz = w.get("timezone")
-            out.append(narrate.t(u.language, "assumption_window", label=w.get("label"), start=str(w.get("start"))[:16],
+            out.append(narrate.t(u.language, "assumption_window", label=display_label(w.get("label"), u.language), start=str(w.get("start"))[:16],
                                  end=str(w.get("end"))[:16], as_of=str(u.as_of)[:16])
-                       + (f" ({tz} calendar)" if tz and tz != "UTC" else ""))
+                       + ((f" ({tz} təqvimi)" if u.language == "az" else f" ({tz} calendar)") if tz and tz != "UTC" else ""))
         elif u.intent in ("root_cause", "timeline", "impact"):
             out.append("Zaman pəncərəsi verilmədi: bütün qeydə alınmış hadisələrə baxıldı (ən böyükləri əvvəldə)."
                        if u.language == "az" else
@@ -790,7 +792,8 @@ class Orchestrator:
             tried = [o.step.purpose or o.result.tool for o in run.outcomes][:8]
             if tried:
                 body += "\n\n" + ("Yoxlanıldı: " if u.language == "az" else "Checked: ") + "; ".join(
-                    f"{o.result.tool} ({o.result.status})" for o in run.outcomes[:8])
+                    tool_label(o.result.tool, getattr(o.result.status, "value", o.result.status), u.language == "az")
+                    for o in run.outcomes[:8])
             if uncertainty:
                 body += "\n\n" + "\n".join(f"- {x}" for x in uncertainty[:8])
             clean_md = body

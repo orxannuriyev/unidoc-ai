@@ -224,7 +224,22 @@ _TOOL_NAME = {
     "anomaly_detect": ("Anomaly check", "Anomaliya yoxlaması"),
     "document_search": ("Document search", "Sənəd axtarışı"),
     "event_timeline": ("Timeline", "Zaman xətti"),
+    "sql_query": ("Data query", "Data sorğusu"),
+    "graph_query": ("Knowledge-graph query", "Bilik qrafı sorğusu"),
+    "entity_resolve": ("Name matching", "Ad uyğunlaşdırması"),
+    "schema_discover": ("Data catalogue", "Data kataloqu"),
+    "source_records": ("Source records", "Mənbə qeydləri"),
+    "chart_build": ("Chart", "Qrafik"),
+    "evidence_verify": ("Evidence check", "Sübut yoxlaması"),
 }
+_STATUS_NAME = {"ok": ("result", "nəticə var"), "no_match": ("nothing matched", "uyğunluq yoxdur"),
+                "error": ("error", "xəta"), "insufficient_evidence": ("not enough evidence", "sübut azdır")}
+
+
+def tool_label(tool: str, status: str, az: bool) -> str:
+    n = _TOOL_NAME.get(tool, (tool, tool))[1 if az else 0]
+    st = _STATUS_NAME.get(str(status), (str(status), str(status)))[1 if az else 0]
+    return f"{n} ({st})"
 
 
 def _no_match_detail(tool: str, summary: str, az: bool) -> str:
