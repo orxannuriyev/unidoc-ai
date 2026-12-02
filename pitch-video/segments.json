@@ -1,0 +1,23 @@
+{"clips":[
+ {"src":"how.mp4","at":0,"dur":15,"from":0.5,"rate":2.5},
+ {"src":"demo.mp4","at":15,"dur":6,"from":6.5},
+ {"src":"demo.mp4","at":21,"dur":9,"from":37.6,"rate":1.4},
+ {"src":"demo.mp4","at":30,"dur":9,"from":57.5,"rate":2},
+ {"src":"demo.mp4","at":39,"dur":3,"from":90.0},
+ {"src":"demo.mp4","at":42,"dur":10,"from":124,"rate":2},
+ {"src":"overview.mp4","at":52,"dur":7,"from":9,"rate":1.6},
+ {"src":"graph.mp4","at":59,"dur":5,"from":7,"rate":1.6},
+ {"src":"data.mp4","at":64,"dur":6,"from":30,"rate":1.6}],
+ "callouts":[
+ {"t":"Necə işləyir","s":"dağınıq fayldan təsdiqlənmiş cavaba — 9 addım","a":1,"b":14.6},
+ {"t":"Sual — adi dildə","s":"“Dünən istehsal niyə dayandı?”","a":15.5,"b":20.8},
+ {"t":"Kök səbəb tapıldı","s":"kompressor podşipniki · 455 dəqiqə dayanma","a":22,"b":29.8},
+ {"t":"Bir klik — orijinal sənəd","s":"təxmin yox, sübut","a":31,"b":38.8},
+ {"t":"Biznes təsiri","s":"6 846 ədəd məhsul · 31 850 AZN","a":40,"b":51.8},
+ {"t":"Ümumi baxış","s":"bütün xətlər bir ekranda","a":52.5,"b":58.8},
+ {"t":"Əlaqələr","s":"avadanlıq dayansa, nə təsirlənir","a":59.3,"b":63.8},
+ {"t":"İnsan təsdiqi","s":"şübhəli adlar avtomatik birləşdirilmir","a":64.3,"b":69.9}],
+ "steps":["Necə işləyir","Sual","Cavab","Sübut","Təsir","Funksiyalar"],
+ "step_at":[0,15,21,30,39,52],
+ "cam":[[960,640,1.25,15.3,1.0],[960,450,1,20.5,0.4]],
+ "vo":[{"id":"vo1","at":36.5},{"id":"vo2","at":51.2},{"id":"vo3","at":57.2},{"id":"vo4","at":66.3},{"id":"vo5","at":75.2},{"id":"vo6","at":88.2}]}
