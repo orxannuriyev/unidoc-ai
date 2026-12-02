@@ -526,3 +526,5 @@ details.nx-card[open] > summary::after { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) {
   .nx-how-dash, .nx-how-dash-slow, .nx-how-chip, .nx-how-card, .nx-how-ring::before, .nx-how-ring .nx-how-icon, .nx-how-scan::after { animation: none !important; }
 }
+@keyframes nx-how-timer { from { width: 0; } to { width: 100%; } }
+.nx-how-timer > div { animation: nx-how-timer 3.2s linear both; }

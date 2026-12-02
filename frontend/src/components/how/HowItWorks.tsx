@@ -211,7 +211,10 @@ export function HowItWorks() {
   const lang: 0 | 1 = tx("en", "az") === "az" ? 1 : 0;
   const status = useStatus();
   const sources = useSources();
-  const [sel, setSel] = useState("question");
+  const [sel, setSelRaw] = useState("sources");
+  const [playing, setPlaying] = useState(true);
+  // a click on a step takes over from the automatic walk-through
+  const setSel = (id: string) => { setPlaying(false); setSelRaw(id); };
   const [lit, setLit] = useState<string | null>(null);
   const [done, setDone] = useState<Set<string>>(new Set());
   const [q, setQ] = useState(EXAMPLES[0]![lang]);
@@ -223,6 +226,16 @@ export function HowItWorks() {
   const trace = run.data ? traceOf(run.data, tx) : null;
 
   useEffect(() => () => timer.current.forEach(clearTimeout), []);
+  const stage = Math.max(0, all.findIndex((s) => s.id === sel));
+  // automatic step-by-step walk-through of the whole flow
+  useEffect(() => {
+    if (!playing) return;
+    const t = setTimeout(() => {
+      if (stage >= all.length - 1) { setPlaying(false); return; }
+      setSelRaw(all[stage + 1]!.id);
+    }, stage === 0 ? 3600 : 3200);
+    return () => clearTimeout(t);
+  }, [playing, stage, all]);
   useEffect(() => { setQ(EXAMPLES[0]![lang]); }, [lang]);
 
   const play = () => {
@@ -230,11 +243,12 @@ export function HowItWorks() {
     timer.current = [];
     run.reset();
     setDone(new Set());
+    setPlaying(false);
     run.mutate(q.trim(), {
       onSuccess: () => {
         ASK.forEach((s, i) => {
           timer.current.push(setTimeout(() => {
-            setLit(s.id); setSel(s.id);
+            setLit(s.id); setSelRaw(s.id);
             if (i > 0) setDone((d) => new Set(d).add(ASK[i - 1]!.id));
           }, i * 1300));
         });
@@ -267,10 +281,37 @@ export function HowItWorks() {
       </header>
 
       <div className="nx-anim mb-4 hidden sm:block">
-        <FlowHero active={sel} labels={{
-          sources: tx("Sources", "Mənbələr"), gates: [tx("Reading · AI matching", "Oxuma · AI uyğunlaşdırma"), tx("Quality check", "Keyfiyyət yoxlaması")],
+        <FlowHero stage={stage} labels={{
+          gates: [tx("Reading · AI matching", "Oxuma · AI uyğunlaşdırma"), tx("Quality check", "Keyfiyyət yoxlaması")],
           core: ["UniDocAI", tx("one model + graph", "vahid model + qraf")], question: tx("Question", "Sual"), answer: tx("Verified answer", "Təsdiqlənmiş cavab"),
+          understand: [tx("measure", "göstərici"), tx("period", "dövr"), tx("filters", "filtrlər")], compute: tx("Calculating", "Hesablanır"), verify: tx("Checking", "Yoxlanılır"),
         }} />
+        <div className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-line-subtle bg-surface px-4 py-3">
+          <div className="flex items-center gap-1">
+            <button type="button" aria-label={tx("Previous step", "Əvvəlki addım")} disabled={stage === 0}
+              onClick={() => { setPlaying(false); setSelRaw(all[Math.max(0, stage - 1)]!.id); }}
+              className="grid h-9 w-9 place-items-center rounded-full border border-line-subtle text-secondary hover:text-primary disabled:opacity-40"><Icon name="chevronLeft" size={16} /></button>
+            <button type="button" aria-label={playing ? tx("Pause", "Dayandır") : tx("Play", "Oynat")}
+              onClick={() => { if (!playing && stage >= all.length - 1) setSelRaw(all[0]!.id); setPlaying((p) => !p); }}
+              className="grid h-10 w-10 place-items-center rounded-full bg-accent-fill text-accent-on shadow-[0_6px_16px_rgba(37,99,235,.35)] hover:bg-accent-hover">
+              <Icon name={playing ? "pause" : stage >= all.length - 1 ? "refresh" : "play"} size={16} />
+            </button>
+            <button type="button" aria-label={tx("Next step", "Növbəti addım")} disabled={stage >= all.length - 1}
+              onClick={() => { setPlaying(false); setSelRaw(all[Math.min(all.length - 1, stage + 1)]!.id); }}
+              className="grid h-9 w-9 place-items-center rounded-full border border-line-subtle text-secondary hover:text-primary disabled:opacity-40"><Icon name="chevronRight" size={16} /></button>
+          </div>
+          <div key={sel} className="nx-anim min-w-0 flex-1">
+            <div className="text-[12px] font-semibold uppercase tracking-wide text-accent-fg">{tx(`Step ${stage + 1} of ${all.length}`, `Addım ${stage + 1} / ${all.length}`)} · {stage < PREP.length ? tx("data preparation", "data hazırlığı") : tx("question → answer", "sual → cavab")}</div>
+            <div className="truncate text-[15px] font-semibold text-primary">{all[stage]!.title[lang]} <span className="font-normal text-secondary">— {all[stage]!.short[lang]}</span></div>
+          </div>
+          <div className="flex items-center gap-1.5">
+            {all.map((s, i) => (
+              <button key={s.id} type="button" aria-label={s.title[lang]} onClick={() => setSel(s.id)}
+                className={cn("h-2.5 rounded-full transition-all duration-500", i === stage ? "w-7 bg-accent-fill" : i < stage ? "w-2.5 bg-accent-fill/50" : "w-2.5 bg-line")} />
+            ))}
+          </div>
+          {playing && <div key={`p${sel}`} className="nx-how-timer h-1 w-full overflow-hidden rounded-full bg-sunken"><div className="h-full rounded-full bg-accent-fill" /></div>}
+        </div>
       </div>
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat icon="folder" tone="blue" label={tx("Sources", "Mənbə")} value={nFiles || null} />
