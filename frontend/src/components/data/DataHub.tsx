@@ -17,10 +17,11 @@ import { SeverityBadge, SyntheticBadge } from "@/components/ui/Badge";
 import { FormulaBlock } from "@/components/ui/CodeBlock";
 import { formatNumber, formatTs } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { MemoryTab } from "./MemoryTab";
 import { Icon, IconTile, type IconName, type IconTone } from "@/components/ui/Icon";
 import type { Severity } from "@/lib/api/types";
 
-type TabId = "sources" | "mapping" | "quality" | "entities" | "tables" | "relationships";
+type TabId = "sources" | "mapping" | "quality" | "entities" | "tables" | "relationships" | "memory";
 type Row = Record<string, unknown>;
 type Tx = (en: string, az: string) => string;
 
@@ -707,6 +708,7 @@ export function DataHub() {
             { id: "entities", label: <TabLabel icon="help" text={tx("Needs decision", "Qərar gözləyir")} />, count: pending || undefined },
             { id: "tables", label: <TabLabel icon="table" text={tx("Data types", "Data növləri")} /> },
             { id: "relationships", label: <TabLabel icon="link" text={tx("Links", "Əlaqələr")} /> },
+            { id: "memory", label: <TabLabel icon="bulb" text={tx("Memory", "Yaddaş")} /> },
           ]}
         />
       </div>
@@ -717,6 +719,7 @@ export function DataHub() {
         {tab === "entities" && <EntitiesTab />}
         {tab === "tables" && <TablesTab />}
         {tab === "relationships" && <RelationshipsTab />}
+        {tab === "memory" && <MemoryTab />}
       </div>
     </div>
   );

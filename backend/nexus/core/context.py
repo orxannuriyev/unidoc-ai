@@ -81,7 +81,11 @@ def _default_semantic_loader(ctx: "AppContext") -> Any:
     for name in ("load_semantic_layer", "load_layer", "get_semantic_layer"):
         fn = getattr(layer, name, None)
         if callable(fn):
-            return fn()
+            base = fn()
+            # learned memory: approved business terms become metric aliases
+            from nexus.semantic.memory import approved_terms, learned_layer  # noqa: PLC0415
+
+            return learned_layer(base, approved_terms(getattr(ctx, "settings", None)))
     cls = getattr(layer, "SemanticLayer", None)
     if cls is not None:
         return cls.load() if hasattr(cls, "load") else cls()
@@ -145,6 +149,11 @@ class AppContext:
         return self
 
     # ------------------------------------------------------------------ lazy handles
+    def forget(self, name: str) -> None:
+        """Drop a lazily loaded handle so the next access reloads it (e.g. after a terminology change)."""
+        with self._lock:
+            self._cache.pop(name, None)
+
     def _lazy(self, name: str) -> Any:
         if name in self._cache:
             return self._cache[name]

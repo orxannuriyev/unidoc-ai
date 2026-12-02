@@ -208,3 +208,20 @@ export function unwrapList<T>(v: T[] | Record<string, unknown> | undefined | nul
   const firstArray = Object.values(v).find(Array.isArray);
   return (firstArray as T[] | undefined) ?? [];
 }
+
+/* ---------------------------------------------------------------- learning semantic memory */
+export interface TaughtTerm { id: string; term: string; lang: string; metric: string; status: "approved" | "revoked"; source: "human" | "ai"; note?: string | null; by: string; at: string; revoked_by?: string | null; revoked_at?: string | null }
+export interface MemoryState {
+  terms: TaughtTerm[];
+  column_mappings: Record<string, unknown>[];
+  table_mappings: Record<string, unknown>[];
+  entity_aliases: { entity_type: string; alias: string; canonical_id: string; status: string; by: string; at: string; note?: string | null }[];
+  metrics: { metric: string; label: Record<string, string>; formula: string }[];
+}
+export interface TermSuggestion { metric: string; label: string; why?: string | null; confidence?: string | null; source: "ai" | "similarity" }
+export const getMemory = (o: Sig = {}) => api<MemoryState>("/api/memory", o);
+export const teachTerm = (body: { term: string; metric: string; lang: string; source: "human" | "ai" }, o: Sig = {}) =>
+  api<TaughtTerm>("/api/memory/terms", { method: "POST", body, ...o });
+export const changeTerm = (id: string, action: "revoke" | "restore", o: Sig = {}) => api<TaughtTerm>(`/api/memory/terms/${enc(id)}/${action}`, { method: "POST", ...o });
+export const suggestTerm = (body: { term: string; lang: string; use_ai: boolean }, o: Sig = {}) =>
+  api<{ term: string; ai_available: boolean; suggestions: TermSuggestion[] }>("/api/memory/suggest", { method: "POST", body, timeoutMs: 60_000, ...o });

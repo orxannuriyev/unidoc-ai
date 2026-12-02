@@ -74,6 +74,24 @@ class TimezoneOverride(BaseModel):
     at: str = Field(default_factory=utcnow_iso)
 
 
+class TermOverride(BaseModel):
+    """Business terminology taught by a person: ``term`` means governed metric ``metric``.
+
+    Only ``approved`` terms reach the semantic layer. An AI suggestion is stored only after a person approves it
+    (``source="ai"`` keeps the provenance). Revoking keeps the record (reversible, auditable)."""
+    id: str = Field(default_factory=lambda: f"term_{secrets.token_hex(5)}")
+    term: str
+    lang: Literal["az", "en", "ru"] = "az"
+    metric: str
+    status: Literal["approved", "revoked"] = "approved"
+    source: Literal["human", "ai"] = "human"
+    note: str | None = None
+    by: str = "user"
+    at: str = Field(default_factory=utcnow_iso)
+    revoked_by: str | None = None
+    revoked_at: str | None = None
+
+
 class Overrides(BaseModel):
     version: int = 1
     column_mappings: list[ColumnMappingOverride] = Field(default_factory=list)
@@ -81,6 +99,7 @@ class Overrides(BaseModel):
     entity_aliases: list[AliasOverride] = Field(default_factory=list)
     units: list[UnitOverride] = Field(default_factory=list)
     timezones: list[TimezoneOverride] = Field(default_factory=list)
+    terms: list[TermOverride] = Field(default_factory=list)
 
     # ---------------------------------------------------------------- lookups
     def column_override(self, source_id: str, sheet: str, column: str) -> ColumnMappingOverride | None:
@@ -150,6 +169,20 @@ class OverrideStore:
             lst.append(item)
             self._save(ov)
         return ov
+
+    def set_term_status(self, term_id: str, status: str, actor: str) -> TermOverride | None:
+        with self._locked():
+            ov = self.load()
+            hit = next((t for t in ov.terms if t.id == term_id), None)
+            if hit is None:
+                return None
+            hit.status = status  # type: ignore[assignment]
+            if status == "revoked":
+                hit.revoked_by, hit.revoked_at = actor, utcnow_iso()
+            else:
+                hit.revoked_by = hit.revoked_at = None
+            self._save(ov)
+            return hit
 
     def remove(self, kind: str, predicate: Any) -> int:
         with self._locked():
