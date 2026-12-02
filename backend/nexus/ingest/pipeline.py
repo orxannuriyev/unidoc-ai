@@ -177,6 +177,13 @@ class HookUnavailable(RuntimeError):
     """Raised by a hook whose implementing module is not available (reported as 'skipped')."""
 
 
+
+def _held_for_review(tm: Any) -> bool:
+    """Table mappings too uncertain to load without a person's confirmation."""
+    from nexus.ingest.schema_mapping import TABLE_AUTO  # noqa: PLC0415
+
+    return tm.status == "needs_review" and tm.score < TABLE_AUTO
+
 def _graph_hook(h: HookContext) -> dict[str, Any]:
     try:
         from nexus.graph.builder import build_graph
@@ -1141,7 +1148,14 @@ def build_warehouse(
                                        embed_fn=embed_fn, llm_mapper=llm_mapper)
             t0 = lap("schema_mapping", t0)
             rank = schema.dependency_rank()
-            mapped_states = [st for st in states if st.mapping and st.mapping.canonical_table]
+            # a low-confidence table guess (needs_review below the auto threshold) is a PROPOSAL: it stays raw-only and
+            # waits in the review queue until a person confirms it, instead of filling a canonical table with
+            # unrelated rows (e.g. an uploaded two-column CSV being read as 8 000 "sites")
+            held = [st for st in states if st.mapping and st.mapping.canonical_table and _held_for_review(st.mapping)]
+            for st in held:
+                st.mapping.explanation = ((st.mapping.explanation or "") +
+                                          "; held for review: not loaded into the canonical table until confirmed").lstrip("; ")
+            mapped_states = [st for st in states if st.mapping and st.mapping.canonical_table and st not in held]
             mapped_states.sort(key=lambda st: (rank[st.mapping.canonical_table],  # type: ignore[union-attr,index]
                                                list(schema.tables).index(st.mapping.canonical_table),  # type: ignore[union-attr,arg-type]
                                                -st.mapping.score, -st.table.n_rows,  # type: ignore[union-attr]

@@ -174,7 +174,11 @@ def _warm_caches(state: AppState) -> None:
 
         ctx = state.context(required=False)
         if ctx is not None:
-            cached_overview(state, ctx)
+            ov = cached_overview(state, ctx)
+            # proactive cross-source findings of the new version (shown on Overview), computed once in the background
+            from nexus.analytics.proactive import discover  # noqa: PLC0415
+
+            state.cache.get_or_compute(("findings", ctx.version), lambda: discover(ctx, ov))
     except Exception as e:  # noqa: BLE001 - warming must never affect the build result
         log.info("overview warm-up skipped: %s", e)
 

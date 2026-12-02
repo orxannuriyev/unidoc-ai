@@ -184,7 +184,27 @@ def overview(scope: str | None = Query(None, max_length=300, description="site /
                               "lines": [{**g.node_summary(ln, max_props=6),
                                          "equipment": sum(1 for _ in g.out_edges(ln, ["HAS_EQUIPMENT"]))} for ln in lines]})
         st = g.stats()
-        return {"warehouse_version": ctx.version, "scope": scope,
+        # live layer for the map: unplanned stop minutes / count per machine over the last 30 days of the data,
+        # straight from the downtime records (duplicates excluded) — used for the heat colour on each machine
+        heat: dict[str, dict[str, Any]] = {}
+        try:
+            from nexus.agent.tools import data_as_of  # noqa: PLC0415
+
+            as_of = data_as_of(ctx)
+            if as_of:
+                con = ctx.connect()
+                try:
+                    rows = con.execute(
+                        "SELECT equipment_id, count(*), sum(duration_min), max(start_ts) FROM main.downtime_event "
+                        "WHERE equipment_id IS NOT NULL AND NOT coalesce(_is_duplicate, false) AND category = 'unplanned' "
+                        "AND start_ts >= CAST(? AS TIMESTAMP) - INTERVAL 30 DAY AND start_ts < CAST(? AS TIMESTAMP) "
+                        "GROUP BY 1", [str(as_of)[:19], str(as_of)[:19]]).fetchall()
+                finally:
+                    con.close()
+                heat = {r[0]: {"stops": int(r[1]), "minutes": float(r[2] or 0), "last": str(r[3])} for r in rows}
+        except Exception:  # noqa: BLE001 — the map still works without the live layer
+            heat = {}
+        return {"warehouse_version": ctx.version, "scope": scope, "heat": heat, "heat_window_days": 30,
                 "stats": {k: st.get(k) for k in ("nodes", "edges", "nodes_by_class", "edges_by_rel", "derived_edges",
                                                  "unverified_edges")},
                 "hierarchy": hierarchy, "flow": asset_flow_view(g, scope, include_external=include_external)}

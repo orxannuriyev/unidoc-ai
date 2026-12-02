@@ -14,6 +14,7 @@ import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { Icon, IconTile, type IconName, type IconTone } from "@/components/ui/Icon";
 import { NetworkBackdrop } from "@/components/search/SearchHome";
+import { ProactiveFindings } from "./ProactiveFindings";
 
 type Kpi = { metric?: string; label?: string; value?: number | null; unit?: string; formula?: string; components?: Record<string, unknown>; missing_inputs?: string[]; undefined_reason?: string | null };
 type Locator = { record_id?: string };
@@ -233,6 +234,8 @@ function Body({ d }: { d: Ov }) {
   return (
     <>
       <Hero d={d} />
+
+      <ProactiveFindings />
 
       <SectionTitle icon="alertCircle" title={t("home.attention")} sub={t("home.attention.sub")} />
       <div className="mx-4 mt-4 grid grid-cols-1 gap-4 md:mx-6 md:grid-cols-2 xl:grid-cols-4">

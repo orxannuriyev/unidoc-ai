@@ -231,6 +231,32 @@ def _mentions_date(text: str, d: date) -> bool:
     return any(f.lower() in t for f in _date_forms(d))
 
 
+_DAY_IN_NAME = re.compile(r"(20\d{2})[-_.]?(0[1-9]|1[0-2])[-_.]?(0[1-9]|[12]\d|3[01])(?!\d)")
+_DAY_IN_TEXT = re.compile(r"(20\d{2})-(\d{2})-(\d{2})|(\d{1,2})[./](\d{1,2})[./](20\d{2})|(\d{1,2}) (January|February|March|April|May|June|"
+                          r"July|August|September|October|November|December) (20\d{2})", re.I)
+
+
+def _primary_day(head: str, text: str) -> date | None:
+    """The day a document is about: a date in its file name / title, else the first date in its text.
+
+    A report about 14 October that also mentions an earlier minor stop on 11 October is about 14 October; using
+    "any date mentioned anywhere" would compare its figures with the wrong event."""
+    m = _DAY_IN_NAME.search(head or "")
+    try:
+        if m:
+            return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        m2 = _DAY_IN_TEXT.search(text or "")
+        if m2:
+            if m2.group(1):
+                return date(int(m2.group(1)), int(m2.group(2)), int(m2.group(3)))
+            if m2.group(4):
+                return date(int(m2.group(6)), int(m2.group(5)), int(m2.group(4)))
+            return date(int(m2.group(9)), _MONTHS_EN.index(m2.group(8).capitalize()) + 1, int(m2.group(7)))
+    except ValueError:
+        return None
+    return None
+
+
 def _excerpt(text: str, needle: str | None, n: int = 360) -> str:
     if not needle or needle not in text:
         return text[:n]
@@ -868,10 +894,14 @@ def _documents(run: _Run, inc: Incident, eq: str, eq_row: dict, d_local: date, t
         mentions = doc_id in mention_docs or any(n in txt for n in needles) or (bool(name) and str(name) in txt)
         if not mentions:
             continue
-        dated = _mentions_date(txt + " " + head, d_local)
         dtype = str(g["doc_type"].iloc[0] or "other")
+        primary = _primary_day(head, txt)
+        # a dated document is about ONE day; a log covering several days (no day in its name) is used only where a
+        # passage itself names the event day
+        dated = (primary == d_local) if _DAY_IN_NAME.search(head or "") else _mentions_date(txt + " " + head, d_local)
+        multi_day = not _DAY_IN_NAME.search(head or "") and primary != d_local
         if dated and dtype in EVENT_DOC_TYPES:
-            relevant.append((doc_id, g))
+            relevant.append((doc_id, g, multi_day))
         elif failure_mode and len(out["reference"]) < 3:
             # undated / other-date documents about the asset: context only (never a cause, never compared)
             words = [w for w in re.findall(r"\w{4,}", failure_mode.lower()) if w not in _GENERIC_WORDS]
@@ -885,13 +915,15 @@ def _documents(run: _Run, inc: Incident, eq: str, eq_row: dict, d_local: date, t
     log_durs = sorted({round(float(x), 1) for x in inc.rows["_dur"].tolist() if x is not None})
     log_durs += [round(inc.max_minutes, 1)]
     ends_local = sorted({to_local(iv[-1][1], tz).strftime("%H:%M") for iv in inc.line_intervals.values()})
-    for doc_id, g in relevant:
+    for doc_id, g, multi_day in relevant:
         doc_name = str(g["source_file"].iloc[0])
         suspicious_doc = bool(g["suspicious"].fillna(False).astype(bool).any())
         used_entry = {"doc_id": doc_id, "source_file": doc_name, "doc_type": g["doc_type"].iloc[0],
                       "suspicious": suspicious_doc, "evidence_ids": []}
         for c in g.to_dict("records"):
             text = str(c["text"] or "")
+            if multi_day and not _mentions_date(text, d_local):
+                continue   # a passage about another day of a multi-day log
             cause = _extract_cause(text)
             if cause:
                 eid = ev.document(c, _excerpt(text, cause))

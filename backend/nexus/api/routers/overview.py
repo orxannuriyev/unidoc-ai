@@ -255,3 +255,15 @@ def cached_overview(state: AppState, ctx: Any, window: str | None = "last 30 day
     key = ("overview", ctx.version, window, start, end, tuple(site or ()), tuple(line or ()), scopes,
            getattr(state.settings, "as_of", None))
     return state.cache.get_or_compute(key, lambda: compute_overview(ctx, window, start, end, site, line, scopes))
+
+
+@router.get("/findings")
+def proactive_findings(state: AppState = Depends(get_state)) -> dict[str, Any]:
+    """Verified cross-source discrepancies of the current data version (computed once per version, cached)."""
+    from nexus.analytics.proactive import discover  # noqa: PLC0415
+
+    ctx = state.context()
+    assert ctx is not None
+    ov = cached_overview(state, ctx)
+    items = state.cache.get_or_compute(("findings", ctx.version), lambda: discover(ctx, ov))
+    return {"warehouse_version": ctx.version, "findings": items}

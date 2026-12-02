@@ -189,8 +189,12 @@ def _warm(state: AppState) -> None:
 
         ctx = state.context(required=False)
         if ctx is not None:
-            cached_overview(state, ctx)
+            ov = cached_overview(state, ctx)
             log.info("overview cache warmed", extra={"warehouse_version": ctx.version})
+            from nexus.analytics.proactive import discover
+
+            state.cache.get_or_compute(("findings", ctx.version), lambda: discover(ctx, ov))
+            log.info("proactive findings warmed", extra={"warehouse_version": ctx.version})
     except Exception as e:  # noqa: BLE001 - best effort
         log.info("overview warm-up skipped", extra={"error": repr(e)})
 
