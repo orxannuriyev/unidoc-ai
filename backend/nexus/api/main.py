@@ -266,11 +266,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             public = host not in ("localhost", "127.0.0.1", "::1", "")
             if public:
                 path = request.url.path
+                # open to everyone, except what could reach this computer / network (connectors), mint API keys,
+                # or destroy the shared demo data (permanent delete; "exclude from data" stays available)
                 blocked = (path.startswith(f"{API_PREFIX}/connectors") or path.startswith(f"{API_PREFIX}/integration")
-                           or (request.method in ("POST", "PUT", "DELETE", "PATCH") and path not in _ALLOWED_POST
-                               and not path.startswith(f"{API_PREFIX}/v1/")))
+                           or (request.method == "DELETE" and path.startswith(f"{API_PREFIX}/sources/")))
                 if blocked:
-                    return _err(403, "public_demo_read_only", "This public demo is read-only: you can ask questions and explore answers.")
+                    return _err(403, "public_demo_read_only", "Not available in the public demo (system connections, API keys and permanent delete are admin-only).")
                 request.scope.setdefault("state", {})["public_demo"] = True
             return await call_next(request)
 
