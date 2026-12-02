@@ -83,7 +83,8 @@ export interface RequestOptions {
 
 export function buildUrl(path: string, query?: Record<string, QueryValue>): string {
   const p = path.startsWith("/") ? path : `/${path}`;
-  const url = new URL(`${API_BASE}${p}`);
+  // API_BASE "" = same origin (the site proxies /api to the backend)
+  const url = new URL(`${API_BASE}${p}`, typeof window !== "undefined" ? window.location.origin : "http://localhost");
   if (query) {
     for (const [k, v] of Object.entries(query)) {
       if (v === undefined || v === null || v === "") continue;
