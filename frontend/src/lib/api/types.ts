@@ -194,6 +194,7 @@ export interface Answer {
   visuals?: Visual[];
   conflicts?: Conflict[];
   gaps?: KnowledgeGap[];
+  methodology?: Methodology[];
   entities: string[];
   time_window?: { start?: string; end?: string } | null;
   recommendations: Record<string, unknown>[];
@@ -542,4 +543,23 @@ export interface OverviewResponse {
   inventory_below_safety_stock?: { items: Record<string, unknown>[]; definition?: string };
   late_orders?: { items: Record<string, unknown>[]; status?: string; count?: number | null; definition?: string };
   [k: string]: unknown
+}
+
+export interface MethodologyPeriod { label?: string | null; start?: string | null; end?: string | null; timezone?: string | null; aligned_days?: number | null }
+export interface Methodology {
+  kind: "derived" | "governed" | "query";
+  metric: string;
+  measure?: string | null;
+  table?: string | null;
+  formula?: string | null;
+  aggregation?: string | null;
+  unit?: string | null;
+  basis?: string | null;
+  period?: MethodologyPeriod | null;
+  comparison?: MethodologyPeriod | null;
+  filters?: string[];
+  grouping?: string[];
+  assumptions?: string[];
+  coverage?: { rows?: number | null; rows_previous?: number | null; missing_inputs?: number | null; data_extent?: (string | null)[] | null; days_with_data?: number | null; tables?: string[] } | null;
+  sql?: string[];
 }

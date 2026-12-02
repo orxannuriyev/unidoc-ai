@@ -830,6 +830,12 @@ class Orchestrator:
             warehouse_version=getattr(self.ctx, "version", None),
         )
         try:
+            from nexus.agent.methodology import build as build_methodology
+
+            ans.methodology = build_methodology(u, col.methodology, run.outcomes)
+        except Exception as e:  # noqa: BLE001
+            run.warnings.append(f"methodology skipped: {e}")
+        try:
             ans.visuals = select_visuals(u, ans, self.ctx)
         except Exception as e:  # noqa: BLE001 — presentation must never break an answer
             run.warnings.append(f"visual selection skipped: {e}")

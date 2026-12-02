@@ -118,8 +118,8 @@ glossary:
     maps_to: [{table: customer}]
   - id: sales_order
     kind: entity
-    en: [sales order, customer order, order, orders, delivery, deliveries, shipment]
-    az: [sifariş, satış sifarişi, çatdırılma, göndəriş, tədarük]
+    en: [sales order, customer order, order, orders, delivery, deliveries, shipment, sales, sold, selling]
+    az: [sifariş, satış sifarişi, çatdırılma, göndəriş, tədarük, satış, satılan, satılmış, satılıb]
     maps_to: [{table: sales_order}]
   - id: financial_parameter
     kind: entity
@@ -156,12 +156,13 @@ glossary:
   - id: duration
     kind: attribute
     en: [duration, how long, minutes]
-    az: [müddət, nə qədər, dəqiqə]
+    az: [müddət, dəqiqə]
     maps_to: [{table: downtime_event, column: duration_min}]
   - id: price
     kind: attribute
-    en: [price, revenue, sales value]
-    az: [qiymət, gəlir]
+    # a unit price is not revenue: revenue / sales value are measures (quantity × price), see analytics/measures.py
+    en: [price, unit price, list price]
+    az: [qiymət, vahid qiyməti]
     maps_to: [{table: product, column: unit_price}, {table: sales_order, column: unit_price}]
   - id: cost
     kind: attribute

@@ -281,8 +281,40 @@ def make_plan(u: Understanding, sem: Any, available: set[str]) -> Plan:
     if intent in ("out_of_scope", "clarify"):
         return b.plan()
 
+    if intent in ("kpi_query", "comparison") and u.measure:
+        mp = dict(u.measure)
+        mp["window"] = dict(u.time_window) if u.time_window else None
+        mp["compare"] = dict(u.compare) if u.compare else None
+        mp["entity_filters"] = list(u.resolved)
+        vf = list(u.value_filters.get(mp["table"], []))
+        labels = []
+        for tid in u.glossary_terms:
+            term = next((g for g in getattr(sem, "glossary", []) if g.id == tid), None)
+            if term is not None and term.kind == "value" and any(tg.table == mp["table"] for tg in term.maps_to):
+                words = (term.az if u.language == "az" else term.en) or term.en or [tid]
+                labels.append(words[0])
+        mp["filter_labels"] = labels
+        if mp.get("agg") == "share":
+            mp["share_filters"] = vf
+        else:
+            mp["filters"] = vf
+        if u.time_grain:
+            mp["time_grain"] = u.time_grain
+        mp["lang"] = u.language
+        b.add("measure_calculate", mp, purpose=f"derived measure {mp.get('measure')}", interpret="measure",
+              section="what_happened")
+        return b.plan()
+
     if intent == "kpi_query" or (intent == "comparison" and u.metrics):
         metrics = u.metrics or []
+        if u.compare and metrics:
+            # change question about a governed KPI: both periods by the KPI engine, compared like-for-like
+            b.add("measure_calculate", {"metric": metrics[0], "window": dict(u.time_window or {}) or None,
+                                        "compare": dict(u.compare), "entity_filters": list(u.resolved), "lang": u.language},
+                  purpose=f"compare {metrics[0]} with the previous period", interpret="measure", section="what_happened")
+            if not (u.group_by or u.time_grain):
+                return b.plan()
+            metrics = metrics[:1]
         if not metrics:
             b.notes.append("no governed metric recognised")
         for m in metrics[:3]:

@@ -197,6 +197,7 @@ class Collector:
     recommendations: list[dict[str, Any]] = field(default_factory=list)
     uncertainty: list[str] = field(default_factory=list)
     focus: dict[str, Any] = field(default_factory=dict)            # binding variables for later steps
+    methodology: list[dict[str, Any]] = field(default_factory=list)  # how each number was calculated
     version: str | None = None
 
     def add_finding(self, claim: str, status: FindingStatus, evidence_ids: list[str], section: str,
@@ -687,6 +688,28 @@ def interpret_dependencies(o: Outcome, c: Collector) -> None:
                       FindingStatus.verified, _ev(res)[:1], "affected")
 
 
+def interpret_measure(o: Outcome, c: Collector) -> None:
+    """Derived / compared measures: findings, charts, data notes and the methodology as computed."""
+    res = o.result
+    d = res.data if isinstance(res.data, dict) else {}
+    section = o.step.section if o.step else "what_happened"
+    if res.status == "error":
+        c.uncertainty.append(_clip(res.summary, 200))
+        return
+    for f in res.findings:
+        ev = [e for e in f.evidence_ids if c.ledger.has(e)]
+        c.add_finding(f.claim, f.status, ev, section, notes=f.notes)
+        if f.status == FindingStatus.insufficient:
+            c.uncertainty.append(f.claim)
+    c.charts.extend(res.charts)
+    for x in d.get("uncertainty") or []:
+        c.uncertainty.append(_clip(x, 240))
+    for w in res.warnings[:2]:
+        c.uncertainty.append(_clip(w, 200))
+    if d.get("methodology"):
+        c.methodology.append(d["methodology"])
+
+
 def interpret_ranking(o: Outcome, c: Collector) -> None:
     res = o.result
     if res.status != "ok":
@@ -743,6 +766,7 @@ INTERPRETERS: dict[str, Interpreter] = {
     "graph_generic": interpret_graph_generic,
     "dependencies": interpret_dependencies,
     "ranking": interpret_ranking,
+    "measure": interpret_measure,
     "quality": interpret_quality,
 }
 

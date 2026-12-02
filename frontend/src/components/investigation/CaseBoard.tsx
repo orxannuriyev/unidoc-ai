@@ -1,6 +1,7 @@
 "use client";
 
 
+import { MethodologyPanel } from "./MethodologyPanel";
 import { Icon } from "@/components/ui/Icon";
 import { useMemo, useState } from "react";
 import { Tabs } from "@/components/ui/Tabs";
@@ -265,6 +266,14 @@ function collectSources(answer: Answer, tx: (en: string, az: string) => string):
 }
 
 /** The single AI analysis card: understood question → result with citations → references → details. */
+const INTENT_LABEL: Record<string, [string, string]> = {
+  kpi_query: ["metric", "göstərici"], comparison: ["comparison", "müqayisə"], root_cause: ["root cause", "kök səbəb"],
+  impact: ["impact", "təsir"], timeline: ["timeline", "zaman xətti"], lookup: ["records", "qeydlər"],
+  document_question: ["documents", "sənədlər"], relationship: ["relations", "əlaqələr"], anomaly: ["anomaly", "anomaliya"],
+  data_quality: ["data quality", "data keyfiyyəti"], data_gap: ["missing data", "çatışmayan data"],
+  out_of_scope: ["out of scope", "əhatədən kənar"], unsupported: ["not supported", "dəstəklənmir"], clarify: ["clarification", "dəqiqləşdirmə"],
+};
+
 function AnalysisCard({ answer, detailsOpen, onToggleDetails }: {
   answer: Answer; detailsOpen: boolean; onToggleDetails: () => void;
 }) {
@@ -276,8 +285,10 @@ function AnalysisCard({ answer, detailsOpen, onToggleDetails }: {
   const recs = (answer.recommendations ?? []) as { text?: string; evidence_ids?: string[] }[];
   const sources = collectSources(answer, tx);
   const chips = [
-    answer.intent ? { k: "intent", label: answer.intent.replace(/_/g, " ") } : null,
-    answer.time_window?.start ? { k: "time", label: `${formatTs(answer.time_window.start).slice(0, 11)} – ${formatTs(answer.time_window.end ?? null).slice(0, 11)}` } : null,
+    answer.intent ? { k: "intent", label: tx(INTENT_LABEL[answer.intent]?.[0] ?? answer.intent.replace(/_/g, " "), INTENT_LABEL[answer.intent]?.[1] ?? answer.intent.replace(/_/g, " ")) } : null,
+    answer.methodology?.[0]?.period?.label
+      ? { k: "time", label: answer.methodology[0].period.label }
+      : answer.time_window?.start ? { k: "time", label: `${formatTs(answer.time_window.start).slice(0, 12)} – ${formatTs(answer.time_window.end ?? null).slice(0, 12)}` } : null,
     ...(answer.entities ?? []).slice(0, 4).map((e) => ({ k: e, label: e.replace(/^[A-Za-z]+:/, "") })),
   ].filter(Boolean) as { k: string; label: string }[];
   return (
@@ -303,6 +314,8 @@ function AnalysisCard({ answer, detailsOpen, onToggleDetails }: {
             ))}
           </div>
         )}
+
+        <MethodologyPanel items={answer.methodology ?? []} />
 
         <div className="nx-result-box mt-5 rounded-2xl p-5">
           <h3 className="text-title-section text-primary">{tx("Result", "Nəticə")}:</h3>

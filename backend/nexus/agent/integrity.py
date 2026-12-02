@@ -38,6 +38,14 @@ DATA_CONCEPTS: dict[str, dict[str, Any]] = {
         "unlocks": {"en": ["utility use per line", "utility use per unit produced"],
                     "az": ["xətt üzrə kommunal sərfiyyat", "məhsul vahidinə düşən sərfiyyat"]},
     },
+    "invoice": {
+        "phrases": ["invoice", "invoices", "invoiced", "billing", "billed", "faktura", "hesab-faktura", "hesab faktura",
+                    "qaimə", "qaime", "счет-фактур", "счёт-фактур"],
+        "title": {"en": "Invoice data is not loaded", "az": "Faktura datası yüklənməyib"},
+        "required": ["invoice number", "invoice date", "customer", "amount and currency", "order reference"],
+        "unlocks": {"en": ["invoiced revenue per period and customer", "order-to-invoice gap", "unbilled shipments"],
+                    "az": ["dövr və müştəri üzrə fakturalı gəlir", "sifariş və faktura arasındakı fərq", "fakturası kəsilməmiş göndərişlər"]},
+    },
     "emissions": {
         "phrases": ["emission", "emissions", "co2", "carbon footprint", "emissiya", "karbon"],
         "title": {"en": "Emissions data is not loaded", "az": "Emissiya datası yüklənməyib"},

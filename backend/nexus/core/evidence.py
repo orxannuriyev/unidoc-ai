@@ -201,6 +201,7 @@ class Answer(BaseModel):
     visuals: list[Visual] = Field(default_factory=list, description="adaptive presentation: at most one primary")
     conflicts: list[Conflict] = Field(default_factory=list, description="cross-source disagreements found in the evidence")
     gaps: list[KnowledgeGap] = Field(default_factory=list, description="what is missing and what it would unlock")
+    methodology: list[dict[str, Any]] = Field(default_factory=list, description="how each number was calculated: metric, formula, periods, filters, grouping, assumptions, coverage")
     entities: list[str] = Field(default_factory=list, description="resolved graph node ids the answer is about")
     time_window: dict[str, str] | None = Field(default=None, description="{start, end} ISO (UTC) of the investigation")
     recommendations: list[dict[str, Any]] = Field(default_factory=list)

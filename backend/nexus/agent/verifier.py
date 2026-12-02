@@ -211,10 +211,11 @@ def _matches(n: _Num, values: Iterable[float]) -> bool:
             elif n.unit:  # a duration written in another unit (455 min = 7.58 h)
                 cands += [v * 60, v / 60, v * 1440, v / 1440, v * 24, v / 24]
             for c in cands:
-                if abs(x - c) <= max(abs_tol, 0.005 * abs(c)):
+                tol = max(abs_tol, 0.005 * abs(c))
+                if abs(x - c) <= tol:
                     return True
-            if abs(x) == abs(v) and x != v:  # sign written as words ("decreased by 5")
-                return True
+                if abs(abs(x) - abs(c)) <= tol:  # sign written as words ("decreased by 0.7 pp", "azalma 0,7")
+                    return True
     return False
 
 

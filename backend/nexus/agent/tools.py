@@ -486,6 +486,25 @@ def kpi_calculate(ctx: Any, p: BaseModel) -> ToolResult:
     return kpi_tool(ctx, params)  # type: ignore[arg-type]
 
 
+def _measure_params_cls() -> type[BaseModel]:
+    from nexus.analytics.measures import MeasureParams
+
+    return MeasureParams
+
+
+@_register("measure_calculate",
+           "Calculate a measure derived from the data when no governed KPI defines it (sales value = quantity × "
+           "price, counts, sums of additive columns, averages of prices / rates, margins where price and cost exist), "
+           "or compare a governed KPI between two periods. Read-only: SQL is generated from the schema and passes "
+           "the SQL guard. Handles comparison periods (like-for-like coverage), currencies, cancelled records, "
+           "snapshot tables and missing inputs; returns the methodology used.",
+           _measure_params_cls(), category="analytics")
+def measure_calculate(ctx: Any, p: BaseModel) -> ToolResult:
+    from nexus.analytics.measures import measure_tool
+
+    return measure_tool(ctx, p)  # type: ignore[arg-type]
+
+
 def _parse_dt(v: Any) -> Any:
     from datetime import datetime
 

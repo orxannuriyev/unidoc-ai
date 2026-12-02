@@ -192,6 +192,9 @@ class Understanding(BaseModel):
     missing_concept: str | None = Field(default=None, description="asked-about data the canonical model does not carry")
     value_filters: dict[str, list[str]] = Field(default_factory=dict,
                                                 description="table -> SQL predicates from glossary value terms (alias t)")
+    measure: dict[str, Any] | None = Field(default=None, description="dynamic measure (analytics/measures.py) when no "
+                                                                      "governed KPI answers the question")
+    compare: dict[str, Any] | None = Field(default=None, description="comparison period (window dict) for change questions")
 
     def dims(self) -> dict[str, list[str]]:
         """Resolved entities as KPI filter dimensions (raw ids)."""
@@ -380,8 +383,12 @@ def route(ctx: Any, question: str, *, history: list[dict[str, Any]] | None = Non
                 name = (term.metric if term is not None and term.metric else h.term_id)
                 if name in sem.metrics and name not in u.metrics:
                     u.metrics.append(name)
-    intent, scores = classify_intent(question, glossary_hits=len(hits), has_metric=bool(u.metrics),
+    # --- dynamic measures: what the data can calculate even without a predefined KPI
+    use_dynamic = _dynamic_measure(ctx, sem, question, u, hits, trs)
+    intent, scores = classify_intent(question, glossary_hits=len(hits), has_metric=bool(u.metrics) or use_dynamic,
                                      has_entities=bool(u.entities))
+    if use_dynamic and intent not in ("kpi_query", "comparison"):
+        intent = "kpi_query"
     if u.followup and prev and (intent in ("out_of_scope", "lookup") or not scores):
         if prev.get("intent") and prev["intent"] not in ("clarify", "out_of_scope"):
             intent = prev["intent"]
@@ -416,6 +423,7 @@ def route(ctx: Any, question: str, *, history: list[dict[str, Any]] | None = Non
         if concept:
             u.missing_concept = concept
             intent = "data_gap"
+            u.measure, u.compare = None, None
             u.notes.append(f"asked about '{concept}' data, which no loaded source carries")
     # a bare follow-up ("and the other line?") asks the same kind of question about a new subject
     if u.followup and prev and prev.get("intent") not in (None, "clarify", "out_of_scope", "unsupported"):
@@ -477,6 +485,86 @@ def route(ctx: Any, question: str, *, history: list[dict[str, Any]] | None = Non
             }
             u.intent_scores.setdefault("clarify", 0.0)
     return u
+
+
+_AGG_AZ = {"avg": "orta", "max": "maksimum", "min": "minimum"}
+_NON_MEASURE_INTENTS = ("what_if", "risk_forecast", "impact", "relationship", "document_question", "data_quality",
+                        "timeline", "anomaly")
+_RCA_TABLES = ("downtime_event", "failure", "maintenance_work_order", "sensor_reading")
+
+
+def _scope_tz(ctx: Any, u: Understanding) -> str | None:
+    try:
+        from nexus.analytics.kpi import scope_timezones
+
+        dims = u.dims()
+        con = ctx.connect()
+        try:
+            tzs = scope_timezones(con, site=dims.get("site"), line=dims.get("line"), equipment=dims.get("equipment"))
+        finally:
+            con.close()
+        return tzs[0] if tzs and len(tzs) == 1 else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _dynamic_measure(ctx: Any, sem: Any, question: str, u: Understanding, hits: list[Any], trs: list[Any]) -> bool:
+    """Set ``u.measure`` / ``u.compare``. Returns True when the question is answered by a dynamic measure.
+
+    A question is only out of scope when the data cannot answer it — not because no KPI was predefined: when no
+    governed metric matches, the measure catalog derived from the schema is consulted. Governed KPIs keep
+    precedence (their formulas carry domain logic), except when the question asks for an average / extreme of a
+    column, which a governed total does not answer."""
+    if sem is None:
+        return False
+    try:
+        from nexus.analytics import measures as M
+
+        mq = M.understand(sem, question, u)
+    except Exception as e:  # noqa: BLE001 - optional capability; never breaks routing
+        u.notes.append(f"measure resolution skipped: {e}")
+        return False
+    if not mq:
+        return False
+    pre, _ = classify_intent(question, glossary_hits=len(hits), has_metric=bool(u.metrics), has_entities=bool(u.entities))
+    dyn = mq.get("params")
+    use = False
+    if dyn and mq.get("quantitative") and pre not in _NON_MEASURE_INTENTS:
+        if pre == "root_cause" and (dyn["table"] in _RCA_TABLES or u.resolved):
+            use = False          # stops / failures keep the root-cause investigation
+        elif not u.metrics:
+            use = True
+        elif dyn.get("agg") in ("avg", "max", "min"):
+            md = sem.metrics.get(u.metrics[0])
+            if md is not None and md.unit != "ratio":
+                use = True
+                u.notes.append(f"'{u.metrics[0]}' cəmi göstəricidir; sual {_AGG_AZ.get(dyn['agg'], dyn['agg'])} dəyəri soruşur — datadan çıxarılan ölçü istifadə olundu"
+                               if u.language == "az" else f"'{u.metrics[0]}' is a total; the question asks for the {dyn['agg']} — a measure derived from the data is used")
+                u.metrics = []
+    if use:
+        u.measure = dyn
+        if dyn["table"] not in u.tables:
+            u.tables.insert(0, dyn["table"])
+        if pre == "root_cause":
+            u.notes.append("“Niyə” sualı biznes göstəricisi barədədir: dəyişiklik və onun bölgüsü göstərilir, səbəb çıxarılmır"
+                           if u.language == "az" else "why-question about a business quantity: the change and its breakdown are shown; causes are not inferred")
+    # comparison period for change questions (governed or dynamic)
+    kind = mq.get("compare_kind")
+    if kind and (use or u.metrics):
+        tz = (u.time_window or {}).get("timezone") or _scope_tz(ctx, u)
+        if len(trs) >= 2:
+            a, b = sorted(trs[:2], key=lambda r: r.start)
+            u.time_window = M.make_window(b.start, b.end, tz, label=b.label, grain=b.grain)
+            u.compare = M.make_window(a.start, a.end, tz, label=a.label, grain=a.grain)
+        else:
+            if not u.time_window:
+                u.time_window = M.latest_period(u.as_of, tz)
+                u.notes.append("Dövr göstərilmədi: datadakı son ay əvvəlki ayla müqayisə olunur"
+                               if u.language == "az" else "no period given: the latest month in the data is compared with the month before")
+            elif tz and not u.time_window.get("local_start"):
+                u.time_window.setdefault("timezone", tz)
+            u.compare = M.comparison_window(u.time_window, kind)
+    return use
 
 
 def _localize_window(ctx: Any, u: Understanding) -> None:
