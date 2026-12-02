@@ -12,6 +12,8 @@ import { useSources, useStatus } from "@/lib/api/hooks";
 import { Icon, IconTile, type IconName } from "@/components/ui/Icon";
 import { ErrorState } from "@/components/ui/States";
 import { useTx } from "@/lib/i18n";
+import { useCountUp } from "@/lib/motion";
+import { FlowHero } from "./FlowHero";
 import { cn } from "@/lib/cn";
 import type { Answer } from "@/lib/api/types";
 
@@ -127,21 +129,26 @@ function traceOf(a: Answer, tx: (en: string, az: string) => string): Record<stri
 function Connector({ active, vertical }: { active: boolean; vertical?: boolean }) {
   return (
     <div aria-hidden className={cn("relative shrink-0", vertical ? "mx-auto h-6 w-0.5" : "h-0.5 w-full min-w-4 self-center")}>
-      <div className={cn("absolute inset-0 rounded-full", active ? "bg-accent-fg/60" : "bg-line")} />
-      <span className={cn("nx-how-dot absolute h-2 w-2 rounded-full bg-accent-fg", vertical ? "left-1/2 -translate-x-1/2 nx-how-dot-y" : "top-1/2 -translate-y-1/2")} />
+      <div className={cn("absolute inset-0 rounded-full transition-colors duration-500", active ? "bg-gradient-to-r from-[#2563eb] to-[#22c55e]" : "bg-line")} />
+      <span className={cn("nx-how-dot absolute h-2 w-2 rounded-full bg-accent-fg shadow-[0_0_8px_rgba(37,99,235,.8)]", vertical ? "left-1/2 -translate-x-1/2 nx-how-dot-y" : "top-1/2 -translate-y-1/2")} />
+      <span style={{ animationDelay: "0.9s" }} className={cn("nx-how-dot absolute h-1.5 w-1.5 rounded-full bg-[#22d3ee]", vertical ? "left-1/2 -translate-x-1/2 nx-how-dot-y" : "top-1/2 -translate-y-1/2")} />
     </div>
   );
 }
 
-function StepCard({ s, lang, selected, lit, onClick, n }: { s: Step; lang: 0 | 1; selected: boolean; lit: boolean; onClick: () => void; n: number }) {
+function StepCard({ s, lang, selected, lit, done, onClick, n, delay }: { s: Step; lang: 0 | 1; selected: boolean; lit: boolean; done: boolean; onClick: () => void; n: number; delay: number }) {
   return (
-    <button type="button" onClick={onClick} aria-pressed={selected}
-      className={cn("group relative flex w-full min-w-0 flex-col items-start gap-2 rounded-2xl border bg-surface p-4 text-left transition-all duration-300",
-        selected ? "border-accent-fg shadow-[0_10px_30px_rgba(37,99,235,0.18)]" : "border-line-subtle hover:-translate-y-0.5 hover:border-accent-fg/40",
-        lit && "ring-2 ring-accent-fg/50")}>
+    <button type="button" onClick={onClick} aria-pressed={selected} style={{ animationDelay: `${delay}ms` }}
+      className={cn("nx-how-card group relative flex w-full min-w-0 flex-col items-start gap-2 rounded-2xl border bg-surface p-4 text-left transition-all duration-300",
+        selected ? "nx-how-ring border-transparent shadow-[0_14px_34px_rgba(37,99,235,0.22)] -translate-y-1" : "border-line-subtle hover:-translate-y-1 hover:border-accent-fg/40 hover:shadow-[0_10px_24px_rgba(15,29,49,0.10)]",
+        lit && "nx-how-scan")}>
       <span className="flex w-full items-center justify-between">
-        <IconTile name={s.icon} tone={s.tone} size={36} />
-        <span className={cn("grid h-6 w-6 place-items-center rounded-full text-[12px] font-bold", lit || selected ? "bg-accent-fill text-accent-on" : "bg-sunken text-muted")}>{n}</span>
+        <span className="nx-how-icon inline-flex"><IconTile name={s.icon} tone={s.tone} size={38} /></span>
+        {done ? (
+          <span className="nx-how-pop grid h-6 w-6 place-items-center rounded-full bg-[#16a34a] text-[#ffffff]"><Icon name="check" size={13} /></span>
+        ) : (
+          <span className={cn("grid h-6 w-6 place-items-center rounded-full text-[12px] font-bold transition-colors", lit || selected ? "bg-accent-fill text-accent-on" : "bg-sunken text-muted")}>{n}</span>
+        )}
       </span>
       <span className="text-[15px] font-semibold leading-5 text-primary">{s.title[lang]}</span>
       <span className="text-[12.5px] leading-4 text-secondary">{s.short[lang]}</span>
@@ -149,8 +156,9 @@ function StepCard({ s, lang, selected, lit, onClick, n }: { s: Step; lang: 0 | 1
   );
 }
 
-function Stage({ title, sub, steps, start, lang, sel, setSel, lit }: {
+function Stage({ title, sub, steps, start, lang, sel, setSel, lit, done, progress }: {
   title: string; sub: string; steps: Step[]; start: number; lang: 0 | 1; sel: string; setSel: (id: string) => void; lit: string | null;
+  done: Set<string>; progress?: number | null;
 }) {
   const idx = steps.findIndex((s) => s.id === lit);
   return (
@@ -159,24 +167,42 @@ function Stage({ title, sub, steps, start, lang, sel, setSel, lit }: {
         <h2 className="text-[18px] font-semibold text-primary">{title}</h2>
         <span className="text-[13.5px] text-secondary">{sub}</span>
       </div>
+      {progress != null && (
+        <div className="-mt-2 mb-4 h-1.5 overflow-hidden rounded-full bg-sunken">
+          <div className="h-full rounded-full bg-gradient-to-r from-[#2563eb] via-[#22d3ee] to-[#22c55e] transition-[width] duration-700 ease-out" style={{ width: `${progress}%` }} />
+        </div>
+      )}
       {/* desktop: a row with animated connectors; mobile: a column */}
       <div className="hidden items-stretch lg:flex">
         {steps.map((s, i) => (
           <div key={s.id} className="flex min-w-0 flex-1 items-stretch">
-            <StepCard s={s} lang={lang} n={start + i} selected={sel === s.id} lit={lit === s.id} onClick={() => setSel(s.id)} />
-            {i < steps.length - 1 && <div className="flex w-8 shrink-0 items-center px-1"><Connector active={idx >= 0 && i < idx} /></div>}
+            <StepCard s={s} lang={lang} n={start + i} delay={i * 110} done={done.has(s.id)} selected={sel === s.id} lit={lit === s.id} onClick={() => setSel(s.id)} />
+            {i < steps.length - 1 && <div className="flex w-8 shrink-0 items-center px-1"><Connector active={done.has(s.id) || (idx >= 0 && i < idx)} /></div>}
           </div>
         ))}
       </div>
       <div className="flex flex-col lg:hidden">
         {steps.map((s, i) => (
           <div key={s.id}>
-            <StepCard s={s} lang={lang} n={start + i} selected={sel === s.id} lit={lit === s.id} onClick={() => setSel(s.id)} />
-            {i < steps.length - 1 && <Connector vertical active={idx >= 0 && i < idx} />}
+            <StepCard s={s} lang={lang} n={start + i} delay={i * 110} done={done.has(s.id)} selected={sel === s.id} lit={lit === s.id} onClick={() => setSel(s.id)} />
+            {i < steps.length - 1 && <Connector vertical active={done.has(s.id) || (idx >= 0 && i < idx)} />}
           </div>
         ))}
       </div>
     </section>
+  );
+}
+
+function Stat({ icon, tone, label, value }: { icon: IconName; tone: Tone; label: string; value: number | null }) {
+  const v = useCountUp(value, 1400);
+  return (
+    <div className="nx-card nx-how-card flex items-center gap-3 p-4">
+      <IconTile name={icon} tone={tone} size={38} />
+      <div className="min-w-0">
+        <div className="text-[22px] font-bold tabular-nums leading-6 text-primary">{v == null ? "—" : Math.round(v).toLocaleString("az-AZ")}</div>
+        <div className="text-[12.5px] text-secondary">{label}</div>
+      </div>
+    </div>
   );
 }
 
@@ -187,6 +213,7 @@ export function HowItWorks() {
   const sources = useSources();
   const [sel, setSel] = useState("question");
   const [lit, setLit] = useState<string | null>(null);
+  const [done, setDone] = useState<Set<string>>(new Set());
   const [q, setQ] = useState(EXAMPLES[0]![lang]);
   const timer = useRef<ReturnType<typeof setTimeout>[]>([]);
   const all = useMemo(() => [...PREP, ...ASK], []);
@@ -202,12 +229,16 @@ export function HowItWorks() {
     timer.current.forEach(clearTimeout);
     timer.current = [];
     run.reset();
+    setDone(new Set());
     run.mutate(q.trim(), {
       onSuccess: () => {
         ASK.forEach((s, i) => {
-          timer.current.push(setTimeout(() => { setLit(s.id); setSel(s.id); }, i * 1300));
+          timer.current.push(setTimeout(() => {
+            setLit(s.id); setSel(s.id);
+            if (i > 0) setDone((d) => new Set(d).add(ASK[i - 1]!.id));
+          }, i * 1300));
         });
-        timer.current.push(setTimeout(() => setLit(null), ASK.length * 1300 + 1200));
+        timer.current.push(setTimeout(() => { setLit(null); setDone(new Set(ASK.map((s) => s.id))); }, ASK.length * 1300 + 900));
       },
     });
   };
@@ -235,11 +266,24 @@ export function HowItWorks() {
           "Dağınıq fayllardan təsdiqlənmiş cavaba qədər iki mərhələ. İzah üçün istənilən addıma klikləyin və ya real sualı sistem boyunca izləyin.")}</p>
       </header>
 
+      <div className="nx-anim mb-4 hidden sm:block">
+        <FlowHero active={sel} labels={{
+          sources: tx("Sources", "Mənbələr"), gates: [tx("Reading · AI matching", "Oxuma · AI uyğunlaşdırma"), tx("Quality check", "Keyfiyyət yoxlaması")],
+          core: ["UniDocAI", tx("one model + graph", "vahid model + qraf")], question: tx("Question", "Sual"), answer: tx("Verified answer", "Təsdiqlənmiş cavab"),
+        }} />
+      </div>
+      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <Stat icon="folder" tone="blue" label={tx("Sources", "Mənbə")} value={nFiles || null} />
+        <Stat icon="rows" tone="indigo" label={tx("Records", "Qeyd")} value={rows || null} />
+        <Stat icon="table" tone="violet" label={tx("Data tables", "Cədvəl")} value={nTables || null} />
+        <Stat icon="graph" tone="green" label={tx("Graph nodes", "Qraf düyünü")} value={nodes || null} />
+      </div>
       <div className="space-y-4">
         <Stage title={tx("1 · Data preparation", "1 · Data hazırlığı")} sub={tx("once, and on every data update", "bir dəfə və hər data yenilənməsində")}
-          steps={PREP} start={1} lang={lang} sel={sel} setSel={setSel} lit={lit} />
+          steps={PREP} start={1} lang={lang} sel={sel} setSel={setSel} lit={lit} done={new Set()} />
         <Stage title={tx("2 · Question → answer", "2 · Sual → cavab")} sub={tx("on every question, in seconds", "hər sualda, saniyələr ərzində")}
-          steps={ASK} start={5} lang={lang} sel={sel} setSel={setSel} lit={lit} />
+          steps={ASK} start={5} lang={lang} sel={sel} setSel={setSel} lit={lit} done={done}
+          progress={run.isPending ? 6 : run.data ? Math.round((done.size / ASK.length) * 100) : null} />
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">

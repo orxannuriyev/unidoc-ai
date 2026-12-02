@@ -498,3 +498,31 @@ details.nx-card[open] > summary::after { transform: rotate(180deg); }
 .nx-how-dot { animation: nx-how-x 1.8s ease-in-out infinite; }
 .nx-how-dot.nx-how-dot-y { animation-name: nx-how-y; }
 @media (prefers-reduced-motion: reduce) { .nx-how-dot { animation: none; opacity: 0; } }
+
+/* "How it works": richer motion */
+@keyframes nx-how-dashmove { to { stroke-dashoffset: -40; } }
+.nx-how-dash { stroke-dasharray: 6 8; animation: nx-how-dashmove 1.6s linear infinite; }
+.nx-how-dash-slow { animation: nx-how-dashmove 4s linear infinite; }
+@keyframes nx-how-chip-in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+.nx-how-chip { animation: nx-how-chip-in .6s cubic-bezier(.2,.8,.2,1) both; transform-box: fill-box; }
+.nx-how-grid { background-image: radial-gradient(circle at 1px 1px, rgb(37 99 235 / 0.10) 1px, transparent 0); background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%); }
+@keyframes nx-how-card-in { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+.nx-how-card { animation: nx-how-card-in .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes nx-how-spin { to { --nx-how-angle: 360deg; } }
+@property --nx-how-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.nx-how-ring { position: relative; }
+.nx-how-ring::before { content: ""; position: absolute; inset: -2px; border-radius: 18px; padding: 2px;
+  background: conic-gradient(from var(--nx-how-angle), #2563eb, #22d3ee, #a78bfa, #2563eb);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: nx-how-spin 3s linear infinite; pointer-events: none; }
+@keyframes nx-how-icon { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-4px) rotate(-6deg); } 60% { transform: translateY(0) rotate(4deg); } }
+.nx-how-ring .nx-how-icon { animation: nx-how-icon 1.6s ease-in-out infinite; }
+@keyframes nx-how-pop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.nx-how-pop { animation: nx-how-pop .4s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes nx-how-scan { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.nx-how-scan::after { content: ""; position: absolute; inset: 0; border-radius: 16px; pointer-events: none;
+  background: linear-gradient(100deg, transparent 20%, rgb(37 99 235 / .14) 50%, transparent 80%); animation: nx-how-scan 1.1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .nx-how-dash, .nx-how-dash-slow, .nx-how-chip, .nx-how-card, .nx-how-ring::before, .nx-how-ring .nx-how-icon, .nx-how-scan::after { animation: none !important; }
+}

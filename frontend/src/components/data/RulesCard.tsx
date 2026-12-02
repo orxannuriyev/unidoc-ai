@@ -94,7 +94,7 @@ export function RulesCard({ metrics }: { metrics: Metric[] }) {
                 <li key={m} className="flex items-center gap-2">
                   <span className="min-w-0 flex-1 text-[14px] leading-5 text-primary">{name(m)}</span>
                   <span title={t.direction === "lower_is_better" ? tx("at most", "ən çox") : tx("at least", "ən az")}
-                    className={cn("rounded-full px-2 py-0.5 text-[12px] font-semibold", t.direction === "lower_is_better" ? "bg-amber-500/10 text-amber-700 dark:text-amber-300" : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300")}>
+                    className={cn("rounded-full px-2 py-0.5 text-[12px] font-semibold", t.direction === "lower_is_better" ? "bg-[#f59e0b]/10 text-[#b45309] dark:text-[#fcd34d]" : "bg-[#10b981]/10 text-[#047857] dark:text-[#6ee7b7]")}>
                     {t.direction === "lower_is_better" ? "≤" : "≥"}
                   </span>
                   <input aria-label={name(m)} inputMode="decimal" className={cn(field, "w-20 text-right tabular-nums")}

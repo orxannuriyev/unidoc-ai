@@ -17,9 +17,9 @@ import type { Answer, AnswerFilter, FilterOverrides } from "@/lib/api/types";
 
 const TONE: Record<AnswerFilter["kind"], string> = {
   period: "bg-accent-subtle text-accent-fg ring-accent-fg/20",
-  compare: "bg-indigo-500/10 text-indigo-700 ring-indigo-500/20 dark:text-indigo-300",
-  entity: "bg-emerald-500/10 text-emerald-800 ring-emerald-500/20 dark:text-emerald-300",
-  condition: "bg-amber-500/10 text-amber-800 ring-amber-500/25 dark:text-amber-300",
+  compare: "bg-[#6366f1]/10 text-[#4338ca] ring-[#6366f1]/20 dark:text-[#a5b4fc]",
+  entity: "bg-[#10b981]/10 text-[#065f46] ring-[#10b981]/20 dark:text-[#6ee7b7]",
+  condition: "bg-[#f59e0b]/10 text-[#92400e] ring-[#f59e0b]/25 dark:text-[#fcd34d]",
   quality: "bg-sunken text-secondary ring-line-subtle",
 };
 const ICON: Record<AnswerFilter["kind"], "clock" | "chart" | "target" | "filter" | "shield"> = {
