@@ -437,20 +437,60 @@ def interpret_events(o: Outcome, c: Collector) -> None:
     for r in rows[1:4]:
         if o.step and o.step.interpret == "events" and c.focus.get("list_mode"):
             ev = c.add_row_evidence(r, table, sql_ev[0] if sql_ev else None, res.tool)
-            c.add_finding(_row_brief(r, c.lang), FindingStatus.verified, [e for e in [ev, *sql_ev] if e], "what_happened")
+            c.add_finding(_row_brief(r, c.lang, table), FindingStatus.verified, [e for e in [ev, *sql_ev] if e], "what_happened")
 
 
-def _row_brief(row: dict[str, Any], lang: str) -> str:
+_VALUE_AZ = {"preventive": "profilaktik", "corrective": "düzəldici", "predictive": "proqnozlaşdırıcı", "inspection": "baxış",
+             "completed": "tamamlanıb", "open": "açıq", "in_progress": "icrada", "cancelled": "ləğv edilib",
+             "planned": "planlı", "unplanned": "plansız", "pass": "keçib", "fail": "keçməyib", "conditional": "şərti",
+             "low": "aşağı", "medium": "orta", "high": "yüksək", "critical": "kritik"}
+
+
+def _row_brief(row: dict[str, Any], lang: str, table: str | None = None) -> str:
+    """One record in plain language: "BKU-L1-FL01 — type: preventive · priority: P3 · created: 2026-11-26 04:00"."""
     keys = [k for k in row if not k.startswith("_") and not k.endswith("_raw") and row[k] not in (None, "")]
+    az = lang == "az"
+    subject_key = next((k for k in ("equipment_id", "line_id", "product_id", "customer_id", "site_id") if k in keys), None)
+    own_id = next((k for k in keys if k.endswith("_id") and k != subject_key), None)
+
+    common = {"wo_type": "növ", "priority": "prioritet", "failure_mode": "nasazlıq növü", "category": "növ",
+              "reason_code": "səbəb kodu", "duration_min": "müddət (dəq)", "technician": "texnik", "severity": "ciddilik",
+              "result": "nəticə", "status": "status", "description": "qeyd", "notes": "qeyd", "labor_hours": "iş saatı",
+              "parts_cost": "ehtiyat hissə xərci", "start_ts": "başlama", "end_ts": "bitmə", "created_ts": "yaradılıb",
+              "started_ts": "başlanıb", "completed_ts": "tamamlanıb", "qty": "miqdar", "order_date": "sifariş tarixi",
+              "due_date": "təhvil tarixi", "ship_date": "göndərilib"}
+
+    def label(k: str) -> str:
+        if az and k in common:
+            return common[k]
+        if az and table:
+            try:
+                from nexus.analytics.measures import _az_word  # noqa: PLC0415
+                from nexus.semantic.layer import load_semantic_layer  # noqa: PLC0415
+
+                sem = load_semantic_layer()
+                if table in sem.canonical.tables and k in sem.canonical.tables[table].columns:
+                    return _az_word(sem, table, k)
+            except Exception:  # noqa: BLE001
+                pass
+        return k.replace("_ts", "").replace("_id", "").replace("_", " ")
+
     parts = []
-    for k in keys[:7]:
+    for k in keys:
+        if k in (subject_key, own_id) or k.endswith("_id"):
+            continue
         v = row[k]
         if isinstance(v, float):
             v = fmt_num(v, lang)
         elif hasattr(v, "isoformat") or (isinstance(v, str) and re.match(r"^\d{4}-\d\d-\d\d[T ]\d\d:\d\d", v)):
             v = _fmt_ts(v)
-        parts.append(f"{k}={_clip(v, 60)}")
-    return ", ".join(parts)
+        elif az and isinstance(v, str) and v.lower() in _VALUE_AZ:
+            v = _VALUE_AZ[v.lower()]
+        parts.append(f"{label(k)}: {_clip(v, 60)}")
+        if len(parts) >= 5:
+            break
+    head = " · ".join(str(row[k]) for k in (subject_key, own_id) if k)
+    return (f"{head} — " if head else "") + " · ".join(parts)
 
 
 def interpret_linked_failure(o: Outcome, c: Collector) -> None:
