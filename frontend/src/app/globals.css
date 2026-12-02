@@ -491,3 +491,10 @@ details.nx-card[open] > summary::after { transform: rotate(180deg); }
 @keyframes nx-flow-dot { from { left: -12px; } to { left: 100%; } }
 .nx-flow-dot { animation: nx-flow-dot 1.6s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .nx-flow-dot { animation: none; display: none; } }
+
+/* "How it works" flow: a dot travelling along each connector */
+@keyframes nx-how-x { from { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: calc(100% - 8px); opacity: 0; } }
+@keyframes nx-how-y { from { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { top: calc(100% - 8px); opacity: 0; } }
+.nx-how-dot { animation: nx-how-x 1.8s ease-in-out infinite; }
+.nx-how-dot.nx-how-dot-y { animation-name: nx-how-y; }
+@media (prefers-reduced-motion: reduce) { .nx-how-dot { animation: none; opacity: 0; } }

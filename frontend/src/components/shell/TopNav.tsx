@@ -29,7 +29,8 @@ export function TopNav() {
     { href: "/overview", en: "Overview", az: "Ümumi baxış" },
     { href: "/data", en: "Data", az: "Data" },
     { href: "/graph", en: "Connections", az: "Əlaqələr" },
-    { href: "/investigations", en: "Saved answers", az: "Saxlanılan cavablar" },
+    { href: "/investigations", en: "Answers", az: "Cavablar" },
+    { href: "/how", en: "How it works", az: "Necə işləyir" },
   ];
   // Source records and Reports stay reachable from answers (citations, PDF/Excel buttons), not from the menu
   const extra: { href: string; en: string; az: string }[] = [];
