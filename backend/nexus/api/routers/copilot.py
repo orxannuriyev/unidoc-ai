@@ -173,8 +173,50 @@ def delete_conversation(conversation_id: str = Path(pattern=CONV_ID.pattern), st
 
 @router.get("/answers")
 def list_answers(limit: int = Query(100, ge=1, le=500), state: AppState = Depends(get_state)) -> Any:
-    """Saved investigations (stored copilot answers), newest first — summaries only."""
-    return {"answers": state.answers.list(limit)}
+    """Saved investigations (stored copilot answers), newest first — summaries only, each with its data freshness."""
+    from ..living import freshness
+
+    rows = state.answers.list(limit)
+    for r in rows:
+        doc = state.answers.get(str(r.get("answer_id")))
+        if doc is not None:
+            f = freshness(state.warehouse, doc)
+            r["freshness"] = {"status": f["status"], "changed": len(f["changed"]), "added": len(f["added"]),
+                              "current_version": f["current_version"]}
+    return {"answers": rows}
+
+
+@router.get("/answers/{answer_id}/freshness")
+def answer_freshness(answer_id: str = Path(pattern=r"^ans_[0-9a-f]{16}$"), state: AppState = Depends(get_state)) -> Any:
+    """Has the data this answer was built on changed since? (per-source fingerprints, not timestamps)"""
+    from ..living import freshness
+
+    doc = state.answers.get(answer_id)
+    if doc is None:
+        raise not_found("answer", answer_id)
+    return freshness(state.warehouse, doc)
+
+
+@router.post("/answers/{answer_id}/revalidate")
+def revalidate_answer(answer_id: str = Path(pattern=r"^ans_[0-9a-f]{16}$"), mode: str = Query("offline", pattern="^(offline|llm|auto)$"),
+                      state: AppState = Depends(get_state), actor: str = Depends(get_actor)) -> Any:
+    """Re-run the same question on the CURRENT data, save the new answer and compare statements before / after."""
+    from ..living import compare, freshness
+
+    doc = state.answers.get(answer_id)
+    if doc is None:
+        raise not_found("answer", answer_id)
+    old = doc["answer"]
+    req = AskRequest(question=str(old.get("question") or ""), mode=mode)  # type: ignore[arg-type]
+    _ctx, orch, _conv = _prepare(state, req)
+    t0 = time.perf_counter()
+    new = orch.ask(req.question, conversation_id=None, mode=req.mode)
+    saved = _finish(state, req, new, f"conv_{secrets.token_hex(8)}", actor, (time.perf_counter() - t0) * 1000)
+    audit_event("answer.revalidate", actor=actor, target=answer_id, settings=state.settings,
+                details={"new_answer_id": saved["answer_id"], "from_version": old.get("warehouse_version"),
+                         "to_version": saved.get("warehouse_version")})
+    return {"answer_id": answer_id, "new_answer_id": saved["answer_id"], "freshness": freshness(state.warehouse, doc),
+            "comparison": compare(old, saved)}
 
 
 @router.get("/answers/{answer_id}")

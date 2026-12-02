@@ -1,35 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useAnswer, useStatus } from "@/lib/api/hooks";
-import { QueryState, StaleBanner } from "@/components/ui/States";
+import { useAnswer } from "@/lib/api/hooks";
+import { QueryState } from "@/components/ui/States";
+import { Icon } from "@/components/ui/Icon";
+import { useTx } from "@/lib/i18n";
 import { CaseBoard } from "./CaseBoard";
+import { LivingAnswerBanner } from "./LivingAnswer";
 
 export function InvestigationView({ answerId }: { answerId: string }) {
+  const tx = useTx();
   const q = useAnswer(answerId);
-  const router = useRouter();
-  const status = useStatus();
-  const current = (status.data as { warehouse?: { version?: string | null } } | undefined)?.warehouse?.version ?? null;
   return (
     <div className="flex min-h-0 flex-col">
-      <nav className="border-b border-line px-4 py-1.5 text-meta text-secondary">
-        <Link href="/investigations" className="underline">Investigations</Link> › {answerId}
+      <nav className="mx-4 mt-4 flex items-center gap-1.5 text-[13.5px] text-secondary md:mx-6">
+        <Link href="/investigations" className="inline-flex items-center gap-1 hover:text-accent-fg"><Icon name="arrowLeft" size={14} />{tx("Saved answers", "Saxlanılan cavablar")}</Link>
       </nav>
-      <QueryState query={q}>
-        {(a) => (
-          <>
-            {a.warehouse_version && current && a.warehouse_version !== current && (
-              <StaleBanner
-                shownVersion={a.warehouse_version}
-                currentVersion={current}
-                onRerun={() => router.push(`/copilot?q=${encodeURIComponent(a.question)}&run=1`)}
-              />
-            )}
-            <CaseBoard answer={a} />
-          </>
-        )}
-      </QueryState>
+      <LivingAnswerBanner answerId={answerId} />
+      <QueryState query={q}>{(a) => <CaseBoard answer={a} />}</QueryState>
     </div>
   );
 }

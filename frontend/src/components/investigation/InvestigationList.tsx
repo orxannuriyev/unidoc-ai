@@ -99,6 +99,9 @@ function Cards({ answers, filter }: { answers: import("@/lib/api/endpoints").Ans
                   <span className="rounded-full bg-[#FEF3C7] px-2.5 py-0.5 font-semibold text-[#B45309]">{tx("no answer", "cavab yoxdur")}</span>
                 )}
                 {(a.evidence_count ?? 0) > 0 && <span className="text-muted">{a.evidence_count} {tx("sources", "sübut")}</span>}
+                {(a.freshness?.status === "affected" || a.freshness?.status === "check") && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF3C7] px-2.5 py-0.5 font-semibold text-[#B45309]"><Icon name="refresh" size={12} />{tx("data changed — re-check", "data dəyişib — yenidən yoxla")}</span>
+                )}
               </div>
             </Link>
           </li>

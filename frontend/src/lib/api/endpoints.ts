@@ -122,7 +122,33 @@ export interface AnswerSummary {
   claims_supported?: number | null;
   claims_total?: number | null;
   saved_at?: string | null;
+  freshness?: { status: FreshnessStatus; changed: number; added: number; current_version?: string | null };
 }
+export type FreshnessStatus = "current" | "unaffected" | "affected" | "check" | "unknown";
+export interface Freshness {
+  answer_version?: string | null;
+  current_version?: string | null;
+  status: FreshnessStatus;
+  changed: { source_id: string; file: string; change: "modified" | "removed" }[];
+  added: { source_id: string; file: string; tables: string[] }[];
+  note?: string;
+}
+export interface AnswerComparison {
+  headline_before: string;
+  headline_after: string;
+  same_headline: boolean;
+  changed: { before: string; after: string }[];
+  removed: string[];
+  added: string[];
+  unchanged: number;
+  verified_before: (number | null)[];
+  verified_after: (number | null)[];
+  version_before?: string | null;
+  version_after?: string | null;
+}
+export const getFreshness = (answerId: string, o: Sig = {}) => api<Freshness>(`/api/answers/${enc(answerId)}/freshness`, o);
+export const revalidateAnswer = (answerId: string, o: Sig = {}) =>
+  api<{ answer_id: string; new_answer_id: string; freshness: Freshness; comparison: AnswerComparison }>(`/api/answers/${enc(answerId)}/revalidate`, { method: "POST", query: { mode: "offline" }, timeoutMs: 600_000, ...o });
 export const listAnswers = (limit = 100, o: Sig = {}) => api<{ answers: AnswerSummary[] }>("/api/answers", { query: { limit }, ...o });
 export const getAnswer = (answerId: string, o: Sig = {}) => api<StoredAnswer>(`/api/answers/${enc(answerId)}`, o);
 export const listConversations = (o: Sig = {}) => api<{ conversations: ConversationSummary[] }>("/api/conversations", o);
