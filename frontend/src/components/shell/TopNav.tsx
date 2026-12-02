@@ -27,14 +27,12 @@ export function TopNav() {
   const main = [
     { href: "/", en: "Search", az: "Axtarış" },
     { href: "/overview", en: "Overview", az: "Ümumi baxış" },
-    { href: "/investigations", en: "Saved answers", az: "Saxlanılan cavablar" },
     { href: "/data", en: "Data", az: "Data" },
-  ];
-  const extra = [
     { href: "/graph", en: "Connections", az: "Əlaqələr" },
-    { href: "/evidence", en: "Source records", az: "Mənbə qeydləri" },
-    { href: "/reports", en: "Reports", az: "Hesabatlar" },
+    { href: "/investigations", en: "Saved answers", az: "Saxlanılan cavablar" },
   ];
+  // Source records and Reports stay reachable from answers (citations, PDF/Excel buttons), not from the menu
+  const extra: { href: string; en: string; az: string }[] = [];
   const active = (href: string) => (href === "/" ? path === "/" || path.startsWith("/copilot") : path.startsWith(href));
   const extraActive = extra.some((l) => active(l.href));
 
@@ -105,6 +103,7 @@ export function TopNav() {
                 {tx(l.en, l.az)}
               </Link>
             ))}
+            {extra.length > 0 && (
             <div className="relative" onMouseLeave={() => setMore(false)}>
               <button
                 type="button"
@@ -138,6 +137,7 @@ export function TopNav() {
                 </div>
               )}
             </div>
+            )}
           </div>
         </nav>
 

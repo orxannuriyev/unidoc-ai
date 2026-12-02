@@ -717,9 +717,8 @@ export function DataHub() {
             { id: "sources", label: <TabLabel icon="folder" text={tx("Files", "Fayllar")} /> },
             { id: "mapping", label: <TabLabel icon="compass" text={tx("How files were read", "Faylların oxunması")} /> },
             { id: "quality", label: <TabLabel icon="shield" text={tx("Data quality", "Data keyfiyyəti")} /> },
+            // technical tabs (data types, links) are kept in code but not shown — the product stays simple
             { id: "entities", label: <TabLabel icon="help" text={tx("Needs decision", "Qərar gözləyir")} />, count: pending || undefined },
-            { id: "tables", label: <TabLabel icon="table" text={tx("Data types", "Data növləri")} /> },
-            { id: "relationships", label: <TabLabel icon="link" text={tx("Links", "Əlaqələr")} /> },
             { id: "memory", label: <TabLabel icon="bulb" text={tx("Memory", "Yaddaş")} /> },
           ]}
         />

@@ -28,3 +28,5 @@ google-genai>=1.30
 httpx>=0.27
 python-dateutil>=2.9
 pytest>=8
+python-tds
+sqlalchemy-pytds

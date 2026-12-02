@@ -116,6 +116,9 @@ class _Run:
                                     at_ms=round((time.perf_counter() - self.t0) * 1000, 1), evidence_ids=evidence_ids or []))
 
 
+_DIRECT_INTENTS = ("kpi_query", "comparison", "lookup", "data_quality")
+
+
 class Orchestrator:
     def __init__(self, ctx: Any, llm: Any = None, *, store: ConversationStore | None = None,
                  max_workers: int = 6) -> None:
@@ -588,7 +591,13 @@ class Orchestrator:
             # especially with small models.
             if getattr(self.settings, "llm_seed_with_plan", True):
                 seed_col = self._seed_with_plan(u, run, messages)
-            for it in range(max_steps):
+            # direct questions (a number, a comparison, a list) are fully answered by the deterministic plan:
+            # skip the tool-planning round trip and go straight to the write-up (saves one model call, ~3 s)
+            direct = (bool(getattr(self.settings, "llm_direct_synthesis", True))
+                      and u.intent in _DIRECT_INTENTS and seed_col is not None and run.outcomes
+                      and all(o.result.status in ("ok", "insufficient") for o in run.outcomes)
+                      and any(f.status.value == "verified" for f in seed_col.findings))
+            for it in range(0 if direct else max_steps):
                 t0 = time.perf_counter()
                 resp = llm.complete(messages, tools=tools, role="default", reasoning_effort=effort.get("planner"))
                 run.step("plan", "llm_turn", input={"iteration": it + 1},
@@ -613,9 +622,11 @@ class Orchestrator:
             if not run.ledger.items:
                 raise RuntimeError("the LLM gathered no evidence")
             messages.append(Message(role="user", content=prompts.SYNTHESIS_INSTRUCTION
+                                    + ("\nThis is a direct question: answer in a short headline and at most 4 bullets; leave "
+                                       "sections empty when the evidence says nothing for them." if direct else "")
                                     + "\nValid evidence ids: " + ", ".join(list(run.ledger.items)[:200])))
             t0 = time.perf_counter()
-            resp = llm.complete(messages, response_schema=prompts.ANSWER_SCHEMA, role="strong",
+            resp = llm.complete(messages, response_schema=prompts.ANSWER_SCHEMA, role="fast" if direct else "strong",
                                 reasoning_effort=effort.get("synthesis"))
             run.step("synthesize", "llm_synthesis", output_summary=f"{len(resp.text or '')} chars", elapsed_ms=_now_ms(t0))
         finally:

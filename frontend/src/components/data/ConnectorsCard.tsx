@@ -14,6 +14,15 @@ import { useTx } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
 type Conn = { id: string; name: string; kind: "database" | "rest"; dsn?: string | null; query?: string | null; url?: string | null; records_path?: string | null; last_sync?: { at: string; rows: number } | null };
+
+/** Ready-made starting points for common industrial systems (examples only; nothing is connected until tested). */
+const PRESETS: { id: string; label: string; kind: "database" | "rest"; name: string; dsn?: string; query?: string; url?: string; user?: string; password?: string }[] = [
+  { id: "1c", label: "1C (OData)", kind: "rest", name: "1C anbar qalıqları", url: "https://1c-server/base/odata/standard.odata/AccumulationRegister_ТоварыНаСкладах_Balance?$format=json", user: "odata_reader", password: "${ENV:ONEC_PASSWORD}" },
+  { id: "sap", label: "SAP (OData)", kind: "rest", name: "SAP texniki xidmət sifarişləri", url: "https://sap-gw:44300/sap/opu/odata/sap/API_MAINTENANCEORDER/MaintenanceOrder?$format=json", user: "reader", password: "${ENV:SAP_PASSWORD}" },
+  { id: "mssql", label: "MS SQL (ERP / MES)", kind: "database", name: "MES istehsal partiyaları", dsn: "mssql+pytds://reader:${ENV:MES_DB_PASSWORD}@mes-sql:1433/MES", query: "SELECT run_id, line, start_ts, end_ts, good_qty FROM dbo.production_runs WHERE start_ts >= '2026-01-01'" },
+  { id: "pg", label: "PostgreSQL", kind: "database", name: "Keyfiyyət laboratoriyası", dsn: "postgresql://reader:${ENV:LIMS_DB_PASSWORD}@lims-db:5432/lims", query: "SELECT sample_id, batch, tested_at, result FROM lab_results" },
+  { id: "rest", label: "REST API", kind: "rest", name: "Sensor tarixçəsi", url: "https://historian.local/api/v1/readings?from=2026-11-01" },
+];
 type Preview = { columns: string[]; rows: (string | null)[][]; row_count: number };
 
 export function ConnectorsCard() {
@@ -22,8 +31,14 @@ export function ConnectorsCard() {
   const list = useQuery({ queryKey: ["connectors"], queryFn: ({ signal }) => api<{ connectors: Conn[] }>("/api/connectors", { signal }) });
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<"database" | "rest">("database");
-  const [form, setForm] = useState({ name: "", dsn: "", query: "", url: "", records_path: "" });
-  const body = () => ({ name: form.name.trim(), kind, ...(kind === "database" ? { dsn: form.dsn.trim(), query: form.query } : { url: form.url.trim(), records_path: form.records_path.trim() || null }) });
+  const [form, setForm] = useState({ name: "", dsn: "", query: "", url: "", records_path: "", user: "", password: "" });
+  const body = () => ({ name: form.name.trim(), kind, ...(kind === "database" ? { dsn: form.dsn.trim(), query: form.query }
+    : { url: form.url.trim(), records_path: form.records_path.trim() || null, auth_user: form.user.trim() || null, auth_password: form.password || null }) });
+  const usePreset = (p: (typeof PRESETS)[number]) => {
+    setKind(p.kind);
+    test.reset();
+    setForm({ name: p.name, dsn: p.dsn ?? "", query: p.query ?? "", url: p.url ?? "", records_path: "", user: p.user ?? "", password: p.password ?? "" });
+  };
   const test = useMutation({ mutationFn: () => api<Preview>("/api/connectors/test", { method: "POST", body: body(), timeoutMs: 60_000 }) });
   const save = useMutation({
     mutationFn: async () => {
@@ -51,10 +66,16 @@ export function ConnectorsCard() {
 
       {open && (
         <div className="nx-anim space-y-3 border-t border-line-subtle px-6 py-5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 text-[13px] text-secondary">{tx("Templates:", "Şablonlar:")}</span>
+            {PRESETS.map((p) => (
+              <button key={p.id} type="button" onClick={() => usePreset(p)} className="rounded-full border border-line-subtle px-3 py-1 text-[13px] font-medium text-secondary hover:border-accent-fg hover:text-accent-fg">{p.label}</button>
+            ))}
+          </div>
           <div className="inline-flex rounded-xl bg-sunken p-1">
             {(["database", "rest"] as const).map((k) => (
               <button key={k} type="button" onClick={() => { setKind(k); test.reset(); }} aria-pressed={kind === k}
-                className={cn("h-9 rounded-lg px-4 text-[14px] font-medium", kind === k ? "bg-surface text-primary shadow-sm" : "text-secondary")}>
+                className={cn("h-9 rounded-lg px-4 text-[14px] font-medium", kind === k ? "bg-accent-fill text-accent-on shadow-sm" : "text-secondary hover:text-primary")}>
                 {k === "database" ? tx("Database", "Verilənlər bazası") : "REST API"}
               </button>
             ))}
@@ -68,7 +89,11 @@ export function ConnectorsCard() {
           ) : (
             <>
               <input className={cn(input, "font-mono text-[13px]")} placeholder="https://historian.local/api/v1/readings?from=2026-11-01" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} />
-              <input className={input} placeholder={tx("Records path in the JSON reply (optional), e.g. data.items", "JSON cavabda qeydlərin yolu (istəyə görə), məs. data.items")} value={form.records_path} onChange={(e) => setForm({ ...form, records_path: e.target.value })} />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input className={input} placeholder={tx("Login (optional)", "Login (istəyə görə)")} value={form.user} onChange={(e) => setForm({ ...form, user: e.target.value })} />
+                <input className={cn(input, "font-mono text-[13px]")} placeholder={tx("Password: ${ENV:NAME}", "Parol: ${ENV:AD}")} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+              </div>
+              <input className={input} placeholder={tx("Records path (optional; OData / lists are found automatically)", "Qeydlərin yolu (istəyə görə; OData və siyahılar avtomatik tapılır)")} value={form.records_path} onChange={(e) => setForm({ ...form, records_path: e.target.value })} />
             </>
           )}
           <p className="text-[12.5px] text-muted">{tx("Passwords and tokens: write ${ENV:NAME}; the value is read from the server environment, never stored.", "Parol və tokenlər: ${ENV:AD} yazın; dəyər server mühitindən oxunur, heç vaxt saxlanılmır.")}</p>

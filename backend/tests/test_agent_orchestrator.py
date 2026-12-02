@@ -136,7 +136,9 @@ def test_llm_mode_tool_loop_synthesis_and_verification(fixture_ctx):
         synth,
     ])
     events: list[dict] = []
-    ans = Orchestrator(fixture_ctx, llm=llm).ask("How much unplanned downtime did Bottling line 1 have?",
+    orch = Orchestrator(fixture_ctx, llm=llm)
+    orch.settings = orch.settings.model_copy(update={"llm_direct_synthesis": False})   # this test exercises the tool loop
+    ans = orch.ask("How much unplanned downtime did Bottling line 1 have?",
                                                  mode="llm", on_event=events.append)
     assert ans.mode == "llm" and not ans.abstained
     md = ans.answer_markdown

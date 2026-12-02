@@ -41,6 +41,7 @@ class Settings(BaseSettings):
         default_factory=lambda: {"planner": "low", "sql": "low", "synthesis": "low", "verify": "low"})
     llm_base_url: str | None = None        # for OpenAI-compatible endpoints (later: local models)
     llm_seed_with_plan: bool = True       # run the deterministic plan before the LLM tool loop (cheaper, deeper)
+    llm_direct_synthesis: bool = True     # direct questions answered by the plan skip the tool-planning turn (faster)
     llm_timeout_s: float = 60.0
     llm_max_retries: int = 2
     embedding_provider: str = Field(default="auto", description="auto | openai | local | none")

@@ -50,6 +50,8 @@ class Connector(BaseModel):
     url: str | None = None
     headers: dict[str, str] = Field(default_factory=dict)
     records_path: str | None = Field(default=None, description="dotted path to the record array in the JSON reply")
+    auth_user: str | None = Field(default=None, description="HTTP Basic login (1C / SAP OData)")
+    auth_password: str | None = Field(default=None, description="HTTP Basic password; use ${ENV:NAME}")
     created_by: str = "user"
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat(timespec="seconds"))
     last_sync: dict[str, Any] | None = None
@@ -59,6 +61,8 @@ class Connector(BaseModel):
         if d.get("dsn"):
             d["dsn"] = re.sub(r"(://[^:/@]+:)[^@]+@", r"\1***@", d["dsn"])          # mask inline passwords
         d["headers"] = {k: ("***" if not _ENV.search(v) else v) for k, v in (d.get("headers") or {}).items()}
+        if d.get("auth_password") and not _ENV.search(d["auth_password"]):
+            d["auth_password"] = "***"
         return d
 
 
@@ -170,28 +174,89 @@ def _dig(obj: Any, path: str | None) -> Any:
     return obj
 
 
+MAX_PAGES = 50
+_NEXT_KEYS = ("@odata.nextLink", "odata.nextLink", "__next", "next", "nextLink", "next_page_url")
+
+
+def _get_json(cl: Any, url: str, headers: dict[str, str], total: list[int]) -> Any:
+    with cl.stream("GET", url, headers=headers) as r:
+        if r.status_code in (401, 403):
+            raise ConnectorError(f"HTTP {r.status_code}: access denied — check the login / token")
+        if r.status_code >= 400:
+            raise ConnectorError(f"HTTP {r.status_code} from the API")
+        buf = bytearray()
+        for chunk in r.iter_bytes():
+            buf += chunk
+            total[0] += len(chunk)
+            if total[0] > MAX_BYTES:
+                raise ConnectorError("reply larger than the size limit")
+    try:
+        return json.loads(bytes(buf).decode("utf-8-sig"))
+    except Exception as e:  # noqa: BLE001
+        raise ConnectorError("the API did not return JSON") from e
+
+
+def _records(data: Any, path: str | None) -> Any:
+    if path:
+        return _dig(data, path)
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict):
+        # OData (1C, SAP, Dynamics): {"value": [...]} / {"d": {"results": [...]}}; else the first list of objects
+        if isinstance(data.get("value"), list):
+            return data["value"]
+        d = data.get("d")
+        if isinstance(d, dict) and isinstance(d.get("results"), list):
+            return d["results"]
+        for v in data.values():
+            if isinstance(v, list) and v and isinstance(v[0], dict):
+                return v
+    return data
+
+
+def _next_link(data: Any, base: str) -> str | None:
+    from urllib.parse import urljoin  # noqa: PLC0415
+
+    if not isinstance(data, dict):
+        return None
+    for src in (data, data.get("d") if isinstance(data.get("d"), dict) else {}):
+        for k in _NEXT_KEYS:
+            v = src.get(k)
+            if isinstance(v, str) and v:
+                return urljoin(base, v)
+    links = data.get("links") if isinstance(data.get("links"), dict) else {}
+    v = links.get("next")
+    return urljoin(base, v) if isinstance(v, str) and v else None
+
+
 def fetch_rest(c: Connector) -> tuple[list[str], list[list[Any]], bytes]:
+    """GET only. Follows standard next-page links (OData @odata.nextLink, ``next``) up to MAX_PAGES; records are
+    found automatically for OData / list replies, or at ``records_path``."""
     import httpx  # noqa: PLC0415
 
     if not c.url:
         raise ConnectorError("a REST connector needs a URL")
     url = _safe_url(c.url)
-    headers = {k: _env(v) for k, v in (c.headers or {}).items()}
-    with httpx.Client(timeout=TIMEOUT_S, follow_redirects=False) as cl:
-        with cl.stream("GET", url, headers=headers) as r:
-            if r.status_code >= 400:
-                raise ConnectorError(f"HTTP {r.status_code} from the API")
-            buf = bytearray()
-            for chunk in r.iter_bytes():
-                buf += chunk
-                if len(buf) > MAX_BYTES:
-                    raise ConnectorError("reply larger than the size limit")
-    try:
-        data = json.loads(bytes(buf).decode("utf-8"))
-    except Exception as e:  # noqa: BLE001
-        raise ConnectorError("the API did not return JSON") from e
-    recs = _dig(data, c.records_path)
-    if not isinstance(recs, list) or not recs or not isinstance(recs[0], dict):
+    headers = {"Accept": "application/json", **{k: _env(v) for k, v in (c.headers or {}).items()}}
+    recs: list[Any] = []
+    total = [0]
+    pages = 0
+    host = urlparse(url).hostname
+    auth = httpx.BasicAuth(_env(c.auth_user), _env(c.auth_password or "")) if c.auth_user else None
+    with httpx.Client(timeout=TIMEOUT_S, follow_redirects=False, auth=auth) as cl:
+        while url and pages < MAX_PAGES and len(recs) < MAX_ROWS:
+            data = _get_json(cl, url, headers, total)
+            page = _records(data, c.records_path)
+            if not isinstance(page, list):
+                raise ConnectorError("expected a list of JSON objects (set the records path)")
+            recs.extend(page)
+            pages += 1
+            nxt = _next_link(data, url)
+            if nxt and urlparse(nxt).hostname != host:
+                raise ConnectorError("next-page link points to another host; refused")
+            url = _safe_url(nxt) if nxt else None
+    buf = json.dumps(recs, ensure_ascii=False, default=str).encode("utf-8")
+    if not recs or not isinstance(recs[0], dict):
         raise ConnectorError("expected a list of JSON objects (set the records path)")
     cols = list(dict.fromkeys(k for r in recs[:2000] for k in r))
     rows = [[r.get(k) for k in cols] for r in recs[:MAX_ROWS]]

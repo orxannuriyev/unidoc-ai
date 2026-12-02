@@ -24,6 +24,8 @@ class ConnectorRequest(BaseModel):
     query: str | None = Field(default=None, max_length=20000)
     url: str | None = Field(default=None, max_length=1000)
     headers: dict[str, str] = Field(default_factory=dict)
+    auth_user: str | None = Field(default=None, max_length=120)
+    auth_password: str | None = Field(default=None, max_length=300)
     records_path: str | None = Field(default=None, max_length=200)
 
 
