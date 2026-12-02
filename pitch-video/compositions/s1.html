@@ -1,0 +1,56 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    #root { position: absolute; inset: 0; font-family: "Archivo", sans-serif; color: #EAF1FF; overflow: hidden; }
+    #s1-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(120,160,230,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(120,160,230,0.07) 1px, transparent 1px); background-size: 96px 96px; }
+    #s1-stamp { position: absolute; left: 150px; top: 170px; font-family: "IBM Plex Mono", monospace; font-size: 34px; color: #8FA3C7; letter-spacing: 0.02em; }
+    #s1-pill { position: absolute; left: 150px; top: 245px; display: flex; align-items: center; gap: 16px; padding: 12px 26px; border-radius: 999px; background: rgba(248,113,113,0.14); border: 2px solid rgba(248,113,113,0.55); color: #FCA5A5; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; }
+    #s1-dot { width: 18px; height: 18px; border-radius: 50%; background: #F87171; box-shadow: 0 0 22px #F87171; }
+    #s1-head { position: absolute; left: 150px; top: 330px; font-size: 132px; font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+    #s1-head span { display: inline-block; }
+    #s1-count { position: absolute; right: 150px; top: 200px; text-align: right; }
+    #s1-num { font-size: 240px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; color: #F87171; font-variant-numeric: tabular-nums; }
+    #s1-unit { font-size: 40px; color: #8FA3C7; margin-top: 10px; }
+    #s1-l2 { position: absolute; left: 150px; top: 560px; width: 1620px; font-size: 58px; font-weight: 600; line-height: 1.2; color: #EAF1FF; }
+    #s1-l2 b { color: #22D3EE; font-weight: 800; }
+    #s1-l3 { position: absolute; left: 150px; top: 700px; font-size: 58px; font-weight: 600; color: #EAF1FF; }
+    #s1-l3 b { color: #FBBF24; }
+    #s1-files { position: absolute; left: 150px; top: 800px; width: 1620px; display: flex; flex-wrap: wrap; gap: 18px; }
+    .s1-file { display: flex; align-items: center; gap: 14px; padding: 16px 24px; border-radius: 16px; background: rgba(255,255,255,0.06); border: 1.5px solid rgba(148,178,230,0.25); font-family: "IBM Plex Mono", monospace; font-size: 28px; color: #C9D6F0; }
+    .s1-ext { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 28px; padding: 5px 10px; border-radius: 8px; color: #071228; }
+    #s1-note { position: absolute; left: 150px; bottom: 60px; font-size: 28px; color: #6B7FA6; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <div id="s1-grid"></div>
+    <div id="s1-stamp">29.11.2026 · 06:40 · Bakı doldurma zavodu</div>
+    <div id="s1-pill"><div id="s1-dot"></div>PLANSIZ DAYANMA</div>
+    <div id="s1-head"><span>Xətt&nbsp;1</span> <span>dayandı.</span></div>
+    <div id="s1-count"><div id="s1-num">0</div><div id="s1-unit">dəqiqə istehsal yoxdur</div></div>
+    <div id="s1-l2">Xəbərdarlıq <b>15,7 saat əvvəl</b> datada var idi.</div>
+    <div id="s1-l3">Amma <b>5 ayrı faylda.</b></div>
+    <div id="s1-files">
+      <div class="s1-file"><span class="s1-ext" style="background:#60A5FA">CSV</span>mes_production_runs</div>
+      <div class="s1-file"><span class="s1-ext" style="background:#34D399">XLSX</span>downtime_log</div>
+      <div class="s1-file"><span class="s1-ext" style="background:#FBBF24">JSON</span>cmms_work_orders</div>
+      <div class="s1-file"><span class="s1-ext" style="background:#A78BFA">PARQUET</span>sensor_readings</div>
+      <div class="s1-file"><span class="s1-ext" style="background:#F87171">PDF</span>IR-2026-1129</div>
+    </div>
+    <div id="s1-note">Ssenari: UniDocAI demo datası (sintetik zavod datası)</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-grid", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power2.out" }, 0);
+    tl.fromTo("#s1-stamp", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 0.3);
+    tl.fromTo("#s1-head span", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.12, ease: "power4.out" }, 0.9);
+    tl.fromTo("#s1-pill", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 1.4);
+    tl.fromTo("#s1-count", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 1.8);
+    const c = { v: 0 };
+    tl.fromTo(c, { v: 0 }, { v: 455, duration: 3.6, ease: "power2.inOut", onUpdate: () => { document.querySelector("#s1-num").textContent = Math.round(c.v); } }, 2.0);
+    tl.fromTo("#s1-l2", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, 6.4);
+    tl.fromTo("#s1-l3", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, 8.8);
+    tl.fromTo(".s1-file", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: "expo.out" }, 9.3);
+    tl.fromTo("#s1-note", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.0);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

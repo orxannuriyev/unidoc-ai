@@ -1,0 +1,68 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    #root { position: absolute; inset: 0; font-family: "Archivo", sans-serif; color: #EAF1FF; overflow: hidden; }
+    .s2-kicker { font-size: 28px; font-weight: 700; letter-spacing: 0.14em; color: #22D3EE; }
+    #s2-title { position: absolute; left: 150px; top: 120px; }
+    #s2-title h1 { font-size: 92px; font-weight: 800; letter-spacing: -0.03em; margin-top: 14px; }
+    #s2-title h1 b { color: #FBBF24; font-weight: 800; }
+    #s2-a { position: absolute; inset: 0; }
+    #s2-people { position: absolute; left: 150px; top: 380px; width: 820px; display: flex; flex-direction: column; gap: 22px; }
+    .s2-p { display: flex; align-items: center; gap: 26px; padding: 22px 28px; border-radius: 22px; background: rgba(255,255,255,0.05); border: 1.5px solid rgba(148,178,230,0.2); }
+    .s2-ic { width: 64px; height: 64px; border-radius: 18px; background: rgba(59,130,246,0.18); display: flex; align-items: center; justify-content: center; flex: none; }
+    .s2-ic svg { width: 34px; height: 34px; stroke: #93C5FD; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .s2-role { font-size: 36px; font-weight: 700; }
+    .s2-what { font-size: 28px; color: #8FA3C7; margin-top: 4px; }
+    #s2-flow { position: absolute; left: 1060px; top: 380px; width: 710px; }
+    .s2-step { display: flex; align-items: center; gap: 22px; font-size: 36px; font-weight: 600; padding: 20px 0; }
+    .s2-n { width: 54px; height: 54px; border-radius: 50%; border: 2px solid #FBBF24; color: #FBBF24; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; }
+    .s2-arrow { margin-left: 26px; width: 2px; height: 26px; background: rgba(251,191,36,0.5); }
+    #s2-time { margin-top: 26px; font-size: 40px; font-weight: 800; color: #FBBF24; }
+    #s2-cons { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .s2-c { padding: 12px 22px; border-radius: 999px; background: rgba(248,113,113,0.12); border: 1.5px solid rgba(248,113,113,0.45); color: #FCA5A5; font-size: 29px; font-weight: 600; }
+    #s2-b { position: absolute; left: 150px; right: 150px; top: 380px; display: flex; gap: 40px; }
+    .s2-card { flex: 1; padding: 44px 48px; border-radius: 28px; background: linear-gradient(160deg, rgba(59,130,246,0.14), rgba(255,255,255,0.03)); border: 1.5px solid rgba(148,178,230,0.25); }
+    .s2-big { font-size: 150px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #FFFFFF; }
+    .s2-big small { font-size: 70px; }
+    .s2-desc { font-size: 38px; line-height: 1.3; margin-top: 22px; color: #DCE6F8; }
+    .s2-src { font-size: 28px; color: #8FA3C7; margin-top: 26px; }
+    .s2-badge { display: inline-block; margin-bottom: 22px; padding: 8px 18px; border-radius: 10px; background: rgba(34,211,238,0.12); color: #67E8F9; font-size: 28px; font-weight: 700; letter-spacing: 0.06em; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div id="s2-title"><div class="s2-kicker">PROBLEM</div><h1>Data var. <b>Cavab gecikir.</b></h1></div>
+    <div id="s2-a">
+      <div id="s2-people">
+        <div class="s2-p"><div class="s2-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div><div class="s2-role">Rəhbər</div><div class="s2-what">“Dünən niyə dayandıq? Nə qədər itirdik?”</div></div></div>
+        <div class="s2-p"><div class="s2-ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><div class="s2-role">Təmir mühəndisi</div><div class="s2-what">iş sifarişləri (CMMS), sensor jurnalı</div></div></div>
+        <div class="s2-p"><div class="s2-ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></div><div><div class="s2-role">Keyfiyyət</div><div class="s2-what">laboratoriya nəticələri (LIMS)</div></div></div>
+        <div class="s2-p"><div class="s2-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><div><div class="s2-role">Planlama</div><div class="s2-what">ERP sifarişləri, anbar qalıqları</div></div></div>
+      </div>
+      <div id="s2-flow">
+        <div class="s2-step"><div class="s2-n">1</div>Faylları əl ilə topla</div>
+        <div class="s2-arrow"></div>
+        <div class="s2-step"><div class="s2-n">2</div>Excel-də birləşdir, yoxla</div>
+        <div class="s2-arrow"></div>
+        <div class="s2-step"><div class="s2-n">3</div>Hesabat yaz, rəhbərə göndər</div>
+        <div id="s2-time">Saatlar, bəzən günlər.</div>
+        <div id="s2-cons"><div class="s2-c">Gec qərar</div><div class="s2-c">Təkrarlanan nasazlıq</div><div class="s2-c">Gecikən sifarişlər</div></div>
+      </div>
+    </div>
+    <div id="s2-b">
+      <div class="s2-card" id="s2-c1"><div class="s2-badge">DÜNYA</div><div class="s2-big">$1,4 <small>trln / il</small></div><div class="s2-desc">dünyanın 500 ən böyük şirkətinin plansız dayanmadan itkisi — gəlirin <b>11%</b>-i</div><div class="s2-src">Mənbə: Siemens, The True Cost of Downtime 2024</div></div>
+      <div class="s2-card" id="s2-c2"><div class="s2-badge">DATA</div><div class="s2-big">68%</div><div class="s2-desc">müəssisə datasının istifadə olunmayan hissəsi; əsas maneələrdən biri — ayrı-ayrı data siloları</div><div class="s2-src">Mənbə: Seagate / IDC, Rethink Data, 2020</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-title", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, 0.2);
+    tl.fromTo(".s2-p", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.6, stagger: 0.35, ease: "expo.out" }, 1.0);
+    tl.fromTo(".s2-step, .s2-arrow", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.3, ease: "expo.out" }, 3.6);
+    tl.fromTo("#s2-time", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 5.6);
+    tl.fromTo(".s2-c", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, stagger: 0.25, ease: "back.out(1.5)" }, 6.6);
+    tl.to("#s2-a", { opacity: 0, filter: "blur(12px)", duration: 0.35, ease: "power3.in" }, 12.2);
+    tl.fromTo("#s2-c1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 12.6);
+    tl.fromTo("#s2-c2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 16.4);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

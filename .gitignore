@@ -10,3 +10,10 @@ frontend/out/
 .DS_Store
 eval/results/raw/
 *.egg-info/
+
+# pitch video: rendered outputs and large media (regenerable / kept locally)
+out/
+pitch-video/assets/rec/
+pitch-video/audio/*.wav
+pitch-video/.hyperframes/
+pitch-video/renders/

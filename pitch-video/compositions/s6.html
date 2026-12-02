@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    #root { position: absolute; inset: 0; font-family: "Archivo", sans-serif; color: #EAF1FF; overflow: hidden; }
+    .s6-kicker { font-size: 28px; font-weight: 700; letter-spacing: 0.14em; color: #22D3EE; }
+    #s6-title { position: absolute; left: 150px; top: 80px; }
+    #s6-title h1 { font-size: 68px; font-weight: 800; letter-spacing: -0.03em; margin-top: 10px; }
+    #s6-l { position: absolute; left: 150px; top: 250px; width: 900px; height: 770px; padding: 34px 40px; border-radius: 26px; background: rgba(52,211,153,0.07); border: 2px solid rgba(52,211,153,0.55); }
+    #s6-r { position: absolute; left: 1100px; top: 250px; width: 670px; height: 770px; padding: 34px 40px; border-radius: 26px; background: rgba(251,191,36,0.05); border: 2px dashed rgba(251,191,36,0.7); }
+    .s6-badge { display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px; border-radius: 12px; font-size: 28px; font-weight: 800; letter-spacing: 0.06em; }
+    #s6-l .s6-badge { background: #34D399; color: #04281C; }
+    #s6-r .s6-badge { background: #FBBF24; color: #2A1A00; }
+    .s6-row { display: flex; align-items: baseline; gap: 24px; margin-top: 20px; }
+    .s6-n { width: 190px; flex: none; font-size: 54px; font-weight: 800; letter-spacing: -0.02em; color: #6EE7B7; text-align: right; font-variant-numeric: tabular-nums; }
+    .s6-t { font-size: 29px; line-height: 1.25; color: #E3ECFA; }
+    .s6-t i { font-style: normal; color: #A9BBDB; }
+    .s6-foot { position: absolute; left: 40px; right: 40px; bottom: 26px; font-size: 28px; color: #8FA3C7; }
+    .s6-p { margin-top: 30px; }
+    .s6-p h4 { font-size: 34px; font-weight: 800; line-height: 1.2; }
+    .s6-p h4 b { color: #FCD34D; }
+    .s6-p p { font-size: 28px; color: #C9D6F0; margin-top: 8px; line-height: 1.3; }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+    <div id="s6-title"><div class="s6-kicker">SÜBUT VƏ DƏYƏR</div><h1>Nə ölçülüb, nə gözlənilir.</h1></div>
+    <div id="s6-l">
+      <div class="s6-badge">✓ TƏSDİQLƏNİB · ÖLÇÜLÜB</div>
+      <div class="s6-row"><div class="s6-n">16/16</div><div class="s6-t">test sualı düzgün cavablandı <i>(Standart rejim; AI rejimi 15/16)</i></div></div>
+      <div class="s6-row"><div class="s6-n">16/16</div><div class="s6-t">cavabda sitatların bütövlüyü</div></div>
+      <div class="s6-row"><div class="s6-n">15/17</div><div class="s6-t">görülməmiş fayllarda cədvəl avtomatik tanındı <i>(alman, türk başlıqlar, SAP ixracı)</i></div></div>
+      <div class="s6-row"><div class="s6-n">0</div><div class="s6-t">yanlış ad birləşdirilməsi</div></div>
+      <div class="s6-row"><div class="s6-n">967</div><div class="s6-t">avtomatik backend testi keçdi</div></div>
+      <div class="s6-row"><div class="s6-n">$0,12</div><div class="s6-t">AI rejimində 16 sualın ümumi xərci</div></div>
+      <div class="s6-foot">Sintetik zavod datası üzərində ölçülüb · 1–2 dekabr 2026</div>
+    </div>
+    <div id="s6-r">
+      <div class="s6-badge">PROQNOZ · FƏRZİYYƏ</div>
+      <div class="s6-p"><h4>Bir araşdırma: <b>~4 saat</b> → <b>1 dəqiqədən az</b></h4><p>4 saat əl işi — fərziyyədir. Cavab müddəti ölçülüb: median 0,5 s (Standart), 7,7 s (AI), ən uzunu 31 s.</p></div>
+      <div class="s6-p"><h4>Ayda 20 araşdırma → <b>~80 saat</b> mühəndis vaxtı</h4><p>hesabat toplamaq əvəzinə nasazlığı aradan qaldırmağa</p></div>
+      <div class="s6-p"><h4>Səbəb daha tez tapılır → <b>təkrar dayanma azalır</b></h4><p>pilotda real dayanma datası ilə ölçüləcək</p></div>
+      <div class="s6-foot">Rəqəmlər nümunədir, pilotda təsdiqlənməlidir.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s6-title", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, 0.2);
+    tl.fromTo("#s6-l", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.6);
+    tl.fromTo("#s6-l .s6-row", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.85, ease: "expo.out" }, 1.2);
+    tl.fromTo("#s6-l .s6-foot", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 6.4);
+    tl.fromTo("#s6-r", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 10.4);
+    tl.fromTo("#s6-r .s6-p", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, stagger: 2.2, ease: "expo.out" }, 11.0);
+    tl.fromTo("#s6-r .s6-foot", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 16.0);
+    window.__timelines["s6"] = tl;
+  </script>
+</template>

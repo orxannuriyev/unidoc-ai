@@ -1,0 +1,45 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    #root { position: absolute; inset: 0; font-family: "Archivo", sans-serif; color: #EAF1FF; overflow: hidden; }
+    .s3-f { position: absolute; left: 0; top: 0; padding: 14px 22px; border-radius: 14px; background: rgba(255,255,255,0.07); border: 1.5px solid rgba(148,178,230,0.28); font-family: "IBM Plex Mono", monospace; font-size: 28px; color: #C9D6F0; white-space: nowrap; }
+    #s3-lock { position: absolute; left: 0; right: 0; top: 250px; display: flex; align-items: center; justify-content: center; gap: 36px; }
+    #s3-logo { width: 170px; height: 170px; filter: drop-shadow(0 20px 50px rgba(79,70,229,0.55)); }
+    #s3-word { font-size: 150px; font-weight: 800; letter-spacing: -0.04em; }
+    #s3-word span { background: linear-gradient(90deg, #60A5FA, #A78BFA); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #s3-tag { position: absolute; left: 0; right: 0; top: 480px; text-align: center; font-size: 52px; font-weight: 700; }
+    #s3-tag b { color: #22D3EE; }
+    #s3-line { position: absolute; left: 260px; right: 260px; top: 590px; text-align: center; font-size: 40px; line-height: 1.35; color: #C9D6F0; }
+    #s3-pills { position: absolute; left: 0; right: 0; top: 790px; display: flex; justify-content: center; align-items: center; gap: 28px; }
+    .s3-pill { padding: 20px 40px; border-radius: 999px; font-size: 40px; font-weight: 800; border: 2px solid rgba(96,165,250,0.6); background: rgba(59,130,246,0.14); }
+    .s3-arr { font-size: 44px; color: #60A5FA; }
+    #s3-p3 { border-color: #34D399; background: rgba(52,211,153,0.15); color: #A7F3D0; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div class="s3-f" id="s3-f1">mes_production_runs.csv</div>
+    <div class="s3-f" id="s3-f2">downtime_log.xlsx</div>
+    <div class="s3-f" id="s3-f3">cmms_work_orders.json</div>
+    <div class="s3-f" id="s3-f4">sensor_readings.parquet</div>
+    <div class="s3-f" id="s3-f5">IR-2026-1129.pdf</div>
+    <div id="s3-lock"><img id="s3-logo" src="assets/logo.svg" alt="" /><div id="s3-word">UniDoc<span>AI</span></div></div>
+    <div id="s3-tag">Sual verin. <b>Cavab sübutla gəlir.</b></div>
+    <div id="s3-line">Rəhbər sualı adi dildə, azərbaycanca verir. UniDocAI bütün fayllardan cavabı tapır və hər rəqəmi orijinal qeydə bağlayır.</div>
+    <div id="s3-pills"><div class="s3-pill" id="s3-p1">Sual</div><div class="s3-arr">→</div><div class="s3-pill" id="s3-p2">Cavab</div><div class="s3-arr">→</div><div class="s3-pill" id="s3-p3">Sübut</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const starts = [[140, 160], [1420, 130], [180, 820], [1360, 860], [760, 940]];
+    starts.forEach(([x, y], i) => {
+      const id = "#s3-f" + (i + 1);
+      tl.fromTo(id, { x: x, y: y, opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.05 + i * 0.06);
+      tl.to(id, { x: 860, y: 320, scale: 0.3, opacity: 0, filter: "blur(6px)", duration: 0.8, ease: "power3.in" }, 0.9 + i * 0.08);
+    });
+    tl.fromTo("#s3-logo", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.4)" }, 1.75);
+    tl.fromTo("#s3-word", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 2.1);
+    tl.fromTo("#s3-tag", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 3.0);
+    tl.fromTo("#s3-line", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 4.6);
+    tl.fromTo("#s3-pills > *", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.18, ease: "expo.out" }, 7.2);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>
