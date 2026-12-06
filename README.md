@@ -115,15 +115,9 @@ Other systems send <code>POST /api/v1/ask</code> with an API key and receive the
 ## How it works
 
 ```mermaid
-flowchart TB
-    subgraph P["1 · Data preparation"]
-        direction LR
-        A["Excel · PDF · 1C · SAP · SQL · REST"] --> M["Data mapping<br/>rules + AI"] --> Q["Data quality"] --> K[("Warehouse · Knowledge Graph<br/>document index")]
-    end
-    subgraph Ans["2 · Question → answer"]
-        direction LR
-        U(["Question"]) --> R["Understanding<br/>metric · period · filters"] --> T["Read-only tools<br/>SQL · KPI · graph · documents"] --> V["Verifier"] --> O(["Verified answer"])
-    end
+flowchart LR
+    A["Sources<br/>Excel · PDF · 1C · SAP · SQL"] --> M["Data mapping"] --> Q["Data quality"] --> K[("Warehouse +<br/>Knowledge Graph")]
+    U(["Question"]) --> R["Understanding"] --> T["Read-only tools<br/>SQL · KPI · graph · docs"] --> V["Verifier"] --> O(["Verified answer"])
     K --> T
 ```
 
