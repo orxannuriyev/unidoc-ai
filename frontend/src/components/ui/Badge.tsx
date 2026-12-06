@@ -109,7 +109,7 @@ export function SeverityBadge({ severity, className }: { severity: Severity; cla
 
 /* ------------------------------------------------------------------ provenance */
 
-/** Always visible when the backend reports synthetic data (CLAUDE.md non-negotiable). */
+/** Always visible when the backend reports synthetic data (project rule). */
 export function SyntheticBadge({ className }: { className?: string }) {
   const tx = useTx();
   return (

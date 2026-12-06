@@ -18,3 +18,7 @@ pitch-video/audio/*.wav
 pitch-video/.hyperframes/
 pitch-video/renders/
 share/
+
+# local media and exports
+*.mp4
+/UniDocAI_pitch_deck.pdf

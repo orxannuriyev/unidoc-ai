@@ -613,7 +613,7 @@ Investigate failures systematically and address their underlying causes rather t
 
 Maintain concise and continuously updated project documentation, architectural decisions, implementation progress, unresolved issues, and next priorities.
 
-Use CLAUDE.md for essential project instructions and maintain a DEVELOPMENT_STATUS.md file to preserve continuity across sessions and context compaction.
+Keep essential project instructions in a short instructions file and maintain a DEVELOPMENT_STATUS.md file to preserve continuity across sessions and context compaction.
 
 Keep these documents synchronized with the actual implementation.
 
