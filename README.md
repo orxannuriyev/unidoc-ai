@@ -2,6 +2,8 @@
 
 **Disconnected data. Connected intelligence.**
 
+![UniDocAI home page](docs/screenshots/home.png)
+
 UniDocAI turns scattered factory data (Excel sheets, PDF reports, 1C, SAP, databases, APIs) into one connected model and answers managers' questions in plain Azerbaijani or English in seconds. Every number in an answer is linked to the source row it came from.
 
 ## Why
