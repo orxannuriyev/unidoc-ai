@@ -115,26 +115,16 @@ Other systems send <code>POST /api/v1/ask</code> with an API key and receive the
 ## How it works
 
 ```mermaid
-flowchart LR
-    subgraph S[Sources]
-        A1[Excel / CSV]
-        A2[PDF reports]
-        A3[1C / SAP]
-        A4[SQL / REST]
+flowchart TB
+    subgraph P["1 · Data preparation"]
+        direction LR
+        A["Excel · PDF · 1C · SAP · SQL · REST"] --> M["Data mapping<br/>rules + AI"] --> Q["Data quality"] --> K[("Warehouse · Knowledge Graph<br/>document index")]
     end
-    S --> M[Data mapping<br/>AI + rules]
-    M --> Q[Data quality]
-    Q --> W[(DuckDB warehouse<br/>versioned)]
-    Q --> G[(Knowledge Graph)]
-    Q --> D[(Document index<br/>BM25 + embeddings)]
-
-    U([Manager question]) --> R[Understanding<br/>metric · period · filters]
-    R --> T[Read-only tools<br/>SQL · KPI · root cause · impact · graph · documents]
-    W --> T
-    G --> T
-    D --> T
-    T --> V[Verifier<br/>every claim vs evidence]
-    V --> O([Answer + sources + methodology])
+    subgraph Ans["2 · Question → answer"]
+        direction LR
+        U(["Question"]) --> R["Understanding<br/>metric · period · filters"] --> T["Read-only tools<br/>SQL · KPI · graph · documents"] --> V["Verifier"] --> O(["Verified answer"])
+    end
+    K --> T
 ```
 
 <details>
